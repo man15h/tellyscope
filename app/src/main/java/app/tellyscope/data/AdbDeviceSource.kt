@@ -295,11 +295,14 @@ class AdbDeviceSource(
         keys[deviceId]?.let { tv -> withContext(Dispatchers.IO) { lastStates.forget(tv) } }
     }
 
+    /** The hosts a scan sweeps: the active Wi-Fi or Ethernet network's, and the phone's own hotspot's. */
+    private fun lanHosts(): List<String> = (wifiHosts() + hotspotHosts()).distinct()
+
     /**
      * The subnet of the active network if it's Wi-Fi or Ethernet. On mobile data or a VPN there is
      * no sweep, so we never probe a carrier's or VPN's neighbours; mDNS and add-by-IP still work.
      */
-    private fun lanHosts(): List<String> {
+    private fun wifiHosts(): List<String> {
         val cm = appContext.getSystemService(ConnectivityManager::class.java) ?: return emptyList()
         val network = cm.activeNetwork ?: return emptyList()
         val caps = cm.getNetworkCapabilities(network) ?: return emptyList()
@@ -310,6 +313,22 @@ class AdbDeviceSource(
             .filter { it.address is Inet4Address }
             .flatMap { LanScanner.subnetHosts(it.address as Inet4Address, it.prefixLength) }
             .distinct()
+    }
+
+    /** The phone's own hotspot, which is no network to ConnectivityManager: see [LanScanner.hotspotHosts]. */
+    private fun hotspotHosts(): List<String> {
+        val cm = appContext.getSystemService(ConnectivityManager::class.java) ?: return emptyList()
+        @Suppress("DEPRECATION")
+        val owned = cm.allNetworks.mapNotNull { cm.getLinkProperties(it)?.interfaceName }.toSet()
+        val addresses = runCatching {
+            NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback && !it.isPointToPoint }
+                .flatMap { i ->
+                    i.interfaceAddresses.mapNotNull { a ->
+                        (a.address as? Inet4Address)?.let { Triple(i.name, it, a.networkPrefixLength.toInt()) }
+                    }
+                }
+        }.getOrDefault(emptyList())
+        return LanScanner.hotspotHosts(addresses, owned)
     }
 
     /** Unlike [lanHosts], a VPN on top doesn't count as off Wi-Fi: connect can still reach the TV. */
@@ -324,7 +343,7 @@ class AdbDeviceSource(
                 (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET))
             // Wi-Fi on its way down can stay listed with no address left, and the TV is already out of reach.
             local && cm.getLinkProperties(n)?.linkAddresses.orEmpty().any { it.address is Inet4Address }
-        }
+        } || hotspotHosts().isNotEmpty()
     }
 
     private fun onVpn(): Boolean {
@@ -344,6 +363,18 @@ class AdbDeviceSource(
             private fun check() { if (lanHosts().isNotEmpty()) trySend(Unit) }
         }
         cm.registerDefaultNetworkCallback(callback)
+        // A hotspot coming up changes no network, so look for one on a timer, never while paused.
+        launch(Dispatchers.IO) {
+            var had = true
+            while (true) {
+                if (!paused) {
+                    val has = hotspotHosts().isNotEmpty()
+                    if (has && !had) trySend(Unit)
+                    had = has
+                }
+                delay(HOTSPOT_POLL_MS)
+            }
+        }
         awaitClose { cm.unregisterNetworkCallback(callback) }
     }
 
@@ -1680,6 +1711,8 @@ internal suspend fun undoHomeSwitch(actions: Actions, switch: HistoryEntry, labe
         else -> null
     }
 }
+
+private const val HOTSPOT_POLL_MS = 2_000L
 
 /** A wireless-debugging instance name: it's in the mDNS lookup that finds the TV's port. */
 private val WIFI_GUID = Regex("adb-[A-Za-z0-9._-]{1,60}")
