@@ -145,7 +145,7 @@ class LanScanner(
         /**
          * Hosts on this machine's Wi-Fi and Ethernet interfaces, for the JVM CLI. Cellular (rmnet,
          * ccmni), VPN (tun, wg, ppp) and bridges are never swept. On Android, pass the active Wi-Fi
-         * or Ethernet network's address to [subnetHosts] instead.
+         * or Ethernet network's address to [subnetHosts] instead, plus [hotspotHosts].
          */
         fun lanHosts(): List<String> = lanHosts(
             NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback }.flatMap { i ->
@@ -158,6 +158,21 @@ class LanScanner(
         /** [addresses]: interface name, its IPv4 address and prefix length. */
         internal fun lanHosts(addresses: List<Triple<String, Inet4Address, Int>>): List<String> =
             addresses.filter { LAN_INTERFACE.matches(it.first) }.flatMap { subnetHosts(it.second, it.third) }.distinct()
+
+        /**
+         * Hosts on the phone's own hotspot or USB tether, which Android lists as no network of its own.
+         * [addresses] are every up, non-loopback, non-point-to-point interface's (name, IPv4, prefix);
+         * [owned] the interface names of the networks the phone can see (Wi-Fi, mobile data, VPN).
+         * Makers name the hotspot ap0, wlan1, swlan0, softap0…, so it's whatever private address is
+         * left, short of the cellular and VPN interfaces a restricted network (IMS) hides from apps.
+         */
+        fun hotspotHosts(addresses: List<Triple<String, Inet4Address, Int>>, owned: Set<String>): List<String> =
+            addresses.filter { (name, address) ->
+                name !in owned && !NOT_HOTSPOT.containsMatchIn(name) && address.isSiteLocalAddress
+            }.flatMap { subnetHosts(it.second, it.third) }.distinct()
+
+        // Cellular (Qualcomm, MediaTek, Unisoc), 464xlat, VPN and tunnels.
+        private val NOT_HOTSPOT = Regex("^(rmnet|rev_rmnet|ccmni|seth|sipa|v4-|clat|tun|ppp|wg|ipsec|gre|sit|ip6|dummy)")
 
         // eth0, wlan0, and predictable names: enp3s0, wlp2s0, macOS en0.
         private val LAN_INTERFACE = Regex("eth\\d+|(en|wl)\\w+")
