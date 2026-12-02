@@ -363,13 +363,15 @@ class AdbDeviceSource(
             private fun check() { if (lanHosts().isNotEmpty()) trySend(Unit) }
         }
         cm.registerDefaultNetworkCallback(callback)
-        // A hotspot coming up changes no network, so look for one on a timer.
+        // A hotspot coming up changes no network, so look for one on a timer, never while paused.
         launch(Dispatchers.IO) {
             var had = true
             while (true) {
-                val has = hotspotHosts().isNotEmpty()
-                if (has && !had) trySend(Unit)
-                had = has
+                if (!paused) {
+                    val has = hotspotHosts().isNotEmpty()
+                    if (has && !had) trySend(Unit)
+                    had = has
+                }
                 delay(HOTSPOT_POLL_MS)
             }
         }
@@ -1710,9 +1712,9 @@ internal suspend fun undoHomeSwitch(actions: Actions, switch: HistoryEntry, labe
     }
 }
 
-/** A wireless-debugging instance name: it's in the mDNS lookup that finds the TV's port. */
 private const val HOTSPOT_POLL_MS = 2_000L
 
+/** A wireless-debugging instance name: it's in the mDNS lookup that finds the TV's port. */
 private val WIFI_GUID = Regex("adb-[A-Za-z0-9._-]{1,60}")
 
 /** How long a picked file's session gets to answer before it counts as dropped. */
