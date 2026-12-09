@@ -53,7 +53,7 @@
 
     <string name="copy_explain_replace_opens">Tlačítko Domů otevře %1$s. Aby se televize sama nepřepnula zpět, Tellyscope zakáže %2$s, vestavěný launcher televize.</string>
     <string name="copy_explain_replace_only">To je jediný launcher, který kdy zakáže. Launchery, které jste přidali, zůstanou povolené, takže mezi nimi můžete kdykoli přepínat.</string>
-    <string name="copy_explain_replace_undo">Zpět v Historii znovu povolí %1$s.</string>
+    <string name="copy_explain_replace_undo">Vrácení zpět v Historii znovu povolí %1$s.</string>
     <string name="copy_google_features">Některé funkce Google TV, například řádek Aplikace a karta Živě, jsou součástí %1$s a spolu s ním zmizí.</string>
     <string name="copy_next_service">Dále se rozhodnete, zda zapnout jeho službu přístupnosti.</string>
 
@@ -61,15 +61,15 @@
     <string name="copy_explain_leave_makes">Tellyscope nastaví, aby se po stisknutí tlačítka Domů otevřel %1$s.</string>
     <string name="copy_explain_leave_service">Také vypne službu přístupnosti aplikace %1$s, která by jinak tlačítko Domů hned převzala zpět.</string>
     <string name="copy_explain_leave_stays">%1$s zůstane nainstalovaný a zapnutý, takže ho můžete kdykoli znovu nastavit jako Domů.</string>
-    <string name="copy_explain_leave_undo">Zpět v Historii znovu nastaví %1$s jako Domů.</string>
-    <string name="copy_explain_leave_undo_service">Zpět v Historii znovu nastaví %1$s jako Domů a zapne jeho službu.</string>
+    <string name="copy_explain_leave_undo">Vrácení zpět v Historii znovu nastaví %1$s jako Domů.</string>
+    <string name="copy_explain_leave_undo_service">Vrácení zpět v Historii znovu nastaví %1$s jako Domů a zapne jeho službu.</string>
 
-    <string name="copy_explain_home">Nastaví, aby se po stisknutí tlačítka Domů otevřel %1$s (%2$s), a poté zakáže %3$s (%4$s), aby se televize nemohla sama přepnout zpět. Zpět v Historii znovu povolí %3$s a nastaví ho jako Domů.</string>
-    <string name="copy_explain_fire_home">Nastaví, aby tlačítko Domů otevíralo %1$s (%2$s) pomocí jeho služby přístupnosti. Fire OS nedovolí %3$s zakázat ani nahradit, takže zůstane povolený a nic dalšího se nezmění. Zpět v Historii službu vypne.</string>
+    <string name="copy_explain_home">Nastaví, aby se po stisknutí tlačítka Domů otevřel %1$s (%2$s), a poté zakáže %3$s (%4$s), aby se televize nemohla sama přepnout zpět. Vrácení zpět v Historii znovu povolí %3$s a nastaví ho jako Domů.</string>
+    <string name="copy_explain_fire_home">Nastaví, aby tlačítko Domů otevíralo %1$s (%2$s) pomocí jeho služby přístupnosti. Fire OS nedovolí %3$s zakázat ani nahradit, takže zůstane povolený a nic dalšího se nezmění. Vrácení zpět v Historii službu vypne.</string>
     <string name="copy_explain_first_home">Nastaví, aby se po stisknutí tlačítka Domů otevřel %1$s (%2$s). Televize teď nemá žádnou výchozí domovskou obrazovku a nic dalšího se nezakazuje.</string>
 
     <string name="copy_service_title">Zapnout službu přístupnosti aplikace %1$s?</string>
-    <string name="copy_explain_service">Zajistí, aby tlačítko Domů dál otevíralo %1$s. Bez ní může tlačítko Domů na této televizi stále otevírat %2$s.\n\nSlužba přístupnosti vidí, co je na obrazovce. Zapněte ji, jen pokud aplikaci %1$s důvěřujete.\n\nZpět v Historii nebo nastavení jiného launcheru jako Domů ji vypne.</string>
+    <string name="copy_explain_service">Zajistí, aby tlačítko Domů dál otevíralo %1$s. Bez ní může tlačítko Domů na této televizi stále otevírat %2$s.\n\nSlužba přístupnosti vidí, co je na obrazovce. Zapněte ji, jen pokud aplikaci %1$s důvěřujete.\n\nVrácení zpět v Historii nebo nastavení jiného launcheru jako Domů ji vypne.</string>
 
     <string name="copy_turn_it_on">Zapnout</string>
     <string name="copy_switch_without">Přepnout bez ní</string>
@@ -77,7 +77,7 @@
     <string name="copy_turn_on">Zapnout</string>
     <string name="copy_got_it">Rozumím</string>
     <string name="copy_service_off">Služba přístupnosti vypnutá</string>
-    <string name="copy_service_off_title">Domů může otevřít %1$s</string>
+    <string name="copy_service_off_title">Tlačítko Domů může otevřít %1$s</string>
     <string name="copy_tv_own_launcher">vlastní launcher televize</string>
 
     <!-- Installing a home screen -->
@@ -103,7 +103,7 @@
     <string name="copy_other_launcher">Dáváte přednost jinému launcheru? Nainstalujte ho z obchodu Play v televizi a vraťte se sem. Objeví se v sekci %1$s.</string>
     <string name="copy_not_affiliated">Tellyscope není nijak spojen s žádným z těchto launcherů ani s jejich vývojáři.</string>
     <string name="copy_get_from_store">Získat z obchodu Play</string>
-    <string name="copy_store_recommended">Doporučen obchod Play: aktualizuje se sám</string>
+    <string name="copy_store_recommended">Doporučujeme obchod Play: aplikace se aktualizuje sama</string>
     <string name="copy_download_directly">Stáhnout přímo</string>
     <string name="copy_install_home">Nainstalovat domovskou obrazovku</string>
     <string name="copy_install_it">Nainstalujte ji v televizi</string>
@@ -180,7 +180,7 @@
     <string name="copy_service_off_text">Služba přístupnosti aplikace %1$s je vypnutá, takže televize může tlačítko Domů převzít zpět.</string>
 
     <string name="copy_open_again">Otevřít znovu</string>
-    <string name="copy_undo">Zpět</string>
+    <string name="copy_undo">Vrátit zpět</string>
 
     <!-- Time and sizes -->
     <string name="copy_just_now">právě teď</string>
@@ -332,7 +332,7 @@
     <string name="copy_installed_new">Nainstalováno: %1$s.</string>
 
     <!-- Why the TV refused an install; %1$s is the app -->
-    <string name="copy_install_refused_signature">Aplikace %1$s v televizi pochází od jiného vývojáře, a proto ji Android nenahradí. Pokud jste si jistí, nejprve ji odinstalujte: v Aplikacích zde, pokud jste ji instalovali odtud, nebo přímo v televizi.</string>
+    <string name="copy_install_refused_signature">Aplikace %1$s v televizi pochází od jiného vývojáře, a proto ji Android nenahradí. Pokud jste si jistí, nejprve ji odinstalujte: v Aplikacích zde, pokud jste ji nainstalovali sami, nebo přímo v televizi.</string>
     <string name="copy_install_refused_downgrade">Televize má novější verzi aplikace %1$s a na starší se nevrátí.</string>
     <string name="copy_install_refused_no_space">V televizi došlo místo. Zakažte nebo odinstalujte něco v ní a zkuste to znovu.</string>
     <string name="copy_install_refused_tv_said_no">Televize instalaci zablokovala. V nastavení zabezpečení televize vyhledejte instalaci aplikací z neznámých zdrojů nebo ověřování aplikací a zkuste to znovu.</string>
@@ -346,7 +346,7 @@
     <string name="copy_install_refused_broken">Tento soubor není funkční aplikace. Může být poškozený nebo stažený jen zčásti; zkuste ho získat znovu.</string>
     <string name="copy_install_refused_unknown">Televize aplikaci %1$s nenainstalovala.</string>
     <string name="copy_not_an_app">Tento soubor není aplikace pro Android. Vyberte soubor .apk, několik dělených souborů .apk nebo balíček .apks či .xapk.</string>
-    <string name="copy_sideload_lost">Televize se uprostřed ztratila. Zkontrolujte, že je zapnutá a připojená, a zkuste to znovu.</string>
+    <string name="copy_sideload_lost">Spojení s televizí se uprostřed přerušilo. Zkontrolujte, že je zapnutá a připojená, a zkuste to znovu.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
     <string name="copy_sent">%1$s odesláno do %2$s</string>
@@ -365,7 +365,7 @@
     <!-- Remote -->
     <string name="copy_key_refused">Televize tuto klávesu nepřijala.</string>
     <string name="copy_type_refused">Televize text nepřijala. Nejprve v televizi vyberte textové pole a pak odešlete znovu.</string>
-    <string name="copy_remote_lost">Televize se ztratila. Zkontrolujte, že je zapnutá a připojená.</string>
+    <string name="copy_remote_lost">Spojení s televizí se přerušilo. Zkontrolujte, že je zapnutá a připojená.</string>
     <string name="copy_no_update_screen">Tato televize nemá obrazovku aktualizací, kterou by Tellyscope mohl otevřít. Podívejte se do jejího Nastavení, v části Systém nebo O zařízení.</string>
     <string name="copy_updates_opened">V televizi se otevřela obrazovka aktualizací. Podívejte se na televizi a zkontrolujte aktualizace.</string>
     <string name="copy_store_opened">V televizi se otevřel %1$s.</string>
@@ -438,7 +438,7 @@
         <item quantity="other">%1$d aplikací bylo odinstalováno, proto jejich tlačítka z Ovladače zmizela.</item>
     </plurals>
     <string name="copy_restarting_soon">Tellyscope se po návratu televize připojí sám, obvykle do několika minut.</string>
-    <string name="copy_restarting_long">Trvá to dlouho. Některé televize při restartu vypnou ladění přes síť. Pokud se nevrátí, zapněte ho znovu v nabídce Pro vývojáře v televizi.</string>
+    <string name="copy_restarting_long">Trvá to dlouho. Některé televize při restartu vypnou síťové ladění. Pokud se nevrátí, zapněte ho znovu v nabídce Pro vývojáře v televizi.</string>
 
     <!-- TV tweaks -->
     <string name="copy_tweaks">Úpravy televize</string>
@@ -447,7 +447,7 @@
     <string name="copy_dns_state_off">Vypnuto. Zapnutím zablokujete reklamy a sledovače ve všech aplikacích v televizi.</string>
     <string name="copy_dns_too_old">Vyžaduje Android 9 nebo novější. Tato televize je starší.</string>
     <string name="copy_dns_dialog">Blokovat reklamy v celé televizi?</string>
-    <string name="copy_dns_text">Televize bude všechny adresy vyhledávat přes tohoto poskytovatele DNS blokujícího reklamy. AdGuard je zdarma a nevyžaduje účet. Tellyscope poté ověří, že televize stále umí adresy vyhledávat, a pokud ne, vrátí vše zpět. Zpět najdete v Historii.</string>
+    <string name="copy_dns_text">Televize bude všechny adresy vyhledávat přes tohoto poskytovatele DNS blokujícího reklamy. AdGuard je zdarma a nevyžaduje účet. Tellyscope poté ověří, že televize stále umí adresy vyhledávat, a pokud ne, vrátí vše zpět. Vrácení změny najdete v Historii.</string>
     <string name="copy_dns_field">Poskytovatel DNS</string>
     <string name="copy_dns_bad">Zadejte název hostitele, například dns.adguard-dns.com. IP adresa zde nefunguje.</string>
     <string name="copy_dns_confirm">Zapnout</string>
@@ -490,7 +490,7 @@
     <string name="copy_share">Sdílet Tellyscope</string>
 
     <!-- Reset TV -->
-    <string name="copy_reset_tv">Obnovit televizi do původního stavu</string>
+    <string name="copy_reset_tv">Resetovat televizi do původního stavu</string>
     <string name="copy_reset_keeps">Data aplikací a přihlášení zůstanou</string>
     <plurals name="copy_apps">
         <item quantity="one">%1$d aplikace</item>
@@ -528,28 +528,28 @@
     <string name="copy_dns_off">vypnuto</string>
     <string name="copy_animation_scale">%1$s×</string>
     <plurals name="copy_reset_leaves_off">
-        <item quantity="one">%1$d aplikace, kterou %2$s dodala zakázanou, zůstane zakázaná.</item>
-        <item quantity="few">%1$d aplikace, které %2$s dodala zakázané, zůstanou zakázané.</item>
-        <item quantity="many">%1$d aplikací, které %2$s dodala zakázané, zůstane zakázaných.</item>
-        <item quantity="other">%1$d aplikací, které %2$s dodala zakázané, zůstane zakázaných.</item>
+        <item quantity="one">%1$d aplikace, kterou %2$s dodává zakázanou, zůstane zakázaná.</item>
+        <item quantity="few">%1$d aplikace, které %2$s dodává zakázané, zůstanou zakázané.</item>
+        <item quantity="many">%1$d aplikací, které %2$s dodává zakázané, zůstane zakázaných.</item>
+        <item quantity="other">%1$d aplikací, které %2$s dodává zakázané, zůstane zakázaných.</item>
     </plurals>
     <string name="copy_reset_leaves">Aplikace a launchery, které jste nainstalovali, zůstanou nainstalované.</string>
     <string name="copy_the_maker">výrobce</string>
-    <string name="copy_nothing_to_reset_title">Není co obnovovat</string>
+    <string name="copy_nothing_to_reset_title">Není co resetovat</string>
     <string name="copy_nothing_to_reset_on">Všechny předinstalované aplikace jsou povolené.</string>
     <string name="copy_nothing_to_reset_on_home">Všechny předinstalované aplikace jsou povolené a domovskou obrazovkou je %1$s.</string>
-    <string name="copy_nothing_to_reset_maker">Aplikace, které %1$s dodala zakázané, zůstanou zakázané.</string>
+    <string name="copy_nothing_to_reset_maker">Aplikace, které %1$s dodává zakázané, zůstanou zakázané.</string>
     <string name="copy_resetting_turn_on">Povolování aplikací: %1$d z %2$d.</string>
     <string name="copy_resetting_bring_back">Vracení aplikací: %1$d z %2$d.</string>
     <string name="copy_resetting_home">Nastavování domovské obrazovky: %1$s.</string>
     <string name="copy_resetting_dns">Vracení soukromého DNS na Automaticky.</string>
     <string name="copy_resetting_animations">Vracení animací na normální rychlost.</string>
     <string name="copy_keep_tv_on">Nechte televizi zapnutou a připojenou.</string>
-    <string name="copy_resetting">Obnovování…</string>
-    <string name="copy_reset_apps_stale">Obnovení hotovo, ale seznam aplikací se neaktualizoval. Otevřete televizi znovu, abyste ho viděli.</string>
-    <string name="copy_reset_button">Obnovit televizi</string>
-    <string name="copy_reset_done">Televize obnovena do původního stavu</string>
-    <string name="copy_reset_partly">Obnovení částečně hotovo</string>
+    <string name="copy_resetting">Resetování…</string>
+    <string name="copy_reset_apps_stale">Reset hotov, ale seznam aplikací se neaktualizoval. Otevřete televizi znovu, abyste ho viděli.</string>
+    <string name="copy_reset_button">Resetovat televizi</string>
+    <string name="copy_reset_done">Televize resetována do původního stavu</string>
+    <string name="copy_reset_partly">Reset částečně hotov</string>
     <plurals name="copy_reset_done_apps_home">
         <item quantity="one">%1$d předinstalovaná aplikace je zpět a domovskou obrazovkou je %2$s.</item>
         <item quantity="few">%1$d předinstalované aplikace jsou zpět a domovskou obrazovkou je %2$s.</item>
@@ -625,10 +625,10 @@
         <item quantity="many">Zakázáno %1$d z %2$d aplikací</item>
         <item quantity="other">Zakázáno %1$d z %2$d aplikací</item>
     </plurals>
-    <string name="copy_still_on">%1$s stále běží</string>
+    <string name="copy_still_on">Aplikace %1$s je stále povolená</string>
 
     <string name="copy_debloat_still_running">Úklid stále běží. Odejít můžete, až skončí.</string>
-    <string name="copy_reset_still_running">Obnovení stále běží. Odejít můžete, až skončí.</string>
+    <string name="copy_reset_still_running">Reset stále běží. Odejít můžete, až skončí.</string>
     <string name="copy_stopping_after">Zastavení po %1$s…</string>
     <string name="copy_stopping_after_app">Zastavení po této aplikaci…</string>
     <string name="copy_stopping_after_step">Zastavení po tomto kroku…</string>
@@ -646,7 +646,7 @@
         <item quantity="many">Zakázat dalších %1$d</item>
         <item quantity="other">Zakázat dalších %1$d</item>
     </plurals>
-    <string name="copy_reset_stopped">Obnovení zastaveno</string>
+    <string name="copy_reset_stopped">Reset zastaven</string>
     <plurals name="copy_reset_stopped_text">
         <item quantity="one">Zastavili jste ho po %1$d aplikaci.</item>
         <item quantity="few">Zastavili jste ho po %1$d aplikacích.</item>
@@ -670,7 +670,7 @@
     <string name="copy_left_home">domovská obrazovka</string>
     <string name="copy_left_dns">soukromé DNS</string>
     <string name="copy_left_animations">rychlost animací</string>
-    <string name="copy_finish_reset">Dokončit obnovení</string>
+    <string name="copy_finish_reset">Dokončit reset</string>
 
     <plurals name="copy_to_put_back">
         <item quantity="one">%1$d změna k obnovení</item>
@@ -679,8 +679,8 @@
         <item quantity="other">%1$d změn k obnovení</item>
     </plurals>
     <plurals name="copy_restored_title">
-        <item quantity="one">Obnovena %1$d z %2$d změny</item>
-        <item quantity="few">Obnoveny %1$d z %2$d změn</item>
+        <item quantity="one">Obnoveno %1$d z %2$d změn</item>
+        <item quantity="few">Obnoveno %1$d z %2$d změn</item>
         <item quantity="many">Obnoveno %1$d z %2$d změn</item>
         <item quantity="other">Obnoveno %1$d z %2$d změn</item>
     </plurals>
@@ -717,12 +717,12 @@
         <item quantity="other">Znovu zakáže %1$d aplikací</item>
     </plurals>
     <plurals name="copy_restore_remove">
-        <item quantity="one">Odebere %1$d aplikaci, kterou vrátilo Obnovení televize</item>
-        <item quantity="few">Odebere %1$d aplikace, které vrátilo Obnovení televize</item>
-        <item quantity="many">Odebere %1$d aplikací, které vrátilo Obnovení televize</item>
-        <item quantity="other">Odebere %1$d aplikací, které vrátilo Obnovení televize</item>
+        <item quantity="one">Odebere %1$d aplikaci, kterou vrátil Reset televize</item>
+        <item quantity="few">Odebere %1$d aplikace, které vrátil Reset televize</item>
+        <item quantity="many">Odebere %1$d aplikací, které vrátil Reset televize</item>
+        <item quantity="other">Odebere %1$d aplikací, které vrátil Reset televize</item>
     </plurals>
-    <string name="copy_restore_home">Vrátí Domů zpět</string>
+    <string name="copy_restore_home">Vrátí domovskou obrazovku zpět</string>
     <string name="copy_restore_dns">Vrátí soukromé DNS zpět</string>
     <string name="copy_restore_animations">Vrátí rychlost animací zpět</string>
     <plurals name="copy_restore_gone">
@@ -886,32 +886,32 @@
     <string name="data_offline">%1$s je offline</string>
 
     <string name="data_no_service">%1$s nemá službu přístupnosti</string>
-    <string name="data_service_not_on">%1$s je nyní Domů, ale jeho služba přístupnosti se nezapnula, takže tlačítko Domů v televizi může stále otevírat její vlastní launcher</string>
+    <string name="data_service_not_on">%1$s je nyní domovskou obrazovkou, ale jeho služba přístupnosti se nezapnula, takže tlačítko Domů v televizi může stále otevírat její vlastní launcher</string>
     <string name="data_service_still_on">Služba přístupnosti aplikace %1$s je stále zapnutá. Vypněte ji v televizi v Nastavení → Přístupnost</string>
-    <string name="data_fire_needs_service">na Fire TV může Domů otevřít %1$s jen přes jeho službu přístupnosti, proto se nic nezměnilo</string>
+    <string name="data_fire_needs_service">na Fire TV může tlačítko Domů otevřít %1$s jen přes jeho službu přístupnosti, proto se nic nezměnilo</string>
     <string name="data_fire_service_not_on">televize nezapnula službu přístupnosti aplikace %1$s, proto se nic nezměnilo</string>
     <string name="data_fire_service_not_off">televize nevypnula službu přístupnosti aplikace %1$s, proto se nic nezměnilo</string>
     <string name="data_service_not_off">přepnuto zpět, ale služba přístupnosti aplikace %1$s je stále zapnutá. Vypněte ji v televizi v Nastavení → Přístupnost</string>
     <string name="data_home_not_back">%1$s znovu povolen, ale televize ponechala jinou domovskou obrazovku. Stiskněte na ovladači Domů a vyberte %1$s</string>
-    <string name="data_not_shown">%1$s je nyní Domů, ale %2$s</string>
+    <string name="data_not_shown">%1$s je nyní domovskou obrazovkou, ale %2$s</string>
     <string name="data_no_home_to_switch_back">není na co se vrátit</string>
     <string name="data_uninstall_after_service">%1$s. Nic nebylo odinstalováno</string>
-    <string name="data_uninstall_home_not_back">Domů se nepřepnulo zpět: %1$s. Nic nebylo odinstalováno</string>
+    <string name="data_uninstall_home_not_back">Domovská obrazovka se nepřepnula zpět: %1$s. Nic nebylo odinstalováno</string>
 
     <string name="data_restore_home">Domů</string>
     <string name="data_restore_dns">Soukromé DNS</string>
     <string name="data_restore_animations">Rychlost animací</string>
 
-    <string name="data_no_reset_to_undo">není žádné obnovení, které by šlo vrátit</string>
-    <string name="data_reset_already_undone">toto obnovení už bylo vráceno</string>
+    <string name="data_no_reset_to_undo">není žádný reset, který by šlo vrátit</string>
+    <string name="data_reset_already_undone">tento reset už byl vrácen</string>
     <string name="data_reset_tv_kept_home">televize ponechala %1$s jako domovskou obrazovku</string>
     <string name="data_app_reason">%1$s: %2$s</string>
     <string name="data_reset_undo_service_left">všechny změny obnoveny, ale %1$s</string>
     <plurals name="data_reset_undo_partial">
-        <item quantity="one">obnovena %1$d z %2$d změny. %3$s. Další Zpět zkusí zbytek</item>
-        <item quantity="few">obnoveny %1$d z %2$d změn. %3$s. Další Zpět zkusí zbytek</item>
-        <item quantity="many">obnoveno %1$d z %2$d změn. %3$s. Další Zpět zkusí zbytek</item>
-        <item quantity="other">obnoveno %1$d z %2$d změn. %3$s. Další Zpět zkusí zbytek</item>
+        <item quantity="one">obnoveno %1$d z %2$d změn. %3$s. Dalším vrácením zkusíte zbytek</item>
+        <item quantity="few">obnoveno %1$d z %2$d změn. %3$s. Dalším vrácením zkusíte zbytek</item>
+        <item quantity="many">obnoveno %1$d z %2$d změn. %3$s. Dalším vrácením zkusíte zbytek</item>
+        <item quantity="other">obnoveno %1$d z %2$d změn. %3$s. Dalším vrácením zkusíte zbytek</item>
     </plurals>
 
     <string name="data_tweak_refused">televize změnu nepřijala</string>
@@ -920,19 +920,19 @@
     <string name="data_dns_stuck">televize přes %1$s nic nevyhledala a vrácení původního soukromého DNS selhalo. Televize může být offline, dokud to nevrátíte v Historii</string>
 
     <string name="data_lists_not_https">adresa musí začínat https://</string>
-    <string name="data_lists_unreachable">tuto adresu se nepodařilo zastihnout. Zkontrolujte ji a připojení telefonu k internetu</string>
+    <string name="data_lists_unreachable">k této adrese se nepodařilo připojit. Zkontrolujte ji a připojení telefonu k internetu</string>
     <string name="data_lists_not_a_list">tento zdroj není seznam Tellyscope</string>
 
     <string name="data_app_names_system">Systém Android</string>
 
     <string name="data_history_service_off">Vypnuta služba přístupnosti aplikace %1$s</string>
     <string name="data_history_service_on">Zapnuta služba přístupnosti aplikace %1$s</string>
-    <string name="data_history_reset_undone">Obnoveno, co změnilo Obnovení televize</string>
+    <string name="data_history_reset_undone">Obnoveno, co změnil Reset televize</string>
     <plurals name="data_history_reset">
-        <item quantity="one">Obnovení televize · %1$d změna</item>
-        <item quantity="few">Obnovení televize · %1$d změny</item>
-        <item quantity="many">Obnovení televize · %1$d změn</item>
-        <item quantity="other">Obnovení televize · %1$d změn</item>
+        <item quantity="one">Reset televize · %1$d změna</item>
+        <item quantity="few">Reset televize · %1$d změny</item>
+        <item quantity="many">Reset televize · %1$d změn</item>
+        <item quantity="other">Reset televize · %1$d změn</item>
     </plurals>
     <string name="data_history_app_caches">mezipaměti aplikací</string>
     <string name="data_history_dns_host">Soukromé DNS nastaveno na %1$s</string>
@@ -967,26 +967,26 @@
     <string name="tabs_clear_search">Vymazat hledání</string>
     <string name="tabs_suggested_none">Nic ze seznamu %1$s není v této televizi</string>
     <plurals name="tabs_suggested_all_off">
-        <item quantity="one">Doporučená aplikace je zakázána</item>
-        <item quantity="few">Všechny %1$d doporučené aplikace jsou zakázány</item>
-        <item quantity="many">Všech %1$d doporučených aplikací je zakázáno</item>
-        <item quantity="other">Všech %1$d doporučených aplikací je zakázáno</item>
+        <item quantity="one">Navrhovaná aplikace je zakázána</item>
+        <item quantity="few">Všechny %1$d navrhované aplikace jsou zakázány</item>
+        <item quantity="many">Všech %1$d navrhovaných aplikací je zakázáno</item>
+        <item quantity="other">Všech %1$d navrhovaných aplikací je zakázáno</item>
     </plurals>
     <plurals name="tabs_suggested_some_off">
-        <item quantity="one">%1$d z %2$d doporučené aplikace je zakázána</item>
-        <item quantity="few">%1$d z %2$d doporučených aplikací je zakázáno</item>
-        <item quantity="many">%1$d z %2$d doporučených aplikací je zakázáno</item>
-        <item quantity="other">%1$d z %2$d doporučených aplikací je zakázáno</item>
+        <item quantity="one">%1$d z %2$d navrhovaných aplikací je zakázána</item>
+        <item quantity="few">%1$d z %2$d navrhovaných aplikací je zakázáno</item>
+        <item quantity="many">%1$d z %2$d navrhovaných aplikací je zakázáno</item>
+        <item quantity="other">%1$d z %2$d navrhovaných aplikací je zakázáno</item>
     </plurals>
     <string name="tabs_suggested_no_list">Pro tuto televizi zatím není žádný seznam</string>
     <plurals name="tabs_not_suggested">
-        <item quantity="one">%1$d nedoporučená</item>
-        <item quantity="few">%1$d nedoporučené</item>
-        <item quantity="many">%1$d nedoporučených</item>
-        <item quantity="other">%1$d nedoporučených</item>
+        <item quantity="one">%1$d nenavrhovaná</item>
+        <item quantity="few">%1$d nenavrhované</item>
+        <item quantity="many">%1$d nenavrhovaných</item>
+        <item quantity="other">%1$d nenavrhovaných</item>
     </plurals>
     <string name="tabs_suggested_unavailable">Seznamy zařízení se nepodařilo načíst</string>
-    <string name="tabs_suggested_offline">Připojte se k televizi, abyste viděli její doporučení</string>
+    <string name="tabs_suggested_offline">Připojte se k televizi, abyste viděli její návrhy</string>
     <string name="tabs_suggested_loading">Vyhledávání seznamu pro tuto televizi…</string>
     <string name="tabs_see_changes">Zobrazit změny</string>
     <string name="tabs_action_required">Vyžaduje zásah:</string>
@@ -1013,8 +1013,8 @@
     <string name="lists_which_tv">Která je to televize?</string>
     <string name="lists_debloat">Úklid</string>
     <string name="lists_back">Zpět</string>
-    <string name="lists_refresh">Obnovit seznam</string>
-    <string name="lists_refresh_failed">Seznam se nepodařilo obnovit. Zkontrolujte připojení telefonu k internetu.</string>
+    <string name="lists_refresh">Aktualizovat seznam</string>
+    <string name="lists_refresh_failed">Seznam se nepodařilo aktualizovat. Zkontrolujte připojení telefonu k internetu.</string>
     <string name="lists_up_to_date">Seznam je aktuální</string>
     <string name="lists_use_this">Použít tento seznam</string>
     <plurals name="lists_disable_apps">
@@ -1058,12 +1058,12 @@
     <string name="lists_disable_text">Každá bude zakázána a přestane běžet. Nic se nemaže; každá se zobrazí v Historii, kde ji můžete znovu povolit.</string>
     <string name="lists_disable_yes">Ano, zakázat</string>
     <string name="lists_cancel">Zrušit</string>
-    <string name="lists_dont_suggest_one">Nedoporučovat %1$s znovu</string>
+    <string name="lists_dont_suggest_one">Už nenavrhovat %1$s</string>
     <plurals name="lists_dont_suggest">
-        <item quantity="one">Nedoporučovat znovu %1$d nezaškrtnutou aplikaci</item>
-        <item quantity="few">Nedoporučovat znovu %1$d nezaškrtnuté aplikace</item>
-        <item quantity="many">Nedoporučovat znovu %1$d nezaškrtnutých aplikací</item>
-        <item quantity="other">Nedoporučovat znovu %1$d nezaškrtnutých aplikací</item>
+        <item quantity="one">Už nenavrhovat %1$d nezaškrtnutou aplikaci</item>
+        <item quantity="few">Už nenavrhovat %1$d nezaškrtnuté aplikace</item>
+        <item quantity="many">Už nenavrhovat %1$d nezaškrtnutých aplikací</item>
+        <item quantity="other">Už nenavrhovat %1$d nezaškrtnutých aplikací</item>
     </plurals>
     <plurals name="lists_disable_warned">
         <item quantity="one">%1$d z nich může v televizi něco rozbít.</item>
@@ -1071,8 +1071,8 @@
         <item quantity="many">%1$d z nich může v televizi něco rozbít.</item>
         <item quantity="other">%1$d z nich může v televizi něco rozbít.</item>
     </plurals>
-    <string name="lists_not_suggested">Nedoporučeno (%1$d)</string>
-    <string name="lists_suggest_again">Znovu doporučit</string>
+    <string name="lists_not_suggested">Nenavrhováno (%1$d)</string>
+    <string name="lists_suggest_again">Znovu navrhovat</string>
     <string name="lists_about_title">O aplikaci Tellyscope</string>
     <string name="lists_about_version">Verze %1$s</string>
     <string name="lists_about_website">Web</string>
@@ -1174,7 +1174,7 @@
     <string name="shell_title">%1$s · %2$s</string>
     <string name="shell_banner">Připojeno k %1$s (%2$s).\nChcete-li zavřít, napište exit nebo klepněte na ✕.</string>
     <string name="shell_trimmed">Dřívější řádky vynechány: zobrazeno posledních %1$d.</string>
-    <string name="shell_offline_hint">Příkazy se spustí znovu, až se televize vrátí.</string>
+    <string name="shell_offline_hint">Příkazy půjde znovu spouštět, až se televize vrátí.</string>
     <string name="shell_key_paste">Vložit</string>
     <string name="shell_key_up">Předchozí příkaz</string>
     <string name="shell_key_down">Další příkaz</string>
@@ -1185,7 +1185,7 @@
     <string name="shell_not_shell">Zde se spouštějí jen příkazy adb shell.</string>
     <string name="shell_full_screen">%1$s vyžaduje terminál na celou obrazovku. Zde není podporován.</string>
     <string name="shell_dropped_prefix">(vynecháno „adb shell“)</string>
-    <string name="shell_lost">Televize se ztratila dřív, než příkaz skončil. Mohl proběhnout jen částečně.</string>
+    <string name="shell_lost">Spojení s televizí se přerušilo dřív, než příkaz skončil. Mohl proběhnout jen částečně.</string>
     <string name="shell_failed">Chyba shellu: %1$s. Příkaz mohl proběhnout jen částečně. Další spustí nový shell.</string>
     <string name="shell_copy_all">Kopírovat vše</string>
     <plurals name="shell_copied">
@@ -1267,7 +1267,7 @@
     <string name="device_forget_text">Tellyscope se k ní přestane znovu připojovat a odebere ji z tohoto telefonu. V televizi se nic nezmění. Můžete ji znovu přidat vyhledáním.</string>
     <string name="device_forget">Zapomenout</string>
     <string name="device_not_allowed_title">Televize tento telefon nepovolila</string>
-    <string name="device_not_allowed_text">Její přístup k ladění byl vypnut, obnoven nebo odepřen. Tellyscope přestal žádat, aby televize nebyla zahlcena výzvami.</string>
+    <string name="device_not_allowed_text">Její přístup k ladění byl vypnut, zrušen nebo odepřen. Tellyscope přestal žádat, aby televize nebyla zahlcena výzvami.</string>
     <string name="device_connect_again">Připojit znovu</string>
     <string name="device_not_allowed_hint">Poté v televizi stiskněte Povolit a zaškrtněte „Vždy povolit z tohoto počítače“.</string>
     <string name="device_offline">Offline</string>
@@ -1295,7 +1295,7 @@
     <string name="guide_debug_done_adb">Ladění ADB zapnuto</string>
     <string name="guide_debug_google_tv">Zpět do **Systém → Pro vývojáře**. Zapněte **Bezdrátové ladění**. Starší televize ho nazývají **Ladění přes USB**.</string>
     <string name="guide_debug_android_tv">Zpět do **Předvolby zařízení → Pro vývojáře**. Zapněte **Bezdrátové ladění**. Starší televize mají místo toho **Ladění přes USB** a **Síťové ladění**: zapněte obojí.</string>
-    <string name="guide_debug_fire_tv">Zpět do **Moje Fire TV → Možnosti pro vývojáře**. Zapněte **Ladění ADB**.</string>
+    <string name="guide_debug_fire_tv">Zpět do **Moje Fire TV → Pro vývojáře**. Zapněte **Ladění ADB**.</string>
     <string name="guide_debug_xiaomi">Zpět do **Předvolby zařízení → Pro vývojáře**. Zapněte **Bezdrátové ladění**. Starší televize ho nazývají **Ladění přes USB**.</string>
     <string name="guide_debug_xgimi">Zpět do **Předvolby zařízení → Pro vývojáře**. Zapněte **Bezdrátové ladění**. Starší projektory mají **Ladění přes USB** a poté **Síťové ladění**, pokud je uvedeno: zapněte obojí.</string>
     <string name="guide_debug_other">O úroveň zpět, otevřete **Pro vývojáře**. Zapněte **Bezdrátové ladění**. Starší televize mají **Ladění přes USB** a některé i **Síťové ladění**: zapněte, co tam je.</string>
@@ -1303,8 +1303,8 @@
     <string name="guide_pair_android_tv">**Předvolby zařízení → Pro vývojáře → Bezdrátové ladění → Spárovat zařízení pomocí párovacího kódu**</string>
     <string name="guide_pair_other">**Pro vývojáře → Bezdrátové ladění → Spárovat zařízení pomocí párovacího kódu**</string>
     <string name="guide_pick_tv">Vyberte svou televizi</string>
-    <string name="guide_unlock_title">Odemkněte možnosti pro vývojáře</string>
-    <string name="guide_unlock_done">Možnosti pro vývojáře odemčeny</string>
+    <string name="guide_unlock_title">Odemkněte nabídku Pro vývojáře</string>
+    <string name="guide_unlock_done">Nabídka Pro vývojáře odemčena</string>
     <string name="guide_find_title">Najděte svou televizi</string>
     <string name="guide_done_next">Hotovo, další</string>
     <string name="guide_show_step">Zobrazit tento krok</string>
@@ -1407,7 +1407,7 @@
     <string name="settings_check_updates_alpha">V alfa sestaveních se každých 5 minut zeptá GitHubu, zda nevyšel novější Tellyscope. Nic se nestahuje.</string>
     <string name="settings_check_updates_release">Každých 30 minut se zeptá GitHubu, zda nevyšel novější Tellyscope. Nic se nestahuje.</string>
     <string name="settings_key_haptics">Vibrovat při stisku klávesy</string>
-    <string name="settings_key_haptics_text">Krátké cuknutí při každé klávese na Ovladači.</string>
+    <string name="settings_key_haptics_text">Krátké zavibrování při každém stisku tlačítka na Ovladači.</string>
     <string name="settings_report">Nahlásit problém</string>
     <string name="settings_report_text">Otevře issue na GitHubu Tellyscope. Text nejprve uvidíte.</string>
     <string name="settings_share_hint">Pošlete někomu odkaz na stránku Tellyscope na GitHubu.</string>
@@ -1580,7 +1580,7 @@
     <string name="history_no_undo_caches">Není co vracet: aplikace si mezipaměti znovu naplní</string>
     <string name="history_no_undo_uninstall">Nelze vrátit: nainstalujte ji znovu z obchodu Play</string>
     <string name="history_no_undo_uninstall_fire">Nelze vrátit: nainstalujte ji znovu z obchodu Appstore</string>
-    <string name="history_no_undo_later">Nelze vrátit: Domů se po tomto změnilo</string>
+    <string name="history_no_undo_later">Nelze vrátit: domovská obrazovka se poté změnila</string>
     <string name="history_no_undo">Tuto změnu nelze vrátit</string>
     <string name="history_restore_all">Obnovit vše (%1$d)</string>
     <string name="history_undone">Vráceno</string>
