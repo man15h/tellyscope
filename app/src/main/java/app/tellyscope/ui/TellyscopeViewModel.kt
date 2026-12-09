@@ -2544,7 +2544,12 @@ class TellyscopeViewModel(
      * Sends one key and waits for the TV to take it; false when it didn't. The remote screen holds
      * a D-pad key by calling this in a loop, which stops at the first false, so a lost TV shows once.
      */
-    suspend fun press(key: RemoteKey): Boolean {
+    suspend fun press(key: RemoteKey): Boolean = send(key, held = false)
+
+    /** [press] again for a key still held down; a held volume key moves further than a tap. */
+    suspend fun repeat(key: RemoteKey): Boolean = send(key, held = true)
+
+    private suspend fun send(key: RemoteKey, held: Boolean): Boolean {
         val id = _state.value.selectedId ?: return false
         val volume = key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN
         if (volume && !volumeWaiting.compareAndSet(false, true)) return true
@@ -2561,11 +2566,11 @@ class TellyscopeViewModel(
                         // Nothing typed from here to delete: the key does nothing, and a hold stops.
                         val left = typed[id] ?: 0
                         if (left == 0) return@withLock false
-                        return@withLock source.press(id, key)
+                        return@withLock (if (held) source.repeat(id, key) else source.press(id, key))
                             .also { if (it) typed[id] = left - 1 else _notice.value = Copy.KEY_REFUSED }
                     }
                     typed.remove(id)
-                    source.press(id, key).also { if (!it) _notice.value = Copy.KEY_REFUSED }
+                    (if (held) source.repeat(id, key) else source.press(id, key)).also { if (!it) _notice.value = Copy.KEY_REFUSED }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {

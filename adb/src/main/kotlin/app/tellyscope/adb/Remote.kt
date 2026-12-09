@@ -206,7 +206,7 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         /** Fire TV's Settings, from Amazon's launcher: Fire OS 6 and later, then Fire OS 5. */
         val FIRE_SETTINGS = listOf("com.amazon.tv.launcher/.ui.MainSettingsActivity", "com.amazon.tv.launcher/.ui.SettingsActivity")
 
-        /** A volume tap moves about this share of the range, whatever the TV's own step count. */
+        /** A held volume key moves about this share of the range each repeat, whatever the TV's own step count. */
         const val VOLUME_STEPS = 15
 
         /** `Max: 15` in the STREAM_MUSIC block of `dumpsys audio`. */
@@ -235,7 +235,7 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
             }
         }
 
-        /** Volume keys per tap: 1 on a 15-step TV, 3 on 50, 7 on 100. Never under 1. */
+        /** Volume keys per held repeat: 1 on a 15-step TV, 3 on 50, 7 on 100. Never under 1. */
         fun volumeKeys(max: Int?): Int = ((max ?: VOLUME_STEPS) / VOLUME_STEPS.toDouble()).roundToInt().coerceAtLeast(1)
 
         /** `pkg/.Activity` or `pkg/pkg.Activity`; a nested class has a `$`, which the single quotes keep. */

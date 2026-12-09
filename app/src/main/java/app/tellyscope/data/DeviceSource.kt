@@ -219,6 +219,9 @@ interface DeviceSource {
     /** One remote key. False when the TV answered with an error; throws when it's gone. */
     suspend fun press(deviceId: String, key: RemoteKey): Boolean
 
+    /** [press] again for a key the user is still holding down. */
+    suspend fun repeat(deviceId: String, key: RemoteKey): Boolean = press(deviceId, key)
+
     /** The remote screen closed: stop anything [press] left running on the TVs. */
     fun closeRemote() {}
 
