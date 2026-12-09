@@ -544,7 +544,7 @@ private fun RoundKey(
     modifier: Modifier = Modifier,
     size: Dp = 64.dp,
     icon: @Composable () -> Unit,
-) = KeySurface(key, label, enabled, press, CircleShape, MaterialTheme.colorScheme.secondaryContainer, modifier.size(size), icon)
+) = KeySurface(key, label, enabled, press, CircleShape, MaterialTheme.colorScheme.secondaryContainer, modifier.size(size), content = icon)
 
 /** Off in Settings, a key press or a button tap doesn't vibrate. */
 private val LocalKeyHaptics = staticCompositionLocalOf { true }
