@@ -7,14 +7,18 @@ import app.tellyscope.adb.AdbSession
 import app.tellyscope.adb.RemoteEntry
 import app.tellyscope.adb.RemoteKey
 import app.tellyscope.adb.ShellResult
+import app.tellyscope.adb.TvFolder
 import app.tellyscope.data.AdbDeviceSource
 import app.tellyscope.data.ConnectResult
 import app.tellyscope.data.ScanHit
 import app.tellyscope.data.ScanKind
+import app.tellyscope.data.UiTextException
 import java.io.File
 import java.io.IOException
 import java.util.Collections
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okio.Sink
 import okio.Source
 import org.junit.Assert.assertEquals
@@ -58,6 +62,10 @@ class VolumeStepTest {
 
     private suspend fun connected() {
         assertTrue(source.connect(ScanHit("tv", 5555, ScanKind.Classic, "tv", null)) is ConnectResult.Online)
+        // The link opens its session on its own coroutine: wait for it, as ResetCancelTest does.
+        withTimeout(10_000) {
+            while (runCatching { source.files("tv", TvFolder.DOWNLOAD) }.exceptionOrNull() is UiTextException) delay(20)
+        }
         tv.keys.clear()
     }
 

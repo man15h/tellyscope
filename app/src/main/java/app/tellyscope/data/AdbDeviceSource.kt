@@ -133,7 +133,7 @@ class AdbDeviceSource(
     private val labels = ConcurrentHashMap<String, String>()
     /** Per TV, the session [fireHome] read on and the launcher it found. */
     private val fireHomes = ConcurrentHashMap<String, Pair<AdbSession, String?>>()
-    /** Per TV, the session [volumeKeys] read on and the keys per tap it worked out. */
+    /** Per TV, the session [volumeKeys] read on and the keys per held volume repeat it worked out. */
     private val volumeSteps = ConcurrentHashMap<String, Pair<AdbSession, Int>>()
     /** Per TV, the session [uhid] asked on and whether the TV allows a virtual mouse or gamepad. */
     private val uhidAllowed = ConcurrentHashMap<String, Pair<AdbSession, Boolean>>()
