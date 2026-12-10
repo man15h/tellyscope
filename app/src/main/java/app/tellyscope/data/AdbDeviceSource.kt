@@ -133,7 +133,7 @@ class AdbDeviceSource(
     private val labels = ConcurrentHashMap<String, String>()
     /** Per TV, the session [fireHome] read on and the launcher it found. */
     private val fireHomes = ConcurrentHashMap<String, Pair<AdbSession, String?>>()
-    /** Per TV, the session [volumeKeys] read on and the keys per tap it worked out. */
+    /** Per TV, the session [volumeKeys] read on and the keys per held volume repeat it worked out. */
     private val volumeSteps = ConcurrentHashMap<String, Pair<AdbSession, Int>>()
     /** Per TV, the session [uhid] asked on and whether the TV allows a virtual mouse or gamepad. */
     private val uhidAllowed = ConcurrentHashMap<String, Pair<AdbSession, Boolean>>()
@@ -1165,15 +1165,20 @@ class AdbDeviceSource(
         return Resolved(index, match, list, out.getOrNull(MATCH_KEYS.size)?.toIntOrNull())
     }
 
-    override suspend fun press(deviceId: String, key: RemoteKey) = busy(deviceId) {
+    override suspend fun press(deviceId: String, key: RemoteKey) = send(deviceId, key, held = false)
+
+    override suspend fun repeat(deviceId: String, key: RemoteKey) = send(deviceId, key, held = true)
+
+    /** A volume tap moves one step; a held volume key moves [volumeKeys] each repeat. */
+    private suspend fun send(deviceId: String, key: RemoteKey, held: Boolean) = busy(deviceId) {
         if (key == RemoteKey.HOME) remote(deviceId).home(fireHome(deviceId))
-        else if (key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN) remote(deviceId).volume(key, volumeKeys(deviceId))
+        else if (key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN) remote(deviceId).volume(key, if (held) volumeKeys(deviceId) else 1)
         else remote(deviceId).press(key)
     }
 
     /**
-     * Keys per volume tap, so a tap moves about 1/[Remote.VOLUME_STEPS] of the range on any TV. Read
-     * once per session; a reconnect reads it again.
+     * Keys per held volume repeat, so a hold moves about 1/[Remote.VOLUME_STEPS] of the range each
+     * repeat on any TV. Read once per session; a reconnect reads it again.
      */
     private suspend fun volumeKeys(deviceId: String): Int {
         val session = session(deviceId)

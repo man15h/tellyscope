@@ -178,6 +178,8 @@ import app.tellyscope.data.resolve
 data class RemoteActions(
     /** Suspends until the TV answers, so a held key never queues up presses. False when it didn't take the key. */
     val press: suspend (RemoteKey) -> Boolean = { true },
+    /** [press] for the repeats of a key held down. */
+    val repeat: suspend (RemoteKey) -> Boolean = press,
     /** Returns why the text can't be typed, or null once it's sent. */
     val type: (String) -> UiText? = { null },
     val reboot: () -> Unit = {},
@@ -219,19 +221,21 @@ private const val REPEAT_AFTER_MS = 400L
 internal const val REPEAT_EVERY_MS = 50L
 
 /**
- * One press, then repeats while [held] for keys that repeat. Stops at the first key the TV didn't
- * take (refused, dropped, or no TV selected).
+ * One [press], then [repeat]s while [held] for keys that repeat. Stops at the first key the TV
+ * didn't take (refused, dropped, or no TV selected).
  */
 internal suspend fun repeatWhileHeld(
     key: RemoteKey,
     held: () -> Boolean,
     nowMs: () -> Long = { System.nanoTime() / 1_000_000 },
+    repeat: (suspend (RemoteKey) -> Boolean)? = null,
     press: suspend (RemoteKey) -> Boolean,
 ) {
     if (!press(key) || !key.repeats) return
+    val again = repeat ?: press
     delay(REPEAT_AFTER_MS)
     var last = nowMs()
-    while (held() && press(key)) {
+    while (held() && again(key)) {
         delay((REPEAT_EVERY_MS - (nowMs() - last)).coerceAtLeast(0))
         last = nowMs()
     }
@@ -385,11 +389,11 @@ fun RemoteScreen(
                             val tall = Modifier.fillMaxWidth().height(72.dp)
                             KeySurface(
                                 RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), volume, actions.press, RoundedCornerShape(outer, outer, inner, inner),
-                                MaterialTheme.colorScheme.secondaryContainer, tall,
+                                MaterialTheme.colorScheme.secondaryContainer, tall, repeat = actions.repeat,
                             ) { Icon(RemoteIcons.VolumeUp, null) }
                             KeySurface(
                                 RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), volume, actions.press, RoundedCornerShape(inner, inner, outer, outer),
-                                MaterialTheme.colorScheme.secondaryContainer, tall,
+                                MaterialTheme.colorScheme.secondaryContainer, tall, repeat = actions.repeat,
                             ) { Icon(RemoteIcons.VolumeDown, null) }
                         }
                     }
@@ -413,11 +417,11 @@ fun RemoteScreen(
                             val (outer, inner) = 32.dp to 4.dp
                             KeySurface(
                                 RemoteKey.VOLUME_DOWN, stringResource(R.string.remote_volume_down), volume, actions.press, RoundedCornerShape(outer, inner, inner, outer),
-                                MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp),
+                                MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp), repeat = actions.repeat,
                             ) { Icon(RemoteIcons.VolumeDown, null) }
                             KeySurface(
                                 RemoteKey.VOLUME_UP, stringResource(R.string.remote_volume_up), volume, actions.press, RoundedCornerShape(inner, outer, outer, inner),
-                                MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp),
+                                MaterialTheme.colorScheme.secondaryContainer, Modifier.weight(1f).height(64.dp), repeat = actions.repeat,
                             ) { Icon(RemoteIcons.VolumeUp, null) }
                         }
                         // Typing still works where volume is fixed, so this key never grays with them.
@@ -540,7 +544,7 @@ private fun RoundKey(
     modifier: Modifier = Modifier,
     size: Dp = 64.dp,
     icon: @Composable () -> Unit,
-) = KeySurface(key, label, enabled, press, CircleShape, MaterialTheme.colorScheme.secondaryContainer, modifier.size(size), icon)
+) = KeySurface(key, label, enabled, press, CircleShape, MaterialTheme.colorScheme.secondaryContainer, modifier.size(size), content = icon)
 
 /** Off in Settings, a key press or a button tap doesn't vibrate. */
 private val LocalKeyHaptics = staticCompositionLocalOf { true }
@@ -558,6 +562,7 @@ private fun KeySurface(
     shape: Shape,
     color: Color,
     modifier: Modifier = Modifier,
+    repeat: suspend (RemoteKey) -> Boolean = press,
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -583,7 +588,7 @@ private fun KeySurface(
                     interactions.tryEmit(p)
                     if (haptics) haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
                     var held = true
-                    scope.launch { repeatWhileHeld(key, { held }, press = press) }
+                    scope.launch { repeatWhileHeld(key, { held }, repeat = repeat, press = press) }
                     // Consumed so the Remote knows a key took the tap and keeps the keyboard up.
                     waitForUpOrCancellation()?.consume()
                     held = false
