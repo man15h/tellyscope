@@ -315,7 +315,9 @@ private fun TvChips(state: UiState, actions: DeviceActions, onMore: () -> Unit) 
             HeroAction(stringResource(R.string.shell_open), TerminalIcon, actions.shell, Modifier.weight(1f), enabled = state.selected?.state == DeviceState.Online)
             // The ⋮ sheet, with ⋮'s dot for an access warning or a new change.
             val others = state.device.access?.others.orEmpty().size
-            HeroAction(stringResource(R.string.hero_more), TileIcons.More, onMore, Modifier.weight(1f)) { MenuDot(others > 0, state.historyNew) }
+            // Read out as ⋮ is, "More options", since it opens the same sheet.
+            val moreOptions = stringResource(R.string.tabs_more_options)
+            HeroAction(stringResource(R.string.hero_more), TileIcons.More, onMore, Modifier.weight(1f).semantics { contentDescription = moreOptions }) { MenuDot(others > 0, state.historyNew) }
         }
     }
 }

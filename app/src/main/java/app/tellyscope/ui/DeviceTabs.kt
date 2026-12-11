@@ -813,7 +813,7 @@ private fun SuggestedCard(lists: Suggestions?, d: DebloatState, offline: Boolean
     AppCard(Modifier.animateContentSize()) {
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = if (folded) 8.dp else 12.dp)) {
             // As tall as a row with a button, so the card keeps its height when the button comes.
-            Row(Modifier.heightIn(min = 48.dp).clickable { folded = !folded }, verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.heightIn(min = 48.dp).clickable { folded = !folded }.testTag("suggestedFold"), verticalAlignment = Alignment.CenterVertically) {
                 if (lists == null && !offline) {
                     LoadingIndicator(Modifier.size(24.dp))
                     Spacer(Modifier.width(12.dp))
