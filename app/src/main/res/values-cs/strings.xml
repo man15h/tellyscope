@@ -395,6 +395,11 @@
     <string name="copy_cant_type_percent_s" formatted="false">Televize čte „%s“ jako mezeru, takže to nenapíše.</string>
 
     <string name="copy_remote_restart">Restartovat televizi</string>
+    <string name="copy_remote_sleep">Uspat</string>
+    <string name="copy_remote_power_off">Vypnout televizi</string>
+    <string name="copy_power_off_title">Vypnout televizi?</string>
+    <string name="copy_power_off_text">Televize se úplně vypne. Přes síť ji znovu zapnout nepůjde: použijte její vlastní ovladač nebo tlačítko napájení.</string>
+    <string name="copy_power_refused">Televize to odmítla. Použijte raději její vlastní ovladač nebo tlačítko napájení.</string>
     <string name="copy_reboot_title">Restartovat televizi?</string>
     <string name="copy_reboot_text">Televize se vypne a znovu zapne. Tellyscope se po jejím návratu připojí sám, obvykle do minuty.</string>
     <string name="copy_restarting_title">Restartování…</string>
@@ -1343,8 +1348,9 @@
     <string name="kind_stick">Streamovací zařízení</string>
 
     <!-- TvHeader.kt -->
-    <string name="header_add_device_icon">Přidat</string>
-    <string name="header_add_device_label">Zařízení</string>
+    <string name="hero_add">Přidat</string>
+    <string name="hero_info">Info</string>
+    <string name="hero_more">Další</string>
 
     <!-- screens_b -->
 

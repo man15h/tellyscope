@@ -2858,6 +2858,26 @@ class TellyscopeViewModel(
         viewModelScope.launch { restart(id) }
     }
 
+    fun sleep() = power(off = false)
+
+    fun powerOff() = power(off = true)
+
+    /** Sleeps or powers off the selected TV; the snackbar says why when it won't. */
+    private fun power(off: Boolean) {
+        val id = _state.value.selectedId ?: return
+        viewModelScope.launch {
+            val ok = try {
+                if (off) source.powerOff(id) else source.sleep(id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                _notice.value = Copy.REMOTE_LOST
+                return@launch
+            }
+            if (!ok) _notice.value = Copy.POWER_REFUSED
+        }
+    }
+
     /** Asks the TV to restart and starts the wait for it; false, with the snackbar saying why, when it won't. */
     private suspend fun restart(id: String): Boolean {
         val ok = try {

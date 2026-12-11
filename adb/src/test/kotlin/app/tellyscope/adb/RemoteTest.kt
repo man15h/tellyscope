@@ -158,6 +158,37 @@ class RemoteTest {
         assertEquals(listOf("input text 'hello%sthere'"), sh.ran)
     }
 
+    @Test fun sleepSendsKeycodeSleep() = runTest {
+        val sh = FakeShell()
+        assertTrue(Remote(sh).sleep())
+        assertEquals(listOf("input keyevent 223"), sh.ran)
+    }
+
+    @Test fun powerOffUsesRebootP() = runTest {
+        val sh = FakeShell()
+        assertTrue(Remote(sh).powerOff())
+        assertEquals(listOf("reboot -p 2>&1"), sh.ran)
+    }
+
+    @Test fun refusedPowerOffFallsBackToSvcShutdown() = runTest {
+        val sh = FakeShell(mapOf("reboot -p" to ShellResult("reboot: Operation not permitted\n", 1)))
+        assertTrue(Remote(sh).powerOff())
+        assertEquals(listOf("reboot -p 2>&1", "svc power shutdown 2>&1"), sh.ran)
+    }
+
+    @Test fun powerOffBothRefusedIsFalse() = runTest {
+        val sh = FakeShell(mapOf(
+            "reboot -p" to ShellResult("reboot: Operation not permitted\n", 1),
+            "svc power" to ShellResult("Failed to shutdown: permission denied\n", 0),
+        ))
+        assertFalse(Remote(sh).powerOff())
+    }
+
+    @Test fun linkDroppingDuringPowerOffCountsAsDone() = runTest {
+        val sh = FakeShell().apply { failWith = IOException("gone") }
+        assertTrue(Remote(sh).powerOff())
+    }
+
     @Test fun rebootUsesTheAdbService() = runTest {
         val sh = FakeShell()
         assertTrue(Remote(sh).reboot())

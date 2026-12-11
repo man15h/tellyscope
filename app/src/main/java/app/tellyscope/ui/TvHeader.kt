@@ -22,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -77,6 +76,11 @@ import app.tellyscope.data.Snapshot
 import app.tellyscope.data.UiText
 import app.tellyscope.data.deviceKind
 import app.tellyscope.data.resolve
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.BadgedBox
 
 /*
  * The TV's header, shared by the tabs that lead with the TV: the big hero, which collapses as the
@@ -147,7 +151,7 @@ internal fun Cookie(device: Device, size: Dp) {
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun TvHero(state: UiState, live: Snapshot?, actions: DeviceActions, chips: Boolean = true, collapse: () -> Float = { 0f }, morph: HeroMorph = remember { HeroMorph() }, onHeight: (Int) -> Unit = {}) {
+fun TvHero(state: UiState, live: Snapshot?, actions: DeviceActions, chips: Boolean = true, collapse: () -> Float = { 0f }, morph: HeroMorph = remember { HeroMorph() }, onHeight: (Int) -> Unit = {}, onMore: () -> Unit = {}) {
     val device = state.selected ?: return
     val c = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -187,7 +191,7 @@ fun TvHero(state: UiState, live: Snapshot?, actions: DeviceActions, chips: Boole
                 }
             }
         }
-        if (chips) TvChips(state, actions)
+        if (chips) TvChips(state, actions, onMore)
     }
 }
 
@@ -277,31 +281,56 @@ private fun LoggedOutBadge() {
 
 /** One chip per TV to switch, offline ones dimmed (logged-out ones badged instead), then "+ Device" as the last chip. */
 @Composable
-private fun TvChips(state: UiState, actions: DeviceActions) {
-    FlowRow(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (state.devices.size > 1) state.devices.forEach { d ->
-            FilterChip(
-                selected = d.id == state.selectedId,
-                onClick = { actions.select(d.id) },
-                label = { Text(name(d), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 104.dp)) },
-                leadingIcon = {
-                    Box {
-                        Icon(DeviceIcons.of(deviceKind(d)), contentDescription = deviceKind(d).word(), Modifier.size(18.dp))
-                        Box(Modifier.align(Alignment.BottomEnd).offset(x = 3.dp, y = 3.dp)) {
-                            // A logged-out TV keeps its badge, so the logout can still be found from another TV.
-                            if (d.loggedOutAt != null) LoggedOutBadge() else StateDot(d.state)
+private fun TvChips(state: UiState, actions: DeviceActions, onMore: () -> Unit) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (state.devices.size > 1) FlowRow(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            state.devices.forEach { d ->
+                FilterChip(
+                    selected = d.id == state.selectedId,
+                    onClick = { actions.select(d.id) },
+                    label = { Text(name(d), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 104.dp)) },
+                    leadingIcon = {
+                        Box {
+                            Icon(DeviceIcons.of(deviceKind(d)), contentDescription = deviceKind(d).word(), Modifier.size(18.dp))
+                            Box(Modifier.align(Alignment.BottomEnd).offset(x = 3.dp, y = 3.dp)) {
+                                // A logged-out TV keeps its badge, so the logout can still be found from another TV.
+                                if (d.loggedOutAt != null) LoggedOutBadge() else StateDot(d.state)
+                            }
                         }
-                    }
-                },
-                modifier = if (d.state == DeviceState.Online || d.loggedOutAt != null) Modifier else Modifier.alpha(0.6f),
-            )
+                    },
+                    modifier = if (d.state == DeviceState.Online || d.loggedOutAt != null) Modifier else Modifier.alpha(0.6f),
+                )
+            }
         }
-        // Adding a TV sits with the TVs, as the last chip.
-        AssistChip(onClick = actions.addDevice, label = { Text(stringResource(R.string.header_add_device_label)) }, leadingIcon = { Icon(Icons.Default.Add, contentDescription = stringResource(R.string.header_add_device_icon), Modifier.size(18.dp)) })
+        // Add, Info, Shell and More: one row of equal buttons, icon over a word in the status pill's type.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HeroAction(stringResource(R.string.hero_add), Icons.Default.Add, actions.addDevice, Modifier.weight(1f))
+            // Advanced monitoring; it works offline too, on the last stats this phone saw.
+            HeroAction(stringResource(R.string.hero_info), TileIcons.Monitor, actions.advanced, Modifier.weight(1f))
+            // Straight into the selected TV's Shell, without going through Advanced.
+            HeroAction(stringResource(R.string.shell_open), TerminalIcon, actions.shell, Modifier.weight(1f), enabled = state.selected?.state == DeviceState.Online)
+            // The ⋮ sheet, with ⋮'s dot for an access warning or a new change.
+            val others = state.device.access?.others.orEmpty().size
+            HeroAction(stringResource(R.string.hero_more), TileIcons.More, onMore, Modifier.weight(1f)) { MenuDot(others > 0, state.historyNew) }
+        }
+    }
+}
+
+/** One button under the TV's name: an icon over one word, in the status pill's type; a word that doesn't fit shrinks. */
+@Composable
+private fun HeroAction(label: String, icon: ImageVector, onClick: () -> Unit, modifier: Modifier, enabled: Boolean = true, badge: @Composable () -> Unit = {}) {
+    val c = MaterialTheme.colorScheme
+    val tint = if (enabled) c.primary else c.onSurface.copy(alpha = 0.38f)
+    Surface(onClick = onClick, enabled = enabled, shape = RoundedCornerShape(12.dp), color = c.surfaceContainerHigh, modifier = modifier) {
+        Column(Modifier.padding(horizontal = 4.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            BadgedBox(badge = { badge() }) { Icon(icon, contentDescription = null, Modifier.size(22.dp), tint = tint) }
+            val style = MaterialTheme.typography.labelLarge
+            Text(label, color = tint, style = style, maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = style.fontSize))
+        }
     }
 }
 
@@ -329,7 +358,13 @@ internal fun PinnedSegments(labels: List<String>, selected: Int, color: Color, i
                         selected = selected == i,
                         onClick = { onSelect(i) },
                         shape = SegmentedButtonDefaults.itemShape(i, labels.size),
-                    ) { Text(label) }
+                        // No check: the fill marks the chosen one, and every label gets the full width.
+                        icon = {},
+                    ) {
+                        // One line in every button, so they all keep one height; long words shrink instead of wrapping.
+                        val size = LocalTextStyle.current.fontSize
+                        Text(label, maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = size))
+                    }
                 }
             }
             below()

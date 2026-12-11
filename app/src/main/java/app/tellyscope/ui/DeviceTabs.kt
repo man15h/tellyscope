@@ -49,7 +49,7 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -127,6 +127,10 @@ import app.tellyscope.data.resolve
 import kotlinx.coroutines.launch
 import kotlin.math.atan2
 import kotlin.math.sqrt
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.animation.animateContentSize
 
 /** The TV page's destinations, one job each, in the bottom bar. */
 enum class TvTab(@StringRes val label: Int) { Overview(R.string.tabs_overview), Apps(R.string.tabs_apps), Files(R.string.tabs_files), Tweaks(R.string.tabs_tweaks) }
@@ -195,6 +199,8 @@ fun DeviceTabsScreen(
     // The hero tops every tab and collapses into the bar as the tab scrolls.
     var heroHeight by remember { mutableIntStateOf(0) }
     val collapse by remember { derivedStateOf { collapsedFraction(list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset, heroHeight) } }
+    // The ⋮ sheet: from the bar's ⋮, or More under the TV's name on Overview.
+    var menuOpen by remember { mutableStateOf(false) }
     val morph = remember { HeroMorph() }
     // A tab shorter than the screen gets blank space at its end, so its hero can still fold fully into the bar.
     // Measured only while the hero and the space are both in view, and kept while scrolled; a different list
@@ -255,11 +261,12 @@ fun DeviceTabsScreen(
         Scaffold(
             // Lifted by the Remote's rise, so a message isn't hidden behind the button.
             snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = RemoteRise)) },
-            // Install on Apps and upload on Files as Material's extended FAB; the Remote has its own button in the bar.
+            // Install on Apps and upload on Files as a round icon-only FAB: an extended one with a long label
+            // reaches the Remote's raised button in the bar. The label stays as the content description.
             floatingActionButton = {
                 if (!offline) when (tab) {
-                    TvTab.Apps -> ExtendedFloatingActionButton(onClick = actions.pickApp, icon = { Icon(Icons.Default.Add, null) }, text = { Text(stringResource(R.string.tabs_install_app)) })
-                    TvTab.Files -> ExtendedFloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }, icon = { Icon(TileIcons.Upload, null) }, text = { Text(stringResource(R.string.tabs_upload_files)) })
+                    TvTab.Apps -> FloatingActionButton(onClick = actions.pickApp) { Icon(Icons.Default.Add, stringResource(R.string.tabs_install_app)) }
+                    TvTab.Files -> FloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }) { Icon(TileIcons.Upload, stringResource(R.string.tabs_upload_files)) }
                     else -> {}
                 }
             },
@@ -273,7 +280,8 @@ fun DeviceTabsScreen(
                         colors = TopAppBarDefaults.topAppBarColors(
                             containerColor = lerp(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.surfaceContainer, collapse),
                         ),
-                        actions = { AppMenu(state, actions) },
+                        // On Overview, More under the name stands in for ⋮ until the name has scrolled up into the bar.
+                        actions = { AppMenu(state, actions, menuOpen, { menuOpen = it }, showButton = tab != TvTab.Overview || collapse > 0.5f) },
                     )
                 }
             },
@@ -335,7 +343,7 @@ fun DeviceTabsScreen(
             ) {
                 val snap = ui.snapshot
                 val live = snap?.takeIf { !offline }
-                if (!searching) item(key = "hero") { Box(Modifier.padding(top = 4.dp)) { TvHero(state, live, actions, chips = tab == TvTab.Overview, collapse = { collapse }, morph = morph, onHeight = { heroHeight = it }) } }
+                if (!searching) item(key = "hero") { Box(Modifier.padding(top = 4.dp)) { TvHero(state, live, actions, chips = tab == TvTab.Overview, collapse = { collapse }, morph = morph, onHeight = { heroHeight = it }, onMore = { menuOpen = true }) } }
                 when (tab) {
                     TvTab.Overview -> {
                         val restart = state.restarting[device.id]
@@ -509,8 +517,7 @@ private fun Muted(text: String) {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AppMenu(state: UiState, actions: DeviceActions) {
-    var open by remember { mutableStateOf(false) }
+private fun AppMenu(state: UiState, actions: DeviceActions, open: Boolean, onOpen: (Boolean) -> Unit, showButton: Boolean = true) {
     var about by remember { mutableStateOf(false) }
     var forgetting by remember { mutableStateOf(false) }
     var renaming by remember { mutableStateOf(false) }
@@ -529,7 +536,7 @@ private fun AppMenu(state: UiState, actions: DeviceActions) {
     val context = LocalContext.current
     val others = state.device.access?.others.orEmpty().size
     val fresh = state.historyNew
-    IconButton(onClick = { open = true }) {
+    if (showButton) IconButton(onClick = { onOpen(true) }) {
         // The access warning shows on ⋮ too, so it's there from every tab; it outranks a new change.
         BadgedBox(badge = { MenuDot(others > 0, fresh) }) { Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.tabs_more_options)) }
     }
@@ -537,8 +544,8 @@ private fun AppMenu(state: UiState, actions: DeviceActions) {
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     // The sheet slides away before what was picked opens.
-    val pick = { then: () -> Unit -> scope.launch { sheet.hide() }.invokeOnCompletion { open = false; then() } }
-    ModalBottomSheet(onDismissRequest = { open = false }, sheetState = sheet) {
+    val pick = { then: () -> Unit -> scope.launch { sheet.hide() }.invokeOnCompletion { onOpen(false); then() } }
+    ModalBottomSheet(onDismissRequest = { onOpen(false) }, sheetState = sheet) {
         // Taller than a short screen, so it scrolls: else the sheet only drags and Forget stays cut off.
         Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
             Row(Modifier.padding(start = 4.dp, bottom = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -582,7 +589,7 @@ private fun AppMenu(state: UiState, actions: DeviceActions) {
 
 /** ⋮'s dot: red for [warning], else the primary colour for something [fresh]; nothing otherwise. */
 @Composable
-private fun MenuDot(warning: Boolean, fresh: Boolean) {
+internal fun MenuDot(warning: Boolean, fresh: Boolean) {
     if (warning) Badge() else if (fresh) Badge(containerColor = MaterialTheme.colorScheme.primary)
 }
 
@@ -800,10 +807,13 @@ private fun RemoteButton(enabled: Boolean, onClick: () -> Unit, modifier: Modifi
 @Composable
 private fun SuggestedCard(lists: Suggestions?, d: DebloatState, offline: Boolean, onChanges: () -> Unit, onRetry: () -> Unit) {
     val c = MaterialTheme.colorScheme
-    AppCard {
-        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 12.dp)) {
+    // Folded by default: the first line alone, cut to one line, with its arrow; a tap on it unfolds or folds the card.
+    // The red line about apps that came back on shows either way.
+    var folded by rememberSaveable { mutableStateOf(true) }
+    AppCard(Modifier.animateContentSize()) {
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = if (folded) 8.dp else 12.dp)) {
             // As tall as a row with a button, so the card keeps its height when the button comes.
-            Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.heightIn(min = 48.dp).clickable { folded = !folded }, verticalAlignment = Alignment.CenterVertically) {
                 if (lists == null && !offline) {
                     LoadingIndicator(Modifier.size(24.dp))
                     Spacer(Modifier.width(12.dp))
@@ -821,14 +831,15 @@ private fun SuggestedCard(lists: Suggestions?, d: DebloatState, offline: Boolean
                     },
                     Modifier.weight(1f),
                     style = MaterialTheme.typography.bodyLarge,
+                    maxLines = if (folded) 1 else Int.MAX_VALUE,
+                    overflow = TextOverflow.Ellipsis,
                 )
-                when (lists) {
-                    null -> Unit
-                    is Suggestions.Unavailable -> TryAgainButton(stringResource(R.string.tabs_try_again), onRetry, enabled = !offline)
-                    else -> TextButton(onClick = onChanges) { Text(stringResource(R.string.tabs_see_changes)) }
-                }
+                Icon(
+                    if (folded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp, contentDescription = null,
+                    Modifier.padding(horizontal = 8.dp), tint = c.onSurfaceVariant,
+                )
             }
-            if (lists is Suggestions.Ready && d.hidden > 0) {
+            if (!folded && lists is Suggestions.Ready && d.hidden > 0) {
                 Text(pluralStringResource(R.plurals.tabs_not_suggested, d.hidden, d.hidden), Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
             }
             if (d.back > 0) {
@@ -851,9 +862,17 @@ private fun SuggestedCard(lists: Suggestions?, d: DebloatState, offline: Boolean
                 lists is Suggestions.Ready && !d.todo -> stringResource(R.string.tabs_note_gate)
                 else -> null
             }
-            note?.let { Text(it, Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant) }
-            if (lists is Suggestions.Ready) {
+            if (!folded) note?.let { Text(it, Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant) }
+            if (!folded && lists is Suggestions.Ready) {
                 Text(stringResource(R.string.tabs_lists_credit), Modifier.padding(end = 8.dp), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
+            }
+            // The text keeps the full width; the card's button goes under it.
+            if (!folded && lists != null) {
+                Spacer(Modifier.height(8.dp))
+                when (lists) {
+                    is Suggestions.Unavailable -> TryAgainButton(stringResource(R.string.tabs_try_again), onRetry, enabled = !offline)
+                    else -> FilledTonalButton(onClick = onChanges) { Text(stringResource(R.string.tabs_see_changes)) }
+                }
             }
         }
     }
@@ -869,8 +888,9 @@ private fun AndroidCard(state: UiState, snap: Snapshot?, offline: Boolean, onUpd
             device.fireOs?.let { stringResource(R.string.tabs_fire_os_version, it) }
                 ?: device.android?.let { stringResource(R.string.tabs_android_version, it) } ?: "Android",
             (snap?.softwareMonth ?: device.lastKnown?.softwareMonth)?.let { stringResource(R.string.tabs_updated, Copy.month(it)) },
-            stringResource(R.string.tabs_check_updates), !offline, onUpdates,
-
+            stringResource(R.string.tabs_check_updates), !offline,
+            stacked = true,
+            onClick = onUpdates,
         )
     }
 }
@@ -893,19 +913,27 @@ private fun StoreCard(store: AppInfo, offline: Boolean, locked: Boolean, actions
 }
 
 @Composable
-private fun StatusRow(icon: ImageVector, title: String, sub: String?, button: String, enabled: Boolean, onClick: () -> Unit) {
-    ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = sub?.let { { Text(it) } },
-        leadingContent = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-        trailingContent = { FilledTonalButton(onClick = onClick, enabled = enabled) { Text(button) } },
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-    )
+private fun StatusRow(icon: ImageVector, title: String, sub: String?, button: String, enabled: Boolean, stacked: Boolean = false, onClick: () -> Unit) {
+    // Stacked: the text keeps the full width and the button goes under it, lined up with the text.
+    Column {
+        ListItem(
+            headlineContent = { Text(title) },
+            supportingContent = sub?.let { { Text(it) } },
+            leadingContent = { Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+            trailingContent = if (stacked) null else ({ FilledTonalButton(onClick = onClick, enabled = enabled) { Text(button) } }),
+            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        )
+        if (stacked) FilledTonalButton(onClick = onClick, enabled = enabled, modifier = Modifier.padding(start = 56.dp, end = 16.dp, bottom = 12.dp)) { Text(button) }
+    }
 }
 
 
 internal object TileIcons {
     // Absolute commands only: Compose's path parser misplaces a relative move after a close.
+    // Material's show_chart: a rising line, for Advanced monitoring.
+    val Monitor = icon("Monitor", "M3.5 18.49L9.5 12.48L13.5 16.48L22 6.92L20.59 5.51L13.5 13.48L9.5 9.48L2 16.99Z")
+    // Material's more_horiz: three dots in a row, for More under the TV's name.
+    val More = icon("More", "M6 10A2 2 0 1 0 6 14A2 2 0 1 0 6 10Z M12 10A2 2 0 1 0 12 14A2 2 0 1 0 12 10Z M18 10A2 2 0 1 0 18 14A2 2 0 1 0 18 10Z")
     val Upload = icon("Upload", "M9 16H15V10H19L12 3L5 10H9ZM5 18H19V20H5Z")
     // Material's settings_remote: a remote with a ring button and two signal arcs.
     val Remote = icon(

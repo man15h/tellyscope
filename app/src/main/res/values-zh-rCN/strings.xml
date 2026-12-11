@@ -318,6 +318,11 @@
     <string name="copy_cant_type_odd">电视只能输入普通字母、数字和符号，无法输入“%1$s”。</string>
     <string name="copy_cant_type_percent_s">电视会把“%s”识别为空格，因此无法输入它。</string>
     <string name="copy_remote_restart">重启电视</string>
+    <string name="copy_remote_sleep">休眠</string>
+    <string name="copy_remote_power_off">关闭电视</string>
+    <string name="copy_power_off_title">要关闭电视吗？</string>
+    <string name="copy_power_off_text">电视会完全关机，之后无法通过网络重新开机：请使用电视自带的遥控器或电源键。</string>
+    <string name="copy_power_refused">电视拒绝了。请改用电视自带的遥控器或电源键。</string>
     <string name="copy_reboot_title">要重启电视吗？</string>
     <string name="copy_reboot_text">电视会关机后重新开机。电视恢复后 Tellyscope 会自动重新连接，通常在一分钟内。</string>
     <string name="copy_restarting_title">正在重启…</string>
@@ -1052,8 +1057,9 @@
     <string name="kind_tv">电视</string>
     <string name="kind_projector">投影仪</string>
     <string name="kind_stick">流媒体设备</string>
-    <string name="header_add_device_icon">添加</string>
-    <string name="header_add_device_label">设备</string>
+    <string name="hero_add">添加</string>
+    <string name="hero_info">信息</string>
+    <string name="hero_more">更多</string>
     <string name="remote_mute">静音或取消静音</string>
     <string name="remote_volume_up">音量加</string>
     <string name="remote_volume_down">音量减</string>
