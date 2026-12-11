@@ -199,6 +199,8 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
     var adding by rememberSaveable { mutableStateOf(false) }
     var remote by rememberSaveable { mutableStateOf(false) }
     var advanced by rememberSaveable { mutableStateOf(false) }
+    // Advanced opened by the Shell chip: Shell first, and closing it goes back.
+    var shellDirect by rememberSaveable { mutableStateOf(false) }
     var history by rememberSaveable { mutableStateOf(false) }
     var resetting by rememberSaveable { mutableStateOf(false) }
     // The TV's page comes back on the tab it was left on, from History or any screen its menu opens.
@@ -309,7 +311,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
             vm.showStats(StatsProfile.ADVANCED)
             onDispose { vm.showStats(StatsProfile.OTHER) }
         }
-        AdvancedScreen(state, back = { advanced = false }, terminal = remember(state.selectedId) { vm.terminal() }, snackbar = snackbar)
+        AdvancedScreen(state, back = { advanced = false }, terminal = remember(state.selectedId) { vm.terminal() }, snackbar = snackbar, startShell = shellDirect)
     } else if (history) {
         BackHandler { history = false }
         // Seen on the way in, and again on the way out for changes made here, so ⋮ has no dot for them.
@@ -405,6 +407,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
             actions = DeviceActions(
                 select = vm::select,
                 addDevice = { adding = true; vm.rescan() },
+                shell = { shellDirect = true; advanced = true },
                 settings = { settings = true },
                 query = vm::query,
                 propose = vm::propose,
@@ -453,7 +456,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
                 // A run that finished while Debloat was closed is done with.
                 debloat = { vm.closeDebloat(); debloat = true },
                 retryLists = vm::retryLists,
-                advanced = { advanced = true },
+                advanced = { shellDirect = false; advanced = true },
                 history = { history = true },
                 reset = { vm.openReset(); resetting = true },
                 checkUpdates = vm::checkUpdates,
@@ -484,6 +487,8 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
                     press = vm::press,
                     type = vm::type,
                     reboot = vm::reboot,
+                    sleep = vm::sleep,
+                    powerOff = vm::powerOff,
                     back = { remote = false },
                     retryRestart = vm::retryRestart,
                     stopWaiting = vm::stopWaiting,

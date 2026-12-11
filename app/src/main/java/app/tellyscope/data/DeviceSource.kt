@@ -258,6 +258,12 @@ interface DeviceSource {
     /** Restarts the TV. The link drops and reconnects on its own once the TV is back. False if the TV refused. */
     suspend fun reboot(deviceId: String): Boolean
 
+    /** Puts the TV to sleep (KEYCODE_SLEEP). False if the TV refused. Throws when it's gone. */
+    suspend fun sleep(deviceId: String): Boolean = false
+
+    /** Powers the TV off; it can't be woken over the network after. False if the TV refused. */
+    suspend fun powerOff(deviceId: String): Boolean = false
+
     /** A shell session on the TV, for Advanced's Shell; each command reaches the TV over whatever link is up then. */
     fun shell(deviceId: String): TvShell = TvShell({ throw IOException("no shell") }) { throw IOException("no shell") }
 

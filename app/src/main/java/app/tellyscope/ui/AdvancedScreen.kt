@@ -94,6 +94,11 @@ import app.tellyscope.data.Snapshot
 import app.tellyscope.data.Socket
 import app.tellyscope.data.resolve
 import kotlinx.coroutines.launch
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.unit.sp
 
 /**
  * Everything with a number in it, kept off the TV's page, on four tabs: This TV (the stats and the
@@ -106,6 +111,8 @@ fun AdvancedScreen(
     back: () -> Unit,
     terminal: ShellTerminal? = null,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    /** Opened for its Shell alone (the header's Shell chip): Shell is up at once, and closing it leaves. */
+    startShell: Boolean = false,
 ) {
     val device = state.selected ?: return
     val ui = state.device
@@ -115,7 +122,7 @@ fun AdvancedScreen(
     val rows = remember(ui.apps, snap?.procs, ui.network, androidSystem) { appRows(ui.apps, snap?.procs.orEmpty(), ui.network, androidSystem) }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var sheet by rememberSaveable { mutableStateOf<String?>(null) }
-    var shellOpen by rememberSaveable { mutableStateOf(false) }
+    var shellOpen by rememberSaveable { mutableStateOf(startShell) }
     var shellFrom by remember { mutableStateOf(Offset.Zero) }
     // Offline: the last stats this phone saw, greyed and dated, rather than blanks.
     val staleSince = if (offline) state.clock() else null
@@ -165,7 +172,7 @@ fun AdvancedScreen(
             }
         }
         rows.firstOrNull { it.name == sheet }?.let { AppSheet(it, onClose = { sheet = null }) }
-        terminal?.let { t -> ShellOverlay(shellOpen, shellFrom, device, !offline, t, onClose = { shellOpen = false }) }
+        terminal?.let { t -> ShellOverlay(shellOpen, shellFrom, device, !offline, t, onClose = { shellOpen = false; if (startShell) back() }) }
     }
 }
 
@@ -210,26 +217,27 @@ private fun Header(state: UiState, modifier: Modifier, onShell: (Offset) -> Unit
             Cookie(device, 48.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(device.hit.hostname ?: name(device), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // The name the TV goes by everywhere else in the app, not its network (mDNS) name.
+                Text(name(device), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    // In full, never cut: where it doesn't fit beside Shell the port goes under the IP.
-                    Text(address.replace(":", "\u200B:"), Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
+                    // In full and on one line: where it doesn't fit, it shrinks rather than wraps or cuts.
+                    val mono = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
+                    Text(address, Modifier.weight(1f, fill = false), style = mono, color = c.onSurfaceVariant, maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = mono.fontSize))
                     IconButton(onClick = { scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(name(device), address))) } }, Modifier.size(32.dp)) {
                         Icon(CopyIcon, stringResource(R.string.advanced_copy_address), Modifier.size(16.dp), tint = c.onSurfaceVariant)
                     }
                 }
             }
             Spacer(Modifier.width(8.dp))
-            Button(
+            // Shell as a square icon button, in a terminal's colours: black in the light theme, white in the dark one.
+            FilledIconButton(
                 onClick = { onShell(center) },
-                modifier = Modifier.onGloballyPositioned { center = it.boundsInRoot().center },
-                // A terminal's colours: black in the light theme, white in the dark one, where black would vanish into the card.
-                colors = if (c.surface.luminance() < 0.5f) ButtonDefaults.buttonColors(Color.White, Color.Black)
-                else ButtonDefaults.buttonColors(Color.Black, Color.White),
+                modifier = Modifier.size(44.dp).onGloballyPositioned { center = it.boundsInRoot().center },
+                shape = RoundedCornerShape(12.dp),
+                colors = if (c.surface.luminance() < 0.5f) IconButtonDefaults.filledIconButtonColors(Color.White, Color.Black)
+                else IconButtonDefaults.filledIconButtonColors(Color.Black, Color.White),
             ) {
-                Icon(TerminalIcon, null, Modifier.size(ButtonDefaults.IconSize))
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(stringResource(R.string.shell_open))
+                Icon(TerminalIcon, stringResource(R.string.shell_open), Modifier.size(22.dp))
             }
         }
     }

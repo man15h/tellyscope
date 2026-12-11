@@ -328,6 +328,11 @@
     <string name="copy_cant_type_odd">TV yalnızca düz harf, rakam ve simge yazabilir, “%1$s” yazamaz.</string>
     <string name="copy_cant_type_percent_s">TV “%s” ifadesini boşluk olarak okur, bu yüzden bunu yazamaz.</string>
     <string name="copy_remote_restart">TV\'yi yeniden başlat</string>
+    <string name="copy_remote_sleep">Uyku</string>
+    <string name="copy_remote_power_off">TV\'yi kapat</string>
+    <string name="copy_power_off_title">TV kapatılsın mı?</string>
+    <string name="copy_power_off_text">TV tamamen kapanır. Ağ üzerinden yeniden açılamaz: kendi kumandasını ya da güç düğmesini kullanın.</string>
+    <string name="copy_power_refused">TV reddetti. Bunun yerine kendi kumandasını ya da güç düğmesini kullanın.</string>
     <string name="copy_reboot_title">TV yeniden başlatılsın mı?</string>
     <string name="copy_reboot_text">TV kapanıp yeniden açılır. Tekrar açıldığında Tellyscope genellikle bir dakika içinde kendiliğinden yeniden bağlanır.</string>
     <string name="copy_restarting_title">Yeniden başlatılıyor…</string>
@@ -1120,8 +1125,9 @@
     <string name="kind_tv">TV</string>
     <string name="kind_projector">Projektör</string>
     <string name="kind_stick">Yayın cihazı</string>
-    <string name="header_add_device_icon">Yeni</string>
-    <string name="header_add_device_label">Cihaz</string>
+    <string name="hero_add">Ekle</string>
+    <string name="hero_info">Bilgi</string>
+    <string name="hero_more">Diğer</string>
     <string name="remote_mute">Sesi kapat veya aç</string>
     <string name="remote_volume_up">Sesi artır</string>
     <string name="remote_volume_down">Sesi azalt</string>

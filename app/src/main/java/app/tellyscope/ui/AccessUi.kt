@@ -229,10 +229,20 @@ fun AccessWarning(access: TvAccess, actions: AccessActions, onWho: () -> Unit, s
 fun ConnectedDevicesCard(peripherals: List<Peripheral>, startOpen: Boolean = false) {
     val c = MaterialTheme.colorScheme
     var open by rememberSaveable { mutableStateOf(startOpen) }
+    // Folded by default: the title alone, with its arrow; a tap on the title unfolds or folds the card.
+    var folded by rememberSaveable { mutableStateOf(true) }
     AppCard(Modifier.fillMaxWidth().animateContentSize().testTag("connectedDevices")) {
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp)) {
-            Text(Copy.DEVICES_TITLE.resolve(), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 4.dp))
-            if (peripherals.isEmpty()) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = if (folded) 16.dp else 8.dp)) {
+            Row(
+                Modifier.fillMaxWidth().clickable { folded = !folded }.padding(bottom = if (folded) 0.dp else 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(Copy.DEVICES_TITLE.resolve(), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                Icon(if (folded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp, contentDescription = null, tint = c.onSurfaceVariant)
+            }
+            if (folded) {
+                // Title only.
+            } else if (peripherals.isEmpty()) {
                 Text(Copy.NO_DEVICES.resolve(), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
             } else if (open) {
                 peripherals.groupBy { it.group }.forEach { (group, rows) ->
@@ -242,7 +252,7 @@ fun ConnectedDevicesCard(peripherals: List<Peripheral>, startOpen: Boolean = fal
             } else {
                 peripherals.take(COLLAPSED_ROWS).forEach { PeripheralRow(it, grouped = false) }
             }
-            if (peripherals.size > COLLAPSED_ROWS) {
+            if (!folded && peripherals.size > COLLAPSED_ROWS) {
                 TextButton(onClick = { open = !open }, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp)) {
                     Text(if (open) Copy.SHOW_LESS.resolve() else Copy.showAll(peripherals.size).resolve())
                 }

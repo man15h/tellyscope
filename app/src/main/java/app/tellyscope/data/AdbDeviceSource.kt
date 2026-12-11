@@ -1232,6 +1232,10 @@ class AdbDeviceSource(
 
     override suspend fun reboot(deviceId: String) = Remote(session(deviceId)).reboot()
 
+    override suspend fun sleep(deviceId: String) = busy(deviceId) { remote(deviceId).sleep() }
+
+    override suspend fun powerOff(deviceId: String) = Remote(session(deviceId)).powerOff()
+
     // An offline TV is a lost link to the terminal, which prints that rather than an error.
     override fun shell(deviceId: String): TvShell {
         fun live() = links[deviceId]?.session ?: throw IOException("offline")

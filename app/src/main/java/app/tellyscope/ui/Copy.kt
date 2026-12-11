@@ -618,6 +618,11 @@ object Copy {
     }
 
     val REMOTE_RESTART = UiText(R.string.copy_remote_restart)
+    val REMOTE_SLEEP = UiText(R.string.copy_remote_sleep)
+    val REMOTE_POWER_OFF = UiText(R.string.copy_remote_power_off)
+    val POWER_OFF_TITLE = UiText(R.string.copy_power_off_title)
+    val POWER_OFF_TEXT = UiText(R.string.copy_power_off_text)
+    val POWER_REFUSED = UiText(R.string.copy_power_refused)
     val REBOOT_TITLE = UiText(R.string.copy_reboot_title)
     val REBOOT_TEXT = UiText(R.string.copy_reboot_text)
     val RESTARTING_TITLE = UiText(R.string.copy_restarting_title)
