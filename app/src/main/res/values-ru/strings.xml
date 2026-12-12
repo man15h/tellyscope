@@ -1295,6 +1295,12 @@
     <string name="settings_check_updates_release">Каждые 30 минут спрашивать у GitHub, вышла ли новая версия Tellyscope. Ничего не скачивается.</string>
     <string name="settings_key_haptics">Вибрация при нажатии</string>
     <string name="settings_key_haptics_text">Короткий отклик на каждую кнопку пульта.</string>
+    <string name="settings_keep_connected">Оставаться на связи в фоне</string>
+    <string name="settings_keep_connected_text">Телевизоры остаются подключёнными после выхода из приложения. Пока функция включена, показывается уведомление.</string>
+    <string name="keep_title">Tellyscope держит ваши телевизоры подключёнными</string>
+    <string name="keep_text">Нажмите, чтобы открыть приложение.</string>
+    <string name="keep_turn_off">Выключить</string>
+    <string name="keep_channel">Подключение</string>
     <string name="settings_report">Сообщить о проблеме</string>
     <string name="settings_report_text">Открывает issue в репозитории Tellyscope на GitHub. Сначала вы увидите текст.</string>
     <string name="settings_share_hint">Отправьте кому-нибудь ссылку на страницу Tellyscope на GitHub.</string>

@@ -1109,6 +1109,12 @@
     <string name="settings_check_updates_release">每 30 分钟向 GitHub 查询是否有新版 Tellyscope。不会下载任何内容。</string>
     <string name="settings_key_haptics">按键时振动</string>
     <string name="settings_key_haptics_text">按遥控器上的每个键时短暂振动一下。</string>
+    <string name="settings_keep_connected">在后台保持连接</string>
+    <string name="settings_keep_connected_text">退出应用后仍保持与电视的连接。开启期间会显示一条通知。</string>
+    <string name="keep_title">Tellyscope 正在保持与电视的连接</string>
+    <string name="keep_text">点按即可打开应用。</string>
+    <string name="keep_turn_off">关闭</string>
+    <string name="keep_channel">保持连接</string>
     <string name="settings_report">报告问题</string>
     <string name="settings_report_text">在 Tellyscope 的 GitHub 上创建 issue。发送前你会先看到内容。</string>
     <string name="settings_share_hint">把 Tellyscope 的 GitHub 页面链接发给别人。</string>

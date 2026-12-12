@@ -1109,6 +1109,12 @@
     <string name="settings_check_updates_release">30 分ごとに、新しい Tellyscope が公開されているかを GitHub に確認します。何もダウンロードされません。</string>
     <string name="settings_key_haptics">キーを押したときに振動</string>
     <string name="settings_key_haptics_text">リモコンのキーごとに短く振動します。</string>
+    <string name="settings_keep_connected">バックグラウンドで接続を維持</string>
+    <string name="settings_keep_connected_text">アプリを閉じてもテレビとの接続を保ちます。オンの間は通知が表示されます。</string>
+    <string name="keep_title">Tellyscope がテレビとの接続を維持しています</string>
+    <string name="keep_text">タップしてアプリを開きます。</string>
+    <string name="keep_turn_off">オフにする</string>
+    <string name="keep_channel">接続の維持</string>
     <string name="settings_report">問題を報告</string>
     <string name="settings_report_text">Tellyscope の GitHub で issue を作成します。送信前に内容を確認できます。</string>
     <string name="settings_share_hint">Tellyscope の GitHub ページへのリンクを送ります。</string>

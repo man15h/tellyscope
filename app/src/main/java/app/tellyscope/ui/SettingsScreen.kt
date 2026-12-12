@@ -103,6 +103,8 @@ fun SettingsScreen(
     back: () -> Unit,
     keyHaptics: Boolean = true,
     onKeyHaptics: (Boolean) -> Unit = {},
+    keepConnected: Boolean = false,
+    onKeepConnected: (Boolean) -> Unit = {},
     onReport: () -> Unit = {},
     onWhatsNew: () -> Unit = {},
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
@@ -146,6 +148,12 @@ fun SettingsScreen(
                         stringResource(R.string.settings_key_haptics_text),
                         Modifier.toggleable(keyHaptics, role = Role.Switch, onValueChange = onKeyHaptics),
                     ) { Switch(checked = keyHaptics, onCheckedChange = null) }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.surface)
+                    SettingsRow(
+                        stringResource(R.string.settings_keep_connected),
+                        stringResource(R.string.settings_keep_connected_text),
+                        Modifier.toggleable(keepConnected, role = Role.Switch, onValueChange = onKeepConnected),
+                    ) { Switch(checked = keepConnected, onCheckedChange = null) }
                     HorizontalDivider(color = MaterialTheme.colorScheme.surface)
                     SettingsRow(stringResource(R.string.settings_whats_new), stringResource(R.string.settings_whats_new_text), Modifier.clickable(onClick = onWhatsNew), NewReleases)
                     HorizontalDivider(color = MaterialTheme.colorScheme.surface)

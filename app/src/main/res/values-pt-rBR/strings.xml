@@ -1404,6 +1404,12 @@
     <string name="settings_check_updates_release">A cada 30 minutos, pergunta ao GitHub se saiu um Tellyscope mais novo. Nada é baixado.</string>
     <string name="settings_key_haptics">Vibrar ao apertar tecla</string>
     <string name="settings_key_haptics_text">Um toque curto a cada tecla do Controle.</string>
+    <string name="settings_keep_connected">Manter conectado em segundo plano</string>
+    <string name="settings_keep_connected_text">Mantém suas TVs conectadas depois que você sai do app. Uma notificação aparece enquanto estiver ativo.</string>
+    <string name="keep_title">O Tellyscope está mantendo suas TVs conectadas</string>
+    <string name="keep_text">Toque para abrir o app.</string>
+    <string name="keep_turn_off">Desativar</string>
+    <string name="keep_channel">Manter conexão</string>
     <string name="settings_report">Relatar um problema</string>
     <string name="settings_report_text">Abre uma issue no GitHub do Tellyscope. Você vê o texto antes.</string>
     <string name="settings_share_hint">Envie para alguém o link da página do Tellyscope no GitHub.</string>

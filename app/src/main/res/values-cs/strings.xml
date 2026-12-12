@@ -1408,6 +1408,12 @@
     <string name="settings_check_updates_release">Každých 30 minut se zeptá GitHubu, zda nevyšel novější Tellyscope. Nic se nestahuje.</string>
     <string name="settings_key_haptics">Vibrovat při stisku klávesy</string>
     <string name="settings_key_haptics_text">Krátké zavibrování při každém stisku tlačítka na Ovladači.</string>
+    <string name="settings_keep_connected">Zůstat připojen na pozadí</string>
+    <string name="settings_keep_connected_text">Po opuštění aplikace zůstanou televizory připojené. Dokud je zapnuto, zobrazuje se oznámení.</string>
+    <string name="keep_title">Tellyscope drží vaše televizory připojené</string>
+    <string name="keep_text">Klepnutím otevřete aplikaci.</string>
+    <string name="keep_turn_off">Vypnout</string>
+    <string name="keep_channel">Připojení</string>
     <string name="settings_report">Nahlásit problém</string>
     <string name="settings_report_text">Otevře issue na GitHubu Tellyscope. Text nejprve uvidíte.</string>
     <string name="settings_share_hint">Pošlete někomu odkaz na stránku Tellyscope na GitHubu.</string>
