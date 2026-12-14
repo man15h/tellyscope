@@ -180,6 +180,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import androidx.compose.ui.test.hasTestTag
 
 /**
  * Renders each screen on fixed fake data. `./gradlew :app:recordRoborazziDebug`
@@ -448,6 +449,10 @@ class ScreenshotTest {
         var opened = 0
         compose.mainClock.autoAdvance = false
         compose.setContent { TellyscopeTheme(dynamic = false) { DeviceTabsScreen(md3State(), DeviceActions(history = { opened++ })) } }
+        compose.mainClock.advanceTimeBy(1_000)
+        // The list card starts folded: unfold it first.
+        compose.onNode(hasScrollAction()).performScrollToNode(hasTestTag("suggestedFold"))
+        compose.onNodeWithTag("suggestedFold").performClick()
         compose.mainClock.advanceTimeBy(1_000)
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("See changes"))
         compose.onNodeWithText("See changes").performClick()
@@ -1878,7 +1883,8 @@ class ScreenshotTest {
             repeat(200) { if (terminal.state.value.running) Thread.sleep(10) }
             assertFalse(terminal.state.value.running)
         }
-        shot("35_readme_shell", before = advancedTab("Shell")) { AdvancedScreen(readmeAdvanced(), back = {}, terminal = terminal) }
+        // Shell is an icon button: found by its description.
+        shot("35_readme_shell", before = { compose.onNodeWithContentDescription("Shell").performClick(); Unit }) { AdvancedScreen(readmeAdvanced(), back = {}, terminal = terminal) }
         compose.onAllNodesWithText("package:com.xgimi.ota").onFirst().assertExists()
     }
 

@@ -68,10 +68,13 @@ import app.tellyscope.data.RestoreSummary
 import app.tellyscope.data.Snapshot
 import app.tellyscope.data.resolve
 import app.tellyscope.ui.theme.SmallNumber
+import androidx.compose.material.icons.filled.Refresh
 
 data class DeviceActions(
     val select: (String) -> Unit = {},
     val addDevice: () -> Unit = {},
+    /** Opens the selected TV's Shell directly. */
+    val shell: () -> Unit = {},
     val settings: () -> Unit = {},
     val query: (String) -> Unit = {},
     val propose: (String, Action) -> Unit = { _, _ -> },
@@ -330,17 +333,20 @@ private fun CardTitle(icon: androidx.compose.ui.graphics.vector.ImageVector, tex
 internal fun OfflineCard(device: Device, now: Long, offWifi: Boolean, onReconnect: () -> Unit) {
     // Material 3 has no warning role; tertiary is the standard stand-in, kept apart from error.
     AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                CardTitle(Icons.Default.Info, if (offWifi) Copy.PHONE_OFF_WIFI.resolve() else stringResource(R.string.device_offline))
-                Text(
-                    if (offWifi) Copy.OFF_WIFI_LINE.resolve()
-                    else stringResource(R.string.device_offline_text, device.lastSeen?.let { Copy.ago(it, now).resolve() } ?: stringResource(R.string.device_a_while_ago)),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+        // The text keeps the full width; Reconnect goes under it.
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            CardTitle(Icons.Default.Info, if (offWifi) Copy.PHONE_OFF_WIFI.resolve() else stringResource(R.string.device_offline))
+            Text(
+                if (offWifi) Copy.OFF_WIFI_LINE.resolve()
+                else stringResource(R.string.device_offline_text, device.lastSeen?.let { Copy.ago(it, now).resolve() } ?: stringResource(R.string.device_a_while_ago)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(Modifier.height(8.dp))
+            FilledTonalButton(onClick = onReconnect) {
+                Icon(Icons.Default.Refresh, contentDescription = null, Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(stringResource(R.string.device_reconnect))
             }
-            Spacer(Modifier.width(12.dp))
-            FilledTonalButton(onClick = onReconnect) { Text(stringResource(R.string.device_reconnect)) }
         }
     }
 }

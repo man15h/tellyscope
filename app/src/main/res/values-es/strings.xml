@@ -338,6 +338,11 @@
     <string name="copy_cant_type_odd">La TV solo puede escribir letras, números y símbolos simples, no “%1$s”.</string>
     <string name="copy_cant_type_percent_s" formatted="false">La TV lee “%s” como un espacio, así que no puede escribirlo.</string>
     <string name="copy_remote_restart">Reiniciar TV</string>
+    <string name="copy_remote_sleep">Suspender</string>
+    <string name="copy_remote_power_off">Apagar TV</string>
+    <string name="copy_power_off_title">¿Apagar la TV?</string>
+    <string name="copy_power_off_text">La TV se apaga por completo. No se puede volver a encender por la red: usa su propio control remoto o su botón de encendido.</string>
+    <string name="copy_power_refused">La TV no aceptó. Usa su propio control remoto o su botón de encendido.</string>
     <string name="copy_reboot_title">¿Reiniciar la TV?</string>
     <string name="copy_reboot_text">La TV se apaga y se vuelve a encender. Tellyscope se reconecta sola cuando vuelve, normalmente en menos de un minuto.</string>
     <string name="copy_restarting_title">Reiniciando…</string>
@@ -1171,8 +1176,9 @@
     <string name="kind_tv">TV</string>
     <string name="kind_projector">Proyector</string>
     <string name="kind_stick">Dispositivo de streaming</string>
-    <string name="header_add_device_icon">Añadir un</string>
-    <string name="header_add_device_label">Dispositivo</string>
+    <string name="hero_add">Añadir</string>
+    <string name="hero_info">Info</string>
+    <string name="hero_more">Más</string>
     <string name="remote_mute">Silenciar o activar sonido</string>
     <string name="remote_volume_up">Subir volumen</string>
     <string name="remote_volume_down">Bajar volumen</string>

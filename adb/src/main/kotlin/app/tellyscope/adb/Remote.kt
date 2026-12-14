@@ -25,6 +25,9 @@ enum class RemoteKey(val code: Int, val repeats: Boolean = false) {
     DEL(67, repeats = true),
 }
 
+/** Android's KEYCODE_SLEEP: sleeps the device, unlike POWER (26), which toggles. */
+const val KEYCODE_SLEEP = 223
+
 /** A virtual device the key helper can add to the TV through `/dev/uhid`. */
 enum class HidDevice { MOUSE, GAMEPAD }
 
@@ -175,6 +178,29 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      */
     suspend fun gamepadKey(code: Int, down: Boolean): Boolean =
         keys?.gamepadKey(code, down) ?: (!down || session.shell("input gamepad keyevent $code").exitCode == 0)
+
+    /** Puts the TV to sleep with KEYCODE_SLEEP, through [keys] while its helper runs. False when the TV refused. */
+    suspend fun sleep(): Boolean =
+        keys?.press(KEYCODE_SLEEP) ?: (session.shell("input keyevent $KEYCODE_SLEEP").exitCode == 0)
+
+    /**
+     * Powers the TV off: `reboot -p`, then `svc power shutdown` where a build refuses it. A command
+     * counts only with exit 0 and no output (svc prints its refusal and still exits 0). A link that
+     * drops on the way counts as powering off. Only the IR remote or the power button wake it after.
+     */
+    suspend fun powerOff(): Boolean {
+        for (command in listOf("reboot -p 2>&1", "svc power shutdown 2>&1")) {
+            val r = try {
+                session.shell(command)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return true
+            }
+            if (r.exitCode == 0 && r.output.isBlank()) return true
+        }
+        return false
+    }
 
     /**
      * Restarts the TV. adbd's `reboot:` service works for the shell user on stock builds; where a
