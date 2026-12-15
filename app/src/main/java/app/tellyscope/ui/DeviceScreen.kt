@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -50,6 +51,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -93,6 +95,9 @@ data class DeviceActions(
     val debloatGateOff: () -> Unit = {},
     val undo: (HistoryEntry) -> Unit = {},
     val reconnect: () -> Unit = {},
+    /** A saved TV that asks to pair again: its code as typed, then Pair. */
+    val pairCode: (String) -> Unit = {},
+    val pair: () -> Unit = {},
     /** Opens the system Wi-Fi panel: Reconnect does this while the phone is off Wi-Fi. */
     val openWifi: () -> Unit = {},
     val forget: (String) -> Unit = {},
@@ -349,6 +354,39 @@ internal fun OfflineCard(device: Device, now: Long, offWifi: Boolean, onReconnec
                 onClick = onReconnect,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary, contentColor = MaterialTheme.colorScheme.onTertiary),
             ) { Text(stringResource(R.string.device_reconnect)) }
+        }
+    }
+}
+
+/**
+ * A saved TV that took back its pairing: the code goes in here, on the page, since Reconnect can't fix it.
+ * The keypad opens only on a tap in the boxes, so a TV opened just to look doesn't throw one up.
+ */
+@Composable
+internal fun PairCard(row: RowState.Code, onCode: (String) -> Unit, onPair: () -> Unit) {
+    AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            CardTitle(Icons.Default.Lock, stringResource(R.string.copy_state_needs_pairing))
+            Column {
+                Text(stringResource(R.string.device_pair_text), style = MaterialTheme.typography.bodyMedium)
+                // The menu names differ by brand and a saved TV doesn't say which it is; this path fits them all.
+                Text(marked(stringResource(R.string.guide_pair_other)), style = MaterialTheme.typography.bodyMedium)
+            }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                CodeBoxes(row.input, onChange = onCode, enabled = !row.busy, isError = row.error != null)
+            }
+            row.error?.let { Text(it.resolve(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
+            val missing = CODE_LENGTH - row.input.length
+            Button(onClick = onPair, enabled = !row.busy && missing == 0, modifier = Modifier.align(Alignment.End)) {
+                Text(
+                    when {
+                        row.busy -> stringResource(R.string.connect_pairing)
+                        missing > 0 -> pluralStringResource(R.plurals.connect_more_digits, missing, missing)
+                        row.error == Copy.UNREACHABLE -> stringResource(R.string.connect_try_again)
+                        else -> stringResource(R.string.connect_pair)
+                    },
+                )
+            }
         }
     }
 }

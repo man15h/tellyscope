@@ -1115,6 +1115,7 @@
     <string name="device_offline_text">Vista por última vez %1$s. Se reconecta sola cuando la TV vuelve a encenderse.</string>
     <string name="device_a_while_ago">hace un rato</string>
     <string name="device_reconnect">Reconectar</string>
+    <string name="device_pair_text">La TV quiere volver a vincular este teléfono. Escribe el código de 6 dígitos que muestra la TV.</string>
     <string name="device_nothing_here">Aún no hay nada aquí.</string>
     <string name="device_nothing_matches">Nada coincide con \"%1$s\".</string>
     <string name="device_app_disabled">Desactivada</string>

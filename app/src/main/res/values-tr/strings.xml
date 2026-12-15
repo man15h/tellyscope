@@ -1065,6 +1065,7 @@
     <string name="device_offline_text">Son görülme %1$s. TV tekrar açıldığında kendiliğinden yeniden bağlanır.</string>
     <string name="device_a_while_ago">bir süre önce</string>
     <string name="device_reconnect">Yeniden bağlan</string>
+    <string name="device_pair_text">TV bu telefonla yeniden eşleşmek istiyor. TV\'de gösterilen 6 haneli kodu yazın.</string>
     <string name="device_nothing_here">Burada henüz bir şey yok.</string>
     <string name="device_nothing_matches">“%1$s” ile eşleşen bir şey yok.</string>
     <string name="device_app_disabled">Devre dışı</string>

@@ -419,6 +419,8 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
                 debloatGateOff = vm::debloatGateOff,
                 undo = vm::undo,
                 reconnect = { state.selectedId?.let(vm::reconnect) },
+                pairCode = { code -> state.selected?.let { vm.codeChanged(it.hit, code) } },
+                pair = { state.selected?.let { vm.pair(it.hit) } },
                 openWifi = { context.openWifiSettings() },
                 forget = vm::forget,
                 rename = vm::rename,
