@@ -1337,11 +1337,17 @@ class ScreenshotTest {
     @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
     @Test fun remote_paused() = shot("12_remote_paused", screen = true) { RemoteScreen(playingState(playing = false), RemoteActions()) }
 
-    @Test fun thePlayerCardShowsTheTitleAndNamesItsKeys() {
+    @Test fun thePlayerStripShowsTheTitleAndOpensThePlayer() {
         compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(playingState(playing = false), RemoteActions()) } }
         compose.onNodeWithText("Lofi Girl – beats to relax").assertExists()
-        listOf("Previous", "Play", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
+        compose.onNodeWithContentDescription("Play").assertExists()
         compose.onNodeWithContentDescription("Pause").assertDoesNotExist()
+        // Previous and Next live in the player, one tap on the strip away.
+        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        compose.onNodeWithText("Lofi Girl – beats to relax").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Playing on", substring = true).assertExists()
+        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
     }
 
     @Test fun nothingPlayingHasNoPlayerCard() {
