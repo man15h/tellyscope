@@ -30,10 +30,9 @@ import app.tellyscope.mirror.MirrorState
  * Overview's Cast tile for [device], named [tv]: the first cut, to try mirroring on real TVs before the
  * screen from the mockup replaces it. Asks for the sound and notification permissions (either may be
  * refused: mirroring then has no sound, or no notification), then Android's screen-capture consent,
- * then starts [MirrorService]. While it runs ([casting]), the same tile stops it. [why] says why the
- * last cast ended, when it wasn't the user's own Stop.
+ * then starts [MirrorService]. While it runs ([casting]), the same tile stops it.
  */
-internal class Cast(val casting: Boolean, val why: String?, val onClick: () -> Unit)
+internal class Cast(val casting: Boolean, val onClick: () -> Unit)
 
 @Composable
 internal fun rememberCast(device: Device, tv: String): Cast {
@@ -48,9 +47,8 @@ internal fun rememberCast(device: Device, tv: String): Cast {
     val askCapture = { capture.launch(context.getSystemService(MediaProjectionManager::class.java).createScreenCaptureIntent()) }
     val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { askCapture() }
     val running = state is MirrorState.Starting || state is MirrorState.Installing || state is MirrorState.Live
-    if (running) return Cast(true, null) { MirrorService.stop(context) }
-    val why = (state as? MirrorState.Ended)?.why?.let(::endText)?.let(context::getString)
-    return Cast(false, why) {
+    if (running) return Cast(true) { MirrorService.stop(context) }
+    return Cast(false) {
         val wanted = buildList {
             if (Build.VERSION.SDK_INT >= 29) add(Manifest.permission.RECORD_AUDIO)
             if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
@@ -59,9 +57,9 @@ internal fun rememberCast(device: Device, tv: String): Cast {
     }
 }
 
-/** Why the last cast ended, under the tile; nothing after the user's own Stop. */
+/** Why a cast ended, as a notice (see [TellyscopeViewModel]); nothing after the user's own Stop. */
 @StringRes
-private fun endText(why: MirrorEnd): Int? = when (why) {
+internal fun endText(why: MirrorEnd): Int? = when (why) {
     MirrorEnd.STOPPED -> null
     MirrorEnd.TV_LEFT -> R.string.mirror_end_tv_left
     MirrorEnd.CAPTURE_ENDED -> R.string.mirror_end_capture

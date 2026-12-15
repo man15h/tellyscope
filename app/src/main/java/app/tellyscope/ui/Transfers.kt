@@ -89,7 +89,7 @@ internal fun ActionTiles(actions: DeviceActions, count: Int, todo: Boolean, disa
         )
         Tile(
             MirrorIcons.Cast, stringResource(if (cast.casting) R.string.transfers_stop_casting else R.string.transfers_cast), cast.onClick,
-            Modifier.weight(1f).fillMaxHeight(), danger = cast.casting, sub = cast.why,
+            Modifier.weight(1f).fillMaxHeight(), danger = cast.casting,
         )
     }
 }
@@ -104,7 +104,6 @@ private fun Tile(
     primary: Boolean = false,
     danger: Boolean = false,
     badge: Int? = null,
-    sub: String? = null,
 ) {
     val c = MaterialTheme.colorScheme
     Surface(
@@ -135,7 +134,6 @@ private fun Tile(
                 Icon(icon, contentDescription = null, Modifier.size(28.dp))
             }
             Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
     }
 }
