@@ -1354,6 +1354,11 @@
     <string name="remote_mute">Ztlumit nebo zapnout zvuk</string>
     <string name="remote_volume_up">Zvýšit hlasitost</string>
     <string name="remote_volume_down">Snížit hlasitost</string>
+    <string name="remote_previous">Předchozí</string>
+    <string name="remote_next">Další</string>
+    <string name="remote_play">Přehrát</string>
+    <string name="remote_pause">Pozastavit</string>
+    <string name="remote_paused">Pozastaveno</string>
     <string name="remote_volume_fixed">Hlasitost je přes HDMI pevná. Použijte ovladač televize.</string>
     <string name="remote_dpad">Směrový ovladač</string>
     <string name="remote_touchpad">Touchpad</string>
