@@ -1475,6 +1475,7 @@
     <string name="welcome_step_3">Введите код с экрана телевизора или выберите «Разрешить», когда он спросит.</string>
     <string name="mirror_channel">Трансляция экрана</string>
     <string name="mirror_note">Трансляция на %1$s</string>
+    <string name="mirror_note_silent">Трансляция на %1$s без звука</string>
     <string name="mirror_starting">Запуск на %1$s…</string>
     <string name="mirror_end_tv_left">Трансляция остановлена: телевизор закрыл трансляцию</string>
     <string name="mirror_end_capture">Трансляция остановлена: Android остановил запись экрана</string>

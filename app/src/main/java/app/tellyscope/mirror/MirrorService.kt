@@ -29,7 +29,6 @@ import app.tellyscope.adb.AdbSession
 import app.tellyscope.adb.ApkInfo
 import app.tellyscope.adb.ConnectResult
 import app.tellyscope.adb.Connector
-import app.tellyscope.adb.InstallRefusal
 import app.tellyscope.adb.MirrorReceiver
 import app.tellyscope.adb.MirrorStart
 import kotlinx.coroutines.CancellationException
@@ -55,10 +54,10 @@ import java.security.SecureRandom
 sealed interface MirrorState {
     data object Off : MirrorState
     data class Starting(val tv: String) : MirrorState
-    /** Putting the receiver on the TV, the first time or after an update; [fraction] null while unknown. */
-    data class Installing(val tv: String, val fraction: Float?) : MirrorState
-    /** [sound] is false when the phone's sound stays on the phone (Android 9, or no permission). */
-    data class Live(val tv: String, val sound: Boolean) : MirrorState
+    /** Putting the receiver on the TV, the first time or after an update. */
+    data class Installing(val tv: String) : MirrorState
+    /** Casting; the notification says when the phone's sound stays on the phone (Android 9, or no permission). */
+    data class Live(val tv: String) : MirrorState
     data class Ended(val tv: String, val why: MirrorEnd) : MirrorState
 }
 
@@ -73,7 +72,7 @@ enum class MirrorEnd {
     TV_OFFLINE,
     /** The link dropped while mirroring. */
     LINK_LOST,
-    /** The TV wouldn't install the receiver; [MirrorService.refusal] says why. */
+    /** The TV wouldn't install the receiver. */
     NOT_INSTALLED,
     /** The receiver didn't come up on the TV. */
     NO_ANSWER,
@@ -155,10 +154,7 @@ class MirrorService : Service() {
         try {
             val pipe = when (val s = start(session, tv)) {
                 is MirrorStart.Open -> s.pipe
-                is MirrorStart.NotInstalled -> {
-                    refusal = s.refused.reason
-                    return finish(tv, MirrorEnd.NOT_INSTALLED)
-                }
+                is MirrorStart.NotInstalled -> return finish(tv, MirrorEnd.NOT_INSTALLED)
                 MirrorStart.NoAnswer -> return finish(tv, MirrorEnd.NO_ANSWER)
             }
             pipe.use {
@@ -177,8 +173,8 @@ class MirrorService : Service() {
                 val withSound = Build.VERSION.SDK_INT >= 29 &&
                     ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED &&
                     SoundCapture(p, stream).let { s -> s.start().also { if (it) sound = s } }
-                _state.value = MirrorState.Live(tv, withSound)
-                notify(note(getString(R.string.mirror_note, tv)))
+                _state.value = MirrorState.Live(tv)
+                notify(note(getString(if (withSound) R.string.mirror_note else R.string.mirror_note_silent, tv)))
                 // The receiver sends nothing after its first answer, so the end of its stream is the TV leaving.
                 val tvLeft = scope.launch {
                     runCatching { runInterruptible(Dispatchers.IO) { pipe.stdout.exhausted() } }
@@ -197,7 +193,7 @@ class MirrorService : Service() {
             finish(tv, MirrorEnd.LINK_LOST)
         } finally {
             withContext(NonCancellable + Dispatchers.IO) {
-                sound?.stop()
+                if (Build.VERSION.SDK_INT >= 29) sound?.stop()
                 encoder?.stop()
                 runCatching { session.close() }
             }
@@ -213,7 +209,7 @@ class MirrorService : Service() {
             ApkInfo(pkg.packageName, PackageInfoCompat.getLongVersionCode(pkg), pkg.versionName)
         }
         val token = ByteArray(16).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
-        return MirrorReceiver(session).start(apk, info, token) { _state.value = MirrorState.Installing(tv, it.fraction) }
+        return MirrorReceiver(session).start(apk, info, token) { _state.value = MirrorState.Installing(tv) }
     }
 
     /**
@@ -285,16 +281,11 @@ class MirrorService : Service() {
         private val _state = MutableStateFlow<MirrorState>(MirrorState.Off)
         val state: StateFlow<MirrorState> = _state.asStateFlow()
 
-        /** Why the TV refused the receiver, for [MirrorEnd.NOT_INSTALLED]. */
-        @Volatile var refusal: InstallRefusal? = null
-            private set
-
         /**
          * Starts mirroring to [tv] at [host]:[port] with the screen-capture consent the user just gave
          * ([resultCode] and [data] from MediaProjectionManager's capture intent).
          */
         fun start(context: Context, host: String, port: Int, tv: String, resultCode: Int, data: Intent) {
-            refusal = null
             val i = Intent(context, MirrorService::class.java)
                 .putExtra(EXTRA_HOST, host)
                 .putExtra(EXTRA_PORT, port)

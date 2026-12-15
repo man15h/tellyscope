@@ -1672,6 +1672,7 @@
     <!-- Mirroring: the notification while the phone's screen is on the TV -->
     <string name="mirror_channel">Mirroring</string>
     <string name="mirror_note">Mirroring to %1$s</string>
+    <string name="mirror_note_silent">Mirroring to %1$s, without sound</string>
     <string name="mirror_starting">Starting on %1$s…</string>
     <string name="mirror_end_tv_left">Casting stopped: the TV closed the mirror</string>
     <string name="mirror_end_capture">Casting stopped: Android stopped the screen capture</string>

@@ -1406,6 +1406,7 @@
     <string name="welcome_step_3">Escribe el código que muestra la TV o elige Permitir cuando te lo pida.</string>
     <string name="mirror_channel">Duplicación de pantalla</string>
     <string name="mirror_note">Duplicando en %1$s</string>
+    <string name="mirror_note_silent">Duplicando en %1$s, sin sonido</string>
     <string name="mirror_starting">Iniciando en %1$s…</string>
     <string name="mirror_end_tv_left">El envío se detuvo: la TV cerró la duplicación</string>
     <string name="mirror_end_capture">El envío se detuvo: Android detuvo la captura de pantalla</string>

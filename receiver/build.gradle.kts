@@ -20,13 +20,13 @@ android {
         // Old TVs too, like the helpers; MediaCodec and LocalServerSocket are both older than this.
         minSdk = 21
         targetSdk = 37
-        // The phone installs it again only when this is higher than the TV's copy: raise it with every change here.
-        versionCode = 1
-        versionName = "1"
+        // The phone reinstalls it whenever the TV's copy isn't this exact APK; raise it with every change anyway.
+        versionCode = 2
+        versionName = "2"
     }
 
     // The same release key as the phone app when CI has it. Without it the debug key signs, so a local
-    // build still installs; a TV that has the other one refuses the update (SIGNATURE) until it's removed.
+    // build still installs; the phone removes a copy signed by another key before installing its own.
     val keystore = providers.environmentVariable("RELEASE_KEYSTORE").orNull
     signingConfigs {
         if (keystore != null) {

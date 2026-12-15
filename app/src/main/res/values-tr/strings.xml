@@ -1353,6 +1353,7 @@
     <string name="welcome_step_3">TV\'nin gösterdiği kodu yazın ya da sorduğunda İzin ver\'i seçin.</string>
     <string name="mirror_channel">Ekran yansıtma</string>
     <string name="mirror_note">%1$s ekranına yansıtılıyor</string>
+    <string name="mirror_note_silent">%1$s ekranına sessiz yansıtılıyor</string>
     <string name="mirror_starting">%1$s üzerinde başlatılıyor…</string>
     <string name="mirror_end_tv_left">Yayın durdu: TV yansıtmayı kapattı</string>
     <string name="mirror_end_capture">Yayın durdu: Android ekran kaydını durdurdu</string>

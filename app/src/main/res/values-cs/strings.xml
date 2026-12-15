@@ -1617,6 +1617,7 @@
     <string name="welcome_step_3">Zadejte kód, který televize zobrazí, nebo vyberte Povolit, až se zeptá.</string>
     <string name="mirror_channel">Zrcadlení</string>
     <string name="mirror_note">Zrcadlení na %1$s</string>
+    <string name="mirror_note_silent">Zrcadlení na %1$s, bez zvuku</string>
     <string name="mirror_starting">Spouštění na %1$s…</string>
     <string name="mirror_end_tv_left">Odesílání skončilo: televize zrcadlení zavřela</string>
     <string name="mirror_end_capture">Odesílání skončilo: Android zastavil záznam obrazovky</string>

@@ -1634,6 +1634,7 @@
     <string name="welcome_step_3">Digite o código que a TV mostra, ou escolha Permitir quando ela pedir.</string>
     <string name="mirror_channel">Espelhamento</string>
     <string name="mirror_note">Espelhando em %1$s</string>
+    <string name="mirror_note_silent">Espelhando em %1$s, sem som</string>
     <string name="mirror_starting">Iniciando em %1$s…</string>
     <string name="mirror_end_tv_left">A transmissão parou: a TV fechou o espelhamento</string>
     <string name="mirror_end_capture">A transmissão parou: o Android parou a captura de tela</string>

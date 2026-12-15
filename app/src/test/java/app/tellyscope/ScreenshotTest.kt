@@ -985,7 +985,7 @@ class ScreenshotTest {
         compose.onNodeWithContentDescription("More options").assertExists() // Advanced is in there now
         compose.onNodeWithText("Running · ", substring = true).assertDoesNotExist()
         // The three main actions sit under the system widget, Debloat among them.
-        for (t in listOf("Install app", "Debloat", "Send file")) compose.onNodeWithText(t).assertIsEnabled()
+        for (t in listOf("Install app", "Debloat", "Cast")) compose.onNodeWithText(t).assertIsEnabled()
         for (t in listOf("Internal storage", "Network", "Check for updates")) compose.onNodeWithText(t).assertExists()
         // The list's card stands on its own, with no heading over it.
         compose.onNodeWithText("Suggested for this TV").assertDoesNotExist()

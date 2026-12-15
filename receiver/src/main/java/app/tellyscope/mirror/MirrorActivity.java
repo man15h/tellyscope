@@ -14,6 +14,8 @@ import android.net.LocalSocket;
 import android.net.LocalSocketAddress;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
@@ -26,8 +28,12 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.util.concurrent.ArrayBlockingQueue;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 
 /**
  * Shows the phone's screen on the TV. Tellyscope starts it over ADB with a one-time token
@@ -35,8 +41,12 @@ import java.util.concurrent.ArrayBlockingQueue;
  * through ADB's {@code localabstract:} service, so nothing listens on the Wi-Fi. It plays what the
  * phone sends and closes when the phone stops, or when the TV leaves it (Home, Back, sleep).
  *
- * <p>The stream, all numbers big-endian: the phone sends {@code TSM1} and the token, and gets one byte
- * back, 1 for the right token or 0 for a wrong one. Then packets: a type byte, the presentation time in
+ * <p>Only the shell may start it (the {@code DUMP} permission on the activity, which apps can't hold). The
+ * token never crosses the socket: the phone sends {@code TSM2} and a 16-byte nonce; this answers with its
+ * own nonce and its proof, an HMAC-SHA256 under the token of {@code receiver}, the phone's nonce and its
+ * own; the phone sends its proof the same way with {@code phone}, and gets one byte back, 1 if it was
+ * right or 0. So an app holding the socket name first learns nothing, and only the phone that started
+ * this gets the picture. The stream, all numbers big-endian, is then packets: a type byte, the presentation time in
  * microseconds (8 bytes), the payload size (4 bytes) and the payload. {@link #CONFIG} is the picture's
  * width and height (4 bytes each) and the H.264 SPS and PPS, sent again whenever the phone turns;
  * {@link #FRAME} is one H.264 frame; {@link #AUDIO_FORMAT} is the sample rate and channel count (4 bytes
@@ -49,8 +59,14 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     static final int FRAME = 2;
     static final int AUDIO_FORMAT = 3;
     static final int AUDIO = 4;
-    private static final byte[] MAGIC = "TSM1".getBytes(StandardCharsets.US_ASCII);
+    private static final byte[] MAGIC = "TSM2".getBytes(StandardCharsets.US_ASCII);
     private static final int TOKEN_LENGTH = 32;
+    private static final int NONCE = 16;
+    private static final int PROOF = 32;
+    /** How long the handshake may take; past it, whatever connected is dropped so the phone can get in. */
+    private static final int HANDSHAKE_MS = 5_000;
+    /** The phone gives up 15 s after starting this; with no phone by then, nothing ever will connect. */
+    private static final long NO_PHONE_MS = 20_000;
     /** Far past any frame the phone's encoder makes at 1080p; a bigger size means a broken stream. */
     private static final int MAX_PACKET = 8 << 20;
     private static final long INPUT_WAIT_US = 50_000;
@@ -66,6 +82,10 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     private volatile LocalSocket client;
     /** Set when a new start drops the stream it replaces, so that one ending doesn't close the picture. */
     private volatile boolean replaced;
+    /** Set once a phone proved the token: however its stream ends after that, the picture closes. */
+    private volatile boolean accepted;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable noPhone = this::finish;
 
     private MediaCodec codec;
     private Thread drain;
@@ -91,6 +111,7 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         root.addView(view, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
         setContentView(root);
+        main.postDelayed(noPhone, NO_PHONE_MS);
     }
 
     /** A new start while one is running: the phone reconnected. The old stream ends and the new token counts. */
@@ -102,6 +123,8 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         token = t;
         replaced = true;
         hangUp(client);
+        main.removeCallbacks(noPhone);
+        main.postDelayed(noPhone, NO_PHONE_MS);
     }
 
     @Override
@@ -124,6 +147,7 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
 
     @Override
     protected void onDestroy() {
+        main.removeCallbacks(noPhone);
         stop();
         super.onDestroy();
     }
@@ -160,9 +184,9 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
                 }
                 client = c;
                 replaced = false;
-                boolean played = false;
+                accepted = false;
                 try {
-                    played = play(c);
+                    play(c);
                 } catch (IOException | RuntimeException ignored) {
                     // The phone stopped, the Wi-Fi went, or the stream broke: the same end for the viewer.
                 } finally {
@@ -170,9 +194,9 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
                     stopDecoder();
                     stopAudio();
                 }
-                // A wrong token gets another chance; a stream that played and ended closes the picture,
-                // unless a new start replaced it (onNewIntent), which waits for the phone's next connection.
-                if (played && !replaced) break;
+                // A wrong proof gets another chance; a phone that got in closes the picture when it goes, however
+                // its stream ended, unless a new start replaced it (onNewIntent), which waits for the next phone.
+                if (accepted && !replaced) break;
             }
         } catch (IOException ignored) {
             // Another copy holds the socket, or it couldn't be made: nothing to show.
@@ -187,19 +211,31 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         if (!stopped) runOnUiThread(this::finish);
     }
 
-    /** False when the token was wrong; true once a stream played, however it ended. */
-    private boolean play(LocalSocket c) throws IOException {
+    /** The handshake, then the stream until it ends; {@link #accepted} says whether the phone got past the first. */
+    private void play(LocalSocket c) throws IOException {
         DataInputStream in = new DataInputStream(new BufferedInputStream(c.getInputStream(), 1 << 16));
         OutputStream out = c.getOutputStream();
+        String key = token;
+        c.setSoTimeout(HANDSHAKE_MS);
         byte[] magic = new byte[MAGIC.length];
         in.readFully(magic);
-        byte[] given = new byte[TOKEN_LENGTH];
+        if (!MessageDigest.isEqual(magic, MAGIC)) return;
+        byte[] phone = new byte[NONCE];
+        in.readFully(phone);
+        byte[] ours = new byte[NONCE];
+        new SecureRandom().nextBytes(ours);
+        out.write(ours);
+        out.write(proof(key, "receiver", phone, ours));
+        out.flush();
+        byte[] given = new byte[PROOF];
         in.readFully(given);
-        boolean ok = MessageDigest.isEqual(magic, MAGIC)
-                && MessageDigest.isEqual(given, token.getBytes(StandardCharsets.US_ASCII));
+        boolean ok = MessageDigest.isEqual(given, proof(key, "phone", phone, ours));
         out.write(ok ? 1 : 0);
         out.flush();
-        if (!ok) return false;
+        if (!ok) return;
+        c.setSoTimeout(0);
+        accepted = true;
+        main.removeCallbacks(noPhone);
 
         byte[] buf = new byte[1 << 16];
         while (!stopped) {
@@ -228,7 +264,19 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
                     break;
             }
         }
-        return true;
+    }
+
+    /** HMAC-SHA256 under the token of {@code role}, the phone's nonce and this side's, as the phone's {@code MirrorReceiver.proof}. */
+    private static byte[] proof(String token, String role, byte[] phone, byte[] ours) throws IOException {
+        try {
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(token.getBytes(StandardCharsets.US_ASCII), "HmacSHA256"));
+            mac.update(role.getBytes(StandardCharsets.US_ASCII));
+            mac.update(phone);
+            return mac.doFinal(ours);
+        } catch (GeneralSecurityException e) {
+            throw new IOException(e);
+        }
     }
 
     private void configure(byte[] buf, int size) throws IOException {

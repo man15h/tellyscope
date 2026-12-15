@@ -6,14 +6,19 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withTimeoutOrNull
+import okio.Buffer
 import java.io.File
 import java.io.IOException
+import java.security.MessageDigest
+import java.security.SecureRandom
+import javax.crypto.Mac
+import javax.crypto.spec.SecretKeySpec
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 sealed interface MirrorStart {
-    /** The receiver took the token: [pipe] carries the stream (see `MirrorActivity` in :receiver for its layout). */
+    /** The receiver proved it holds the token, and took the phone's proof: [pipe] carries the stream (see `MirrorActivity` in :receiver for its layout). */
     class Open(val pipe: AdbPipe) : MirrorStart
     /** The TV wouldn't install the receiver. */
     data class NotInstalled(val refused: InstallResult.Refused) : MirrorStart
@@ -23,18 +28,21 @@ sealed interface MirrorStart {
 
 /**
  * The TV side of phone mirroring: the receiver app (`:receiver`, bundled in the phone app), installed
- * or updated from [apk] when the TV's copy is missing or older, then started with a one-time [token]
- * and reached through ADB's `localabstract:` service. Nothing opens a port on the Wi-Fi.
+ * from [apk] unless the TV's copy is that same file, then started with a one-time [token] and reached
+ * through ADB's `localabstract:` service. Nothing opens a port on the Wi-Fi, and the token never
+ * crosses the socket: each side proves it holds it, so whatever else answers there gets nothing.
  */
 class MirrorReceiver(private val session: AdbSession, private val startTimeout: Duration = START_TIMEOUT) {
 
     suspend fun start(apk: File, info: ApkInfo, token: String, onProgress: (Progress) -> Unit = {}): MirrorStart {
         require(info.packageName == PACKAGE) { "not the receiver: ${info.packageName}" }
         require(TOKEN.matches(token)) { "token must be 32 hex digits" }
-        val sideload = Sideload(session)
-        val have = sideload.installed(PACKAGE)
-        if (have == null || have.versionCode < info.versionCode) {
-            val r = sideload.install(listOf(apk), info, allowDowngrade = false, onProgress = onProgress)
+        val path = installedPath()
+        if (path == null || !sameFile(path, apk)) {
+            // Older, signed by the other build's key (alpha and release differ), or another app under its name:
+            // gone first, so the install can't be refused for its signature.
+            if (path != null) remove()
+            val r = Sideload(session).install(listOf(apk), info, allowDowngrade = false, onProgress = onProgress)
             if (r is InstallResult.Refused) return MirrorStart.NotInstalled(r)
         }
         // The token is hex only (checked above), so it needs no quoting.
@@ -45,9 +53,25 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
     /** Takes the receiver off the TV. It's an app Tellyscope installed, so a plain uninstall. */
     suspend fun remove(): Boolean = "Success" in session.shell("pm uninstall $PACKAGE 2>&1").output
 
+    /** Where the TV keeps the receiver's APK, or null when it has none. */
+    private suspend fun installedPath(): String? =
+        session.shell("pm path $PACKAGE 2>/dev/null").output.lineSequence()
+            .map { it.trim() }.firstOrNull { it.startsWith("package:") }?.removePrefix("package:")
+
+    /** Whether the TV's APK at [path] is [apk], byte for byte. A copy that can't be read counts as different. */
+    private suspend fun sameFile(path: String, apk: File): Boolean = try {
+        runInterruptible(Dispatchers.IO) { Buffer().also { session.pull(it, path) }.readByteArray().contentEquals(apk.readBytes()) }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        false
+    }
+
     /**
-     * Tries the socket until the receiver is up: it binds only once its picture is on screen. A receiver
-     * still running from before can answer 0 for a moment, until the new start hands it this token.
+     * Tries the socket until the receiver is up: it binds only once its picture is on screen. The phone sends
+     * a nonce, the receiver answers with its own and its proof of the token over both, and only then does
+     * the phone send its proof and get 1 back. A receiver still running from before proves an old token for
+     * a moment, until the new start hands it this one; anything else holding the socket never proves it.
      */
     private suspend fun open(token: String): MirrorStart {
         while (true) {
@@ -55,7 +79,12 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
             try {
                 val p = session.connect("localabstract:$SOCKET").also { pipe = it }
                 val answer = runInterruptible(Dispatchers.IO) {
-                    p.stdin.writeUtf8(MAGIC).writeUtf8(token).flush()
+                    val ours = ByteArray(NONCE).also(SecureRandom()::nextBytes)
+                    p.stdin.writeUtf8(MAGIC).write(ours).flush()
+                    val theirs = p.stdout.readByteArray(NONCE.toLong())
+                    val shown = p.stdout.readByteArray(PROOF.toLong())
+                    if (!MessageDigest.isEqual(shown, proof(token, RECEIVER, ours, theirs))) return@runInterruptible 0
+                    p.stdin.write(proof(token, PHONE, ours, theirs)).flush()
                     p.stdout.readByte().toInt()
                 }
                 if (answer == 1) return MirrorStart.Open(p)
@@ -66,6 +95,9 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
             } catch (_: IOException) {
                 // Not listening yet; a link that is gone fails every try, and the timeout ends it.
                 pipe?.close()
+            } catch (_: IllegalStateException) {
+                // Kadb's way of saying the same, on some links.
+                pipe?.close()
             }
             delay(RETRY)
         }
@@ -75,8 +107,21 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
         const val PACKAGE = "app.tellyscope.mirror"
         const val ACTIVITY = ".MirrorActivity"
         const val SOCKET = "tellyscope-mirror"
-        const val MAGIC = "TSM1"
+        const val MAGIC = "TSM2"
         private val TOKEN = Regex("[0-9a-f]{32}")
+        const val NONCE = 16
+        const val PROOF = 32
+        const val RECEIVER = "receiver"
+        const val PHONE = "phone"
+
+        /** HMAC-SHA256 under the token of [role], then the phone's nonce and the receiver's. The receiver does the same. */
+        fun proof(token: String, role: String, phoneNonce: ByteArray, receiverNonce: ByteArray): ByteArray =
+            Mac.getInstance("HmacSHA256").run {
+                init(SecretKeySpec(token.toByteArray(Charsets.US_ASCII), "HmacSHA256"))
+                update(role.toByteArray(Charsets.US_ASCII))
+                update(phoneNonce)
+                doFinal(receiverNonce)
+            }
         /** A slow TV's app start, as for the helpers. */
         val START_TIMEOUT = 15.seconds
         private val RETRY = 250.milliseconds

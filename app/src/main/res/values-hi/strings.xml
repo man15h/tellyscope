@@ -1347,6 +1347,7 @@
     <string name="welcome_step_3">TV पर दिख रहा कोड टाइप करें, या पूछे जाने पर \"अनुमति दें\" चुनें।</string>
     <string name="mirror_channel">मिररिंग</string>
     <string name="mirror_note">%1$s पर मिरर हो रहा है</string>
+    <string name="mirror_note_silent">%1$s पर मिरर हो रहा है, बिना आवाज़ के</string>
     <string name="mirror_starting">%1$s पर शुरू हो रहा है…</string>
     <string name="mirror_end_tv_left">कास्ट रुक गया: TV ने मिरर बंद कर दिया</string>
     <string name="mirror_end_capture">कास्ट रुक गया: Android ने स्क्रीन कैप्चर रोक दिया</string>

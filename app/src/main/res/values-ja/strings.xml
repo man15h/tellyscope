@@ -1283,6 +1283,7 @@
     <string name="welcome_step_3">テレビに表示されたコードを入力するか、確認画面で「許可」を選びます。</string>
     <string name="mirror_channel">ミラーリング</string>
     <string name="mirror_note">%1$s にミラーリング中</string>
+    <string name="mirror_note_silent">%1$s にミラーリング中(音声なし)</string>
     <string name="mirror_starting">%1$s で開始しています…</string>
     <string name="mirror_end_tv_left">キャストが停止しました：テレビがミラーリングを閉じました</string>
     <string name="mirror_end_capture">キャストが停止しました：Android が画面の録画を停止しました</string>

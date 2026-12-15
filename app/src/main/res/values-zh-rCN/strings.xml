@@ -1283,6 +1283,7 @@
     <string name="welcome_step_3">输入电视上显示的代码，或在电视询问时选择“允许”。</string>
     <string name="mirror_channel">投屏</string>
     <string name="mirror_note">正在投屏到 %1$s</string>
+    <string name="mirror_note_silent">正在投屏到 %1$s(无声音)</string>
     <string name="mirror_starting">正在 %1$s 上启动…</string>
     <string name="mirror_end_tv_left">投屏已停止：电视关闭了投屏</string>
     <string name="mirror_end_capture">投屏已停止：Android 停止了屏幕录制</string>
