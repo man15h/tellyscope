@@ -37,8 +37,10 @@ class MirrorReceiverTest {
         val r = MirrorReceiver(sh, startTimeout = 500.milliseconds).start(apk, info, token)
         assertIs<MirrorStart.Open>(r)
         assertEquals(1, sh.transfer.installs.size)
-        assertTrue(sh.ran.any { it.startsWith("am start -n app.tellyscope.mirror/.MirrorActivity --es token $token") })
-        assertEquals(listOf("localabstract:tellyscope-mirror"), sh.connects)
+        // The socket is this cast's own, named in the start and connected to by the same name.
+        val socket = Regex("--es socket (tellyscope-mirror-[0-9a-f]{32})").find(sh.ran.single { it.startsWith("am start") })!!.groupValues[1]
+        assertTrue(sh.ran.any { it.startsWith("am start -n app.tellyscope.mirror/.MirrorActivity --es token $token --es socket $socket") })
+        assertEquals(listOf("localabstract:$socket"), sh.connects)
         // The magic and the phone's nonce, then its proof over both nonces; never the token itself.
         val sent = sh.socketInput.readByteArray()
         assertEquals(MirrorReceiver.MAGIC.length + MirrorReceiver.NONCE + MirrorReceiver.PROOF, sent.size)

@@ -28,8 +28,8 @@ sealed interface MirrorStart {
 
 /**
  * The TV side of phone mirroring: the receiver app (`:receiver`, bundled in the phone app), installed
- * from [apk] unless the TV's copy is that same file, then started with a one-time [token] and reached
- * through ADB's `localabstract:` service. Nothing opens a port on the Wi-Fi, and the token never
+ * from [apk] unless the TV's copy is that same file, then started with a one-time [token] and socket
+ * name and reached through ADB's `localabstract:` service. Nothing opens a port on the Wi-Fi, and the token never
  * crosses the socket: each side proves it holds it, so whatever else answers there gets nothing.
  */
 class MirrorReceiver(private val session: AdbSession, private val startTimeout: Duration = START_TIMEOUT) {
@@ -45,9 +45,11 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
             val r = Sideload(session).install(listOf(apk), info, allowDowngrade = false, onProgress = onProgress)
             if (r is InstallResult.Refused) return MirrorStart.NotInstalled(r)
         }
-        // The token is hex only (checked above), so it needs no quoting.
-        session.shell("am start -n $PACKAGE/$ACTIVITY --es token $token 2>&1")
-        return withTimeoutOrNull(startTimeout) { open(token) } ?: MirrorStart.NoAnswer
+        // A socket name of this cast's own, so nothing can bind it ahead of the receiver and relay the stream.
+        // Both are hex only, so they need no quoting.
+        val socket = SOCKET + "-" + ByteArray(16).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
+        session.shell("am start -n $PACKAGE/$ACTIVITY --es token $token --es socket $socket 2>&1")
+        return withTimeoutOrNull(startTimeout) { open(token, socket) } ?: MirrorStart.NoAnswer
     }
 
     /** Takes the receiver off the TV. It's an app Tellyscope installed, so a plain uninstall. */
@@ -73,11 +75,11 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
      * the phone send its proof and get 1 back. A receiver still running from before proves an old token for
      * a moment, until the new start hands it this one; anything else holding the socket never proves it.
      */
-    private suspend fun open(token: String): MirrorStart {
+    private suspend fun open(token: String, socket: String): MirrorStart {
         while (true) {
             var pipe: AdbPipe? = null
             try {
-                val p = session.connect("localabstract:$SOCKET").also { pipe = it }
+                val p = session.connect("localabstract:$socket").also { pipe = it }
                 val answer = runInterruptible(Dispatchers.IO) {
                     val ours = ByteArray(NONCE).also(SecureRandom()::nextBytes)
                     p.stdin.writeUtf8(MAGIC).write(ours).flush()
@@ -106,6 +108,7 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
     companion object {
         const val PACKAGE = "app.tellyscope.mirror"
         const val ACTIVITY = ".MirrorActivity"
+        /** The start of every cast's socket name; the rest is random. */
         const val SOCKET = "tellyscope-mirror"
         const val MAGIC = "TSM2"
         private val TOKEN = Regex("[0-9a-f]{32}")

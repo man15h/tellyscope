@@ -36,25 +36,30 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * Shows the phone's screen on the TV. Tellyscope starts it over ADB with a one-time token
- * ({@code am start -n app.tellyscope.mirror/.MirrorActivity --es token <32 hex>}), then reaches it
- * through ADB's {@code localabstract:} service, so nothing listens on the Wi-Fi. It plays what the
- * phone sends and closes when the phone stops, or when the TV leaves it (Home, Back, sleep).
+ * Shows the phone's screen on the TV. Tellyscope starts it over ADB with a one-time token and socket name
+ * ({@code am start -n app.tellyscope.mirror/.MirrorActivity --es token <32 hex> --es socket <name>}), then
+ * reaches it through ADB's {@code localabstract:} service, so nothing listens on the Wi-Fi. It plays what
+ * the phone sends and closes when the phone stops, or when the TV leaves it (Home, Back, sleep).
  *
- * <p>Only the shell may start it (the {@code DUMP} permission on the activity, which apps can't hold). The
- * token never crosses the socket: the phone sends {@code TSM2} and a 16-byte nonce; this answers with its
- * own nonce and its proof, an HMAC-SHA256 under the token of {@code receiver}, the phone's nonce and its
- * own; the phone sends its proof the same way with {@code phone}, and gets one byte back, 1 if it was
- * right or 0. So an app holding the socket name first learns nothing, and only the phone that started
- * this gets the picture. The stream, all numbers big-endian, is then packets: a type byte, the presentation time in
+ * <p>Only the shell may start it: the activity needs {@code DUMP}, which apps you install can't hold. Each
+ * start names its own socket ({@code tellyscope-mirror-} and 32 random hex digits), so nothing can bind it
+ * ahead of this and pass the stream along. The token never crosses the socket: the phone sends
+ * {@code TSM2} and a 16-byte nonce; this answers with its own nonce and its proof, an HMAC-SHA256 under
+ * the token of {@code receiver}, the phone's nonce and its own; the phone sends its proof the same way
+ * with {@code phone}, and gets one byte back, 1 if it was right or 0. Only the phone that started this
+ * gets the picture.
+ *
+ * <p>The stream, all numbers big-endian, is then packets: a type byte, the presentation time in
  * microseconds (8 bytes), the payload size (4 bytes) and the payload. {@link #CONFIG} is the picture's
  * width and height (4 bytes each) and the H.264 SPS and PPS, sent again whenever the phone turns;
  * {@link #FRAME} is one H.264 frame; {@link #AUDIO_FORMAT} is the sample rate and channel count (4 bytes
  * each) and {@link #AUDIO} 16-bit PCM. The phone's side is {@code MirrorStream} in the app.
  */
 public final class MirrorActivity extends Activity implements SurfaceHolder.Callback {
-    static final String SOCKET = "tellyscope-mirror";
     static final String EXTRA_TOKEN = "token";
+    static final String EXTRA_SOCKET = "socket";
+    /** The socket's name: new for every cast and known only to the phone, so nothing can take it first. */
+    private static final String SOCKET = "tellyscope-mirror-[0-9a-f]{32}";
     static final int CONFIG = 1;
     static final int FRAME = 2;
     static final int AUDIO_FORMAT = 3;
@@ -77,6 +82,9 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     private FrameLayout root;
     private SurfaceView view;
     private volatile String token;
+    /** The socket the phone will connect to, and the one now bound ({@code null} before and between). */
+    private volatile String socket;
+    private volatile String bound;
     private volatile boolean stopped;
     private Thread worker;
     private volatile LocalSocket client;
@@ -99,7 +107,8 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         token = getIntent().getStringExtra(EXTRA_TOKEN);
-        if (token == null || token.length() != TOKEN_LENGTH) {
+        socket = getIntent().getStringExtra(EXTRA_SOCKET);
+        if (!valid(token, socket)) {
             finish();
             return;
         }
@@ -114,15 +123,21 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         main.postDelayed(noPhone, NO_PHONE_MS);
     }
 
-    /** A new start while one is running: the phone reconnected. The old stream ends and the new token counts. */
+    /**
+     * A new start while one is running: the phone reconnected. The old stream ends, and the new token and
+     * socket count: waking the old socket makes {@link #serve} bind the new one.
+     */
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         String t = intent.getStringExtra(EXTRA_TOKEN);
-        if (t == null || t.length() != TOKEN_LENGTH) return;
+        String n = intent.getStringExtra(EXTRA_SOCKET);
+        if (!valid(t, n)) return;
         token = t;
+        socket = n;
         replaced = true;
         hangUp(client);
+        wake(bound);
         main.removeCallbacks(noPhone);
         main.postDelayed(noPhone, NO_PHONE_MS);
     }
@@ -156,13 +171,7 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         if (stopped) return;
         stopped = true;
         hangUp(client);
-        // accept() doesn't wake for close() on every Android version; a connection of our own does.
-        LocalSocket wake = new LocalSocket();
-        try {
-            wake.connect(new LocalSocketAddress(SOCKET));
-        } catch (IOException ignored) {
-        }
-        hangUp(wake);
+        wake(bound);
         if (worker != null) {
             try {
                 worker.join(2_000);
@@ -171,44 +180,78 @@ public final class MirrorActivity extends Activity implements SurfaceHolder.Call
         }
     }
 
-    private void serve() {
-        // Closed by hand: LocalServerSocket is Closeable only from Android 9, so not try-with-resources.
-        LocalServerSocket server = null;
+    private static boolean valid(String token, String socket) {
+        return token != null && token.length() == TOKEN_LENGTH && socket != null && socket.matches(SOCKET);
+    }
+
+    /** accept() doesn't wake for close() on every Android version; a connection of our own does. */
+    private static void wake(String name) {
+        if (name == null) return;
+        LocalSocket w = new LocalSocket();
         try {
-            server = new LocalServerSocket(SOCKET);
-            while (!stopped) {
-                LocalSocket c = server.accept();
-                if (stopped) {
-                    hangUp(c);
-                    break;
-                }
-                client = c;
-                replaced = false;
-                accepted = false;
-                try {
-                    play(c);
-                } catch (IOException | RuntimeException ignored) {
-                    // The phone stopped, the Wi-Fi went, or the stream broke: the same end for the viewer.
-                } finally {
-                    hangUp(c);
-                    stopDecoder();
-                    stopAudio();
-                }
-                // A wrong proof gets another chance; a phone that got in closes the picture when it goes, however
-                // its stream ended, unless a new start replaced it (onNewIntent), which waits for the next phone.
-                if (accepted && !replaced) break;
-            }
+            w.connect(new LocalSocketAddress(name));
         } catch (IOException ignored) {
-            // Another copy holds the socket, or it couldn't be made: nothing to show.
-        } finally {
-            if (server != null) {
+        }
+        hangUp(w);
+    }
+
+    /** Binds the phone's socket, and binds again when a new start names another one. */
+    private void serve() {
+        while (!stopped) {
+            String name = socket;
+            // Closed by hand: LocalServerSocket is Closeable only from Android 9, so not try-with-resources.
+            LocalServerSocket server;
+            try {
+                server = new LocalServerSocket(name);
+            } catch (IOException e) {
+                break; // Something holds the name already, or it couldn't be made: nothing to show.
+            }
+            bound = name;
+            boolean done;
+            try {
+                done = serve(server, name);
+            } finally {
+                bound = null;
                 try {
                     server.close();
                 } catch (IOException ignored) {
                 }
             }
+            if (done) break;
         }
         if (!stopped) runOnUiThread(this::finish);
+    }
+
+    /** True when the picture should close; false when a new start named another socket. */
+    private boolean serve(LocalServerSocket server, String name) {
+        while (!stopped && name.equals(socket)) {
+            LocalSocket c;
+            try {
+                c = server.accept();
+            } catch (IOException e) {
+                return true;
+            }
+            if (stopped || !name.equals(socket)) {
+                hangUp(c);
+                break;
+            }
+            client = c;
+            replaced = false;
+            accepted = false;
+            try {
+                play(c);
+            } catch (IOException | RuntimeException ignored) {
+                // The phone stopped, the Wi-Fi went, or the stream broke: the same end for the viewer.
+            } finally {
+                hangUp(c);
+                stopDecoder();
+                stopAudio();
+            }
+            // A wrong proof gets another chance; a phone that got in closes the picture when it goes, however
+            // its stream ended, unless a new start replaced it (onNewIntent), which waits for the next phone.
+            if (accepted && !replaced) return true;
+        }
+        return stopped;
     }
 
     /** The handshake, then the stream until it ends; {@link #accepted} says whether the phone got past the first. */

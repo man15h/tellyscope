@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- No launcher entry: Tellyscope starts it over ADB (am start) and it ends when mirroring stops.
-         Exported so the shell can start it, behind DUMP so only the shell can: apps can't hold DUMP,
-         and the shell has it for dumpsys. -->
+         Exported so the shell can start it, behind DUMP, which the shell has for dumpsys and apps you
+         install can't hold. -->
     <application
         android:allowBackup="false"
         android:label="@string/app_name">
