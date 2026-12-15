@@ -1350,7 +1350,8 @@ private fun PlayerCarousel(player: @Composable () -> Unit, apps: @Composable () 
     var onApps by remember { mutableStateOf(false) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val shift = with(LocalDensity.current) { (maxWidth - PEEK).toPx() }
+            val width = maxWidth
+            val shift = with(LocalDensity.current) { (width - PEEK).toPx() }
             val drag = rememberDraggableState { d -> scope.launch { x.snapTo((x.value + d).coerceIn(-shift, 0f)) } }
             Box(
                 Modifier.fillMaxWidth().clipToBounds().draggable(
@@ -1365,8 +1366,8 @@ private fun PlayerCarousel(player: @Composable () -> Unit, apps: @Composable () 
                     },
                 ),
             ) {
-                Box(Modifier.align(Alignment.CenterStart).width(maxWidth - PEEK - PEEK_GAP).offset { IntOffset(x.value.roundToInt(), 0) }) { player() }
-                Box(Modifier.align(Alignment.CenterStart).width(maxWidth).offset { IntOffset((x.value + shift).roundToInt(), 0) }) { apps() }
+                Box(Modifier.align(Alignment.CenterStart).width(width - PEEK - PEEK_GAP).offset { IntOffset(x.value.roundToInt(), 0) }) { player() }
+                Box(Modifier.align(Alignment.CenterStart).width(width).offset { IntOffset((x.value + shift).roundToInt(), 0) }) { apps() }
             }
         }
         Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
