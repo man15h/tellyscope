@@ -864,7 +864,6 @@
     <string name="tabs_tweaks">Твики</string>
     <string name="tabs_remote">Пульт</string>
     <string name="tabs_install_app">Установить приложение</string>
-    <string name="tabs_upload_files">Загрузить файлы</string>
     <string name="tabs_last_visit">при последнем посещении</string>
     <string name="tabs_files_offline">Подключитесь к телевизору, чтобы увидеть его файлы.</string>
     <string name="tabs_folder_empty">В папке «%1$s» пока пусто</string>
@@ -1370,7 +1369,6 @@
     <string name="transfers_disabling">Отключение…</string>
     <string name="transfers_debloat">Очистка</string>
     <string name="transfers_send_file">Отправить файл</string>
-    <string name="transfers_to_folder">В %1$s</string>
     <string name="transfers_tap_to_save">Нажмите на файл, чтобы открыть его на телевизоре, сохранить или удалить.</string>
     <string name="transfers_save">Сохранить на телефоне</string>
     <string name="transfers_delete">Удалить с телевизора</string>
@@ -1478,12 +1476,17 @@
     <string name="mirror_channel">Трансляция экрана</string>
     <string name="mirror_note">Трансляция на %1$s</string>
     <string name="mirror_starting">Запуск на %1$s…</string>
-    <string name="mirror_row">Трансляция телефона на ТВ</string>
-    <string name="mirror_row_stop">Остановить трансляцию</string>
     <string name="mirror_end_tv_left">В прошлый раз: телевизор закрыл трансляцию</string>
     <string name="mirror_end_capture">В прошлый раз: Android остановил запись экрана</string>
     <string name="mirror_end_offline">В прошлый раз: телевизор был недоступен</string>
     <string name="mirror_end_link">В прошлый раз: связь с телевизором прервалась</string>
     <string name="mirror_end_not_installed">В прошлый раз: телевизор не установил приёмник</string>
     <string name="mirror_end_no_answer">В прошлый раз: приёмник не запустился на телевизоре</string>
+    <string name="transfers_cast">Трансляция</string>
+    <string name="transfers_stop_casting">Остановить трансляцию</string>
+    <string name="quick_settings">Быстрые настройки</string>
+    <string name="quick_bluetooth">Bluetooth</string>
+    <string name="quick_turn_off">Выключить</string>
+    <string name="quick_turn_on">Включить</string>
+    <string name="copy_bluetooth_refused">Телевизор не переключил Bluetooth. Воспользуйтесь его собственными настройками.</string>
 </resources>

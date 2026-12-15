@@ -601,6 +601,7 @@ object Copy {
     val SCREEN_OFF_WAKE = UiText(R.string.copy_screen_off_wake)
     val SCREEN_OFF_TIP = UiText(R.string.copy_screen_off_tip)
     val SCREEN_OFF_REFUSED = UiText(R.string.copy_screen_off_refused)
+    val BLUETOOTH_REFUSED = UiText(R.string.copy_bluetooth_refused)
     val SCREEN_ON_REFUSED = UiText(R.string.copy_screen_on_refused)
 
     fun cantType(text: String): UiText {

@@ -726,7 +726,6 @@
     <string name="tabs_tweaks">調整</string>
     <string name="tabs_remote">リモコン</string>
     <string name="tabs_install_app">アプリをインストール</string>
-    <string name="tabs_upload_files">ファイルをアップロード</string>
     <string name="tabs_last_visit">前回の表示</string>
     <string name="tabs_files_offline">ファイルを表示するには、テレビに接続してください。</string>
     <string name="tabs_folder_empty">%1$s にはまだ何もありません</string>
@@ -1181,7 +1180,6 @@
     <string name="transfers_disabling">無効にしています…</string>
     <string name="transfers_debloat">整理</string>
     <string name="transfers_send_file">ファイルを送信</string>
-    <string name="transfers_to_folder">送信先: %1$s</string>
     <string name="transfers_tap_to_save">ファイルをタップすると、テレビで開く、保存する、削除することができます。</string>
     <string name="transfers_save">スマートフォンに保存</string>
     <string name="transfers_delete">テレビから削除</string>
@@ -1286,12 +1284,17 @@
     <string name="mirror_channel">ミラーリング</string>
     <string name="mirror_note">%1$s にミラーリング中</string>
     <string name="mirror_starting">%1$s で開始しています…</string>
-    <string name="mirror_row">スマホをテレビにミラーリング</string>
-    <string name="mirror_row_stop">ミラーリングを停止</string>
     <string name="mirror_end_tv_left">前回：テレビがミラーリングを閉じました</string>
     <string name="mirror_end_capture">前回：Android が画面の録画を停止しました</string>
     <string name="mirror_end_offline">前回：テレビに接続できませんでした</string>
     <string name="mirror_end_link">前回：テレビとの接続が切れました</string>
     <string name="mirror_end_not_installed">前回：テレビが受信アプリをインストールしませんでした</string>
     <string name="mirror_end_no_answer">前回：受信アプリがテレビで起動しませんでした</string>
+    <string name="transfers_cast">キャスト</string>
+    <string name="transfers_stop_casting">キャストを停止</string>
+    <string name="quick_settings">クイック設定</string>
+    <string name="quick_bluetooth">Bluetooth</string>
+    <string name="quick_turn_off">オフにする</string>
+    <string name="quick_turn_on">オンにする</string>
+    <string name="copy_bluetooth_refused">テレビの Bluetooth が切り替わりませんでした。テレビの設定から操作してください。</string>
 </resources>

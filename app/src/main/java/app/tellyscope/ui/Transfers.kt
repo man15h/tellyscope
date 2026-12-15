@@ -4,7 +4,6 @@ package app.tellyscope.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
@@ -30,8 +28,6 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -79,10 +75,10 @@ internal val Sticky = DialogProperties(dismissOnBackPress = false, dismissOnClic
 /**
  * The three things people come to a TV's page for, as big tiles under the system widget.
  * Debloat is filled, with a count, while it has something to do; after that it looks like its
- * neighbours and [onDebloat] leads somewhere quieter.
+ * neighbours and [onDebloat] leads somewhere quieter. Cast turns red while the phone is on the TV.
  */
 @Composable
-fun ActionTiles(actions: DeviceActions, count: Int, todo: Boolean, disabling: Boolean, onDebloat: () -> Unit, loading: Boolean = false) {
+internal fun ActionTiles(actions: DeviceActions, count: Int, todo: Boolean, disabling: Boolean, onDebloat: () -> Unit, cast: Cast, loading: Boolean = false) {
     // A label that wraps makes its tile taller, and the others match it.
     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Tile(Icons.Default.Add, stringResource(R.string.transfers_install_app), actions.pickApp, Modifier.weight(1f).fillMaxHeight())
@@ -91,19 +87,10 @@ fun ActionTiles(actions: DeviceActions, count: Int, todo: Boolean, disabling: Bo
             Broom, if (disabling) stringResource(R.string.transfers_disabling) else stringResource(R.string.transfers_debloat), onDebloat, Modifier.weight(1f).fillMaxHeight(),
             enabled = !disabling && !loading, primary = todo, badge = count.takeIf { todo && it > 0 },
         )
-        // Where the file lands is the user's choice, every time, not whatever folder was last shown.
-        var choosing by remember { mutableStateOf(false) }
-        Box(Modifier.weight(1f).fillMaxHeight()) {
-            Tile(Icons.AutoMirrored.Filled.Send, stringResource(R.string.transfers_send_file), { choosing = true }, Modifier.fillMaxSize())
-            DropdownMenu(choosing, onDismissRequest = { choosing = false }) {
-                TvFolder.entries.forEach { f ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.transfers_to_folder, Copy.folder(f).resolve())) },
-                        onClick = { choosing = false; actions.pickFile(f) },
-                    )
-                }
-            }
-        }
+        Tile(
+            MirrorIcons.Cast, stringResource(if (cast.casting) R.string.transfers_stop_casting else R.string.transfers_cast), cast.onClick,
+            Modifier.weight(1f).fillMaxHeight(), danger = cast.casting, sub = cast.why,
+        )
     }
 }
 
@@ -115,7 +102,9 @@ private fun Tile(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     primary: Boolean = false,
+    danger: Boolean = false,
     badge: Int? = null,
+    sub: String? = null,
 ) {
     val c = MaterialTheme.colorScheme
     Surface(
@@ -126,11 +115,13 @@ private fun Tile(
         // Material's disabled colours, so a greyed-out Debloat doesn't still read as the main button.
         color = when {
             !enabled -> c.onSurface.copy(alpha = 0.12f)
+            danger -> c.error
             primary -> c.primary
             else -> c.secondaryContainer
         },
         contentColor = when {
             !enabled -> c.onSurface.copy(alpha = 0.38f)
+            danger -> c.onError
             primary -> c.onPrimary
             else -> c.onSecondaryContainer
         },
@@ -144,6 +135,7 @@ private fun Tile(
                 Icon(icon, contentDescription = null, Modifier.size(28.dp))
             }
             Text(label, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
     }
 }

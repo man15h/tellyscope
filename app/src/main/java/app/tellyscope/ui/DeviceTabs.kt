@@ -173,6 +173,8 @@ fun DeviceTabsScreen(
     val device = state.selected ?: return
     val ui = state.device
     val fire = fireInstall(device, ui.apps)
+    // Up here, not in the list: the permission and consent answers arrive after Overview may have scrolled it away.
+    val cast = rememberCast(device, name(device))
     var tab by rememberSaveable { mutableStateOf(startTab) }
     LaunchedEffect(tab) { onTab(tab) }
     var searching by rememberSaveable { mutableStateOf(false) }
@@ -259,7 +261,7 @@ fun DeviceTabsScreen(
             floatingActionButton = {
                 if (!offline) when (tab) {
                     TvTab.Apps -> ExtendedFloatingActionButton(onClick = actions.pickApp, icon = { Icon(Icons.Default.Add, null) }, text = { Text(stringResource(R.string.tabs_install_app)) })
-                    TvTab.Files -> ExtendedFloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }, icon = { Icon(TileIcons.Upload, null) }, text = { Text(stringResource(R.string.tabs_upload_files)) })
+                    TvTab.Files -> ExtendedFloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }, icon = { Icon(TileIcons.Upload, null) }, text = { Text(stringResource(R.string.transfers_send_file)) })
                     else -> {}
                 }
             },
@@ -382,6 +384,7 @@ fun DeviceTabsScreen(
                                         state.debloatGate && ui.lists is Suggestions.Ready -> ({ gate = true })
                                         else -> ({ tab = TvTab.Apps })
                                     },
+                                    cast = cast,
                                     loading = ui.lists == null,
                                 )
                             }
@@ -529,8 +532,6 @@ private fun AppMenu(state: UiState, actions: DeviceActions) {
     val context = LocalContext.current
     val others = state.device.access?.others.orEmpty().size
     val fresh = state.historyNew
-    // Outside the sheet: the permission and consent answers arrive after it has closed.
-    val mirror = rememberMirrorRow(device, name(device))
     IconButton(onClick = { open = true }) {
         // The access warning shows on ⋮ too, so it's there from every tab; it outranks a new change.
         BadgedBox(badge = { MenuDot(others > 0, fresh) }) { Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.tabs_more_options)) }
@@ -555,7 +556,6 @@ private fun AppMenu(state: UiState, actions: DeviceActions) {
             }
             val off = state.device.restore.count
             SheetGroup(
-                { MenuRow(MirrorIcons.Cast, mirror.text, mirror.sub) { pick(mirror.onClick) } },
                 { MenuRow(Icons.Default.Edit, stringResource(R.string.tabs_rename)) { pick { renaming = true } } },
                 { MenuRow(HistoryIcons.History, Copy.HISTORY.resolve(), Copy.toPutBack(off).resolve().takeIf { off > 0 }, dot = { if (fresh) MenuDot(false, true) }) { pick(actions.history) } },
                 {

@@ -3,6 +3,7 @@
 package app.tellyscope.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -159,7 +160,17 @@ fun TvHero(state: UiState, live: Snapshot?, actions: DeviceActions, chips: Boole
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Box(Modifier.onGloballyPositioned { morph.heroCookie = it.rectInRoot() }) { Cookie(device, 80.dp) }
+                // On Overview, the cookie opens the TV's quick settings; it reads Bluetooth afresh each time.
+                var quick by remember { mutableStateOf(false) }
+                val opens = chips && device.state == DeviceState.Online
+                val label = stringResource(R.string.quick_settings)
+                Box(
+                    Modifier.onGloballyPositioned { morph.heroCookie = it.rectInRoot() }
+                        .then(if (opens) Modifier.clip(CircleShape).clickable(onClickLabel = label) { actions.checkBluetooth(); quick = true } else Modifier),
+                ) {
+                    Cookie(device, 80.dp)
+                    if (opens) TvQuickSettings(state, device, actions, quick) { quick = false }
+                }
                 Text(
                     name(device),
                     style = MaterialTheme.typography.headlineMediumEmphasized,

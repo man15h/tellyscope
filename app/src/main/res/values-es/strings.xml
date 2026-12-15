@@ -818,7 +818,6 @@
     <string name="tabs_tweaks">Mejoras</string>
     <string name="tabs_remote">Control</string>
     <string name="tabs_install_app">Instalar app</string>
-    <string name="tabs_upload_files">Subir archivos</string>
     <string name="tabs_last_visit">la última visita</string>
     <string name="tabs_files_offline">Conéctate a la TV para ver sus archivos.</string>
     <string name="tabs_folder_empty">Aún no hay nada en %1$s</string>
@@ -1302,7 +1301,6 @@
     <string name="transfers_disabling">Desactivando…</string>
     <string name="transfers_debloat">Limpiar</string>
     <string name="transfers_send_file">Enviar archivo</string>
-    <string name="transfers_to_folder">A %1$s</string>
     <string name="transfers_tap_to_save">Toca un archivo para abrirlo en la TV, guardarlo o eliminarlo.</string>
     <string name="transfers_save">Guardar en tu teléfono</string>
     <string name="transfers_delete">Eliminar de la TV</string>
@@ -1409,12 +1407,17 @@
     <string name="mirror_channel">Duplicación de pantalla</string>
     <string name="mirror_note">Duplicando en %1$s</string>
     <string name="mirror_starting">Iniciando en %1$s…</string>
-    <string name="mirror_row">Duplicar el teléfono en la TV</string>
-    <string name="mirror_row_stop">Detener la duplicación</string>
     <string name="mirror_end_tv_left">La última vez: la TV cerró la duplicación</string>
     <string name="mirror_end_capture">La última vez: Android detuvo la captura de pantalla</string>
     <string name="mirror_end_offline">La última vez: no se pudo conectar con la TV</string>
     <string name="mirror_end_link">La última vez: se cortó la conexión con la TV</string>
     <string name="mirror_end_not_installed">La última vez: la TV no instaló el receptor</string>
     <string name="mirror_end_no_answer">La última vez: el receptor no se abrió en la TV</string>
+    <string name="transfers_cast">Enviar</string>
+    <string name="transfers_stop_casting">Dejar de enviar</string>
+    <string name="quick_settings">Ajustes rápidos</string>
+    <string name="quick_bluetooth">Bluetooth</string>
+    <string name="quick_turn_off">Apagar</string>
+    <string name="quick_turn_on">Encender</string>
+    <string name="copy_bluetooth_refused">La TV no cambió el Bluetooth. Usa sus propios Ajustes.</string>
 </resources>

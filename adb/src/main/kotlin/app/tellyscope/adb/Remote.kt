@@ -2,6 +2,7 @@
 package app.tellyscope.adb
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /**
@@ -157,6 +158,24 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      */
     suspend fun screen(on: Boolean): Boolean = keys?.screen(on) ?: false
 
+    /** Whether Bluetooth is on; null when the TV doesn't say. Throws if the link is gone. */
+    suspend fun bluetooth(): Boolean? = bluetoothOn(session.shell("settings get global bluetooth_on").output)
+
+    /**
+     * Turns Bluetooth on or off: `cmd bluetooth_manager` on Android 13 and later, `svc bluetooth`
+     * before. Either may be refused quietly, so this waits for the setting to follow, and false
+     * means it never did.
+     */
+    suspend fun bluetooth(on: Boolean): Boolean {
+        val verb = if (on) "enable" else "disable"
+        session.shell("cmd bluetooth_manager $verb 2>/dev/null || svc bluetooth $verb 2>/dev/null")
+        repeat(BLUETOOTH_CHECKS) {
+            if (bluetooth() == on) return true
+            delay(300)
+        }
+        return false
+    }
+
     /** Whether the TV lets Tellyscope add a virtual mouse or gamepad. False when the key helper isn't running. */
     suspend fun uhid(): Boolean = keys?.uhid() ?: false
 
@@ -208,6 +227,12 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
 
         /** A held volume key moves about this share of the range each repeat, whatever the TV's own step count. */
         const val VOLUME_STEPS = 15
+
+        /** About 3 s for Bluetooth to switch, read every 300 ms. */
+        private const val BLUETOOTH_CHECKS = 10
+
+        /** `settings get global bluetooth_on`: 0 is off, 1 on, 2 on while in airplane mode; `null` or nothing is no answer. */
+        fun bluetoothOn(out: String): Boolean? = out.trim().toIntOrNull()?.let { it != 0 }
 
         /** `Max: 15` in the STREAM_MUSIC block of `dumpsys audio`. */
         fun musicMax(dump: String): Int? {

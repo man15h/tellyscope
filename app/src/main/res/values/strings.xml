@@ -955,7 +955,6 @@
     <string name="tabs_tweaks">Tweaks</string>
     <string name="tabs_remote">Remote</string>
     <string name="tabs_install_app">Install app</string>
-    <string name="tabs_upload_files">Upload files</string>
     <!-- Fills "As of %1$s" on the storage card when the TV was never seen -->
     <string name="tabs_last_visit">the last visit</string>
     <string name="tabs_files_offline">Connect to the TV to see its files.</string>
@@ -1525,8 +1524,6 @@
     <string name="transfers_disabling">Disabling…</string>
     <string name="transfers_debloat">Debloat</string>
     <string name="transfers_send_file">Send file</string>
-    <!-- Menu item: send a file to this folder on the TV; %1$s is the folder's name -->
-    <string name="transfers_to_folder">To %1$s</string>
     <string name="transfers_tap_to_save">Tap a file to open it on the TV, save it or delete it.</string>
     <string name="transfers_save">Save to your phone</string>
     <string name="transfers_delete">Delete on TV</string>
@@ -1676,12 +1673,18 @@
     <string name="mirror_channel">Mirroring</string>
     <string name="mirror_note">Mirroring to %1$s</string>
     <string name="mirror_starting">Starting on %1$s…</string>
-    <string name="mirror_row">Mirror phone to TV</string>
-    <string name="mirror_row_stop">Stop mirroring</string>
     <string name="mirror_end_tv_left">Last time: the TV closed the mirror</string>
     <string name="mirror_end_capture">Last time: Android stopped the screen capture</string>
     <string name="mirror_end_offline">Last time: couldn\'t reach the TV</string>
     <string name="mirror_end_link">Last time: the connection to the TV dropped</string>
     <string name="mirror_end_not_installed">Last time: the TV wouldn\'t install the mirror receiver</string>
     <string name="mirror_end_no_answer">Last time: the mirror receiver didn\'t start on the TV</string>
+    <!-- The TV icon's quick settings on Overview, and the Cast tile -->
+    <string name="transfers_cast">Cast</string>
+    <string name="transfers_stop_casting">Stop casting</string>
+    <string name="quick_settings">Quick settings</string>
+    <string name="quick_bluetooth">Bluetooth</string>
+    <string name="quick_turn_off">Turn off</string>
+    <string name="quick_turn_on">Turn on</string>
+    <string name="copy_bluetooth_refused">The TV didn\'t switch Bluetooth. Use its own Settings instead.</string>
 </resources>

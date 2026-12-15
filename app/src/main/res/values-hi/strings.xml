@@ -772,7 +772,6 @@
     <string name="tabs_tweaks">बदलाव</string>
     <string name="tabs_remote">रिमोट</string>
     <string name="tabs_install_app">ऐप इंस्टॉल करें</string>
-    <string name="tabs_upload_files">फ़ाइलें अपलोड करें</string>
     <string name="tabs_last_visit">पिछली बार</string>
     <string name="tabs_files_offline">TV की फ़ाइलें देखने के लिए उससे कनेक्ट करें।</string>
     <string name="tabs_folder_empty">%1$s में अभी कुछ नहीं है</string>
@@ -1244,7 +1243,6 @@
     <string name="transfers_disabling">बंद किया जा रहा है…</string>
     <string name="transfers_debloat">डीब्लोट करें</string>
     <string name="transfers_send_file">फ़ाइल भेजें</string>
-    <string name="transfers_to_folder">%1$s में</string>
     <string name="transfers_tap_to_save">किसी फ़ाइल पर टैप करके उसे TV पर खोलें, सेव करें या मिटाएं।</string>
     <string name="transfers_save">अपने फ़ोन में सेव करें</string>
     <string name="transfers_delete">TV से मिटाएं</string>
@@ -1350,12 +1348,17 @@
     <string name="mirror_channel">मिररिंग</string>
     <string name="mirror_note">%1$s पर मिरर हो रहा है</string>
     <string name="mirror_starting">%1$s पर शुरू हो रहा है…</string>
-    <string name="mirror_row">फ़ोन को TV पर मिरर करें</string>
-    <string name="mirror_row_stop">मिररिंग रोकें</string>
     <string name="mirror_end_tv_left">पिछली बार: TV ने मिरर बंद कर दिया</string>
     <string name="mirror_end_capture">पिछली बार: Android ने स्क्रीन कैप्चर रोक दिया</string>
     <string name="mirror_end_offline">पिछली बार: TV तक नहीं पहुँच सके</string>
     <string name="mirror_end_link">पिछली बार: TV से कनेक्शन टूट गया</string>
     <string name="mirror_end_not_installed">पिछली बार: TV ने मिरर रिसीवर इंस्टॉल नहीं किया</string>
     <string name="mirror_end_no_answer">पिछली बार: मिरर रिसीवर TV पर शुरू नहीं हुआ</string>
+    <string name="transfers_cast">कास्ट करें</string>
+    <string name="transfers_stop_casting">कास्ट करना बंद करें</string>
+    <string name="quick_settings">क्विक सेटिंग</string>
+    <string name="quick_bluetooth">ब्लूटूथ</string>
+    <string name="quick_turn_off">बंद करें</string>
+    <string name="quick_turn_on">चालू करें</string>
+    <string name="copy_bluetooth_refused">टीवी ने ब्लूटूथ नहीं बदला। टीवी की अपनी सेटिंग इस्तेमाल करें।</string>
 </resources>

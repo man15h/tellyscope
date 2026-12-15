@@ -726,7 +726,6 @@
     <string name="tabs_tweaks">调整</string>
     <string name="tabs_remote">遥控器</string>
     <string name="tabs_install_app">安装应用</string>
-    <string name="tabs_upload_files">上传文件</string>
     <string name="tabs_last_visit">上次访问时</string>
     <string name="tabs_files_offline">连接到电视即可查看其文件。</string>
     <string name="tabs_folder_empty">%1$s 中还没有内容</string>
@@ -1181,7 +1180,6 @@
     <string name="transfers_disabling">正在停用…</string>
     <string name="transfers_debloat">精简</string>
     <string name="transfers_send_file">发送文件</string>
-    <string name="transfers_to_folder">发送到 %1$s</string>
     <string name="transfers_tap_to_save">点按文件即可在电视上打开、保存或删除。</string>
     <string name="transfers_save">保存到手机</string>
     <string name="transfers_delete">从电视删除</string>
@@ -1286,12 +1284,17 @@
     <string name="mirror_channel">投屏</string>
     <string name="mirror_note">正在投屏到 %1$s</string>
     <string name="mirror_starting">正在 %1$s 上启动…</string>
-    <string name="mirror_row">将手机投屏到电视</string>
-    <string name="mirror_row_stop">停止投屏</string>
     <string name="mirror_end_tv_left">上次：电视关闭了投屏</string>
     <string name="mirror_end_capture">上次：Android 停止了屏幕录制</string>
     <string name="mirror_end_offline">上次：无法连接电视</string>
     <string name="mirror_end_link">上次：与电视的连接断开</string>
     <string name="mirror_end_not_installed">上次：电视未安装投屏接收器</string>
     <string name="mirror_end_no_answer">上次：投屏接收器未在电视上启动</string>
+    <string name="transfers_cast">投屏</string>
+    <string name="transfers_stop_casting">停止投屏</string>
+    <string name="quick_settings">快捷设置</string>
+    <string name="quick_bluetooth">蓝牙</string>
+    <string name="quick_turn_off">关闭</string>
+    <string name="quick_turn_on">开启</string>
+    <string name="copy_bluetooth_refused">电视没有切换蓝牙。请使用电视自己的设置。</string>
 </resources>
