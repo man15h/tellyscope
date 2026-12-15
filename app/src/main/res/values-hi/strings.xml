@@ -774,7 +774,6 @@
     <string name="tabs_tweaks">बदलाव</string>
     <string name="tabs_remote">रिमोट</string>
     <string name="tabs_install_app">ऐप इंस्टॉल करें</string>
-    <string name="tabs_upload_files">फ़ाइलें अपलोड करें</string>
     <string name="tabs_last_visit">पिछली बार</string>
     <string name="tabs_files_offline">TV की फ़ाइलें देखने के लिए उससे कनेक्ट करें।</string>
     <string name="tabs_folder_empty">%1$s में अभी कुछ नहीं है</string>
@@ -1253,7 +1252,6 @@
     <string name="transfers_disabling">बंद किया जा रहा है…</string>
     <string name="transfers_debloat">डीब्लोट करें</string>
     <string name="transfers_send_file">फ़ाइल भेजें</string>
-    <string name="transfers_to_folder">%1$s में</string>
     <string name="transfers_tap_to_save">किसी फ़ाइल पर टैप करके उसे TV पर खोलें, इंस्टॉल करें, सेव करें या मिटाएं।</string>
     <string name="transfers_install_on_tv">TV पर इंस्टॉल करें</string>
     <string name="transfers_save">अपने फ़ोन में सेव करें</string>
@@ -1358,4 +1356,17 @@
     <string name="welcome_step_1">अपने TV पर डीबगिंग चालू करें। अगली स्क्रीन पर आपके ब्रैंड के हिसाब से तरीका दिखेगा।</string>
     <string name="welcome_step_2">Tellyscope आपके Wi-Fi पर TV ढूंढ लेता है।</string>
     <string name="welcome_step_3">TV पर दिख रहा कोड टाइप करें, या पूछे जाने पर \"अनुमति दें\" चुनें।</string>
+    <string name="mirror_channel">मिररिंग</string>
+    <string name="mirror_note">%1$s पर मिरर हो रहा है</string>
+    <string name="mirror_note_silent">%1$s पर मिरर हो रहा है, बिना आवाज़ के</string>
+    <string name="mirror_starting">%1$s पर शुरू हो रहा है…</string>
+    <string name="mirror_end_tv_left">कास्ट रुक गया: TV ने मिरर बंद कर दिया</string>
+    <string name="mirror_end_capture">कास्ट रुक गया: Android ने स्क्रीन कैप्चर रोक दिया</string>
+    <string name="mirror_end_offline">कास्ट रुक गया: TV तक नहीं पहुँच सके</string>
+    <string name="mirror_end_link">कास्ट रुक गया: TV से कनेक्शन टूट गया</string>
+    <string name="mirror_end_not_installed">कास्ट रुक गया: TV ने मिरर रिसीवर इंस्टॉल नहीं किया</string>
+    <string name="mirror_end_no_answer">कास्ट रुक गया: मिरर रिसीवर TV पर शुरू नहीं हुआ</string>
+    <string name="mirror_end_too_old">कास्ट रुक गया: इस TV को Android 10 या नया चाहिए</string>
+    <string name="transfers_cast">कास्ट करें</string>
+    <string name="transfers_stop_casting">कास्ट करना बंद करें</string>
 </resources>

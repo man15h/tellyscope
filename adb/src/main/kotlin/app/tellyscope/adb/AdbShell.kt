@@ -42,6 +42,12 @@ interface AdbSession : AdbShell, AdbTransfer, AutoCloseable {
 
     /** A shell-v2 `sh` for [TvShell], or null when the TV has no shell v2. Throws [java.io.IOException] if the link is gone. */
     suspend fun openShell(): ShellChannel? = null
+
+    /**
+     * Opens a stream to a socket on the device by its ADB service name (`localabstract:<name>`), what
+     * `adb forward` reaches. Throws [java.io.IOException] if nothing listens there or the link is gone.
+     */
+    suspend fun connect(service: String): AdbPipe = throw java.io.IOException("not supported")
 }
 
 /** A running command's stdin and stdout, with no terminal in between. Closing it ends the command's stdin. */

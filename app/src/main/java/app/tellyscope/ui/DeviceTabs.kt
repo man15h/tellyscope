@@ -173,6 +173,8 @@ fun DeviceTabsScreen(
     val device = state.selected ?: return
     val ui = state.device
     val fire = fireInstall(device, ui.apps)
+    // Up here, not in the list: the permission and consent answers arrive after Overview may have scrolled it away.
+    val cast = rememberCast(device, name(device))
     var tab by rememberSaveable { mutableStateOf(startTab) }
     LaunchedEffect(tab) { onTab(tab) }
     var searching by rememberSaveable { mutableStateOf(false) }
@@ -259,7 +261,7 @@ fun DeviceTabsScreen(
             floatingActionButton = {
                 if (!offline) when (tab) {
                     TvTab.Apps -> ExtendedFloatingActionButton(onClick = actions.pickApp, icon = { Icon(Icons.Default.Add, null) }, text = { Text(stringResource(R.string.tabs_install_app)) })
-                    TvTab.Files -> ExtendedFloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }, icon = { Icon(TileIcons.Upload, null) }, text = { Text(stringResource(R.string.tabs_upload_files)) })
+                    TvTab.Files -> ExtendedFloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }, icon = { Icon(TileIcons.Upload, null) }, text = { Text(stringResource(R.string.transfers_send_file)) })
                     else -> {}
                 }
             },
@@ -382,6 +384,7 @@ fun DeviceTabsScreen(
                                         state.debloatGate && ui.lists is Suggestions.Ready -> ({ gate = true })
                                         else -> ({ tab = TvTab.Apps })
                                     },
+                                    cast = cast,
                                     loading = ui.lists == null,
                                 )
                             }

@@ -728,7 +728,6 @@
     <string name="tabs_tweaks">调整</string>
     <string name="tabs_remote">遥控器</string>
     <string name="tabs_install_app">安装应用</string>
-    <string name="tabs_upload_files">上传文件</string>
     <string name="tabs_last_visit">上次访问时</string>
     <string name="tabs_files_offline">连接到电视即可查看其文件。</string>
     <string name="tabs_folder_empty">%1$s 中还没有内容</string>
@@ -1190,7 +1189,6 @@
     <string name="transfers_disabling">正在停用…</string>
     <string name="transfers_debloat">精简</string>
     <string name="transfers_send_file">发送文件</string>
-    <string name="transfers_to_folder">发送到 %1$s</string>
     <string name="transfers_tap_to_save">点按文件即可在电视上打开、安装、保存或删除。</string>
     <string name="transfers_install_on_tv">安装到电视</string>
     <string name="transfers_save">保存到手机</string>
@@ -1294,4 +1292,17 @@
     <string name="welcome_step_1">在电视上开启调试。下一个界面会显示适用于你的品牌的操作方法。</string>
     <string name="welcome_step_2">Tellyscope 会在你的 Wi-Fi 上找到电视。</string>
     <string name="welcome_step_3">输入电视上显示的代码，或在电视询问时选择“允许”。</string>
+    <string name="mirror_channel">投屏</string>
+    <string name="mirror_note">正在投屏到 %1$s</string>
+    <string name="mirror_note_silent">正在投屏到 %1$s(无声音)</string>
+    <string name="mirror_starting">正在 %1$s 上启动…</string>
+    <string name="mirror_end_tv_left">投屏已停止：电视关闭了投屏</string>
+    <string name="mirror_end_capture">投屏已停止：Android 停止了屏幕录制</string>
+    <string name="mirror_end_offline">投屏已停止：无法连接电视</string>
+    <string name="mirror_end_link">投屏已停止：与电视的连接断开</string>
+    <string name="mirror_end_not_installed">投屏已停止：电视未安装投屏接收器</string>
+    <string name="mirror_end_no_answer">投屏已停止：投屏接收器未在电视上启动</string>
+    <string name="mirror_end_too_old">投屏已停止：这台电视需要 Android 10 或更高版本</string>
+    <string name="transfers_cast">投屏</string>
+    <string name="transfers_stop_casting">停止投屏</string>
 </resources>

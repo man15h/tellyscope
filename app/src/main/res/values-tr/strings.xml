@@ -780,7 +780,6 @@
     <string name="tabs_tweaks">İnce ayar</string>
     <string name="tabs_remote">Kumanda</string>
     <string name="tabs_install_app">Uygulama yükle</string>
-    <string name="tabs_upload_files">Dosya yükle</string>
     <string name="tabs_last_visit">son ziyaret</string>
     <string name="tabs_files_offline">Dosyalarını görmek için TV\'ye bağlanın.</string>
     <string name="tabs_folder_empty">%1$s içinde henüz bir şey yok</string>
@@ -1259,7 +1258,6 @@
     <string name="transfers_disabling">Kapatılıyor…</string>
     <string name="transfers_debloat">Temizlik</string>
     <string name="transfers_send_file">Dosya gönder</string>
-    <string name="transfers_to_folder">Hedef: %1$s</string>
     <string name="transfers_tap_to_save">Bir dosyayı TV\'de açmak, yüklemek, kaydetmek veya silmek için ona dokunun.</string>
     <string name="transfers_install_on_tv">TV\'ye yükle</string>
     <string name="transfers_save">Telefonunuza kaydet</string>
@@ -1364,4 +1362,17 @@
     <string name="welcome_step_1">TV\'nizde hata ayıklamayı açın. Sonraki ekran bunu markanız için nasıl yapacağınızı gösterir.</string>
     <string name="welcome_step_2">Tellyscope TV\'yi Wi-Fi ağınızda bulur.</string>
     <string name="welcome_step_3">TV\'nin gösterdiği kodu yazın ya da sorduğunda İzin ver\'i seçin.</string>
+    <string name="mirror_channel">Ekran yansıtma</string>
+    <string name="mirror_note">%1$s ekranına yansıtılıyor</string>
+    <string name="mirror_note_silent">%1$s ekranına sessiz yansıtılıyor</string>
+    <string name="mirror_starting">%1$s üzerinde başlatılıyor…</string>
+    <string name="mirror_end_tv_left">Yayın durdu: TV yansıtmayı kapattı</string>
+    <string name="mirror_end_capture">Yayın durdu: Android ekran kaydını durdurdu</string>
+    <string name="mirror_end_offline">Yayın durdu: TV\'ye ulaşılamadı</string>
+    <string name="mirror_end_link">Yayın durdu: TV bağlantısı koptu</string>
+    <string name="mirror_end_not_installed">Yayın durdu: TV alıcıyı yüklemedi</string>
+    <string name="mirror_end_no_answer">Yayın durdu: alıcı TV\'de açılmadı</string>
+    <string name="mirror_end_too_old">Yayın durdu: bu TV\'nin Android 10 veya üstü olması gerekir</string>
+    <string name="transfers_cast">Yayınla</string>
+    <string name="transfers_stop_casting">Yayını durdur</string>
 </resources>

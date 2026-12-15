@@ -945,7 +945,6 @@
     <string name="tabs_tweaks">Ajustes</string>
     <string name="tabs_remote">Controle</string>
     <string name="tabs_install_app">Instalar app</string>
-    <string name="tabs_upload_files">Enviar arquivos</string>
     <!-- Fills "As of %1$s" on the storage card when the TV was never seen -->
     <string name="tabs_last_visit">a última visita</string>
     <string name="tabs_files_offline">Conecte à TV para ver os arquivos dela.</string>
@@ -1499,8 +1498,6 @@
     <string name="transfers_disabling">Desativando…</string>
     <string name="transfers_debloat">Limpar</string>
     <string name="transfers_send_file">Enviar arquivo</string>
-    <!-- Menu item: send a file to this folder on the TV; %1$s is the folder's name -->
-    <string name="transfers_to_folder">Para %1$s</string>
     <string name="transfers_tap_to_save">Toque em um arquivo para abrir na TV, instalar, salvar ou excluir.</string>
     <string name="transfers_install_on_tv">Instalar na TV</string>
     <string name="transfers_save">Salvar no celular</string>
@@ -1646,5 +1643,18 @@
     <string name="welcome_step_1">Ative a depuração na sua TV. A próxima tela mostra como, para a sua marca.</string>
     <string name="welcome_step_2">O Tellyscope acha a TV no seu Wi-Fi.</string>
     <string name="welcome_step_3">Digite o código que a TV mostra, ou escolha Permitir quando ela pedir.</string>
+    <string name="mirror_channel">Espelhamento</string>
+    <string name="mirror_note">Espelhando em %1$s</string>
+    <string name="mirror_note_silent">Espelhando em %1$s, sem som</string>
+    <string name="mirror_starting">Iniciando em %1$s…</string>
+    <string name="mirror_end_tv_left">A transmissão parou: a TV fechou o espelhamento</string>
+    <string name="mirror_end_capture">A transmissão parou: o Android parou a captura de tela</string>
+    <string name="mirror_end_offline">A transmissão parou: não foi possível alcançar a TV</string>
+    <string name="mirror_end_link">A transmissão parou: a conexão com a TV caiu</string>
+    <string name="mirror_end_not_installed">A transmissão parou: a TV não instalou o receptor</string>
+    <string name="mirror_end_no_answer">A transmissão parou: o receptor não abriu na TV</string>
+    <string name="mirror_end_too_old">A transmissão parou: esta TV precisa do Android 10 ou mais recente</string>
+    <string name="transfers_cast">Transmitir</string>
+    <string name="transfers_stop_casting">Parar transmissão</string>
 </resources>
 

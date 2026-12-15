@@ -953,7 +953,6 @@
     <string name="tabs_tweaks">Úpravy</string>
     <string name="tabs_remote">Ovladač</string>
     <string name="tabs_install_app">Nainstalovat aplikaci</string>
-    <string name="tabs_upload_files">Nahrát soubory</string>
     <string name="tabs_last_visit">poslední návštěvě</string>
     <string name="tabs_files_offline">Připojte se k televizi, abyste viděli její soubory.</string>
     <string name="tabs_folder_empty">Ve složce %1$s zatím nic není</string>
@@ -1496,7 +1495,6 @@
     <string name="transfers_disabling">Zakazování…</string>
     <string name="transfers_debloat">Úklid</string>
     <string name="transfers_send_file">Odeslat soubor</string>
-    <string name="transfers_to_folder">Do %1$s</string>
     <string name="transfers_tap_to_save">Klepnutím na soubor ho otevřete v televizi, nainstalujete, uložíte nebo smažete.</string>
     <string name="transfers_install_on_tv">Nainstalovat v televizi</string>
     <string name="transfers_save">Uložit do telefonu</string>
@@ -1628,4 +1626,17 @@
     <string name="welcome_step_1">Zapněte v televizi ladění. Další obrazovka ukáže, jak na to u vaší značky.</string>
     <string name="welcome_step_2">Tellyscope najde televizi ve vaší Wi-Fi.</string>
     <string name="welcome_step_3">Zadejte kód, který televize zobrazí, nebo vyberte Povolit, až se zeptá.</string>
+    <string name="mirror_channel">Zrcadlení</string>
+    <string name="mirror_note">Zrcadlení na %1$s</string>
+    <string name="mirror_note_silent">Zrcadlení na %1$s, bez zvuku</string>
+    <string name="mirror_starting">Spouštění na %1$s…</string>
+    <string name="mirror_end_tv_left">Odesílání skončilo: televize zrcadlení zavřela</string>
+    <string name="mirror_end_capture">Odesílání skončilo: Android zastavil záznam obrazovky</string>
+    <string name="mirror_end_offline">Odesílání skončilo: televize nebyla dostupná</string>
+    <string name="mirror_end_link">Odesílání skončilo: spojení s televizí spadlo</string>
+    <string name="mirror_end_not_installed">Odesílání skončilo: televize nenainstalovala přijímač</string>
+    <string name="mirror_end_no_answer">Odesílání skončilo: přijímač se na televizi nespustil</string>
+    <string name="mirror_end_too_old">Odesílání skončilo: tato televize potřebuje Android 10 nebo novější</string>
+    <string name="transfers_cast">Odeslat</string>
+    <string name="transfers_stop_casting">Zastavit odesílání</string>
 </resources>

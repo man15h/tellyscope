@@ -89,6 +89,8 @@ import app.tellyscope.data.isFireOs
 import app.tellyscope.data.media
 import app.tellyscope.data.summary
 import app.tellyscope.data.why
+import app.tellyscope.mirror.MirrorService
+import app.tellyscope.mirror.MirrorState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -99,6 +101,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -631,6 +634,11 @@ class TellyscopeViewModel(
     private var dismissedRequest: String? = null
 
     init {
+        // A cast that ends on its own says why once, as a notice, and the Cast tile stays plain.
+        // The value already there when this starts is an old cast's, so it's skipped.
+        viewModelScope.launch {
+            MirrorService.state.drop(1).collect { s -> if (s is MirrorState.Ended) endText(s.why)?.let { _notice.value = UiText(it) } }
+        }
         viewModelScope.launch {
             // Remembered TVs open straight to their page (offline until they answer).
             val known = source.known()

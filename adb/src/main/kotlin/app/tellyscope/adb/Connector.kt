@@ -278,6 +278,15 @@ internal class KadbSession(private val kadb: Kadb) : AdbSession {
         }
     }
 
+    override suspend fun connect(service: String): AdbPipe {
+        val stream = runInterruptible(Dispatchers.IO) { live().open(service) }
+        return object : AdbPipe {
+            override val stdin = stream.sink
+            override val stdout = stream.source
+            override fun close() = stream.close()
+        }
+    }
+
     override suspend fun openShell(): ShellChannel? = runInterruptible(Dispatchers.IO) {
         val k = live()
         if (!k.supportsFeature("shell_v2")) return@runInterruptible null

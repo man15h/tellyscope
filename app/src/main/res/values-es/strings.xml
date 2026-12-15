@@ -820,7 +820,6 @@
     <string name="tabs_tweaks">Mejoras</string>
     <string name="tabs_remote">Control</string>
     <string name="tabs_install_app">Instalar app</string>
-    <string name="tabs_upload_files">Subir archivos</string>
     <string name="tabs_last_visit">la última visita</string>
     <string name="tabs_files_offline">Conéctate a la TV para ver sus archivos.</string>
     <string name="tabs_folder_empty">Aún no hay nada en %1$s</string>
@@ -1311,7 +1310,6 @@
     <string name="transfers_disabling">Desactivando…</string>
     <string name="transfers_debloat">Limpiar</string>
     <string name="transfers_send_file">Enviar archivo</string>
-    <string name="transfers_to_folder">A %1$s</string>
     <string name="transfers_tap_to_save">Toca un archivo para abrirlo en la TV, instalarlo, guardarlo o eliminarlo.</string>
     <string name="transfers_install_on_tv">Instalar en la TV</string>
     <string name="transfers_save">Guardar en tu teléfono</string>
@@ -1417,4 +1415,17 @@
     <string name="welcome_step_1">Activa la depuración en tu TV. La siguiente pantalla te muestra cómo hacerlo según tu marca.</string>
     <string name="welcome_step_2">Tellyscope encuentra la TV en tu red Wi-Fi.</string>
     <string name="welcome_step_3">Escribe el código que muestra la TV o elige Permitir cuando te lo pida.</string>
+    <string name="mirror_channel">Duplicación de pantalla</string>
+    <string name="mirror_note">Duplicando en %1$s</string>
+    <string name="mirror_note_silent">Duplicando en %1$s, sin sonido</string>
+    <string name="mirror_starting">Iniciando en %1$s…</string>
+    <string name="mirror_end_tv_left">El envío se detuvo: la TV cerró la duplicación</string>
+    <string name="mirror_end_capture">El envío se detuvo: Android detuvo la captura de pantalla</string>
+    <string name="mirror_end_offline">El envío se detuvo: no se pudo conectar con la TV</string>
+    <string name="mirror_end_link">El envío se detuvo: se cortó la conexión con la TV</string>
+    <string name="mirror_end_not_installed">El envío se detuvo: la TV no instaló el receptor</string>
+    <string name="mirror_end_no_answer">El envío se detuvo: el receptor no se abrió en la TV</string>
+    <string name="mirror_end_too_old">El envío se detuvo: esta TV necesita Android 10 o posterior</string>
+    <string name="transfers_cast">Enviar</string>
+    <string name="transfers_stop_casting">Dejar de enviar</string>
 </resources>
