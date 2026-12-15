@@ -1679,12 +1679,7 @@
     <string name="mirror_end_link">Casting stopped: the connection to the TV dropped</string>
     <string name="mirror_end_not_installed">Casting stopped: the TV wouldn\'t install the mirror receiver</string>
     <string name="mirror_end_no_answer">Casting stopped: the mirror receiver didn\'t start on the TV</string>
-    <!-- The TV icon's quick settings on Overview, and the Cast tile -->
+    <!-- Overview's Cast tile -->
     <string name="transfers_cast">Cast</string>
     <string name="transfers_stop_casting">Stop casting</string>
-    <string name="quick_settings">Quick settings</string>
-    <string name="quick_bluetooth">Bluetooth</string>
-    <string name="quick_turn_off">Turn off</string>
-    <string name="quick_turn_on">Turn on</string>
-    <string name="copy_bluetooth_refused">The TV didn\'t switch Bluetooth. Use its own Settings instead.</string>
 </resources>

@@ -231,12 +231,6 @@ interface DeviceSource {
      */
     suspend fun volumeFixed(deviceId: String): Boolean = false
 
-    /** Whether the TV's Bluetooth is on; null when the TV doesn't say. Throws when it's gone. */
-    suspend fun bluetooth(deviceId: String): Boolean? = null
-
-    /** Turns the TV's Bluetooth on or off; false when the TV refused. Throws when it's gone. */
-    suspend fun bluetooth(deviceId: String, on: Boolean): Boolean = false
-
     /**
      * The TV lets Tellyscope add a virtual mouse or gamepad (`/dev/uhid`, Android 10 and later on
      * most TVs): the Remote's Pointer needs it, and so does the game controller's stick. Throws when it's gone.

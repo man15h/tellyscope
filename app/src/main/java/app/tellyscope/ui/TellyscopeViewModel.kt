@@ -422,8 +422,6 @@ data class UiState(
     val modeTip: Boolean = false,
     /** The TVs whose volume is fixed over HDMI: the Remote grays out mute and volume, with the reason. */
     val volumeFixed: Set<String> = emptySet(),
-    /** Per TV, whether Bluetooth is on, once read. A TV missing here didn't say, and its toggle grays out. */
-    val bluetooth: Map<String, Boolean> = emptyMap(),
     /** What the Remote shows in the D-pad's place. Per phone, not per TV. */
     val pad: RemotePad = RemotePad.DPAD,
     /** Per TV, whether it allows a virtual mouse and gamepad, once asked: Pointer and the controller's stick need it. */
@@ -2626,36 +2624,6 @@ class TellyscopeViewModel(
                 return@launch
             }
             _state.update { it.copy(volumeFixed = if (fixed) it.volumeFixed + id else it.volumeFixed - id) }
-        }
-    }
-
-    /** Reads whether the selected TV's Bluetooth is on, each time the TV's quick settings open. */
-    fun checkBluetooth() {
-        val id = _state.value.selectedId ?: return
-        viewModelScope.launch {
-            val on = try {
-                source.bluetooth(id)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                return@launch
-            }
-            _state.update { it.copy(bluetooth = if (on == null) it.bluetooth - id else it.bluetooth + (id to on)) }
-        }
-    }
-
-    /** Turns the selected TV's Bluetooth on or off, from its quick settings. */
-    fun setBluetooth(on: Boolean) {
-        val id = _state.value.selectedId ?: return
-        viewModelScope.launch {
-            try {
-                if (source.bluetooth(id, on)) _state.update { it.copy(bluetooth = it.bluetooth + (id to on)) }
-                else _notice.value = Copy.BLUETOOTH_REFUSED
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                _notice.value = Copy.REMOTE_LOST
-            }
         }
     }
 

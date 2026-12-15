@@ -109,12 +109,6 @@ data class DeviceActions(
     val folder: (TvFolder) -> Unit = {},
     /** Shows that folder, then opens the system picker for a file to send into it. */
     val pickFile: (TvFolder) -> Unit = {},
-    /** The TV icon's quick settings opened: reads whether Bluetooth is on. */
-    val checkBluetooth: () -> Unit = {},
-    /** Quick settings' Bluetooth switch. */
-    val bluetooth: (Boolean) -> Unit = {},
-    /** Quick settings' Turn off: the picture off (true) or back on, as the Remote's Screen off. */
-    val screenOff: (Boolean) -> Unit = {},
     /** Asks where to save [TvFile] on the phone, then copies it. */
     val saveFile: (TvFile) -> Unit = {},
     /** Delete on TV, once its confirm says yes. */

@@ -1362,9 +1362,4 @@
     <string name="mirror_end_no_answer">Yayın durdu: alıcı TV\'de açılmadı</string>
     <string name="transfers_cast">Yayınla</string>
     <string name="transfers_stop_casting">Yayını durdur</string>
-    <string name="quick_settings">Hızlı ayarlar</string>
-    <string name="quick_bluetooth">Bluetooth</string>
-    <string name="quick_turn_off">Kapat</string>
-    <string name="quick_turn_on">Aç</string>
-    <string name="copy_bluetooth_refused">TV Bluetooth\'u değiştirmedi. TV\'nin kendi Ayarlar\'ını kullanın.</string>
 </resources>

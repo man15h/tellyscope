@@ -1415,9 +1415,4 @@
     <string name="mirror_end_no_answer">El envío se detuvo: el receptor no se abrió en la TV</string>
     <string name="transfers_cast">Enviar</string>
     <string name="transfers_stop_casting">Dejar de enviar</string>
-    <string name="quick_settings">Ajustes rápidos</string>
-    <string name="quick_bluetooth">Bluetooth</string>
-    <string name="quick_turn_off">Apagar</string>
-    <string name="quick_turn_on">Encender</string>
-    <string name="copy_bluetooth_refused">La TV no cambió el Bluetooth. Usa sus propios Ajustes.</string>
 </resources>

@@ -1356,9 +1356,4 @@
     <string name="mirror_end_no_answer">कास्ट रुक गया: मिरर रिसीवर TV पर शुरू नहीं हुआ</string>
     <string name="transfers_cast">कास्ट करें</string>
     <string name="transfers_stop_casting">कास्ट करना बंद करें</string>
-    <string name="quick_settings">क्विक सेटिंग</string>
-    <string name="quick_bluetooth">ब्लूटूथ</string>
-    <string name="quick_turn_off">बंद करें</string>
-    <string name="quick_turn_on">चालू करें</string>
-    <string name="copy_bluetooth_refused">टीवी ने ब्लूटूथ नहीं बदला। टीवी की अपनी सेटिंग इस्तेमाल करें।</string>
 </resources>

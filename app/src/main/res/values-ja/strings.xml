@@ -1292,9 +1292,4 @@
     <string name="mirror_end_no_answer">キャストが停止しました：受信アプリがテレビで起動しませんでした</string>
     <string name="transfers_cast">キャスト</string>
     <string name="transfers_stop_casting">キャストを停止</string>
-    <string name="quick_settings">クイック設定</string>
-    <string name="quick_bluetooth">Bluetooth</string>
-    <string name="quick_turn_off">オフにする</string>
-    <string name="quick_turn_on">オンにする</string>
-    <string name="copy_bluetooth_refused">テレビの Bluetooth が切り替わりませんでした。テレビの設定から操作してください。</string>
 </resources>

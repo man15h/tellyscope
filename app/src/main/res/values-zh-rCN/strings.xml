@@ -1292,9 +1292,4 @@
     <string name="mirror_end_no_answer">投屏已停止：投屏接收器未在电视上启动</string>
     <string name="transfers_cast">投屏</string>
     <string name="transfers_stop_casting">停止投屏</string>
-    <string name="quick_settings">快捷设置</string>
-    <string name="quick_bluetooth">蓝牙</string>
-    <string name="quick_turn_off">关闭</string>
-    <string name="quick_turn_on">开启</string>
-    <string name="copy_bluetooth_refused">电视没有切换蓝牙。请使用电视自己的设置。</string>
 </resources>

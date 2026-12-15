@@ -1643,10 +1643,5 @@
     <string name="mirror_end_no_answer">A transmissão parou: o receptor não abriu na TV</string>
     <string name="transfers_cast">Transmitir</string>
     <string name="transfers_stop_casting">Parar transmissão</string>
-    <string name="quick_settings">Configurações rápidas</string>
-    <string name="quick_bluetooth">Bluetooth</string>
-    <string name="quick_turn_off">Desligar</string>
-    <string name="quick_turn_on">Ligar</string>
-    <string name="copy_bluetooth_refused">A TV não mudou o Bluetooth. Use as Configurações dela.</string>
 </resources>
 

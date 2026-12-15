@@ -1214,10 +1214,6 @@ class AdbDeviceSource(
 
     override suspend fun volumeFixed(deviceId: String) = Remote(session(deviceId)).volumeFixed()
 
-    override suspend fun bluetooth(deviceId: String) = Remote(session(deviceId)).bluetooth()
-
-    override suspend fun bluetooth(deviceId: String, on: Boolean) = Remote(session(deviceId)).bluetooth(on)
-
     override suspend fun type(deviceId: String, text: String) = busy(deviceId) { remote(deviceId).type(text) }
 
     /** Asked once per session, so reopening the Remote doesn't ask again; a reconnect does. */
