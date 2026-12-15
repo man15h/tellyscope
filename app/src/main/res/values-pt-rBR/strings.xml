@@ -1351,6 +1351,8 @@
     <string name="remote_play">Reproduzir</string>
     <string name="remote_pause">Pausar</string>
     <string name="remote_paused">Pausado</string>
+    <string name="remote_playing_on">Tocando em %1$s</string>
+    <string name="remote_open_player">Abrir o player</string>
     <string name="remote_volume_fixed">O volume é fixo pelo HDMI. Use o controle da TV.</string>
     <string name="remote_dpad">Direcional</string>
     <string name="remote_touchpad">Touchpad</string>
