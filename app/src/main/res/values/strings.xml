@@ -1687,6 +1687,7 @@
     <string name="mirror_end_link">Casting stopped: the connection to the TV dropped</string>
     <string name="mirror_end_not_installed">Casting stopped: the TV wouldn\'t install the mirror receiver</string>
     <string name="mirror_end_no_answer">Casting stopped: the mirror receiver didn\'t start on the TV</string>
+    <string name="mirror_end_too_old">Casting stopped: this TV needs Android 10 or newer</string>
     <!-- Overview's Cast tile -->
     <string name="transfers_cast">Cast</string>
     <string name="transfers_stop_casting">Stop casting</string>

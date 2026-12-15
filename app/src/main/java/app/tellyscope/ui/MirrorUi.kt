@@ -66,6 +66,7 @@ internal fun endText(why: MirrorEnd): Int? = when (why) {
     MirrorEnd.LINK_LOST -> R.string.mirror_end_link
     MirrorEnd.NOT_INSTALLED -> R.string.mirror_end_not_installed
     MirrorEnd.NO_ANSWER -> R.string.mirror_end_no_answer
+    MirrorEnd.TV_TOO_OLD -> R.string.mirror_end_too_old
 }
 
 internal object MirrorIcons {

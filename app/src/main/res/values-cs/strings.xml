@@ -1629,6 +1629,7 @@
     <string name="mirror_end_link">Odesílání skončilo: spojení s televizí spadlo</string>
     <string name="mirror_end_not_installed">Odesílání skončilo: televize nenainstalovala přijímač</string>
     <string name="mirror_end_no_answer">Odesílání skončilo: přijímač se na televizi nespustil</string>
+    <string name="mirror_end_too_old">Odesílání skončilo: tato televize potřebuje Android 10 nebo novější</string>
     <string name="transfers_cast">Odeslat</string>
     <string name="transfers_stop_casting">Zastavit odesílání</string>
 </resources>

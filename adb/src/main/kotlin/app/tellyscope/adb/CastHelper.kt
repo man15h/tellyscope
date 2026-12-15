@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package app.tellyscope.adb
+
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.runInterruptible
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
+
+/**
+ * The TV side of Cast in the Play build: the helper dex (`app/src/helper`, `Cast`) run as the shell user,
+ * so nothing is installed on the TV. Its stdin is the stream, in the receiver's packet layout, so there is
+ * no socket or token: only this phone holds that pipe. [dex] is the helper jar bundled in the app's assets.
+ */
+class CastHelper(private val session: AdbSession, private val dex: ByteArray, private val startTimeout: Duration = START_TIMEOUT) {
+
+    suspend fun start(): MirrorStart {
+        var p: AdbPipe? = null
+        try {
+            session.push(dex, PATH)
+            val started = session.exec("CLASSPATH=$PATH app_process / $MAIN $PATH 2>/dev/null; rm -f $PATH")
+            p = started
+            val first = withTimeoutOrNull(startTimeout) { runInterruptible(Dispatchers.IO) { started.stdout.readUtf8Line() } }
+            when (first) {
+                READY -> return MirrorStart.Open(started)
+                OLD -> {
+                    started.close()
+                    return MirrorStart.TooOld
+                }
+            }
+        } catch (e: CancellationException) {
+            p?.close()
+            throw e
+        } catch (_: Exception) {
+            // Push refused, app_process blocked by the OEM, or the link went: it didn't start.
+        }
+        p?.close()
+        // The shell line removes it too; this covers a run that never got that far.
+        withContext(NonCancellable) { runCatching { session.shell("rm -f $PATH") } }
+        return MirrorStart.NoAnswer
+    }
+
+    companion object {
+        const val PATH = "/data/local/tmp/tellyscope-cast.jar"
+        const val MAIN = "app.tellyscope.helper.Cast"
+        const val READY = "ready"
+        const val OLD = "old"
+        /** A VM start on a slow TV, as for the other helpers. */
+        val START_TIMEOUT = 15.seconds
+    }
+}

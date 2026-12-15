@@ -24,6 +24,8 @@ sealed interface MirrorStart {
     data class NotInstalled(val refused: InstallResult.Refused) : MirrorStart
     /** The receiver didn't start, or never answered on its socket. */
     data object NoAnswer : MirrorStart
+    /** The TV is older than Android 10, where the Play build's helper can't draw ([CastHelper]). */
+    data object TooOld : MirrorStart
 }
 
 /**

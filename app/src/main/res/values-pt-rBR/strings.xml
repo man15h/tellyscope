@@ -1646,6 +1646,7 @@
     <string name="mirror_end_link">A transmissão parou: a conexão com a TV caiu</string>
     <string name="mirror_end_not_installed">A transmissão parou: a TV não instalou o receptor</string>
     <string name="mirror_end_no_answer">A transmissão parou: o receptor não abriu na TV</string>
+    <string name="mirror_end_too_old">A transmissão parou: esta TV precisa do Android 10 ou mais recente</string>
     <string name="transfers_cast">Transmitir</string>
     <string name="transfers_stop_casting">Parar transmissão</string>
 </resources>

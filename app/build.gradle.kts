@@ -129,7 +129,7 @@ android {
     }
 }
 
-// The TV helpers (src/helper: Labels, and the remote's Keys): plain Java against android.jar, dexed on
+// The TV helpers (src/helper: Labels, the remote's Keys, and the Play build's Cast): plain Java against android.jar, dexed on
 // their own and shipped as one asset. They run on the TV through app_process, so they must not touch
 // app code or libraries.
 val compileLabelHelper by tasks.registering(JavaCompile::class) {
@@ -182,7 +182,7 @@ val bundleChangelog by tasks.registering(BundleChangelog::class) {
     outputDir = layout.buildDirectory.dir("generated/changelog/assets")
 }
 
-/** The TV side of phone mirroring: :receiver's release APK, which the phone installs on the TV from this asset. */
+/** The TV side of Cast in the GitHub build: :receiver's release APK, which the phone installs on the TV from this asset. */
 val receiverApk by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
@@ -251,6 +251,9 @@ androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(dexLabelHelper, DexLabelHelper::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(bundleChangelog, BundleChangelog::outputDir)
+    }
+    // Cast's receiver APK goes in the GitHub build only: Play wants no APK inside the app, so its Cast runs the helper.
+    onVariants(selector().withFlavor("store" to "github")) { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(bundleReceiver, BundleReceiver::outputDir)
     }
     onVariants(selector().withBuildType("release")) { variant ->

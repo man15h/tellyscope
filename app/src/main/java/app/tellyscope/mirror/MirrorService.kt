@@ -23,10 +23,12 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import androidx.core.content.pm.PackageInfoCompat
+import app.tellyscope.BuildConfig
 import app.tellyscope.MainActivity
 import app.tellyscope.R
 import app.tellyscope.adb.AdbSession
 import app.tellyscope.adb.ApkInfo
+import app.tellyscope.adb.CastHelper
 import app.tellyscope.adb.ConnectResult
 import app.tellyscope.adb.Connector
 import app.tellyscope.adb.MirrorReceiver
@@ -76,6 +78,8 @@ enum class MirrorEnd {
     NOT_INSTALLED,
     /** The receiver didn't come up on the TV. */
     NO_ANSWER,
+    /** The Play build's helper needs Android 10 on the TV. */
+    TV_TOO_OLD,
 }
 
 /**
@@ -156,6 +160,7 @@ class MirrorService : Service() {
                 is MirrorStart.Open -> s.pipe
                 is MirrorStart.NotInstalled -> return finish(tv, MirrorEnd.NOT_INSTALLED)
                 MirrorStart.NoAnswer -> return finish(tv, MirrorEnd.NO_ANSWER)
+                MirrorStart.TooOld -> return finish(tv, MirrorEnd.TV_TOO_OLD)
             }
             pipe.use {
                 val stream = MirrorStream(pipe.stdin)
@@ -200,8 +205,15 @@ class MirrorService : Service() {
         }
     }
 
-    /** The bundled receiver, copied out of the assets so the installer can read it, then started on the TV. */
+    /**
+     * The TV side: in the Play build the helper, which installs nothing, as Play wants no APK inside the app;
+     * in the GitHub build the bundled receiver, copied out of the assets so the installer can read it.
+     */
     private suspend fun start(session: AdbSession, tv: String): MirrorStart {
+        if (BuildConfig.PLAY) {
+            val dex = withContext(Dispatchers.IO) { assets.open(HELPER_ASSET).use { it.readBytes() } }
+            return CastHelper(session, dex).start()
+        }
         val apk = File(cacheDir, RECEIVER_ASSET)
         val info = withContext(Dispatchers.IO) {
             assets.open(RECEIVER_ASSET).use { i -> apk.outputStream().use(i::copyTo) }
@@ -274,6 +286,7 @@ class MirrorService : Service() {
         private const val CHANNEL = "mirroring"
         private const val NOTE_ID = 1
         const val RECEIVER_ASSET = "mirror-receiver.apk"
+        private const val HELPER_ASSET = "label-helper.jar"
         /** The TV already allows this phone; a prompt now means something changed, and the screen says so instead. */
         private const val CONNECT_WAIT_MS = 10_000
         private const val LEFT_GRACE_MS = 500L

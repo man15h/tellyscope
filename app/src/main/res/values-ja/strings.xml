@@ -1295,6 +1295,7 @@
     <string name="mirror_end_link">キャストが停止しました：テレビとの接続が切れました</string>
     <string name="mirror_end_not_installed">キャストが停止しました：テレビが受信アプリをインストールしませんでした</string>
     <string name="mirror_end_no_answer">キャストが停止しました：受信アプリがテレビで起動しませんでした</string>
+    <string name="mirror_end_too_old">キャストが停止しました：このテレビには Android 10 以降が必要です</string>
     <string name="transfers_cast">キャスト</string>
     <string name="transfers_stop_casting">キャストを停止</string>
 </resources>

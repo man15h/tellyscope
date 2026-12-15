@@ -1359,6 +1359,7 @@
     <string name="mirror_end_link">कास्ट रुक गया: TV से कनेक्शन टूट गया</string>
     <string name="mirror_end_not_installed">कास्ट रुक गया: TV ने मिरर रिसीवर इंस्टॉल नहीं किया</string>
     <string name="mirror_end_no_answer">कास्ट रुक गया: मिरर रिसीवर TV पर शुरू नहीं हुआ</string>
+    <string name="mirror_end_too_old">कास्ट रुक गया: इस TV को Android 10 या नया चाहिए</string>
     <string name="transfers_cast">कास्ट करें</string>
     <string name="transfers_stop_casting">कास्ट करना बंद करें</string>
 </resources>

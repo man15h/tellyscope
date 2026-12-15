@@ -1295,6 +1295,7 @@
     <string name="mirror_end_link">投屏已停止：与电视的连接断开</string>
     <string name="mirror_end_not_installed">投屏已停止：电视未安装投屏接收器</string>
     <string name="mirror_end_no_answer">投屏已停止：投屏接收器未在电视上启动</string>
+    <string name="mirror_end_too_old">投屏已停止：这台电视需要 Android 10 或更高版本</string>
     <string name="transfers_cast">投屏</string>
     <string name="transfers_stop_casting">停止投屏</string>
 </resources>

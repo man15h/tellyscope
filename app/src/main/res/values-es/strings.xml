@@ -1418,6 +1418,7 @@
     <string name="mirror_end_link">El envío se detuvo: se cortó la conexión con la TV</string>
     <string name="mirror_end_not_installed">El envío se detuvo: la TV no instaló el receptor</string>
     <string name="mirror_end_no_answer">El envío se detuvo: el receptor no se abrió en la TV</string>
+    <string name="mirror_end_too_old">El envío se detuvo: esta TV necesita Android 10 o posterior</string>
     <string name="transfers_cast">Enviar</string>
     <string name="transfers_stop_casting">Dejar de enviar</string>
 </resources>

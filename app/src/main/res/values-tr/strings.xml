@@ -1365,6 +1365,7 @@
     <string name="mirror_end_link">Yayın durdu: TV bağlantısı koptu</string>
     <string name="mirror_end_not_installed">Yayın durdu: TV alıcıyı yüklemedi</string>
     <string name="mirror_end_no_answer">Yayın durdu: alıcı TV\'de açılmadı</string>
+    <string name="mirror_end_too_old">Yayın durdu: bu TV\'nin Android 10 veya üstü olması gerekir</string>
     <string name="transfers_cast">Yayınla</string>
     <string name="transfers_stop_casting">Yayını durdur</string>
 </resources>

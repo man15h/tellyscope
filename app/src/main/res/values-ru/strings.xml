@@ -1487,6 +1487,7 @@
     <string name="mirror_end_link">Трансляция остановлена: связь с телевизором прервалась</string>
     <string name="mirror_end_not_installed">Трансляция остановлена: телевизор не установил приёмник</string>
     <string name="mirror_end_no_answer">Трансляция остановлена: приёмник не запустился на телевизоре</string>
+    <string name="mirror_end_too_old">Трансляция остановлена: этому телевизору нужен Android 10 или новее</string>
     <string name="transfers_cast">Трансляция</string>
     <string name="transfers_stop_casting">Остановить трансляцию</string>
 </resources>
