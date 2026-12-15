@@ -29,6 +29,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
@@ -50,6 +52,7 @@ import app.tellyscope.adb.AppFacts
 import app.tellyscope.adb.ConnectionRequest
 import app.tellyscope.adb.InstallRefusal
 import app.tellyscope.adb.InstalledVersion
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.Progress
 import app.tellyscope.adb.Reports
 import app.tellyscope.adb.TvFile
@@ -1326,6 +1329,41 @@ class ScreenshotTest {
         // Play/Pause went: the D-pad's centre pauses a video.
         compose.onNodeWithContentDescription("Play or pause").assertDoesNotExist()
         compose.onNodeWithText("OK").assertDoesNotExist()
+    }
+
+    // Now playing: the player card takes the bottom row, and the app row is a swipe away.
+    private fun playingState(playing: Boolean = true) = remoteState().let {
+        it.copy(nowPlaying = mapOf(it.selectedId!! to NowPlaying("com.google.android.youtube.tv", "Lofi Girl – beats to relax", playing)))
+    }
+    @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
+    @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
+    @Test fun remote_paused() = shot("12_remote_paused", screen = true) { RemoteScreen(playingState(playing = false), RemoteActions()) }
+    @Test fun remote_player() = shot("12_remote_player", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+    @Test fun remote_player_dark() = shot("12_remote_player", dark = true, screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+    @Test fun remote_playingApps() = shot("12_remote_playing_apps", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performTouchInput { swipeLeft() }; Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+
+    @Test fun thePlayerStripShowsTheTitleAndOpensThePlayer() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(playingState(playing = false), RemoteActions()) } }
+        compose.onNodeWithText("Lofi Girl – beats to relax").assertExists()
+        compose.onNodeWithContentDescription("Play").assertExists()
+        compose.onNodeWithContentDescription("Pause").assertDoesNotExist()
+        // Previous and Next live in the player, one tap on the strip away.
+        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        compose.onNodeWithText("Lofi Girl – beats to relax").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Playing on", substring = true).assertExists()
+        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
+    }
+
+    @Test fun nothingPlayingHasNoPlayerCard() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(remoteState(), RemoteActions()) } }
+        listOf("Previous", "Play", "Pause", "Next").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
     }
 
     // Screen off (0.9): the header says how to wake it, so nothing below moves; the ⋮ menu turns it back on.

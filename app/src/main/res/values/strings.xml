@@ -1382,6 +1382,13 @@
     <string name="remote_mute">Mute or unmute</string>
     <string name="remote_volume_up">Volume up</string>
     <string name="remote_volume_down">Volume down</string>
+    <string name="remote_previous">Previous</string>
+    <string name="remote_next">Next</string>
+    <string name="remote_play">Play</string>
+    <string name="remote_pause">Pause</string>
+    <string name="remote_paused">Paused</string>
+    <string name="remote_playing_on">Playing on %1$s</string>
+    <string name="remote_open_player">Open the player</string>
     <string name="remote_volume_fixed">Volume is fixed over HDMI. Use the TV\'s remote.</string>
     <string name="remote_dpad">D-pad</string>
     <string name="remote_touchpad">Touchpad</string>

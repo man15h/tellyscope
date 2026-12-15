@@ -18,6 +18,8 @@ enum class RemoteKey(val code: Int, val repeats: Boolean = false) {
     HOME(3),
     MENU(82),
     PLAY_PAUSE(85),
+    PREVIOUS(88),
+    NEXT(87),
     VOLUME_UP(24, repeats = true),
     VOLUME_DOWN(25, repeats = true),
     MUTE(164),
@@ -102,6 +104,9 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         if (keys?.volume(if (key == RemoteKey.VOLUME_UP) steps else -steps) == true) return true
         return press(key, steps)
     }
+
+    /** What the TV is playing; null when nothing is playing or paused. */
+    suspend fun nowPlaying(): NowPlaying? = NowPlaying.parse(session.shell(NowPlaying.COMMAND).output)
 
     /** The top of the TV's media volume, from `dumpsys audio`; null when it doesn't say. */
     suspend fun volumeMax(): Int? = musicMax(session.shell("dumpsys audio 2>/dev/null | grep -A12 '^- STREAM_MUSIC:'").output)

@@ -495,6 +495,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
                     screenOffTipSeen = vm::screenOffTipSeen,
                     modeTipSeen = vm::modeTipSeen,
                     checkVolume = vm::checkVolume,
+                    watchPlaying = vm::watchPlaying,
                     pad = vm::setPad,
                     closeController = vm::closeController,
                     checkUhid = vm::checkUhid,

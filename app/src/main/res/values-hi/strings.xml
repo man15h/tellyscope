@@ -1120,6 +1120,13 @@
     <string name="remote_mute">म्यूट या अनम्यूट करें</string>
     <string name="remote_volume_up">आवाज़ बढ़ाएं</string>
     <string name="remote_volume_down">आवाज़ कम करें</string>
+    <string name="remote_previous">पिछला</string>
+    <string name="remote_next">अगला</string>
+    <string name="remote_play">चलाएं</string>
+    <string name="remote_pause">रोकें</string>
+    <string name="remote_paused">रुका हुआ</string>
+    <string name="remote_playing_on">%1$s पर चल रहा है</string>
+    <string name="remote_open_player">प्लेयर खोलें</string>
     <string name="remote_volume_fixed">HDMI पर आवाज़ तय रहती है। TV का रिमोट इस्तेमाल करें।</string>
     <string name="remote_dpad">D-पैड</string>
     <string name="remote_touchpad">टचपैड</string>
