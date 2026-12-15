@@ -20,8 +20,10 @@ class CastHelper(private val session: AdbSession, private val dex: ByteArray, pr
     suspend fun start(): MirrorStart {
         var p: AdbPipe? = null
         try {
+            // A bare app_process has no display to ask, so the size comes from `wm size`.
+            val size = screenSize(session.shell("wm size").output)?.let { (w, h) -> " $w $h" }.orEmpty()
             session.push(dex, PATH)
-            val started = session.exec("CLASSPATH=$PATH app_process / $MAIN $PATH 2>/dev/null; rm -f $PATH")
+            val started = session.exec("CLASSPATH=$PATH app_process / $MAIN $PATH$size 2>/dev/null; rm -f $PATH")
             p = started
             val first = withTimeoutOrNull(startTimeout) { runInterruptible(Dispatchers.IO) { started.stdout.readUtf8Line() } }
             when (first) {
@@ -50,5 +52,9 @@ class CastHelper(private val session: AdbSession, private val dex: ByteArray, pr
         const val OLD = "old"
         /** A VM start on a slow TV, as for the other helpers. */
         val START_TIMEOUT = 15.seconds
+
+        /** `wm size`: "Physical size: 1920x1080", then "Override size: …" when one is set, which is what shows. */
+        fun screenSize(out: String): Pair<Int, Int>? =
+            Regex("""(\d+)x(\d+)""").findAll(out).lastOrNull()?.let { it.groupValues[1].toInt() to it.groupValues[2].toInt() }
     }
 }

@@ -31,7 +31,10 @@ import java.util.concurrent.ArrayBlockingQueue;
  * reads (see {@code MirrorActivity} in :receiver), so there is no socket and no token: only the phone that
  * started it can write there. Prints {@code ready} once the layer is up, or {@code old} before Android 10.
  * It exits, taking the layer away, at the end of stdin or when the remote's Back is pressed; the phone
- * sees its stdout close. The argument is the jar's own path, deleted once it's up.
+ * sees its stdout close. The arguments are the jar's own path, deleted once it's up, and the screen's width
+ * and height from {@code wm size}: a bare {@code app_process} has no display to ask. While it runs, a
+ * Wakeup key every {@link #AWAKE_MS} counts as use, so the screensaver and the sleep timer don't start;
+ * Android keeps that key from apps.
  *
  * <p>Back is read from the remote's input device, as {@code getevent} does, so it can't be kept from the
  * app under the picture: that app takes a step back too.
@@ -50,6 +53,8 @@ public final class Cast {
     /** Linux's EV_KEY and KEY_BACK, and a press (1, not a release or a repeat). */
     private static final int EV_KEY = 1;
     private static final int KEY_BACK = 158;
+    /** Well under any screensaver or sleep delay a TV offers. */
+    private static final long AWAKE_MS = 30_000;
 
     private static volatile boolean stopped;
     private static SurfaceControl picture;
@@ -72,14 +77,23 @@ public final class Cast {
             System.out.println("old");
             return;
         }
-        DisplayMetrics m = Resources.getSystem().getDisplayMetrics();
-        screenW = Math.max(m.widthPixels, m.heightPixels);
-        screenH = Math.min(m.widthPixels, m.heightPixels);
+        int w = args.length > 2 ? Integer.parseInt(args[1]) : 0;
+        int h = args.length > 2 ? Integer.parseInt(args[2]) : 0;
+        if (w <= 0 || h <= 0) {
+            // No size from the phone: the system's metrics, which a bare app_process may not have either.
+            DisplayMetrics m = Resources.getSystem().getDisplayMetrics();
+            w = m.widthPixels;
+            h = m.heightPixels;
+        }
+        if (w <= 0 || h <= 0) return;
+        screenW = Math.max(w, h);
+        screenH = Math.min(w, h);
         try {
             show();
             System.out.println("ready");
             System.out.flush();
             for (File f : inputs()) watchBack(f);
+            keepAwake();
             play(new DataInputStream(new BufferedInputStream(System.in, 1 << 16)));
         } catch (IOException | RuntimeException ignored) {
             // The phone stopped, the link went, or the stream broke: the same end for the viewer.
@@ -285,6 +299,22 @@ public final class Cast {
         } catch (IllegalStateException ignored) {
         }
         t.release();
+    }
+
+    /** Nothing on screen is in use while the picture is up, so this stands in for the viewer. */
+    private static void keepAwake() {
+        Thread t = new Thread(() -> {
+            while (!stopped) {
+                try {
+                    Runtime.getRuntime().exec(new String[] {"input", "keyevent", "KEYCODE_WAKEUP"}).waitFor();
+                    Thread.sleep(AWAKE_MS);
+                } catch (IOException | InterruptedException e) {
+                    return;
+                }
+            }
+        }, "cast-awake");
+        t.setDaemon(true);
+        t.start();
     }
 
     /** The TV's input devices; one the shell can't read is skipped when opened. */
