@@ -1201,7 +1201,7 @@
         <item quantity="other">%1$d 个部分</item>
     </plurals>
     <string name="transfers_sending_percent">正在发送到电视 · %1$d%%</string>
-    <string name="transfers_getting_percent">正在从电视获取 · %1$d%%</string>
+    <string name="transfers_getting">正在从电视获取</string>
     <string name="transfers_installing">正在安装到电视…</string>
     <string name="transfers_tv_said">电视提示：%1$s</string>
     <string name="transfers_open_on_tv">在电视上打开</string>

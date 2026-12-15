@@ -1271,7 +1271,7 @@
         <item quantity="other">%1$d parça</item>
     </plurals>
     <string name="transfers_sending_percent">TV\'ye gönderiliyor · %%%1$d</string>
-    <string name="transfers_getting_percent">TV\'den alınıyor · %%%1$d</string>
+    <string name="transfers_getting">TV\'den alınıyor</string>
     <string name="transfers_installing">TV\'ye yükleniyor…</string>
     <string name="transfers_tv_said">TV\'nin yanıtı: %1$s</string>
     <string name="transfers_open_on_tv">TV\'de aç</string>

@@ -1265,7 +1265,7 @@
         <item quantity="other">%1$d हिस्से</item>
     </plurals>
     <string name="transfers_sending_percent">TV पर भेजा जा रहा है · %1$d%%</string>
-    <string name="transfers_getting_percent">TV से लाया जा रहा है · %1$d%%</string>
+    <string name="transfers_getting">TV से लाया जा रहा है</string>
     <string name="transfers_installing">TV पर इंस्टॉल हो रहा है…</string>
     <string name="transfers_tv_said">TV का मैसेज: %1$s</string>
     <string name="transfers_open_on_tv">TV पर खोलें</string>

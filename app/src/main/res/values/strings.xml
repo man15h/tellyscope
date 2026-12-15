@@ -1554,7 +1554,7 @@
     </plurals>
     <string name="transfers_sending_percent">Sending to the TV · %1$d%%</string>
     <!-- Copying an app file from the TV to the phone before installing it -->
-    <string name="transfers_getting_percent">Getting it from the TV · %1$d%%</string>
+    <string name="transfers_getting">Getting it from the TV</string>
     <string name="transfers_installing">Installing on the TV…</string>
     <!-- %1$s is the TV's own message, untranslated -->
     <string name="transfers_tv_said">The TV said: %1$s</string>
