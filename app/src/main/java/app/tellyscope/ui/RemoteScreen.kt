@@ -350,7 +350,11 @@ fun RemoteScreen(
     val playing = if (live) state.nowPlaying[device.id] else null
     var player by rememberSaveable { mutableStateOf(false) }
     val playingApp = playing?.let { now -> state.device.apps.firstOrNull { it.packageName == now.packageName } }
-    if (player && playing != null) PlayerSheet(name(device), playing, playingApp, live, actions.press, onDismiss = { player = false })
+    // Playback that stops under the open player closes it, so it doesn't come back unasked with the next video.
+    LaunchedEffect(playing == null) { if (playing == null) player = false }
+    if (player && playing != null) CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
+        PlayerSheet(name(device), playing, playingApp, live, actions.press, onDismiss = { player = false })
+    }
     if (picking) OpenAppSheet(name(device), streamingApps, services, onOpen = { picking = false; actions.launch(Docked(it.packageName, it.label)) }, onDismiss = { picking = false })
 
     ModalBottomSheet(
@@ -614,6 +618,8 @@ private fun KeySurface(
     color: Color,
     modifier: Modifier = Modifier,
     repeat: suspend (RemoteKey) -> Boolean = press,
+    /** Send on lift, and not at all if a drag takes the finger: for a key that sits where a swipe starts. */
+    onLift: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -631,12 +637,23 @@ private fun KeySurface(
                 contentDescription = label
                 if (enabled) onClick { scope.launch { press(key) }; true }
             }
-            .pointerInput(key, enabled, haptics) {
+            .pointerInput(key, enabled, haptics, onLift) {
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown()
                     val p = PressInteraction.Press(down.position)
                     interactions.tryEmit(p)
+                    if (onLift) {
+                        // Null when the drag around it consumed the move: the swipe only turns the page.
+                        val up = waitForUpOrCancellation()
+                        if (up != null) {
+                            up.consume()
+                            if (haptics) haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                            scope.launch { press(key) }
+                            interactions.tryEmit(PressInteraction.Release(p))
+                        } else interactions.tryEmit(PressInteraction.Cancel(p))
+                        return@awaitEachGesture
+                    }
                     if (haptics) haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
                     var held = true
                     scope.launch { repeatWhileHeld(key, { held }, repeat = repeat, press = press) }
@@ -1385,6 +1402,15 @@ private fun PlayerCarousel(player: @Composable () -> Unit, apps: @Composable () 
             ) {
                 Box(Modifier.align(Alignment.CenterStart).width(width - PEEK - PEEK_GAP).offset { IntOffset(x.value.roundToInt(), 0) }) { player() }
                 Box(Modifier.align(Alignment.CenterStart).width(width).offset { IntOffset((x.value + shift).roundToInt(), 0) }) { apps() }
+                // The peeking edge of the app row is a hint, not a button: a tap there turns the page
+                // instead of opening whichever app happens to sit under it.
+                if (!onApps) Box(Modifier.matchParentSize()) {
+                    Box(
+                        Modifier.align(Alignment.CenterEnd).width(PEEK).fillMaxHeight().pointerInput(shift) {
+                            detectTapGestures { onApps = true; scope.launch { x.animateTo(-shift) } }
+                        },
+                    )
+                }
             }
         }
         Row(Modifier.height(DOTS_HEIGHT).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1436,7 +1462,8 @@ private fun PlayerCard(now: NowPlaying, app: AppInfo?, enabled: Boolean, press: 
                 }
             }
             Spacer(Modifier.width(8.dp))
-            PlayPauseKey(now.playing, enabled, press, tint, 48.dp)
+            // The strip is where a swipe to the apps starts, so this one waits for the lift.
+            PlayPauseKey(now.playing, enabled, press, tint, 48.dp, onLift = true)
         }
     }
 }
@@ -1481,11 +1508,11 @@ private fun PlayerSheet(tv: String, now: NowPlaying, app: AppInfo?, enabled: Boo
 
 /** White Play/Pause on the player's colour: round while it plays, squarer while paused. */
 @Composable
-private fun PlayPauseKey(playing: Boolean, enabled: Boolean, press: suspend (RemoteKey) -> Boolean, tint: Color, size: Dp) {
+private fun PlayPauseKey(playing: Boolean, enabled: Boolean, press: suspend (RemoteKey) -> Boolean, tint: Color, size: Dp, onLift: Boolean = false) {
     val corner by animateDpAsState(if (playing) size / 2 else size * 0.3f, label = "playShape")
     KeySurface(
         RemoteKey.PLAY_PAUSE, stringResource(if (playing) R.string.remote_pause else R.string.remote_play), enabled, press,
-        RoundedCornerShape(corner), Color.White, Modifier.size(size),
+        RoundedCornerShape(corner), Color.White, Modifier.size(size), onLift = onLift,
     ) {
         Icon(if (playing) RemoteIcons.Pause else Icons.Default.PlayArrow, null, Modifier.size(size / 2), tint = tint)
     }

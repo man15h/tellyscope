@@ -583,6 +583,8 @@ class TellyscopeViewModel(
     private val volumeWaiting = AtomicBoolean(false)
     /** The Remote's read of what the TV plays; see [watchPlaying]. */
     private var playingJob: Job? = null
+    /** The Remote is open and wants that read, so [resume] starts it again after [pause] stopped it. */
+    private var playingWanted = false
     /** A media key went through: [watchPlaying] reads again without waiting out its interval. */
     private val playingPoke = Channel<Unit>(Channel.CONFLATED)
     /**
@@ -704,6 +706,7 @@ class TellyscopeViewModel(
         scanOnResume = scanJob?.isActive == true
         scanJob?.cancel()
         stopWatching()
+        playingJob?.cancel()
         source.pause(true)
     }
 
@@ -714,6 +717,7 @@ class TellyscopeViewModel(
         source.pause(false)
         startTick()
         if (scanOnResume) rescan()
+        if (playingWanted) readPlaying()
         checkJob = viewModelScope.launch {
             // Its connection sat idle: the TV on screen keeps its last values, checking, until it answers
             // a fresh read. Read before that, it would fail and show offline and Try again for a moment.
@@ -2672,21 +2676,25 @@ class TellyscopeViewModel(
      * and soon after a media key, so the Remote's player card follows it. False stops reading and forgets it.
      */
     fun watchPlaying(open: Boolean) {
-        playingJob?.cancel()
-        playingJob = null
+        playingWanted = open
         // Dropped on the way out, so the next Remote doesn't open on a card that has since gone stale.
-        if (!open) { _state.update { it.copy(nowPlaying = emptyMap()) }; return }
+        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap()) }; return }
+        if (!paused) readPlaying()
+    }
+
+    private fun readPlaying() {
+        playingJob?.cancel()
         val id = _state.value.selectedId ?: return
         playingJob = viewModelScope.launch {
             while (true) {
-                val now = try {
-                    source.nowPlaying(id)
+                try {
+                    val now = source.nowPlaying(id)
+                    _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
-                    null
+                    // A failed read keeps the last answer, as checkVolume does, so one hiccup doesn't hide the strip.
                 }
-                _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
                 // A media key asks again once the app has had a moment to change its state.
                 if (withTimeoutOrNull(PLAYING_EVERY_MS) { playingPoke.receive() } != null) delay(400)
             }
