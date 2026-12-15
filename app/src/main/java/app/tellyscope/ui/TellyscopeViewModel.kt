@@ -310,8 +310,11 @@ data class SideloadUi(
     val error: UiText? = null,
     /** The TV's own words for a refusal, shown small under the explanation. */
     val detail: String? = null,
+    /** The TV file being copied over, for [Step.Copying]'s title. */
+    val name: String? = null,
 ) {
-    enum class Step { Reading, Ready, Installing, Installed, Failed }
+    /** [Copying] only for Install on TV in the Files tab: the phone reads the app from its own copy. */
+    enum class Step { Copying, Reading, Ready, Installing, Installed, Failed }
 
     val kind: InstallKind? get() = app?.let { installKind(it.info, installed) }
 }
@@ -1558,25 +1561,54 @@ class TellyscopeViewModel(
         if (uris.isEmpty()) return
         setSideload(SideloadUi())
         sideloadJob = viewModelScope.launch {
-            // The phone's file and the TV fail apart: nothing has been sent yet, so neither is "lost partway".
-            val app = try {
-                storage.readApp(uris)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: NotAnApp) {
-                return@launch updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = Copy.NOT_AN_APP)) }
-            } catch (_: Exception) {
-                return@launch updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = Copy.CANT_READ)) }
-            }
-            val ui = try {
-                SideloadUi(SideloadUi.Step.Ready, app, source.installed(id, app.info.packageName))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                SideloadUi(SideloadUi.Step.Failed, error = Copy.UNREACHABLE)
-            }
-            updateDevice(id) { it.copy(sideload = ui) }
+            read(id, notAnApp = Copy.NOT_AN_APP, cantRead = Copy.CANT_READ) { storage.readApp(uris) }
         }
+    }
+
+    /**
+     * Install on TV in an app file's sheet: copies the file to the phone, then goes on as [pickedApp] does. The phone
+     * can't read an app on the TV, and a bundle has to be unpacked before its parts go back.
+     */
+    fun installFile(file: TvFile) {
+        val id = _state.value.selectedId ?: return
+        val storage = storage ?: return
+        val folder = _state.value.device.files.folder
+        setSideload(SideloadUi(SideloadUi.Step.Copying, name = file.name, progress = Progress(0, file.size)))
+        sideloadJob = viewModelScope.launch {
+            try {
+                storage.appCopy(file.name).use { sink ->
+                    source.pull(id, folder, file, sink) { p -> updateSideload { it.copy(progress = p) } }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return@launch updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = Copy.getFailed(file.name))) }
+            }
+            updateSideload { it.copy(step = SideloadUi.Step.Reading, progress = null) }
+            read(id, notAnApp = Copy.notAnAppFile(file.name), cantRead = Copy.getFailed(file.name)) { storage.readAppCopy(file.name) }
+        }
+    }
+
+    /** Reads the app with [readApp], then asks the TV what it has: Ready, or Failed with what went wrong. */
+    private suspend fun read(id: String, notAnApp: UiText, cantRead: UiText, readApp: suspend () -> PickedApp) {
+        // The phone's file and the TV fail apart: nothing has been sent yet, so neither is "lost partway".
+        val app = try {
+            readApp()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: NotAnApp) {
+            return updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = notAnApp)) }
+        } catch (_: Exception) {
+            return updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = cantRead)) }
+        }
+        val ui = try {
+            SideloadUi(SideloadUi.Step.Ready, app, source.installed(id, app.info.packageName))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            SideloadUi(SideloadUi.Step.Failed, error = Copy.UNREACHABLE)
+        }
+        updateDevice(id) { it.copy(sideload = ui) }
     }
 
     fun allowDowngrade(allow: Boolean) = updateSideload { it.copy(allowDowngrade = allow) }

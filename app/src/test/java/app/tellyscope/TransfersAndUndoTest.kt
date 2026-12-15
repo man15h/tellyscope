@@ -79,6 +79,8 @@ private class Src : DeviceSource by FakeDeviceSource(FakeDeviceSource.Scenario.E
 
 private object Phone : PhoneStorage {
     override suspend fun readApp(uris: List<Uri>): PickedApp = error("unused")
+    override fun appCopy(name: String): Sink = error("unused")
+    override suspend fun readAppCopy(name: String): PickedApp = error("unused")
     override fun open(uri: Uri) = PhoneFile("clip.mp4", 3, Buffer().writeUtf8("abc"))
     override fun create(uri: Uri): Sink = Buffer()
     override fun delete(uri: Uri) = Unit
