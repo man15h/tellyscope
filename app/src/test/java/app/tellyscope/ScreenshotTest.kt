@@ -29,6 +29,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
@@ -1336,6 +1338,15 @@ class ScreenshotTest {
     @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
     @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
     @Test fun remote_paused() = shot("12_remote_paused", screen = true) { RemoteScreen(playingState(playing = false), RemoteActions()) }
+    @Test fun remote_player() = shot("12_remote_player", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+    @Test fun remote_player_dark() = shot("12_remote_player", dark = true, screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+    @Test fun remote_playingApps() = shot("12_remote_playing_apps", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performTouchInput { swipeLeft() }; Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
 
     @Test fun thePlayerStripShowsTheTitleAndOpensThePlayer() {
         compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(playingState(playing = false), RemoteActions()) } }
