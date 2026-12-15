@@ -1510,7 +1510,7 @@
         <item quantity="other">%1$d částí</item>
     </plurals>
     <string name="transfers_sending_percent">Odesílání do televize · %1$d %%</string>
-    <string name="transfers_getting_percent">Stahování z televize · %1$d %%</string>
+    <string name="transfers_getting">Stahování z televize</string>
     <string name="transfers_installing">Instalace v televizi…</string>
     <string name="transfers_tv_said">Televize uvedla: %1$s</string>
     <string name="transfers_open_on_tv">Otevřít v televizi</string>

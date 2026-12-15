@@ -1514,7 +1514,7 @@
         <item quantity="other">%1$d partes</item>
     </plurals>
     <string name="transfers_sending_percent">Enviando para a TV · %1$d%%</string>
-    <string name="transfers_getting_percent">Copiando da TV · %1$d%%</string>
+    <string name="transfers_getting">Copiando da TV</string>
     <string name="transfers_installing">Instalando na TV…</string>
     <!-- %1$s is the TV's own message, untranslated -->
     <string name="transfers_tv_said">A TV disse: %1$s</string>

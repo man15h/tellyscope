@@ -1324,7 +1324,7 @@
         <item quantity="other">%1$d partes</item>
     </plurals>
     <string name="transfers_sending_percent">Enviando a la TV · %1$d %%</string>
-    <string name="transfers_getting_percent">Copiando desde la TV · %1$d %%</string>
+    <string name="transfers_getting">Copiando desde la TV</string>
     <string name="transfers_installing">Instalando en la TV…</string>
     <string name="transfers_tv_said">La TV dijo: %1$s</string>
     <string name="transfers_open_on_tv">Abrir en la TV</string>
