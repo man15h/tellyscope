@@ -7,6 +7,7 @@ import app.tellyscope.adb.ApkInfo
 import app.tellyscope.adb.ConnectionRequest
 import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.InstallResult
 import app.tellyscope.adb.InstalledVersion
 import app.tellyscope.adb.Peripheral
@@ -230,6 +231,9 @@ interface DeviceSource {
      * Remote's volume keys do nothing (see [app.tellyscope.adb.Remote.musicFixed]). Throws when it's gone.
      */
     suspend fun volumeFixed(deviceId: String): Boolean = false
+
+    /** What the TV is playing, for the Remote's player card; null when nothing plays or is paused. Throws when it's gone. */
+    suspend fun nowPlaying(deviceId: String): NowPlaying? = null
 
     /**
      * The TV lets Tellyscope add a virtual mouse or gamepad (`/dev/uhid`, Android 10 and later on

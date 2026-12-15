@@ -1214,6 +1214,8 @@ class AdbDeviceSource(
 
     override suspend fun volumeFixed(deviceId: String) = Remote(session(deviceId)).volumeFixed()
 
+    override suspend fun nowPlaying(deviceId: String) = Remote(session(deviceId)).nowPlaying()
+
     override suspend fun type(deviceId: String, text: String) = busy(deviceId) { remote(deviceId).type(text) }
 
     /** Asked once per session, so reopening the Remote doesn't ask again; a reconnect does. */
