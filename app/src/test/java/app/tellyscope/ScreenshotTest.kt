@@ -50,6 +50,7 @@ import app.tellyscope.adb.AppFacts
 import app.tellyscope.adb.ConnectionRequest
 import app.tellyscope.adb.InstallRefusal
 import app.tellyscope.adb.InstalledVersion
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.Progress
 import app.tellyscope.adb.Reports
 import app.tellyscope.adb.TvFile
@@ -1326,6 +1327,26 @@ class ScreenshotTest {
         // Play/Pause went: the D-pad's centre pauses a video.
         compose.onNodeWithContentDescription("Play or pause").assertDoesNotExist()
         compose.onNodeWithText("OK").assertDoesNotExist()
+    }
+
+    // Now playing: the player card takes the bottom row, and the app row is a swipe away.
+    private fun playingState(playing: Boolean = true) = remoteState().let {
+        it.copy(nowPlaying = mapOf(it.selectedId!! to NowPlaying("com.google.android.youtube.tv", "Lofi Girl – beats to relax", playing)))
+    }
+    @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
+    @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
+    @Test fun remote_paused() = shot("12_remote_paused", screen = true) { RemoteScreen(playingState(playing = false), RemoteActions()) }
+
+    @Test fun thePlayerCardShowsTheTitleAndNamesItsKeys() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(playingState(playing = false), RemoteActions()) } }
+        compose.onNodeWithText("Lofi Girl – beats to relax").assertExists()
+        listOf("Previous", "Play", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
+        compose.onNodeWithContentDescription("Pause").assertDoesNotExist()
+    }
+
+    @Test fun nothingPlayingHasNoPlayerCard() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(remoteState(), RemoteActions()) } }
+        listOf("Previous", "Play", "Pause", "Next").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
     }
 
     // Screen off (0.9): the header says how to wake it, so nothing below moves; the ⋮ menu turns it back on.

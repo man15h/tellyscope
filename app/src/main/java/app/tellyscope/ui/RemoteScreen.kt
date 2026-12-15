@@ -4,7 +4,21 @@ package app.tellyscope.ui
 
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityManager
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -151,6 +165,7 @@ import app.tellyscope.data.RemoteButtons
 import app.tellyscope.data.StreamingService
 import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.RemoteKey
 import app.tellyscope.data.RemotePad
 import app.tellyscope.data.AppInfo
@@ -198,6 +213,8 @@ data class RemoteActions(
     val modeTipSeen: () -> Unit = {},
     /** Read whether the TV's volume is fixed over HDMI, into [UiState.volumeFixed]. */
     val checkVolume: () -> Unit = {},
+    /** Reads what the TV plays into [UiState.nowPlaying] while true, as the Remote opens; stops with false. */
+    val watchPlaying: (Boolean) -> Unit = {},
     /** What goes in the D-pad's place, kept for this phone. */
     val pad: (RemotePad) -> Unit = {},
     /** The game controller's ✕: back to the Remote. */
@@ -320,6 +337,12 @@ fun RemoteScreen(
     if (editing) ButtonsSheet(state.device.dock, state.device.apps, cap, actions.setDock, onDismiss = { editing = false })
     val services = SharedLists.state.collectAsState().value.streaming
     val streamingApps = remember(state.device.apps, services) { RemoteButtons.streamingApps(state.device.apps, services) }
+    // Read only while the Remote is open on a TV that answers.
+    DisposableEffect(device.id, live) {
+        actions.watchPlaying(live)
+        onDispose { actions.watchPlaying(false) }
+    }
+    val playing = if (live) state.nowPlaying[device.id] else null
     if (picking) OpenAppSheet(name(device), streamingApps, services, onOpen = { picking = false; actions.launch(Docked(it.packageName, it.label)) }, onDismiss = { picking = false })
 
     ModalBottomSheet(
@@ -360,11 +383,15 @@ fun RemoteScreen(
                         HeaderMenu(screenControl, screenOff, live, showTip = state.screenOffTip && (talkBack || !state.modeTip), actions, onRestart = { confirmReboot = true }, onButtons = { editing = true })
                     }
                 }
+                // Once the D-pad is full size, the height left over is shared out evenly above, between and
+                // under the rows, rather than pooling around the pad.
                 CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) { Column(
                     Modifier.weight(1f).alpha(if (live) 1f else 0.38f),
+                    verticalArrangement = Arrangement.SpaceEvenly,
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val padRow = if (pad == RemotePad.DPAD) Modifier.weight(1f, fill = false).heightIn(max = DPAD_MAX + 24.dp) else Modifier.weight(1f)
+                    Row(padRow.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         // Mute over the keyboard key, matching the rocker on the other side.
                         if (short) Column(Modifier.width(56.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             RoundKey(RemoteKey.MUTE, stringResource(R.string.remote_mute), volume, actions.press, volumeAlpha, size = 56.dp) { Icon(RemoteIcons.VolumeOff, null) }
@@ -399,6 +426,7 @@ fun RemoteScreen(
                     }
                     // While typing these shrink so the D-pad keeps its room; 48 dp is still a full touch target.
                     val side = if (typing) 48.dp else 64.dp
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         RoundKey(RemoteKey.BACK, stringResource(R.string.remote_back), live, actions.press, Modifier.align(Alignment.CenterStart), size = side) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
                         RoundKey(RemoteKey.HOME, stringResource(R.string.remote_home), live, actions.press, size = if (typing) 56.dp else 80.dp) {
@@ -408,7 +436,8 @@ fun RemoteScreen(
                     }
                     // Beside the D-pad on a short phone, the volume keys have no row of their own: the reason goes under this one.
                     if (volumeFixed && short && !typing) VolumeFixedLine()
-                    if (!typing && !short) {
+                    }
+                    if (!typing && !short) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(Modifier.height(rowGap))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         RoundKey(RemoteKey.MUTE, stringResource(R.string.remote_mute), volume, actions.press, volumeAlpha) { Icon(RemoteIcons.VolumeOff, null) }
@@ -429,7 +458,7 @@ fun RemoteScreen(
                     }
                     if (volumeFixed) VolumeFixedLine()
                     }
-                    if (keyboard) {
+                    if (keyboard) Column {
                         Spacer(Modifier.height(rowGap))
                         Keyboard(
                             live, actions.type, actions.press, hint = !tight, onClose = { keyboard = false },
@@ -442,7 +471,15 @@ fun RemoteScreen(
                 if (!typing) {
                     Spacer(Modifier.height(if (tight) 8.dp else 16.dp))
                     CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
-                        ButtonsRow(RemoteButtons.shown(state.device.dock, services, cap), state.device.apps, live, actions, appsKey = streamingApps.isNotEmpty(), onEdit = { editing = true }, onApps = { picking = true })
+                        val buttons = @Composable {
+                            ButtonsRow(RemoteButtons.shown(state.device.dock, services, cap), state.device.apps, live, actions, appsKey = streamingApps.isNotEmpty(), onEdit = { editing = true }, onApps = { picking = true })
+                        }
+                        val now = playing
+                        if (now == null) buttons()
+                        else PlayerCarousel(
+                            player = { PlayerCard(now, state.device.apps.firstOrNull { it.packageName == now.packageName }, live, actions.press) },
+                            apps = buttons,
+                        )
                     }
                 }
             }
@@ -1295,6 +1332,114 @@ private fun ServiceRow(
     }
 }
 
+/** How much of the app row shows past the player card, so it's clear there's more to swipe to. */
+private val PEEK = 24.dp
+private val PEEK_GAP = 8.dp
+
+/**
+ * The bottom row while the TV plays: the player card, with the edge of the app row peeking in at
+ * the end, and a swipe away the app row itself, exactly as it is when nothing plays. Dots under
+ * them say which one shows.
+ */
+@Composable
+private fun PlayerCarousel(player: @Composable () -> Unit, apps: @Composable () -> Unit) {
+    val scope = rememberCoroutineScope()
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // 0 is the player, -shift the app row; offset mirrors itself for right-to-left, so the drag is mirrored to match.
+    val x = remember { Animatable(0f) }
+    var onApps by remember { mutableStateOf(false) }
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val shift = with(LocalDensity.current) { (maxWidth - PEEK).toPx() }
+            val drag = rememberDraggableState { d -> scope.launch { x.snapTo((x.value + d).coerceIn(-shift, 0f)) } }
+            Box(
+                Modifier.fillMaxWidth().clipToBounds().draggable(
+                    drag, Orientation.Horizontal, reverseDirection = rtl,
+                    onDragStopped = { v ->
+                        onApps = when {
+                            v < -FLING -> true
+                            v > FLING -> false
+                            else -> x.value < -shift / 2
+                        }
+                        scope.launch { x.animateTo(if (onApps) -shift else 0f) }
+                    },
+                ),
+            ) {
+                Box(Modifier.align(Alignment.CenterStart).width(maxWidth - PEEK - PEEK_GAP).offset { IntOffset(x.value.roundToInt(), 0) }) { player() }
+                Box(Modifier.align(Alignment.CenterStart).width(maxWidth).offset { IntOffset((x.value + shift).roundToInt(), 0) }) { apps() }
+            }
+        }
+        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Dot(!onApps)
+            Dot(onApps)
+        }
+    }
+}
+
+/** A swipe faster than this, in px a second, turns the page whatever way it was going. */
+private const val FLING = 600f
+
+@Composable
+private fun Dot(on: Boolean) {
+    val c = MaterialTheme.colorScheme
+    Box(Modifier.size(6.dp).clip(CircleShape).background(if (on) c.primary else c.outlineVariant))
+}
+
+/**
+ * What the TV is playing, as a mini player: the app's icon where cover art would go (the TV gives
+ * none), the title over the app, then Previous, Play/Pause and Next. Play/Pause is round while it
+ * plays and squarer while paused, so the shape says which it is before the icon does.
+ */
+@Composable
+private fun PlayerCard(now: NowPlaying, app: AppInfo?, enabled: Boolean, press: suspend (RemoteKey) -> Boolean) {
+    val c = MaterialTheme.colorScheme
+    val name = app?.label ?: now.packageName
+    val paused = stringResource(R.string.remote_paused)
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = c.surfaceContainerHigh, modifier = Modifier.fillMaxWidth().height(72.dp)) {
+        Row(Modifier.padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (app != null) AppIcon(app, Modifier.size(48.dp))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                // With no title, the app moves up to take its line.
+                Text(now.title ?: name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                val line = listOfNotNull(name.takeIf { now.title != null }, paused.takeIf { !now.playing }).joinToString(" · ")
+                if (line.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (now.playing) { PlayingBars(); Spacer(Modifier.width(6.dp)) }
+                    Text(line, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            KeySurface(RemoteKey.PREVIOUS, stringResource(R.string.remote_previous), enabled, press, CircleShape, Color.Transparent, Modifier.size(40.dp)) {
+                Icon(RemoteIcons.SkipPrevious, null, tint = c.onSurfaceVariant)
+            }
+            val corner by animateDpAsState(if (now.playing) 24.dp else 14.dp, label = "playShape")
+            KeySurface(
+                RemoteKey.PLAY_PAUSE, stringResource(if (now.playing) R.string.remote_pause else R.string.remote_play), enabled, press,
+                RoundedCornerShape(corner), c.primary, Modifier.padding(horizontal = 4.dp).size(48.dp),
+            ) {
+                Icon(if (now.playing) RemoteIcons.Pause else Icons.Default.PlayArrow, null)
+            }
+            KeySurface(RemoteKey.NEXT, stringResource(R.string.remote_next), enabled, press, CircleShape, Color.Transparent, Modifier.size(40.dp)) {
+                Icon(RemoteIcons.SkipNext, null, tint = c.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+/** Three small bars that rise and fall while the TV plays. */
+@Composable
+private fun PlayingBars() {
+    val motion = rememberInfiniteTransition(label = "bars")
+    val color = MaterialTheme.colorScheme.primary
+    Row(Modifier.height(12.dp), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.Bottom) {
+        listOf(0, 180, 360).forEach { lag ->
+            val h by motion.animateFloat(
+                0.3f, 1f, infiniteRepeatable(tween(540, delayMillis = lag), RepeatMode.Reverse), label = "bar",
+            )
+            Box(Modifier.width(2.5.dp).fillMaxHeight(h).clip(RoundedCornerShape(1.dp)).background(color))
+        }
+    }
+}
+
 internal object RemoteIcons {
     // Absolute commands only: Compose's path parser misplaces a relative move after a close.
     val TvOff = icon(
@@ -1345,6 +1490,9 @@ internal object RemoteIcons {
             "M4.27 3L3 4.27L7.73 9L3 9L3 15L7 15L12 20L12 13.27L16.25 17.52C15.58 18.04 14.83 18.45 14 18.7L14 20.76C15.38 20.45 16.63 19.81 17.69 18.95" +
             "L19.73 21L21 19.73L12 10.73L4.27 3Z M12 4L9.91 6.09L12 8.18L12 4Z",
     )
+    val Pause = icon("Pause", "M6 19L10 19L10 5L6 5L6 19Z M14 5L14 19L18 19L18 5L14 5Z")
+    val SkipPrevious = icon("SkipPrevious", "M6 6L8 6L8 18L6 18L6 6Z M9.5 12L18 18L18 6L9.5 12Z")
+    val SkipNext = icon("SkipNext", "M6 18L14.5 12L6 6L6 18Z M16 6L16 18L18 18L18 6L16 6Z")
     val DragHandle = icon("DragHandle", "M20 9L4 9L4 11L20 11L20 9Z M4 15L20 15L20 13L4 13L4 15Z")
 
     val Keyboard = icon("Keyboard", "M20 5L4 5C2.9 5 2.01 5.9 2.01 7L2 17C2 18.1 2.9 19 4 19L20 19C21.1 19 22 18.1 22 17L22 7C22 5.9 21.1 5 20 5ZM11 8L13 8L13 10L11 10L11 8ZM11 11L13 11L13 13L11 13L11 11ZM8 8L10 8L10 10L8 10L8 8ZM8 11L10 11L10 13L8 13L8 11ZM7 13L5 13L5 11L7 11L7 13ZM7 10L5 10L5 8L7 8L7 10ZM16 17L8 17L8 15L16 15L16 17ZM16 13L14 13L14 11L16 11L16 13ZM16 10L14 10L14 8L16 8L16 10ZM19 13L17 13L17 11L19 11L19 13ZM19 10L17 10L17 8L19 8L19 10Z")

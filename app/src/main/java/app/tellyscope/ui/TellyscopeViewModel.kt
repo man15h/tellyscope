@@ -18,6 +18,7 @@ import app.tellyscope.adb.Peripheral
 import app.tellyscope.adb.Progress
 import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.Remote
 import app.tellyscope.adb.RemoteKey
 import app.tellyscope.adb.Report
@@ -422,6 +423,8 @@ data class UiState(
     val modeTip: Boolean = false,
     /** The TVs whose volume is fixed over HDMI: the Remote grays out mute and volume, with the reason. */
     val volumeFixed: Set<String> = emptySet(),
+    /** What each TV is playing, by id, read while its Remote is open; a TV playing nothing has no entry. */
+    val nowPlaying: Map<String, NowPlaying> = emptyMap(),
     /** What the Remote shows in the D-pad's place. Per phone, not per TV. */
     val pad: RemotePad = RemotePad.DPAD,
     /** Per TV, whether it allows a virtual mouse and gamepad, once asked: Pointer and the controller's stick need it. */
@@ -489,6 +492,12 @@ const val ANSWERING = "request"
 
 /** How long Fire OS takes to hand focus from its closed alert to the prompt under it. */
 private const val ALERT_CLOSING_MS = 1_000L
+
+/** How often the open Remote asks the TV what it's playing. */
+private const val PLAYING_EVERY_MS = 3_000L
+
+/** Keys that change what the TV plays, so the player card reads it again. */
+private val MEDIA_KEYS = setOf(RemoteKey.PLAY_PAUSE, RemoteKey.PREVIOUS, RemoteKey.NEXT)
 
 /** How often Install a home screen asks the TV whether the launcher is in yet. */
 const val STORE_POLL_MS = 3_000L
@@ -572,6 +581,10 @@ class TellyscopeViewModel(
      * so a burst of taps can't keep a slow TV changing volume after the thumb stops.
      */
     private val volumeWaiting = AtomicBoolean(false)
+    /** The Remote's read of what the TV plays; see [watchPlaying]. */
+    private var playingJob: Job? = null
+    /** A media key went through: [watchPlaying] reads again without waiting out its interval. */
+    private val playingPoke = Channel<Unit>(Channel.CONFLATED)
     /**
      * Per TV, the letters the Remote typed that are still in the TV's text box, as far as the phone
      * knows. Backspace deletes only these: on an empty box Delete acts as Back, and YouTube closes.
@@ -2602,7 +2615,10 @@ class TellyscopeViewModel(
                             .also { if (it) typed[id] = left - 1 else _notice.value = Copy.KEY_REFUSED }
                     }
                     typed.remove(id)
-                    (if (held) source.repeat(id, key) else source.press(id, key)).also { if (!it) _notice.value = Copy.KEY_REFUSED }
+                    (if (held) source.repeat(id, key) else source.press(id, key)).also {
+                        if (!it) _notice.value = Copy.KEY_REFUSED
+                        else if (key in MEDIA_KEYS) playingPoke.trySend(Unit)
+                    }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -2648,6 +2664,32 @@ class TellyscopeViewModel(
                 return@launch
             }
             _state.update { it.copy(volumeFixed = if (fixed) it.volumeFixed + id else it.volumeFixed - id) }
+        }
+    }
+
+    /**
+     * While [open], reads what the selected TV plays into [UiState.nowPlaying] every [PLAYING_EVERY_MS],
+     * and soon after a media key, so the Remote's player card follows it. False stops reading and forgets it.
+     */
+    fun watchPlaying(open: Boolean) {
+        playingJob?.cancel()
+        playingJob = null
+        // Dropped on the way out, so the next Remote doesn't open on a card that has since gone stale.
+        if (!open) { _state.update { it.copy(nowPlaying = emptyMap()) }; return }
+        val id = _state.value.selectedId ?: return
+        playingJob = viewModelScope.launch {
+            while (true) {
+                val now = try {
+                    source.nowPlaying(id)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    null
+                }
+                _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
+                // A media key asks again once the app has had a moment to change its state.
+                if (withTimeoutOrNull(PLAYING_EVERY_MS) { playingPoke.receive() } != null) delay(400)
+            }
         }
     }
 
