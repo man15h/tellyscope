@@ -27,9 +27,8 @@ import app.tellyscope.mirror.MirrorService
 import app.tellyscope.mirror.MirrorState
 
 /**
- * Overview's Cast tile for [device], named [tv]: the first cut, to try mirroring on real TVs before the
- * screen from the mockup replaces it. Asks for the sound and notification permissions (either may be
- * refused: mirroring then has no sound, or no notification), then Android's screen-capture consent,
+ * Overview's Cast tile for [device], named [tv]. Asks for the sound and notification permissions (either
+ * may be refused: mirroring then has no sound, or no notification), then Android's screen-capture consent,
  * then starts [MirrorService]. While it runs ([casting]), the same tile stops it.
  */
 internal class Cast(val casting: Boolean, val onClick: () -> Unit)
