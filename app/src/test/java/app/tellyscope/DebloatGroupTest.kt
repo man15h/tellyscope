@@ -100,12 +100,27 @@ class DebloatGroupTest {
 
     @Test fun theTvsOwnLauncherIsNeverListed() {
         val stock = AppInfo("l.home", "Stock home", null, true, true, null, "1.0", builtInLauncher = true)
-        val other = AppInfo("a.one", "One", null, true, true, null, "1.0")
+        val other = AppInfo("a.one", "One", null, true, true, null, "1.0", launchable = true)
         val list = DeviceList("test-tv", "Test TV", null, 30, emptySet(), listOf(ListGroup("Home", listOf(ListPackage("l.home", null, false), ListPackage("a.one", null, false)))))
         assertEquals(listOf("a.one"), suggest(list, listOf(stock, other), 30).flatMap { it.packages }.map { it.pkg })
         // With no list, the TV's own apps to pick from leave it out too.
         compose.setContent { DebloatScreen(Suggestions.NoList(null, emptyList()), {}, { _, _ -> }, {}, tvApps = listOf(stock, other)) }
         compose.onAllNodesWithText("Stock home").assertCountEquals(0)
         compose.onNodeWithText("One").assertExists()
+    }
+
+    @Test fun byHandABuiltInAppIsOfferedOnlyWhenItOpensFromTheHomeScreen() {
+        // A built-in service with no icon may be one the TV needs to boot; Protected doesn't know its name.
+        val service = AppInfo("com.mediatek.wwtv.tvcenter", "TV Center", null, true, true, null, "1.0")
+        // An icon only on a phone-style launcher isn't on the TV's home screen.
+        val phoneIcon = AppInfo("com.vendor.tools", "Tools", null, true, true, null, "1.0", launchable = true, tvHome = false)
+        val tile = AppInfo("com.vendor.store", "App Store", null, true, true, null, "1.0", launchable = true)
+        // One the user installed is offered as before, icon or not.
+        val mine = AppInfo("com.example.service", "My Service", null, false, true, null, "1.0", removable = true)
+        compose.setContent { DebloatScreen(Suggestions.NoList(null, emptyList()), {}, { _, _ -> }, {}, tvApps = listOf(service, phoneIcon, tile, mine)) }
+        compose.onAllNodesWithText("TV Center").assertCountEquals(0)
+        compose.onAllNodesWithText("Tools").assertCountEquals(0)
+        compose.onNodeWithText("App Store").assertExists()
+        compose.onNodeWithText("My Service").assertExists()
     }
 }
