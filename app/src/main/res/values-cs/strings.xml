@@ -346,6 +346,7 @@
     <string name="copy_install_refused_broken">Tento soubor není funkční aplikace. Může být poškozený nebo stažený jen zčásti; zkuste ho získat znovu.</string>
     <string name="copy_install_refused_unknown">Televize aplikaci %1$s nenainstalovala.</string>
     <string name="copy_not_an_app">Tento soubor není aplikace pro Android. Vyberte soubor .apk, několik dělených souborů .apk nebo balíček .apks či .xapk.</string>
+    <string name="copy_not_an_app_file">Soubor %1$s není aplikace pro Android, nebo je poškozený.</string>
     <string name="copy_sideload_lost">Spojení s televizí se uprostřed přerušilo. Zkontrolujte, že je zapnutá a připojená, a zkuste to znovu.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
@@ -355,6 +356,7 @@
     <string name="copy_send_failed">Soubor %1$s se nepodařilo odeslat. Zkontrolujte, že je televize stále připojená a má volné místo.</string>
     <string name="copy_send_failed_off_wifi">Soubor %1$s se nepodařilo odeslat. Telefon není připojen k Wi-Fi.</string>
     <string name="copy_save_failed">Soubor %1$s se nepodařilo uložit. Zkontrolujte, že je televize stále připojená a telefon má volné místo.</string>
+    <string name="copy_get_failed">Soubor %1$s se nepodařilo stáhnout z televize. Zkontrolujte, že je televize stále připojená a telefon má volné místo.</string>
     <string name="copy_deleted">%1$s smazáno z televize</string>
     <string name="copy_cancelled_send">Zrušeno. V televizi nezůstalo nic.</string>
     <string name="copy_cancelled_save">Zrušeno. Nic se neuložilo.</string>
@@ -1486,7 +1488,8 @@
     <string name="transfers_disabling">Zakazování…</string>
     <string name="transfers_debloat">Úklid</string>
     <string name="transfers_send_file">Odeslat soubor</string>
-    <string name="transfers_tap_to_save">Klepnutím na soubor ho otevřete v televizi, uložíte nebo smažete.</string>
+    <string name="transfers_tap_to_save">Klepnutím na soubor ho otevřete v televizi, nainstalujete, uložíte nebo smažete.</string>
+    <string name="transfers_install_on_tv">Nainstalovat v televizi</string>
     <string name="transfers_save">Uložit do telefonu</string>
     <string name="transfers_delete">Smazat v televizi</string>
     <string name="transfers_delete_title">Smazat %1$s z televize?</string>
@@ -1505,6 +1508,7 @@
         <item quantity="other">%1$d částí</item>
     </plurals>
     <string name="transfers_sending_percent">Odesílání do televize · %1$d %%</string>
+    <string name="transfers_getting">Stahování z televize</string>
     <string name="transfers_installing">Instalace v televizi…</string>
     <string name="transfers_tv_said">Televize uvedla: %1$s</string>
     <string name="transfers_open_on_tv">Otevřít v televizi</string>

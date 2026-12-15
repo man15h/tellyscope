@@ -39,6 +39,10 @@ class PhoneFile(val name: String, val size: Long?, val source: Source)
 interface PhoneStorage {
     /** One .apk, several split .apk files, or one .apks/.xapk/.apkm bundle. Throws [NotAnApp]. */
     suspend fun readApp(uris: List<Uri>): PickedApp
+    /** Where an app file copied from the TV goes, in the cache like a picked one; drops the last one first. */
+    fun appCopy(name: String): Sink
+    /** Reads the app [appCopy] wrote for [name]. Throws [NotAnApp]. */
+    suspend fun readAppCopy(name: String): PickedApp
     fun open(uri: Uri): PhoneFile
     fun create(uri: Uri): Sink
     /** Removes a half-written file after a cancelled save. */
@@ -59,6 +63,21 @@ class AndroidPhoneStorage(context: Context) : PhoneStorage {
             ctx.contentResolver.openInputStream(uri)?.use { i -> f.outputStream().use(i::copyTo) } ?: throw NotAnApp()
             f
         }
+        read(copies)
+    }
+
+    override fun appCopy(name: String): Sink {
+        clearApp()
+        dir.mkdirs()
+        return File(dir, Files.safeName(name)).sink()
+    }
+
+    override suspend fun readAppCopy(name: String): PickedApp = withContext(Dispatchers.IO) {
+        read(listOf(File(dir, Files.safeName(name))))
+    }
+
+    /** [copies], already in the cache: APKs as they are, or one bundle unpacked. */
+    private fun read(copies: List<File>): PickedApp {
         val apks = when {
             copies.all(ApkBundle::isApk) -> ApkBundle.baseFirst(copies)
             copies.size == 1 -> try {
@@ -78,7 +97,7 @@ class AndroidPhoneStorage(context: Context) : PhoneStorage {
             it.publicSourceDir = base.path
             it.loadLabel(ctx.packageManager).toString()
         }
-        PickedApp(
+        return PickedApp(
             files = apks,
             info = ApkInfo(pkg.packageName, PackageInfoCompat.getLongVersionCode(pkg), pkg.versionName),
             label = label?.takeIf { it.isNotBlank() && it != pkg.packageName } ?: pkg.packageName,

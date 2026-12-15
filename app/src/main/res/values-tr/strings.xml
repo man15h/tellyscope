@@ -286,6 +286,7 @@
     <string name="copy_install_refused_broken">Bu dosya çalışan bir uygulama değil. Bozuk ya da yarım inmiş olabilir; tekrar indirmeyi deneyin.</string>
     <string name="copy_install_refused_unknown">TV %1$s uygulamasını yüklemedi.</string>
     <string name="copy_not_an_app">Bu dosya bir Android uygulaması değil. Bir .apk, birkaç parçalı .apk dosyası ya da bir .apks veya .xapk paketi seçin.</string>
+    <string name="copy_not_an_app_file">%1$s bir Android uygulaması değil ya da bozuk.</string>
     <string name="copy_sideload_lost">İşlemin ortasında TV bağlantısı kayboldu. Hâlâ açık ve bağlı olduğunu kontrol edip tekrar deneyin.</string>
     <string name="copy_sent">%1$s → %2$s gönderildi</string>
     <string name="copy_sent_renamed">%1$s cihazına %2$s adıyla gönderildi, çünkü %3$s zaten vardı</string>
@@ -293,6 +294,7 @@
     <string name="copy_send_failed">%1$s gönderilemedi. TV\'nin hâlâ bağlı olduğunu ve yer olduğunu kontrol edin.</string>
     <string name="copy_send_failed_off_wifi">%1$s gönderilemedi. Bu telefon Wi-Fi\'ye bağlı değil.</string>
     <string name="copy_save_failed">%1$s kaydedilemedi. TV\'nin hâlâ bağlı olduğunu ve telefonda yer olduğunu kontrol edin.</string>
+    <string name="copy_get_failed">%1$s TV\'den alınamadı. TV\'nin hâlâ bağlı olduğunu ve telefonda yer olduğunu kontrol edin.</string>
     <string name="copy_deleted">%1$s TV\'den silindi</string>
     <string name="copy_cancelled_send">İptal edildi. TV\'de hiçbir şey bırakılmadı.</string>
     <string name="copy_cancelled_save">İptal edildi. Hiçbir şey kaydedilmedi.</string>
@@ -1249,7 +1251,8 @@
     <string name="transfers_disabling">Kapatılıyor…</string>
     <string name="transfers_debloat">Temizlik</string>
     <string name="transfers_send_file">Dosya gönder</string>
-    <string name="transfers_tap_to_save">Bir dosyayı TV\'de açmak, kaydetmek veya silmek için ona dokunun.</string>
+    <string name="transfers_tap_to_save">Bir dosyayı TV\'de açmak, yüklemek, kaydetmek veya silmek için ona dokunun.</string>
+    <string name="transfers_install_on_tv">TV\'ye yükle</string>
     <string name="transfers_save">Telefonunuza kaydet</string>
     <string name="transfers_delete">TV\'den sil</string>
     <string name="transfers_delete_title">%1$s TV\'den silinsin mi?</string>
@@ -1266,6 +1269,7 @@
         <item quantity="other">%1$d parça</item>
     </plurals>
     <string name="transfers_sending_percent">TV\'ye gönderiliyor · %%%1$d</string>
+    <string name="transfers_getting">TV\'den alınıyor</string>
     <string name="transfers_installing">TV\'ye yükleniyor…</string>
     <string name="transfers_tv_said">TV\'nin yanıtı: %1$s</string>
     <string name="transfers_open_on_tv">TV\'de aç</string>

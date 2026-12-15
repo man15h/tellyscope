@@ -563,6 +563,7 @@ object Copy {
     }
 
     val NOT_AN_APP = UiText(R.string.copy_not_an_app)
+    fun notAnAppFile(name: String) = UiText(R.string.copy_not_an_app_file, name)
     val SIDELOAD_LOST = UiText(R.string.copy_sideload_lost)
 
     // Files
@@ -574,6 +575,7 @@ object Copy {
     fun sendFailed(name: String) = UiText(R.string.copy_send_failed, name)
     fun sendFailedOffWifi(name: String) = UiText(R.string.copy_send_failed_off_wifi, name)
     fun saveFailed(name: String) = UiText(R.string.copy_save_failed, name)
+    fun getFailed(name: String) = UiText(R.string.copy_get_failed, name)
     fun deleted(name: String) = UiText(R.string.copy_deleted, name)
 
     val CANCELLED_SEND = UiText(R.string.copy_cancelled_send)

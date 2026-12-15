@@ -295,6 +295,7 @@
     <string name="copy_install_refused_broken">Este archivo no es una app que funcione. Puede estar dañado o descargado a medias; intenta conseguirlo de nuevo.</string>
     <string name="copy_install_refused_unknown">La TV no instaló %1$s.</string>
     <string name="copy_not_an_app">Ese archivo no es una app de Android. Elige un .apk, varios archivos .apk divididos, o un paquete .apks o .xapk.</string>
+    <string name="copy_not_an_app_file">%1$s no es una app de Android, o está dañado.</string>
     <string name="copy_sideload_lost">Se perdió la conexión con la TV a mitad de camino. Comprueba que siga encendida y conectada, y vuelve a intentarlo.</string>
     <string name="copy_sent">%1$s enviado a %2$s</string>
     <string name="copy_sent_renamed">Enviado a %1$s como %2$s, porque %3$s ya estaba allí</string>
@@ -302,6 +303,7 @@
     <string name="copy_send_failed">No se pudo enviar %1$s. Comprueba que la TV siga conectada y tenga espacio.</string>
     <string name="copy_send_failed_off_wifi">No se pudo enviar %1$s. Este teléfono no está en Wi-Fi.</string>
     <string name="copy_save_failed">No se pudo guardar %1$s. Comprueba que la TV siga conectada y que el teléfono tenga espacio.</string>
+    <string name="copy_get_failed">No se pudo copiar %1$s desde la TV. Comprueba que la TV siga conectada y que el teléfono tenga espacio.</string>
     <string name="copy_deleted">%1$s eliminado de la TV</string>
     <string name="copy_cancelled_send">Cancelado. No quedó nada en la TV.</string>
     <string name="copy_cancelled_save">Cancelado. No se guardó nada.</string>
@@ -1301,7 +1303,8 @@
     <string name="transfers_disabling">Desactivando…</string>
     <string name="transfers_debloat">Limpiar</string>
     <string name="transfers_send_file">Enviar archivo</string>
-    <string name="transfers_tap_to_save">Toca un archivo para abrirlo en la TV, guardarlo o eliminarlo.</string>
+    <string name="transfers_tap_to_save">Toca un archivo para abrirlo en la TV, instalarlo, guardarlo o eliminarlo.</string>
+    <string name="transfers_install_on_tv">Instalar en la TV</string>
     <string name="transfers_save">Guardar en tu teléfono</string>
     <string name="transfers_delete">Eliminar de la TV</string>
     <string name="transfers_delete_title">¿Eliminar %1$s de la TV?</string>
@@ -1319,6 +1322,7 @@
         <item quantity="other">%1$d partes</item>
     </plurals>
     <string name="transfers_sending_percent">Enviando a la TV · %1$d %%</string>
+    <string name="transfers_getting">Copiando desde la TV</string>
     <string name="transfers_installing">Instalando en la TV…</string>
     <string name="transfers_tv_said">La TV dijo: %1$s</string>
     <string name="transfers_open_on_tv">Abrir en la TV</string>

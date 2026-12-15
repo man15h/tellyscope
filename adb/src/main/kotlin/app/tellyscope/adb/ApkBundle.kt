@@ -11,6 +11,9 @@ import java.util.zip.ZipFile
  */
 object ApkBundle {
 
+    /** A file whose name says it's an app or a bundle of one. Only the name: [isApk] and [unpack] read what it is. */
+    fun isAppName(name: String): Boolean = name.substringAfterLast('.', "").lowercase() in APP_EXTENSIONS
+
     /** An APK is itself a zip with a manifest at the root; a bundle is a zip of APKs. */
     fun isApk(file: File): Boolean = zipEntries(file)?.contains("AndroidManifest.xml") == true
 
@@ -38,6 +41,8 @@ object ApkBundle {
         val base = apks.firstOrNull { it.name.equals("base.apk", ignoreCase = true) } ?: apks.maxBy { it.length() }
         return listOf(base) + (apks - base)
     }
+
+    private val APP_EXTENSIONS = setOf("apk", "apks", "apkm", "xapk")
 
     private fun zipEntries(file: File): Set<String>? =
         try {

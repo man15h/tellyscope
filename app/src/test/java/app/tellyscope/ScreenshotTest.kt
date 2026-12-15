@@ -1259,6 +1259,20 @@ class ScreenshotTest {
 
     @Test fun sideload_installed() = sideload("14_sideload_installed", SideloadUi(SideloadUi.Step.Installed, kodi, null))
 
+    // Install on TV from Files: an app file's sheet, then the copy to the phone before Install app's own steps.
+    private val smartTube = "SmartTube_v28.75_APKMirror.apkm"
+
+    @Test fun files_installSheet() = shot("11_files_install_sheet", screen = true, before = { compose.onNodeWithText(smartTube).performClick(); Unit }) {
+        val files = listOf(TvFile("holiday-2025.mp4", 812_000_000, now - 3 * 86_400_000L), TvFile(smartTube, 42_800_000, now - 2 * 3_600_000L))
+        Surface { Column(Modifier.padding(16.dp)) { FilesBlock(FilesUi(TvFolder.DOWNLOAD, files), now, DeviceActions()) } }
+    }
+
+    private val getting = SideloadUi(SideloadUi.Step.Copying, name = smartTube, progress = Progress(18_400_000, 42_800_000))
+
+    @Test fun sideload_getting() = sideload("11_sideload_getting", getting)
+
+    @Test fun sideload_getting_dark() = sideload("11_sideload_getting", getting, dark = true)
+
     @Test fun transfer() = shot("15_transfer", screen = true) {
         val t = TransferUi("holiday-2025.mp4", toTv = false, folder = TvFolder.DOWNLOAD, progress = Progress(301_000_000, 812_000_000))
         DeviceTabsScreen(deviceState { copy(transfer = t) }, DeviceActions())

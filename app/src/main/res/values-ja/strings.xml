@@ -277,6 +277,7 @@
     <string name="copy_install_refused_broken">このファイルは正常なアプリではありません。破損しているか、ダウンロードが途中で止まった可能性があります。もう一度入手してください。</string>
     <string name="copy_install_refused_unknown">テレビに %1$s をインストールできませんでした。</string>
     <string name="copy_not_an_app">そのファイルは Android アプリではありません。.apk、分割された複数の .apk ファイル、または .apks か .xapk バンドルを選んでください。</string>
+    <string name="copy_not_an_app_file">%1$s は Android アプリではないか、壊れています。</string>
     <string name="copy_sideload_lost">途中でテレビとの接続が切れました。テレビの電源が入っていて接続されていることを確認して、もう一度お試しください。</string>
     <string name="copy_sent">%1$s を %2$s に送信しました</string>
     <string name="copy_sent_renamed">%3$s がすでにあるため、%2$s という名前で %1$s に送信しました</string>
@@ -284,6 +285,7 @@
     <string name="copy_send_failed">%1$s を送信できませんでした。テレビが接続されていて、空き容量があることを確認してください。</string>
     <string name="copy_send_failed_off_wifi">%1$s を送信できませんでした。このスマホは Wi-Fi につながっていません。</string>
     <string name="copy_save_failed">%1$s を保存できませんでした。テレビが接続されていて、スマートフォンに空き容量があることを確認してください。</string>
+    <string name="copy_get_failed">%1$s をテレビから取得できませんでした。テレビが接続されていて、スマートフォンに空き容量があることを確認してください。</string>
     <string name="copy_deleted">%1$s をテレビから削除しました</string>
     <string name="copy_cancelled_send">キャンセルしました。テレビには何も残っていません。</string>
     <string name="copy_cancelled_save">キャンセルしました。何も保存されていません。</string>
@@ -1180,7 +1182,8 @@
     <string name="transfers_disabling">無効にしています…</string>
     <string name="transfers_debloat">整理</string>
     <string name="transfers_send_file">ファイルを送信</string>
-    <string name="transfers_tap_to_save">ファイルをタップすると、テレビで開く、保存する、削除することができます。</string>
+    <string name="transfers_tap_to_save">ファイルをタップすると、テレビで開く、インストールする、保存する、削除することができます。</string>
+    <string name="transfers_install_on_tv">テレビにインストール</string>
     <string name="transfers_save">スマートフォンに保存</string>
     <string name="transfers_delete">テレビから削除</string>
     <string name="transfers_delete_title">%1$s をテレビから削除しますか？</string>
@@ -1196,6 +1199,7 @@
         <item quantity="other">%1$d 個のファイル</item>
     </plurals>
     <string name="transfers_sending_percent">テレビに送信中・%1$d%%</string>
+    <string name="transfers_getting">テレビから取得中</string>
     <string name="transfers_installing">テレビにインストールしています…</string>
     <string name="transfers_tv_said">テレビからの応答: %1$s</string>
     <string name="transfers_open_on_tv">テレビで開く</string>
