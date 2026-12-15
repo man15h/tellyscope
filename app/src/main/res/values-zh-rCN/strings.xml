@@ -998,6 +998,7 @@
     <string name="device_offline_text">上次出现：%1$s。电视重新开机后会自动重新连接。</string>
     <string name="device_a_while_ago">不久前</string>
     <string name="device_reconnect">重新连接</string>
+    <string name="device_pair_text">电视需要与此手机重新配对。请输入电视上显示的 6 位代码。</string>
     <string name="device_nothing_here">这里还没有内容。</string>
     <string name="device_nothing_matches">没有与“%1$s”匹配的内容。</string>
     <string name="device_app_disabled">已停用</string>

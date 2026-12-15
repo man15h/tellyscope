@@ -345,6 +345,8 @@ fun DeviceTabsScreen(
                             item { RestartingCard(restart, state.clock()) }
                         } else if (device.state == DeviceState.NotAllowed) {
                             item { NotAllowedCard(actions.reconnect) }
+                        } else if (device.state == DeviceState.NeedsPairing && !offWifi) {
+                            item(key = "pair") { PairCard(state.scan.rows[device.hit.ip] as? RowState.Code ?: RowState.Code(), actions.pairCode, actions.pair) }
                         } else if (offline) {
                             item { OfflineCard(device, state.clock(), offWifi, if (offWifi) actions.openWifi else actions.reconnect) }
                         }

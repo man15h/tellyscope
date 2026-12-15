@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import app.tellyscope.data.ConnectResult
 import app.tellyscope.data.Device
 import app.tellyscope.data.DeviceSource
+import app.tellyscope.data.DeviceState
 import app.tellyscope.data.FakeDeviceSource
 import app.tellyscope.data.ScanHit
 import app.tellyscope.data.ScanKind
@@ -93,6 +94,16 @@ class WirelessConnectTest {
         vm.pair(wireless)
         runCurrent()
         assertEquals(RowState.Code("123456", error = Copy.PAIR_INSTEAD), vm.state.value.scan.rows[wireless.ip])
+    }
+
+    @Test fun pairingThatWorksClearsTheCode() = with(test) {
+        source.result = ConnectResult.NeedsPairing
+        connect(wireless)
+        vm.codeChanged(wireless, "123456")
+        source.result = ConnectResult.Online(Device(wireless.ip, wireless, DeviceState.Online, null, null, null, null))
+        vm.pair(wireless)
+        runCurrent()
+        assertEquals(null, vm.state.value.scan.rows[wireless.ip])
     }
 
     @Test fun classicTimeoutIsStillTheAllowBox() {

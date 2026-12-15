@@ -910,7 +910,8 @@ class TellyscopeViewModel(
         _state.update { s ->
             s.copy(
                 devices = s.devices.filterNot { it.id == device.id } + device,
-                scan = s.scan.copy(hits = s.scan.hits.filterNot { it.ip == device.hit.ip }),
+                // Its code row goes too, so a later ask to pair again starts from empty boxes.
+                scan = s.scan.copy(hits = s.scan.hits.filterNot { it.ip == device.hit.ip }, rows = s.scan.rows - device.hit.ip),
             )
         }
         // A TV that comes online mid-copy joins the list; switching pages would hide the copy's dialog and its Cancel.
