@@ -529,6 +529,8 @@ private fun AppMenu(state: UiState, actions: DeviceActions) {
     val context = LocalContext.current
     val others = state.device.access?.others.orEmpty().size
     val fresh = state.historyNew
+    // Outside the sheet: the permission and consent answers arrive after it has closed.
+    val mirror = rememberMirrorRow(device, name(device))
     IconButton(onClick = { open = true }) {
         // The access warning shows on ⋮ too, so it's there from every tab; it outranks a new change.
         BadgedBox(badge = { MenuDot(others > 0, fresh) }) { Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.tabs_more_options)) }
@@ -553,6 +555,7 @@ private fun AppMenu(state: UiState, actions: DeviceActions) {
             }
             val off = state.device.restore.count
             SheetGroup(
+                { MenuRow(MirrorIcons.Cast, mirror.text, mirror.sub) { pick(mirror.onClick) } },
                 { MenuRow(Icons.Default.Edit, stringResource(R.string.tabs_rename)) { pick { renaming = true } } },
                 { MenuRow(HistoryIcons.History, Copy.HISTORY.resolve(), Copy.toPutBack(off).resolve().takeIf { off > 0 }, dot = { if (fresh) MenuDot(false, true) }) { pick(actions.history) } },
                 {

@@ -1283,4 +1283,15 @@
     <string name="welcome_step_1">在电视上开启调试。下一个界面会显示适用于你的品牌的操作方法。</string>
     <string name="welcome_step_2">Tellyscope 会在你的 Wi-Fi 上找到电视。</string>
     <string name="welcome_step_3">输入电视上显示的代码，或在电视询问时选择“允许”。</string>
+    <string name="mirror_channel">投屏</string>
+    <string name="mirror_note">正在投屏到 %1$s</string>
+    <string name="mirror_starting">正在 %1$s 上启动…</string>
+    <string name="mirror_row">将手机投屏到电视</string>
+    <string name="mirror_row_stop">停止投屏</string>
+    <string name="mirror_end_tv_left">上次：电视关闭了投屏</string>
+    <string name="mirror_end_capture">上次：Android 停止了屏幕录制</string>
+    <string name="mirror_end_offline">上次：无法连接电视</string>
+    <string name="mirror_end_link">上次：与电视的连接断开</string>
+    <string name="mirror_end_not_installed">上次：电视未安装投屏接收器</string>
+    <string name="mirror_end_no_answer">上次：投屏接收器未在电视上启动</string>
 </resources>

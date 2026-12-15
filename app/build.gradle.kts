@@ -182,6 +182,27 @@ val bundleChangelog by tasks.registering(BundleChangelog::class) {
     outputDir = layout.buildDirectory.dir("generated/changelog/assets")
 }
 
+/** The TV side of phone mirroring: :receiver's release APK, which the phone installs on the TV from this asset. */
+val receiverApk by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
+abstract class BundleReceiver : DefaultTask() {
+    @get:InputFiles abstract val apkDir: ConfigurableFileCollection
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction fun copy() {
+        val out = outputDir.get().asFile.also { it.deleteRecursively(); it.mkdirs() }
+        apkDir.asFileTree.matching { include("*.apk") }.singleFile.copyTo(out.resolve("mirror-receiver.apk"))
+    }
+}
+
+val bundleReceiver by tasks.registering(BundleReceiver::class) {
+    apkDir.from(receiverApk)
+    outputDir = layout.buildDirectory.dir("generated/receiver/assets")
+}
+
 /** Fails the build when a release APK grows past the 5 MB budget. CI's `build` and release.yml both assemble release. */
 abstract class CheckApkSize : DefaultTask() {
     @get:InputFiles abstract val apkDir: DirectoryProperty
@@ -230,6 +251,7 @@ androidComponents {
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(dexLabelHelper, DexLabelHelper::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(bundleChangelog, BundleChangelog::outputDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(bundleReceiver, BundleReceiver::outputDir)
     }
     onVariants(selector().withBuildType("release")) { variant ->
         val name = variant.name.replaceFirstChar { it.uppercase() }
@@ -259,6 +281,7 @@ configurations.configureEach {
 
 dependencies {
     implementation(project(":adb"))
+    receiverApk(project(":receiver", "receiverApk"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

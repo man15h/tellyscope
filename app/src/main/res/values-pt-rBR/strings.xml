@@ -1635,5 +1635,16 @@
     <string name="welcome_step_1">Ative a depuração na sua TV. A próxima tela mostra como, para a sua marca.</string>
     <string name="welcome_step_2">O Tellyscope acha a TV no seu Wi-Fi.</string>
     <string name="welcome_step_3">Digite o código que a TV mostra, ou escolha Permitir quando ela pedir.</string>
+    <string name="mirror_channel">Espelhamento</string>
+    <string name="mirror_note">Espelhando em %1$s</string>
+    <string name="mirror_starting">Iniciando em %1$s…</string>
+    <string name="mirror_row">Espelhar o celular na TV</string>
+    <string name="mirror_row_stop">Parar o espelhamento</string>
+    <string name="mirror_end_tv_left">Da última vez: a TV fechou o espelhamento</string>
+    <string name="mirror_end_capture">Da última vez: o Android parou a captura de tela</string>
+    <string name="mirror_end_offline">Da última vez: não foi possível alcançar a TV</string>
+    <string name="mirror_end_link">Da última vez: a conexão com a TV caiu</string>
+    <string name="mirror_end_not_installed">Da última vez: a TV não instalou o receptor</string>
+    <string name="mirror_end_no_answer">Da última vez: o receptor não abriu na TV</string>
 </resources>
 

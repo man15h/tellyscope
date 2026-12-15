@@ -1,0 +1,389 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package app.tellyscope.mirror;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.AudioTrack;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.net.LocalServerSocket;
+import android.net.LocalSocket;
+import android.net.LocalSocketAddress;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.SurfaceHolder;
+import android.view.SurfaceView;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+
+import java.io.BufferedInputStream;
+import java.io.DataInputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.concurrent.ArrayBlockingQueue;
+
+/**
+ * Shows the phone's screen on the TV. Tellyscope starts it over ADB with a one-time token
+ * ({@code am start -n app.tellyscope.mirror/.MirrorActivity --es token <32 hex>}), then reaches it
+ * through ADB's {@code localabstract:} service, so nothing listens on the Wi-Fi. It plays what the
+ * phone sends and closes when the phone stops, or when the TV leaves it (Home, Back, sleep).
+ *
+ * <p>The stream, all numbers big-endian: the phone sends {@code TSM1} and the token, and gets one byte
+ * back, 1 for the right token or 0 for a wrong one. Then packets: a type byte, the presentation time in
+ * microseconds (8 bytes), the payload size (4 bytes) and the payload. {@link #CONFIG} is the picture's
+ * width and height (4 bytes each) and the H.264 SPS and PPS, sent again whenever the phone turns;
+ * {@link #FRAME} is one H.264 frame; {@link #AUDIO_FORMAT} is the sample rate and channel count (4 bytes
+ * each) and {@link #AUDIO} 16-bit PCM. The phone's side is {@code MirrorStream} in the app.
+ */
+public final class MirrorActivity extends Activity implements SurfaceHolder.Callback {
+    static final String SOCKET = "tellyscope-mirror";
+    static final String EXTRA_TOKEN = "token";
+    static final int CONFIG = 1;
+    static final int FRAME = 2;
+    static final int AUDIO_FORMAT = 3;
+    static final int AUDIO = 4;
+    private static final byte[] MAGIC = "TSM1".getBytes(StandardCharsets.US_ASCII);
+    private static final int TOKEN_LENGTH = 32;
+    /** Far past any frame the phone's encoder makes at 1080p; a bigger size means a broken stream. */
+    private static final int MAX_PACKET = 8 << 20;
+    private static final long INPUT_WAIT_US = 50_000;
+    private static final long OUTPUT_WAIT_US = 10_000;
+    /** About a second of sound; past that, the oldest goes so the sound doesn't fall behind the picture. */
+    private static final int AUDIO_QUEUE = 48;
+
+    private FrameLayout root;
+    private SurfaceView view;
+    private volatile String token;
+    private volatile boolean stopped;
+    private Thread worker;
+    private volatile LocalSocket client;
+    /** Set when a new start drops the stream it replaces, so that one ending doesn't close the picture. */
+    private volatile boolean replaced;
+
+    private MediaCodec codec;
+    private Thread drain;
+    private volatile boolean draining;
+
+    private AudioTrack track;
+    private Thread player;
+    private final ArrayBlockingQueue<byte[]> sound = new ArrayBlockingQueue<>(AUDIO_QUEUE);
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        token = getIntent().getStringExtra(EXTRA_TOKEN);
+        if (token == null || token.length() != TOKEN_LENGTH) {
+            finish();
+            return;
+        }
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.BLACK);
+        view = new SurfaceView(this);
+        view.getHolder().addCallback(this);
+        root.addView(view, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
+        setContentView(root);
+    }
+
+    /** A new start while one is running: the phone reconnected. The old stream ends and the new token counts. */
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        String t = intent.getStringExtra(EXTRA_TOKEN);
+        if (t == null || t.length() != TOKEN_LENGTH) return;
+        token = t;
+        replaced = true;
+        hangUp(client);
+    }
+
+    @Override
+    public void surfaceCreated(SurfaceHolder holder) {
+        if (worker != null) return;
+        worker = new Thread(this::serve, "mirror");
+        worker.start();
+    }
+
+    @Override
+    public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
+    }
+
+    /** The TV left the picture (Home, another app, sleep): mirroring ends, and the phone sees the stream close. */
+    @Override
+    public void surfaceDestroyed(SurfaceHolder holder) {
+        stop();
+        finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        stop();
+        super.onDestroy();
+    }
+
+    private void stop() {
+        if (stopped) return;
+        stopped = true;
+        hangUp(client);
+        // accept() doesn't wake for close() on every Android version; a connection of our own does.
+        LocalSocket wake = new LocalSocket();
+        try {
+            wake.connect(new LocalSocketAddress(SOCKET));
+        } catch (IOException ignored) {
+        }
+        hangUp(wake);
+        if (worker != null) {
+            try {
+                worker.join(2_000);
+            } catch (InterruptedException ignored) {
+            }
+        }
+    }
+
+    private void serve() {
+        // Closed by hand: LocalServerSocket is Closeable only from Android 9, so not try-with-resources.
+        LocalServerSocket server = null;
+        try {
+            server = new LocalServerSocket(SOCKET);
+            while (!stopped) {
+                LocalSocket c = server.accept();
+                if (stopped) {
+                    hangUp(c);
+                    break;
+                }
+                client = c;
+                replaced = false;
+                boolean played = false;
+                try {
+                    played = play(c);
+                } catch (IOException | RuntimeException ignored) {
+                    // The phone stopped, the Wi-Fi went, or the stream broke: the same end for the viewer.
+                } finally {
+                    hangUp(c);
+                    stopDecoder();
+                    stopAudio();
+                }
+                // A wrong token gets another chance; a stream that played and ended closes the picture,
+                // unless a new start replaced it (onNewIntent), which waits for the phone's next connection.
+                if (played && !replaced) break;
+            }
+        } catch (IOException ignored) {
+            // Another copy holds the socket, or it couldn't be made: nothing to show.
+        } finally {
+            if (server != null) {
+                try {
+                    server.close();
+                } catch (IOException ignored) {
+                }
+            }
+        }
+        if (!stopped) runOnUiThread(this::finish);
+    }
+
+    /** False when the token was wrong; true once a stream played, however it ended. */
+    private boolean play(LocalSocket c) throws IOException {
+        DataInputStream in = new DataInputStream(new BufferedInputStream(c.getInputStream(), 1 << 16));
+        OutputStream out = c.getOutputStream();
+        byte[] magic = new byte[MAGIC.length];
+        in.readFully(magic);
+        byte[] given = new byte[TOKEN_LENGTH];
+        in.readFully(given);
+        boolean ok = MessageDigest.isEqual(magic, MAGIC)
+                && MessageDigest.isEqual(given, token.getBytes(StandardCharsets.US_ASCII));
+        out.write(ok ? 1 : 0);
+        out.flush();
+        if (!ok) return false;
+
+        byte[] buf = new byte[1 << 16];
+        while (!stopped) {
+            int type = in.read();
+            if (type < 0) break;
+            long pts = in.readLong();
+            int size = in.readInt();
+            if (size < 0 || size > MAX_PACKET) throw new IOException("bad packet size " + size);
+            if (size > buf.length) buf = new byte[size];
+            in.readFully(buf, 0, size);
+            switch (type) {
+                case CONFIG:
+                    configure(buf, size);
+                    break;
+                case FRAME:
+                    decode(buf, size, pts);
+                    break;
+                case AUDIO_FORMAT:
+                    startAudio(buf);
+                    break;
+                case AUDIO:
+                    queueSound(buf, size);
+                    break;
+                default:
+                    // A newer phone's packet this receiver doesn't know: skipped, so the picture keeps going.
+                    break;
+            }
+        }
+        return true;
+    }
+
+    private void configure(byte[] buf, int size) throws IOException {
+        ByteBuffer b = ByteBuffer.wrap(buf, 0, size);
+        int width = b.getInt();
+        int height = b.getInt();
+        byte[] csd = new byte[b.remaining()];
+        b.get(csd);
+        stopDecoder();
+        MediaFormat format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height);
+        format.setByteBuffer("csd-0", ByteBuffer.wrap(csd));
+        if (Build.VERSION.SDK_INT >= 30) format.setInteger(MediaFormat.KEY_LOW_LATENCY, 1);
+        MediaCodec c = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC);
+        c.configure(format, view.getHolder().getSurface(), null, 0);
+        c.start();
+        codec = c;
+        draining = true;
+        drain = new Thread(() -> drain(c), "mirror-out");
+        drain.start();
+        runOnUiThread(() -> fit(width, height));
+    }
+
+    /** Fills the screen without stretching: an upright phone gets black bars on both sides. */
+    private void fit(int width, int height) {
+        int w = root.getWidth();
+        int h = root.getHeight();
+        if (w == 0 || h == 0) return;
+        float scale = Math.min((float) w / width, (float) h / height);
+        view.setLayoutParams(new FrameLayout.LayoutParams(
+                Math.round(width * scale), Math.round(height * scale), Gravity.CENTER));
+    }
+
+    /**
+     * Waits for a free input buffer rather than drop the frame: most frames only say what changed since the
+     * last, so one lost would smear the picture until the next key frame.
+     */
+    private void decode(byte[] buf, int size, long pts) {
+        MediaCodec c = codec;
+        if (c == null) return;
+        int i = -1;
+        while (!stopped && i < 0) i = c.dequeueInputBuffer(INPUT_WAIT_US);
+        if (i < 0) return;
+        ByteBuffer input = c.getInputBuffer(i);
+        if (input == null || input.capacity() < size) {
+            c.queueInputBuffer(i, 0, 0, pts, 0);
+            return;
+        }
+        input.clear();
+        input.put(buf, 0, size);
+        c.queueInputBuffer(i, 0, size, pts, 0);
+    }
+
+    /** Shows each decoded frame as soon as it's out, on its own thread so a slow read never holds the picture. */
+    private void drain(MediaCodec c) {
+        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        try {
+            while (draining) {
+                int o = c.dequeueOutputBuffer(info, OUTPUT_WAIT_US);
+                if (o >= 0) c.releaseOutputBuffer(o, true);
+            }
+        } catch (IllegalStateException ignored) {
+            // Released under us: the stream ended.
+        }
+    }
+
+    private void stopDecoder() {
+        draining = false;
+        if (drain != null) {
+            try {
+                drain.join(1_000);
+            } catch (InterruptedException ignored) {
+            }
+            drain = null;
+        }
+        if (codec != null) {
+            try {
+                codec.stop();
+            } catch (IllegalStateException ignored) {
+            }
+            codec.release();
+            codec = null;
+        }
+    }
+
+    private void startAudio(byte[] buf) {
+        ByteBuffer b = ByteBuffer.wrap(buf);
+        int rate = b.getInt();
+        int channels = b.getInt();
+        stopAudio();
+        int mask = channels == 1 ? AudioFormat.CHANNEL_OUT_MONO : AudioFormat.CHANNEL_OUT_STEREO;
+        int min = AudioTrack.getMinBufferSize(rate, mask, AudioFormat.ENCODING_PCM_16BIT);
+        if (min <= 0) return;
+        // The stream-type constructor, for TVs older than AudioTrack.Builder (Android 6).
+        @SuppressWarnings("deprecation")
+        AudioTrack t = new AudioTrack(AudioManager.STREAM_MUSIC, rate, mask, AudioFormat.ENCODING_PCM_16BIT,
+                min * 2, AudioTrack.MODE_STREAM);
+        if (t.getState() != AudioTrack.STATE_INITIALIZED) {
+            t.release();
+            return;
+        }
+        t.play();
+        track = t;
+        sound.clear();
+        player = new Thread(() -> playSound(t), "mirror-sound");
+        player.start();
+    }
+
+    private void queueSound(byte[] buf, int size) {
+        if (track == null) return;
+        byte[] chunk = new byte[size];
+        System.arraycopy(buf, 0, chunk, 0, size);
+        while (!sound.offer(chunk)) sound.poll();
+    }
+
+    private void playSound(AudioTrack t) {
+        try {
+            while (track == t) {
+                byte[] chunk = sound.take();
+                if (chunk.length == 0) break;
+                t.write(chunk, 0, chunk.length);
+            }
+        } catch (InterruptedException | IllegalStateException ignored) {
+        }
+    }
+
+    private void stopAudio() {
+        AudioTrack t = track;
+        if (t == null) return;
+        track = null;
+        sound.clear();
+        sound.offer(new byte[0]);
+        if (player != null) {
+            try {
+                player.join(1_000);
+            } catch (InterruptedException ignored) {
+            }
+            player = null;
+        }
+        try {
+            t.stop();
+        } catch (IllegalStateException ignored) {
+        }
+        t.release();
+    }
+
+    /** Shuts the socket before closing it: a plain close doesn't wake a read blocked on it on every Android version. */
+    private static void hangUp(LocalSocket s) {
+        if (s == null) return;
+        try {
+            s.shutdownInput();
+        } catch (IOException ignored) {
+        }
+        try {
+            s.close();
+        } catch (IOException ignored) {
+        }
+    }
+}

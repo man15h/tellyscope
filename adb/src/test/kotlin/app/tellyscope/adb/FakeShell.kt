@@ -61,6 +61,24 @@ class FakeShell(
         }
     }
 
+    /** What the next [connect]s answer, one per call, read as they go; null (or none left) means nothing listens. */
+    val socketAnswers = ArrayDeque<ByteArray?>()
+    val connects = mutableListOf<String>()
+    /** Everything written to a [connect]ed stream. */
+    val socketInput = Buffer()
+    var socketClosed = false
+
+    override suspend fun connect(service: String): AdbPipe {
+        failWith?.let { throw it }
+        connects += service
+        val out = Buffer().write(socketAnswers.removeFirstOrNull() ?: throw IOException("nothing listens"))
+        return object : AdbPipe {
+            override val stdin = socketInput
+            override val stdout = out
+            override fun close() { socketClosed = true }
+        }
+    }
+
     override fun close() { closed = true }
 }
 

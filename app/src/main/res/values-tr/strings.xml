@@ -1353,4 +1353,15 @@
     <string name="welcome_step_1">TV\'nizde hata ayıklamayı açın. Sonraki ekran bunu markanız için nasıl yapacağınızı gösterir.</string>
     <string name="welcome_step_2">Tellyscope TV\'yi Wi-Fi ağınızda bulur.</string>
     <string name="welcome_step_3">TV\'nin gösterdiği kodu yazın ya da sorduğunda İzin ver\'i seçin.</string>
+    <string name="mirror_channel">Ekran yansıtma</string>
+    <string name="mirror_note">%1$s ekranına yansıtılıyor</string>
+    <string name="mirror_starting">%1$s üzerinde başlatılıyor…</string>
+    <string name="mirror_row">Telefonu TV\'ye yansıt</string>
+    <string name="mirror_row_stop">Yansıtmayı durdur</string>
+    <string name="mirror_end_tv_left">Son sefer: TV yansıtmayı kapattı</string>
+    <string name="mirror_end_capture">Son sefer: Android ekran kaydını durdurdu</string>
+    <string name="mirror_end_offline">Son sefer: TV\'ye ulaşılamadı</string>
+    <string name="mirror_end_link">Son sefer: TV bağlantısı koptu</string>
+    <string name="mirror_end_not_installed">Son sefer: TV alıcıyı yüklemedi</string>
+    <string name="mirror_end_no_answer">Son sefer: alıcı TV\'de açılmadı</string>
 </resources>

@@ -1475,4 +1475,15 @@
     <string name="welcome_step_1">Включите отладку на телевизоре. На следующем экране показано, как это сделать для вашей марки.</string>
     <string name="welcome_step_2">Tellyscope найдет телевизор в вашей сети Wi-Fi.</string>
     <string name="welcome_step_3">Введите код с экрана телевизора или выберите «Разрешить», когда он спросит.</string>
+    <string name="mirror_channel">Трансляция экрана</string>
+    <string name="mirror_note">Трансляция на %1$s</string>
+    <string name="mirror_starting">Запуск на %1$s…</string>
+    <string name="mirror_row">Трансляция телефона на ТВ</string>
+    <string name="mirror_row_stop">Остановить трансляцию</string>
+    <string name="mirror_end_tv_left">В прошлый раз: телевизор закрыл трансляцию</string>
+    <string name="mirror_end_capture">В прошлый раз: Android остановил запись экрана</string>
+    <string name="mirror_end_offline">В прошлый раз: телевизор был недоступен</string>
+    <string name="mirror_end_link">В прошлый раз: связь с телевизором прервалась</string>
+    <string name="mirror_end_not_installed">В прошлый раз: телевизор не установил приёмник</string>
+    <string name="mirror_end_no_answer">В прошлый раз: приёмник не запустился на телевизоре</string>
 </resources>
