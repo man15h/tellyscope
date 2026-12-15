@@ -1178,6 +1178,11 @@
     <string name="remote_mute">Silenciar o activar sonido</string>
     <string name="remote_volume_up">Subir volumen</string>
     <string name="remote_volume_down">Bajar volumen</string>
+    <string name="remote_previous">Anterior</string>
+    <string name="remote_next">Siguiente</string>
+    <string name="remote_play">Reproducir</string>
+    <string name="remote_pause">Pausar</string>
+    <string name="remote_paused">En pausa</string>
     <string name="remote_volume_fixed">El volumen es fijo por HDMI. Usa el control remoto de la TV.</string>
     <string name="remote_dpad">Cruceta</string>
     <string name="remote_touchpad">Panel táctil</string>

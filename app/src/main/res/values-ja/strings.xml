@@ -1059,6 +1059,11 @@
     <string name="remote_mute">ミュート / ミュート解除</string>
     <string name="remote_volume_up">音量を上げる</string>
     <string name="remote_volume_down">音量を下げる</string>
+    <string name="remote_previous">前へ</string>
+    <string name="remote_next">次へ</string>
+    <string name="remote_play">再生</string>
+    <string name="remote_pause">一時停止</string>
+    <string name="remote_paused">一時停止中</string>
     <string name="remote_volume_fixed">HDMI 接続では音量が固定されています。テレビのリモコンを使ってください。</string>
     <string name="remote_dpad">十字キー</string>
     <string name="remote_touchpad">タッチパッド</string>

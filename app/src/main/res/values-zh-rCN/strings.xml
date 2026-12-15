@@ -1059,6 +1059,11 @@
     <string name="remote_mute">静音或取消静音</string>
     <string name="remote_volume_up">音量加</string>
     <string name="remote_volume_down">音量减</string>
+    <string name="remote_previous">上一个</string>
+    <string name="remote_next">下一个</string>
+    <string name="remote_play">播放</string>
+    <string name="remote_pause">暂停</string>
+    <string name="remote_paused">已暂停</string>
     <string name="remote_volume_fixed">通过 HDMI 时音量是固定的。请使用电视的遥控器。</string>
     <string name="remote_dpad">方向键</string>
     <string name="remote_touchpad">触控板</string>

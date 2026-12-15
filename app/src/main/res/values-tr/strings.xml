@@ -1127,6 +1127,11 @@
     <string name="remote_mute">Sesi kapat veya aç</string>
     <string name="remote_volume_up">Sesi artır</string>
     <string name="remote_volume_down">Sesi azalt</string>
+    <string name="remote_previous">Önceki</string>
+    <string name="remote_next">Sonraki</string>
+    <string name="remote_play">Oynat</string>
+    <string name="remote_pause">Duraklat</string>
+    <string name="remote_paused">Duraklatıldı</string>
     <string name="remote_volume_fixed">Ses HDMI üzerinden sabit. TV\'nin kumandasını kullanın.</string>
     <string name="remote_dpad">Yön</string>
     <string name="remote_touchpad">Dokunmatik</string>
