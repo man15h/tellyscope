@@ -111,6 +111,8 @@ data class DeviceActions(
     val pickFile: (TvFolder) -> Unit = {},
     /** Asks where to save [TvFile] on the phone, then copies it. */
     val saveFile: (TvFile) -> Unit = {},
+    /** Install on TV in an app file's sheet: copies it to the phone, then the install dialog takes over. */
+    val installFile: (TvFile) -> Unit = {},
     /** Delete on TV, once its confirm says yes. */
     val deleteFile: (TvFile) -> Unit = {},
     val closeDeleteFailed: () -> Unit = {},

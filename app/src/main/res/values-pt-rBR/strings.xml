@@ -359,6 +359,7 @@
     <string name="copy_install_refused_broken">Este arquivo não é um app que funciona. Pode estar danificado ou só meio baixado; tente baixar de novo.</string>
     <string name="copy_install_refused_unknown">A TV não instalou %1$s.</string>
     <string name="copy_not_an_app">Esse arquivo não é um app Android. Escolha um .apk, vários .apk divididos, ou um pacote .apks ou .xapk.</string>
+    <string name="copy_not_an_app_file">%1$s não é um app Android, ou está danificado.</string>
     <string name="copy_sideload_lost">Perdi a TV no meio. Verifique se ela continua ligada e conectada e tente de novo.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
@@ -369,6 +370,7 @@
     <string name="copy_send_failed">Não deu para enviar %1$s. Verifique se a TV continua conectada e tem espaço.</string>
     <string name="copy_send_failed_off_wifi">Não deu para enviar %1$s. Este celular não está no Wi-Fi.</string>
     <string name="copy_save_failed">Não deu para salvar %1$s. Verifique se a TV continua conectada e o celular tem espaço.</string>
+    <string name="copy_get_failed">Não deu para copiar %1$s da TV. Verifique se a TV continua conectada e o celular tem espaço.</string>
     <string name="copy_deleted">%1$s excluído da TV</string>
     <string name="copy_cancelled_send">Cancelado. Nada ficou na TV.</string>
     <string name="copy_cancelled_save">Cancelado. Nada foi salvo.</string>
@@ -1492,7 +1494,8 @@
     <string name="transfers_send_file">Enviar arquivo</string>
     <!-- Menu item: send a file to this folder on the TV; %1$s is the folder's name -->
     <string name="transfers_to_folder">Para %1$s</string>
-    <string name="transfers_tap_to_save">Toque em um arquivo para abrir na TV, salvar ou excluir.</string>
+    <string name="transfers_tap_to_save">Toque em um arquivo para abrir na TV, instalar, salvar ou excluir.</string>
+    <string name="transfers_install_on_tv">Instalar na TV</string>
     <string name="transfers_save">Salvar no celular</string>
     <string name="transfers_delete">Excluir da TV</string>
     <string name="transfers_delete_title">Excluir %1$s da TV?</string>
@@ -1511,6 +1514,7 @@
         <item quantity="other">%1$d partes</item>
     </plurals>
     <string name="transfers_sending_percent">Enviando para a TV · %1$d%%</string>
+    <string name="transfers_getting_percent">Copiando da TV · %1$d%%</string>
     <string name="transfers_installing">Instalando na TV…</string>
     <!-- %1$s is the TV's own message, untranslated -->
     <string name="transfers_tv_said">A TV disse: %1$s</string>

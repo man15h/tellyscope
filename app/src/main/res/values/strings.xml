@@ -362,6 +362,8 @@
     <string name="copy_install_refused_broken">This file isn\'t a working app. It may be damaged or only half downloaded; try getting it again.</string>
     <string name="copy_install_refused_unknown">The TV didn\'t install %1$s.</string>
     <string name="copy_not_an_app">That file isn\'t an Android app. Pick an .apk, several split .apk files, or an .apks or .xapk bundle.</string>
+    <!-- %1$s is the file's name -->
+    <string name="copy_not_an_app_file">%1$s isn\'t an Android app, or it\'s damaged.</string>
     <string name="copy_sideload_lost">Lost the TV partway through. Check it\'s still on and connected, then try again.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
@@ -372,6 +374,8 @@
     <string name="copy_send_failed">Couldn\'t send %1$s. Check the TV is still connected and has space.</string>
     <string name="copy_send_failed_off_wifi">Couldn\'t send %1$s. This phone isn\'t on Wi-Fi.</string>
     <string name="copy_save_failed">Couldn\'t save %1$s. Check the TV is still connected and the phone has space.</string>
+    <!-- %1$s is the file's name -->
+    <string name="copy_get_failed">Couldn\'t get %1$s from the TV. Check the TV is still connected and the phone has space.</string>
     <string name="copy_deleted">Deleted %1$s from the TV</string>
     <string name="copy_cancelled_send">Cancelled. Nothing was left on the TV.</string>
     <string name="copy_cancelled_save">Cancelled. Nothing was saved.</string>
@@ -1527,7 +1531,8 @@
     <string name="transfers_send_file">Send file</string>
     <!-- Menu item: send a file to this folder on the TV; %1$s is the folder's name -->
     <string name="transfers_to_folder">To %1$s</string>
-    <string name="transfers_tap_to_save">Tap a file to open it on the TV, save it or delete it.</string>
+    <string name="transfers_tap_to_save">Tap a file to open it on the TV, install it, save it or delete it.</string>
+    <string name="transfers_install_on_tv">Install on TV</string>
     <string name="transfers_save">Save to your phone</string>
     <string name="transfers_delete">Delete on TV</string>
     <!-- %1$s is the file's name -->
@@ -1548,6 +1553,8 @@
         <item quantity="other">%1$d parts</item>
     </plurals>
     <string name="transfers_sending_percent">Sending to the TV · %1$d%%</string>
+    <!-- Copying an app file from the TV to the phone before installing it -->
+    <string name="transfers_getting_percent">Getting it from the TV · %1$d%%</string>
     <string name="transfers_installing">Installing on the TV…</string>
     <!-- %1$s is the TV's own message, untranslated -->
     <string name="transfers_tv_said">The TV said: %1$s</string>

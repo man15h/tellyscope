@@ -27,6 +27,11 @@ class ApkBundleTest {
         assertFalse(ApkBundle.isApk(File(dir, "notes.txt").apply { writeText("hi") }))
     }
 
+    @Test fun knowsAnAppByItsName() {
+        listOf("kodi-21.1-arm64.apk", "SmartTube.apkm", "app.APKS", "player.xapk").forEach { assertTrue(ApkBundle.isAppName(it), it) }
+        listOf("clip.mp4", "apk", "notes.apk.txt", "backup.zip").forEach { assertFalse(ApkBundle.isAppName(it), it) }
+    }
+
     @Test fun unpacksApksBaseFirstAndSkipsTheRest() {
         val b = zip("player.xapk", mapOf(
             "manifest.json" to 5,

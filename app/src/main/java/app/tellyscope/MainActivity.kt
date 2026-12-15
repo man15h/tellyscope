@@ -435,6 +435,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
                 folder = vm::folder,
                 pickFile = { folder -> vm.folder(folder); pickFile.launch(arrayOf("*/*")) },
                 saveFile = { f -> vm.saving(f); saveFile.launch(f.name) },
+                installFile = vm::installFile,
                 deleteFile = vm::deleteFile,
                 closeDeleteFailed = vm::closeDeleteFailed,
                 reportDelete = { d ->
