@@ -1155,20 +1155,18 @@ class AdbDeviceSource(
      */
     private suspend fun resolve(deviceId: String, tvApps: suspend () -> List<AppInfo>): Resolved {
         val index = lists.index() ?: return Resolved(null, null, null, null)
-        // One line per getprop, then what only [byValues] compares, the memory as one line even when /proc/meminfo
-        // doesn't answer, and last the device name from Settings → About: the owner can change it, so it is never a
-        // rule key, and however many lines it prints, nothing before it shifts.
+        // One line per getprop, then what only [byValues] compares, and last the device name from Settings → About: the
+        // owner can change it, so it is never a rule key, and however many lines it prints, nothing before it shifts.
         val out = session(deviceId).shell(
             (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk" + VALUE_PROPS.values).joinToString("; ") { "getprop $it" } +
-                "; grep MemTotal /proc/meminfo || echo; settings get global device_name",
+                "; settings get global device_name",
         ).output.lines().map { it.trim().ifEmpty { null } }
         val sdk = MATCH_KEYS.size
-        val ram = sdk + 1 + VALUE_PROPS.size
+        val name = sdk + 1 + VALUE_PROPS.size
         val props = MATCH_KEYS.withIndex().associate { (i, k) -> k to out.getOrNull(i) } +
-            VALUE_PROPS.keys.withIndex().associate { (i, k) -> k to out.getOrNull(sdk + 1 + i) } +
-            ("ram_mb" to out.getOrNull(ram)?.let { MEM_TOTAL.find(it) }?.groupValues?.get(1)?.toLongOrNull()?.let { (it / 1024).toString() })
+            VALUE_PROPS.keys.withIndex().associate { (i, k) -> k to out.getOrNull(sdk + 1 + i) }
         val key = key(deviceId)
-        val found = lists.find(index, key, props, out.getOrNull(ram + 1)?.takeIf { it != "null" })
+        val found = lists.find(index, key, props, out.getOrNull(name)?.takeIf { it != "null" })
         var list = (found as? ListMatch.Model)?.let { lists.list(it.entry) }
         val match = if (found is ListMatch.Model && found.byValues && list != null && (appCheck(list, tvApps()) ?: 1.0) < APP_CHECK_AGREES) {
             ListMatch.Suggest(listMakers(index.devices).getValue(found.entry.id), listOf(found.entry), near = false)
@@ -1741,9 +1739,6 @@ private const val HOTSPOT_POLL_MS = 2_000L
 
 /** A wireless-debugging instance name: it's in the mDNS lookup that finds the TV's port. */
 private val WIFI_GUID = Regex("adb-[A-Za-z0-9._-]{1,60}")
-
-/** `MemTotal:  2014520 kB` from /proc/meminfo, for [byValues]. */
-private val MEM_TOTAL = Regex("""MemTotal:\s*(\d+)\s*kB""")
 
 /** How long a picked file's session gets to answer before it counts as dropped. */
 private val PROBE_WAIT = 3.seconds

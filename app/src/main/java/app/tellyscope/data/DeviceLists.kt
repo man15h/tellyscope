@@ -16,7 +16,6 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
-import kotlin.math.abs
 
 /** Where the per-TV debloat lists, the extra protected apps and the Remote's logos live: the tellyscope-devices repo. */
 const val LISTS_BASE = "https://raw.githubusercontent.com/man15h/tellyscope-devices/main/"
@@ -49,9 +48,6 @@ data class Reports(
     val product: List<String> = emptyList(),
     val codes: List<String> = emptyList(),
     val names: List<String> = emptyList(),
-    val chipset: List<String> = emptyList(),
-    val ramMb: List<Int> = emptyList(),
-    val clientType: List<String> = emptyList(),
 )
 
 /**
@@ -173,33 +169,10 @@ private fun gives(entry: ListEntry, field: String): Boolean = with(entry.reports
 }
 
 /**
- * The one of [lists] a tie-break picks: the TV's TCL client type, chipset (`ro.board.platform`) or memory
- * agrees with that list, and every other one names the same field with another value. Headers are free
- * text, so a value that differs never drops a list on its own; null when no field picks, or two pick apart.
- */
-private fun tiePick(lists: List<ListEntry>, props: Map<String, String?>): ListEntry? {
-    fun same(tv: String) = { v: String -> squash(v) == squash(tv) }
-    // Per field, what each list says: null when it names nothing, else whether it agrees with the TV.
-    val fields: List<(Reports) -> Boolean?> = listOfNotNull(
-        props["client_type"]?.takeIf { it.isNotBlank() }?.let { tv -> { r: Reports -> r.clientType.takeIf { it.isNotEmpty() }?.any(same(tv)) } },
-        props["platform"]?.takeIf { it.isNotBlank() }?.let { tv -> { r: Reports -> r.chipset.takeIf { it.isNotEmpty() }?.any(same(tv)) } },
-        props["ram_mb"]?.toIntOrNull()?.let { mb -> { r: Reports -> r.ramMb.takeIf { it.isNotEmpty() }?.any { abs(it - mb) <= it * RAM_SLACK } } },
-    )
-    val picks = fields.mapNotNull { field ->
-        val said = lists.map { field(it.reports) }
-        said.indexOf(true).takeIf { i -> i >= 0 && said.withIndex().all { (j, s) -> j == i || s == false } }?.let { lists[it] }
-    }.distinct()
-    return picks.singleOrNull()
-}
-
-/** How far the RAM a list gives may be from what the TV says: headers round ("about 2.4 GB", "1 GB" for 939 MB). */
-private const val RAM_SLACK = 0.2
-
-/**
  * The TV's list by what it reports, among its maker's lists: a device or product code that
  * differs rules a list out, and a list loses to one that agrees on a value it [gives] otherwise. One list left:
- * the TV's, where a list alone on a value other lists hold too ("Smart TV Pro") needs a second one or a [tiePick].
- * Several left: a [tiePick] narrows them, else they are the suggestions. None agrees: lists whose names are close are, where the TV's model or device [name] is whole
+ * the TV's, where a list alone on a value other lists hold too ("Smart TV Pro") needs a second one.
+ * Several left: they are the suggestions. None agrees: lists whose names are close are, where the TV's model or device [name] is whole
  * words of the list's name or the other way round. Nothing close, or no maker: [ListMatch.None].
  */
 fun byValues(devices: List<ListEntry>, props: Map<String, String?>, name: String? = null): ListMatch {
@@ -214,13 +187,13 @@ fun byValues(devices: List<ListEntry>, props: Map<String, String?>, name: String
         // A list loses to one that agrees on a value it gives otherwise, never on a value it doesn't give.
         fun beats(a: ListEntry, b: ListEntry) = agreed.getValue(a).any { it !in agreed.getValue(b) && gives(b, it) }
         val left = all.filter { b -> all.none { a -> a != b && beats(a, b) } }.ifEmpty { all }
-        if (left.size > 1) return tiePick(left, props)?.let { ListMatch.Model(it, byValues = true) } ?: ListMatch.Suggest(maker, left, near = false)
+        if (left.size > 1) return ListMatch.Suggest(maker, left, near = false)
         val one = left.single()
         if (all.size > 1) return ListMatch.Model(one, byValues = true)
-        // Alone: sure on a second value, on one no other list holds (ruled out or not), or on a tie-break among those that do.
+        // Alone: sure on a second value, or on one no other list holds (ruled out or not).
         val mine = agreed.getValue(one)
         val sharing = own.filter { it != one && (agreementOf(it, ruleOut = false) intersect mine).isNotEmpty() }
-        val sure = mine.size >= 2 || sharing.isEmpty() || tiePick(listOf(one) + sharing, props) == one
+        val sure = mine.size >= 2 || sharing.isEmpty()
         return if (sure) ListMatch.Model(one, byValues = true) else ListMatch.Suggest(maker, left, near = false)
     }
     // Close names, either way round: "MoGo" in "XGIMI MoGo 2 projector", or "MoGo 2" in a TV named "MoGo 2 Pro".
@@ -351,11 +324,8 @@ private const val SCHEMA = 1
 /** The props a match rule may name, read from `ro.product.*`; brand also finds the maker's lists. */
 val MATCH_KEYS = listOf("manufacturer", "model", "device", "brand")
 
-/**
- * What else [byValues] compares, by key in its props, and the TV's property for each: never rule keys.
- * `ram_mb` comes from `/proc/meminfo` instead.
- */
-val VALUE_PROPS = mapOf("product" to "ro.product.name", "platform" to "ro.board.platform", "client_type" to "persist.tcl.client_type")
+/** What else [byValues] compares, by key in its props, and the TV's property for each: never rule keys. */
+val VALUE_PROPS = mapOf("product" to "ro.product.name")
 
 /** A rule matches when every key in it equals one of its values, ignoring case. An empty rule never does. */
 fun matches(rule: Map<String, List<String>>?, props: Map<String, String?>): Boolean =
@@ -399,9 +369,7 @@ private fun parseReports(o: JSONObject): Reports {
         .map { plainText(it, NAME_MAX) }.filter { it.isNotEmpty() }.take(REPORT_VALUES_MAX)
     return Reports(
         model = texts("model"), device = texts("device"), product = texts("product"), codes = texts("codes"),
-        names = texts("names"), chipset = texts("chipset"), clientType = texts("client_type"),
-        ramMb = o.optJSONArray("ram_mb")?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? Int } }.orEmpty()
-            .filter { it > 0 }.take(REPORT_VALUES_MAX),
+        names = texts("names"),
     )
 }
 
