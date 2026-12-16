@@ -353,6 +353,7 @@
     <string name="copy_player_cant_open">テレビで %1$s を開けませんでした</string>
     <string name="copy_player_nothing_opens">テレビには %1$s を開けるアプリがありません</string>
     <string name="copy_cant_open">テレビで %1$s を開けませんでした。無効になっている場合は、アプリ画面で有効にしてください。</string>
+    <string name="copy_search_refused">%1$s の検索を開けませんでした。</string>
     <string name="copy_left_dock_one">%1$s がアンインストールされたため、そのボタンをリモコンから削除しました。</string>
     <plurals name="copy_left_dock">
         <item quantity="other">%1$d 個のアプリがアンインストールされたため、そのボタンをリモコンから削除しました。</item>
@@ -1065,6 +1066,7 @@
     <string name="remote_paused">一時停止中</string>
     <string name="remote_playing_on">%1$s で再生中</string>
     <string name="remote_open_player">プレーヤーを開く</string>
+    <string name="remote_search_in">%1$s で検索</string>
     <string name="remote_volume_fixed">HDMI 接続では音量が固定されています。テレビのリモコンを使ってください。</string>
     <string name="remote_dpad">十字キー</string>
     <string name="remote_touchpad">タッチパッド</string>

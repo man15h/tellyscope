@@ -363,6 +363,7 @@
     <string name="copy_player_cant_open">%1$s TV\'de açılamadı</string>
     <string name="copy_player_nothing_opens">TV\'de %1$s dosyasını açabilen bir şey yok</string>
     <string name="copy_cant_open">TV %1$s uygulamasını açamadı. Kapalıysa Uygulamalar\'dan açın.</string>
+    <string name="copy_search_refused">%1$s aramasını açmadı.</string>
     <string name="copy_left_dock_one">%1$s kaldırıldı, bu yüzden düğmesi Kumanda\'dan çıkarıldı.</string>
     <plurals name="copy_left_dock">
         <item quantity="one">%1$d uygulama kaldırıldı, bu yüzden düğmesi Kumanda\'dan çıkarıldı.</item>
@@ -1133,6 +1134,7 @@
     <string name="remote_paused">Duraklatıldı</string>
     <string name="remote_playing_on">%1$s üzerinde oynatılıyor</string>
     <string name="remote_open_player">Oynatıcıyı aç</string>
+    <string name="remote_search_in">%1$s içinde ara</string>
     <string name="remote_volume_fixed">Ses HDMI üzerinden sabit. TV\'nin kumandasını kullanın.</string>
     <string name="remote_dpad">Yön</string>
     <string name="remote_touchpad">Dokunmatik</string>

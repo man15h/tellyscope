@@ -31,6 +31,7 @@ import app.tellyscope.adb.DeviceLink
 import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
 import app.tellyscope.adb.KeyHelper
+import app.tellyscope.adb.ArtHelper
 import app.tellyscope.adb.LabelHelper
 import app.tellyscope.adb.LanScanner
 import app.tellyscope.adb.NetworkStats
@@ -1216,6 +1217,13 @@ class AdbDeviceSource(
     override suspend fun volumeFixed(deviceId: String) = Remote(session(deviceId)).volumeFixed()
 
     override suspend fun nowPlaying(deviceId: String) = Remote(session(deviceId)).nowPlaying()
+
+    override suspend fun playingArt(deviceId: String, packageName: String) = ArtHelper(session(deviceId), helperDex).read(packageName)
+
+    override suspend fun searchable(deviceId: String, packageName: String) = Remote(session(deviceId)).searchable(packageName)
+
+    override suspend fun search(deviceId: String, packageName: String, query: String) =
+        busy(deviceId) { Remote(session(deviceId)).search(packageName, query) }
 
     override suspend fun type(deviceId: String, text: String) = busy(deviceId) { remote(deviceId).type(text) }
 
