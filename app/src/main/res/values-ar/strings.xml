@@ -1102,7 +1102,7 @@
     <string name="data_dns_too_old">يتطلب DNS الخاص أندرويد 9 أو أحدث، وهذا التلفاز أقدم</string>
     <!-- %1$s is the Private DNS host. -->
     <string name="data_dns_unreachable">لم يستطع التلفاز الاستعلام عن أي عنوان عبر %1$s، فأُعيد DNS الخاص. قد تحجب الشبكة DNS المشفّر (المنفذ 853)</string>
-    <string name="data_dns_stuck">لم يستطع التلفاز الاستعلام عن أي عنوان عبر %1$s، وفشلت إعادة DNS الخاص السابق. قد يكون التلفاز غير متاح حتى تتراجع عن ذلك في السجل</string>
+    <string name="data_dns_stuck">لم يستطع التلفاز الاستعلام عن أي عنوان عبر %1$s، وفشلت إعادة DNS الخاص السابق. قد يكون التلفاز بلا اتصال بالإنترنت حتى تتراجع عن ذلك في السجل</string>
 
     <string name="data_lists_not_https">يجب أن يبدأ العنوان بـ https://</string>
     <string name="data_lists_unreachable">تعذر الوصول إلى هذا العنوان. تحقق منه ومن إنترنت الهاتف</string>
