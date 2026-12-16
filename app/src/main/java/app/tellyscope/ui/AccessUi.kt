@@ -40,6 +40,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -208,10 +209,19 @@ fun AccessWarning(access: TvAccess, actions: AccessActions, onWho: () -> Unit, s
                 }
             }
             FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp, start = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                FilledTonalButton(onClick = { others.singleOrNull()?.let { actions.markMine(it.address) } ?: onWho() }) {
+                // The card's own error roles, so the buttons read as part of the warning in light and dark.
+                OutlinedButton(
+                    onClick = { others.singleOrNull()?.let { actions.markMine(it.address) } ?: onWho() },
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = c.onErrorContainer),
+                    border = BorderStroke(1.dp, c.onErrorContainer),
+                ) {
                     Text(Copy.ITS_MINE.resolve())
                 }
-                FilledTonalButton(onClick = actions.askRemove, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                Button(
+                    onClick = actions.askRemove,
+                    colors = ButtonDefaults.buttonColors(containerColor = c.error, contentColor = c.onError),
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                ) {
                     Icon(AccessIcons.LockReset, contentDescription = null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(Copy.REMOVE_ACCESS.resolve())

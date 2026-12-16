@@ -310,7 +310,10 @@ internal fun NotAllowedCard(onConnect: () -> Unit) {
                 stringResource(R.string.device_not_allowed_text),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            FilledTonalButton(onClick = onConnect) { Text(stringResource(R.string.device_connect_again)) }
+            Button(
+                onClick = onConnect,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
+            ) { Text(stringResource(R.string.device_connect_again)) }
             Text(
                 stringResource(R.string.device_not_allowed_hint),
                 style = MaterialTheme.typography.bodySmall,
@@ -342,7 +345,10 @@ internal fun OfflineCard(device: Device, now: Long, offWifi: Boolean, onReconnec
                 )
             }
             Spacer(Modifier.width(12.dp))
-            FilledTonalButton(onClick = onReconnect) { Text(stringResource(R.string.device_reconnect)) }
+            Button(
+                onClick = onReconnect,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary, contentColor = MaterialTheme.colorScheme.onTertiary),
+            ) { Text(stringResource(R.string.device_reconnect)) }
         }
     }
 }
