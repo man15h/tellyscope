@@ -142,7 +142,7 @@ class EveryListIsFoundTest {
         // Lists, exact, among suggestions.
         assertEquals(
             "among suggestions: $suggested",
-            mapOf("model" to listOf(151, 53, 98), "adds" to listOf(117, 82, 35), "several" to listOf(42, 21, 21), "differs" to listOf(7, 6, 1)),
+            mapOf("model" to listOf(151, 54, 97), "adds" to listOf(117, 82, 35), "several" to listOf(42, 21, 21), "differs" to listOf(7, 6, 1)),
             counts,
         )
         assertEquals(69, play.getJSONArray("other_brands").length())

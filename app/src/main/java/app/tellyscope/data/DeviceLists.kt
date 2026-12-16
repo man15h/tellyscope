@@ -95,7 +95,7 @@ private fun wordsFit(model: String, words: List<String>): Boolean = words.indice
 /**
  * The list makers ([makers], squashed) the TV names: one `ro.product.brand` or `ro.product.manufacturer` equals,
  * then one found in either as whole words, so "Chengdu XGIMI Tech Co., Ltd." is XGIMI's and "Acerbis" is not Acer's.
- * The brand comes first: a Toshiba made by Hisense reports Hisense as manufacturer.
+ * The brand comes first: a Toshiba made by Hisense reports Hisense as manufacturer, and is Toshiba's.
  * A field holding several makers names none, and a maker under 3 letters ("TV", "Vu") counts only when equal.
  */
 private fun tvMakers(makers: Map<String, String>, props: Map<String, String?>): List<String> {
@@ -196,7 +196,7 @@ private fun tiePick(lists: List<ListEntry>, props: Map<String, String?>): ListEn
 private const val RAM_SLACK = 0.2
 
 /**
- * The TV's list by what it reports, among the lists of the makers it names: a device or product code that
+ * The TV's list by what it reports, among its maker's lists: a device or product code that
  * differs rules a list out, and a list loses to one that agrees on a value it [gives] otherwise. One list left:
  * the TV's, where a list alone on a value other lists hold too ("Smart TV Pro") needs a second one or a [tiePick].
  * Several left: a [tiePick] narrows them, else they are the suggestions. None agrees: lists whose names are close are, where the TV's model or device [name] is whole
@@ -204,10 +204,10 @@ private const val RAM_SLACK = 0.2
  */
 fun byValues(devices: List<ListEntry>, props: Map<String, String?>, name: String? = null): ListMatch {
     val makers = listMakers(devices)
-    val tv = tvMakers(makers, props).ifEmpty { return ListMatch.None }
-    val own = devices.filter { squash(makers.getValue(it.id)) in tv }
-    val maker = own.firstOrNull { squash(makers.getValue(it.id)) == tv.first() }?.let { makers.getValue(it.id) } ?: return ListMatch.None
-    fun agreementOf(e: ListEntry, ruleOut: Boolean = true) = agreement(e, makers.getValue(e.id), props, name, ruleOut)
+    val tv = tvMakers(makers, props).firstOrNull() ?: return ListMatch.None
+    val own = devices.filter { squash(makers.getValue(it.id)) == tv }
+    val maker = own.firstOrNull()?.let { makers.getValue(it.id) } ?: return ListMatch.None
+    fun agreementOf(e: ListEntry, ruleOut: Boolean = true) = agreement(e, maker, props, name, ruleOut)
     val agreed = own.associateWith { agreementOf(it) }.filterValues { it.isNotEmpty() }
     if (agreed.isNotEmpty()) {
         val all = agreed.keys.toList()
