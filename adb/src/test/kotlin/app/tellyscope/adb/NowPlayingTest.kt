@@ -3,7 +3,6 @@ package app.tellyscope.adb
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
 class NowPlayingTest {
 
@@ -24,7 +23,7 @@ class NowPlayingTest {
 
     @Test fun aPlayingSessionGivesItsAppAndTitle() {
         val d = dump(session("com.google.android.youtube.tv", "3", "metadata: size=5, description=Lofi Girl, beats to relax, null"))
-        assertEquals(NowPlaying("com.google.android.youtube.tv", "Lofi Girl", true), NowPlaying.parse(d))
+        assertEquals(listOf(NowPlaying("com.google.android.youtube.tv", "Lofi Girl", true)), NowPlaying.all(d))
     }
 
     @Test fun actionsAreThePlayingSessions() {
@@ -55,25 +54,37 @@ class NowPlayingTest {
 
     @Test fun aTitleKeepsItsOwnCommas() {
         val d = dump(session("org.jellyfin.androidtv", "2", "metadata: size=4, description=Dune, Part Two, Jellyfin, null"))
-        assertEquals(NowPlaying("org.jellyfin.androidtv", "Dune, Part Two", false), NowPlaying.parse(d))
+        assertEquals(listOf(NowPlaying("org.jellyfin.androidtv", "Dune, Part Two", false)), NowPlaying.all(d))
     }
 
     @Test fun newerAndroidNamesTheStateAndOlderLeavesOutTheSpace() {
         val d = dump(session("com.netflix.ninja", "PLAYING(3)", "metadata:size=0, description=null, null, null"))
-        assertEquals(NowPlaying("com.netflix.ninja", null, true), NowPlaying.parse(d))
+        assertEquals(listOf(NowPlaying("com.netflix.ninja", null, true)), NowPlaying.all(d))
     }
 
-    @Test fun thePlayingSessionWinsOverAPausedOneAboveIt() {
+    @Test fun everyAppPlayingOrPausedComesInTheTvsOrder() {
         val d = dump(
             session("com.spotify.tv.android", "2", "metadata: size=3, description=Song, Artist, null"),
             session("com.google.android.youtube.tv", "6", "metadata: size=5, description=Video, null, null"),
+            session("com.netflix.ninja", "1", "metadata: null"),
+            session("com.spotify.tv.android", "2", "metadata: null"),
+            session("com.amazon.amazonvideo.livingroom", "3", "metadata: null", actions = 1049455),
         )
-        assertEquals(NowPlaying("com.google.android.youtube.tv", "Video", true), NowPlaying.parse(d))
+        // Stopped Netflix and Spotify's second session don't count; Prime says it doesn't take Previous.
+        assertEquals(
+            listOf(
+                NowPlaying("com.spotify.tv.android", "Song", false),
+                NowPlaying("com.google.android.youtube.tv", "Video", true),
+                NowPlaying("com.amazon.amazonvideo.livingroom", null, true, previous = false),
+            ),
+            NowPlaying.all(d),
+        )
+        assertEquals(setOf("com.spotify.tv.android", "com.google.android.youtube.tv", "com.netflix.ninja", "com.amazon.amazonvideo.livingroom"), NowPlaying.sessionApps(d))
     }
 
     @Test fun stoppedOrNoSessionsIsNothing() {
-        assertNull(NowPlaying.parse(dump(session("com.netflix.ninja", "1", "metadata: size=5, description=Show, null, null"))))
-        assertNull(NowPlaying.parse(dump()))
-        assertNull(NowPlaying.parse(""))
+        assertEquals(emptyList(), NowPlaying.all(dump(session("com.netflix.ninja", "1", "metadata: size=5, description=Show, null, null"))))
+        assertEquals(emptyList(), NowPlaying.all(dump()))
+        assertEquals(emptyList(), NowPlaying.all(""))
     }
 }

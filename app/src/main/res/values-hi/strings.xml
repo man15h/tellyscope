@@ -1126,6 +1126,8 @@
     <string name="remote_play">चलाएं</string>
     <string name="remote_pause">रोकें</string>
     <string name="remote_paused">रुका हुआ</string>
+    <string name="remote_nothing_playing">कुछ नहीं चल रहा</string>
+    <string name="remote_open_on">%1$s पर खुला है</string>
     <string name="remote_playing_on">%1$s पर चल रहा है</string>
     <string name="remote_open_player">प्लेयर खोलें</string>
     <string name="remote_search_in">%1$s में खोजें</string>

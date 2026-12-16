@@ -1132,6 +1132,8 @@
     <string name="remote_play">Oynat</string>
     <string name="remote_pause">Duraklat</string>
     <string name="remote_paused">Duraklatıldı</string>
+    <string name="remote_nothing_playing">Hiçbir şey oynatılmıyor</string>
+    <string name="remote_open_on">%1$s üzerinde açık</string>
     <string name="remote_playing_on">%1$s üzerinde oynatılıyor</string>
     <string name="remote_open_player">Oynatıcıyı aç</string>
     <string name="remote_search_in">%1$s içinde ara</string>

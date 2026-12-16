@@ -3,10 +3,17 @@ package app.tellyscope.adb
 
 /**
  * What the TV is playing, from its media sessions or its audio: the app ([packageName]), a [title] when the app
- * gives one, and whether it's [playing] or paused. Nothing else is read here: no length, and the cover
- * art comes from [ArtHelper].
+ * gives one, and whether it's [playing] or paused. [idle]: the app is in front with nothing to play,
+ * for its Search. [previous] is false when the app says it doesn't take Previous. Nothing else is
+ * read here: no length, and the cover art comes from [ArtHelper].
  */
-data class NowPlaying(val packageName: String, val title: String?, val playing: Boolean) {
+data class NowPlaying(
+    val packageName: String,
+    val title: String?,
+    val playing: Boolean,
+    val idle: Boolean = false,
+    val previous: Boolean = true,
+) {
     companion object {
         /** `dumpsys media_session`, which the shell user may read on every Android TV and Fire TV. */
         const val COMMAND = "dumpsys media_session 2>/dev/null"
@@ -31,18 +38,24 @@ data class NowPlaying(val packageName: String, val title: String?, val playing: 
         }
 
         /**
-         * The session that's playing, or else the first one paused; null when none is either. Sessions
-         * are listed most recent first, so a paused app behind the one playing never wins.
-         */
-        fun parse(dump: String): NowPlaying? = pick(dump)?.first
-
-        /**
-         * The `actions=` of the session [parse] picks: what its app says it takes, as PlaybackState's
-         * flags, such as [SKIP_TO_NEXT]. 0 when nothing plays or it doesn't say.
+         * The `actions=` of the session that's playing, or else the first one paused: what its app
+         * says it takes, as PlaybackState's flags, such as [SKIP_TO_NEXT]. 0 when nothing plays or it
+         * doesn't say.
          */
         fun actions(dump: String): Long = pick(dump)?.second?.let { ACTIONS.find(it)?.groupValues?.get(1)?.toLongOrNull() } ?: 0L
 
-        /** The session [parse] reads, with its lines. */
+        /**
+         * Every app playing or paused, one each, most recent first as the TV lists its sessions: the
+         * players behind the one in front, for the Remote's deck.
+         */
+        fun all(dump: String): List<NowPlaying> =
+            SESSION.split(dump).drop(1).mapNotNull(::session).distinctBy { it.packageName }
+
+        /** The apps with a media session in any state, idle ones too: the apps that play things. */
+        fun sessionApps(dump: String): Set<String> =
+            SESSION.split(dump).drop(1).mapNotNullTo(HashSet()) { PACKAGE.find(it)?.groupValues?.get(1) }
+
+        /** The session [actions] reads, with its lines. */
         private fun pick(dump: String): Pair<NowPlaying, String>? {
             val sessions = SESSION.split(dump).drop(1).mapNotNull { b -> session(b)?.let { it to b } }
             return sessions.firstOrNull { it.first.playing } ?: sessions.firstOrNull()
@@ -57,7 +70,9 @@ data class NowPlaying(val packageName: String, val title: String?, val playing: 
                 in PLAYING -> true
                 else -> return null
             }
-            return NowPlaying(pkg, title(block), playing)
+            // An app that lists no actions hasn't said, so Previous stays.
+            val actions = ACTIONS.find(block)?.groupValues?.get(1)?.toLongOrNull() ?: 0L
+            return NowPlaying(pkg, title(block), playing, previous = actions == 0L || actions and SKIP_TO_PREVIOUS != 0L)
         }
 
         /**

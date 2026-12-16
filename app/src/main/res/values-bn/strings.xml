@@ -1195,6 +1195,8 @@
     <string name="remote_play">চালান</string>
     <string name="remote_pause">পজ করুন</string>
     <string name="remote_paused">পজ করা হয়েছে</string>
+    <string name="remote_nothing_playing">কিছু চলছে না</string>
+    <string name="remote_open_on">%1$s-এ খোলা</string>
     <string name="remote_playing_on">%1$s-এ চলছে</string>
     <string name="remote_open_player">প্লেয়ার খুলুন</string>
     <string name="remote_search_in">%1$s-এ খুঁজুন</string>

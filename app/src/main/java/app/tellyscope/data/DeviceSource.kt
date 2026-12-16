@@ -232,8 +232,12 @@ interface DeviceSource {
      */
     suspend fun volumeFixed(deviceId: String): Boolean = false
 
-    /** What the TV is playing, for the Remote's player card; null when nothing plays or is paused. Throws when it's gone. */
-    suspend fun nowPlaying(deviceId: String): NowPlaying? = null
+    /**
+     * The TV's players for the Remote's deck, the main one first: the app in front when it's one of
+     * [known] or plays things, then every app playing or paused, most recent first. Empty when there
+     * are none. Throws when it's gone.
+     */
+    suspend fun players(deviceId: String, known: Set<String>): List<NowPlaying> = emptyList()
 
     /** The cover art [packageName] shows for what it plays, as JPEG; null when it sends none. Throws when it's gone. */
     suspend fun playingArt(deviceId: String, packageName: String): ByteArray? = null
