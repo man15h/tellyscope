@@ -22,7 +22,7 @@ import java.io.File
 
 /**
  * Every list is found by a TV that reports what the list's header says, not only the MoGo. The index is a copy
- * of the lists repo's `index.json` at e754a3ee2e2744c8a757d084d7cdb6e811b74009, its first with `reports`.
+ * of the lists repo's `index.json` at b6a31249d7e4a36aa6abc6ed586c8518b3fab6a7, its first with `reports`.
  * This proves the matcher finds a list from the header's values; whether a real TV reports them, only real TVs show.
  * org.json is Android's, so this runs under Robolectric.
  */

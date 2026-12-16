@@ -12238,7 +12238,7 @@
     },
     {
       "id": "xiaomi-smart-projector-c025rgn",
-      "name": "",
+      "name": "Xiaomi Smart Projector",
       "match": null,
       "reports": {
         "model": [
@@ -12256,9 +12256,9 @@
           "mt9630"
         ]
       },
-      "sdk": null,
+      "sdk": 34,
       "file": "devices/xiaomi-smart-projector-c025rgn.json",
-      "sha256": "fa44fc064c1ea755ea3b77d007c8b854322cc07653c409f8ae6345de2c33d4c4"
+      "sha256": "b3f338825e2c52246519e9e5aedc0593e0cebb3f8aa82fad244a698241a5a450"
     },
     {
       "id": "xiaomi-smart-projector-l1-pro-tianshan",
