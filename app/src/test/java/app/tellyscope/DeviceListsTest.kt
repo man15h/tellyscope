@@ -145,10 +145,49 @@ class DeviceListsTest {
         assertEquals(ListMatch.Model(fakes.devices[0]), find("Xgimi", "MOGO-2"))
     }
 
-    @Test fun twoListsForTheModelFallBackToTheMaker() {
+    @Test fun twoListsForTheModelFromItsMakerAreTheMakerMatch() {
         val m = find("TCL", "P7") as ListMatch.Maker
         assertEquals("TCL", m.maker)
-        assertEquals(listOf("tcl-p7-2021", "tcl-p7-2023", "tcl-x100"), m.entries.map { it.id })
+        assertEquals(listOf("tcl-p7-2021", "tcl-p7-2023"), m.entries.map { it.id })
+    }
+
+    private val mogos = ListIndex(
+        null,
+        listOf(
+            entry("xgimi-mogo-2", "XGIMI MoGo 2 projector"),
+            entry("xgimi-mogo-3-pro", "XGIMI MoGo 3 Pro projector"),
+            entry("xgimi-mogo-4", "XGIMI MoGo 4 projector"),
+            entry("xgimi-mogo-4-laser", "XGIMI MoGo 4 Laser projector"),
+            entry("xgimi-horizon", "XGIMI Horizon"),
+            entry("vu-premium", "Vu Premium"),
+        ),
+    )
+
+    private fun findMogo(manufacturer: String, model: String, index: ListIndex = mogos) =
+        DeviceLists(tmp.root).find(index, "sn:x", mapOf("manufacturer" to manufacturer, "model" to model))
+
+    @Test fun aMoGoThatSaysJustMoGoGetsTheMoGoLists() {
+        val m = findMogo("Chengdu XGIMI Technology Co., Ltd.", "MoGo") as ListMatch.Maker
+        assertEquals("XGIMI", m.maker)
+        assertEquals(listOf("xgimi-mogo-2", "xgimi-mogo-3-pro", "xgimi-mogo-4", "xgimi-mogo-4-laser"), m.entries.map { it.id })
+        // One of the fits from another maker: every XGIMI list, not a guess among them.
+        val other = ListIndex(null, mogos.devices + entry("acme-mogo", "Acme MoGo"))
+        assertEquals(5, (findMogo("XGIMI", "MoGo", other) as ListMatch.Maker).entries.size)
+    }
+
+    @Test fun theMakerIsFoundInsideALongCompanyName() {
+        assertEquals(ListMatch.Model(fakes.devices[0]), find("Chengdu XGIMI Tech Co., Ltd.", "MoGo 2"))
+        assertEquals(listOf("xgimi-mogo-2", "xgimi-horizon"), (find("Chengdu XGIMI Tech Co., Ltd.", "Halo+") as ListMatch.Maker).entries.map { it.id })
+        assertEquals(2, (find("Zeta", "Halo+", brand = "XGIMI-Tech") as ListMatch.Maker).entries.size)
+    }
+
+    @Test fun theMakerMustBeWholeWordsNotPartOfOne() {
+        assertEquals(ListMatch.None, find("XGIMITech", "Halo+"))
+        assertEquals(ListMatch.None, find("Shenzhen Xgimix Co", "Halo+"))
+        // Two makers in one name, or one too short to be told from a word, find none.
+        assertEquals(ListMatch.None, find("TCL XGIMI Joint Venture", "Halo+"))
+        assertEquals(ListMatch.None, findMogo("Vu Technologies", "Z1"))
+        assertEquals(1, (findMogo("Vu", "Z1") as ListMatch.Maker).entries.size)
     }
 
     @Test fun theModelMustBeWholeWordsNotPartOfOne() {

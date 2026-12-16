@@ -68,24 +68,45 @@ private fun wordsFit(model: String, words: List<String>): Boolean = words.indice
     words.drop(i).any { w -> run += squash(w); run == model }
 }
 
-/** The TV's maker names: `ro.product.manufacturer`, then `ro.product.brand`, which can differ. */
-private fun tvMakers(props: Map<String, String?>) = listOf("manufacturer", "brand").mapNotNull { squash(props[it].orEmpty()).ifEmpty { null } }.distinct()
-
 /**
- * The one list whose name (by words) or id (by `-` parts) holds the TV's model as whole words.
- * Null when none or several do, or when that list's maker isn't the TV's: a wrong list is worse
- * than the maker's lists, which start unticked.
+ * The list makers ([makers], squashed) the TV names: one `ro.product.manufacturer` or `ro.product.brand` equals,
+ * then one found in either as whole words, so "Chengdu XGIMI Tech Co., Ltd." is XGIMI's and "Acerbis" is not Acer's.
+ * A field holding several makers names none, and a maker under 3 letters ("TV", "Vu") counts only when equal.
  */
-fun byModel(devices: List<ListEntry>, props: Map<String, String?>): ListEntry? {
-    val model = squash(props["model"].orEmpty()).takeIf { it.length >= 3 } ?: return null
-    val fit = devices.filter { wordsFit(model, it.name.split(' ')) || wordsFit(model, it.id.split('-')) }.singleOrNull() ?: return null
-    return fit.takeIf { squash(listMakers(devices).getValue(it.id)) in tvMakers(props) }
+private fun tvMakers(makers: Map<String, String>, props: Map<String, String?>): List<String> {
+    val known = makers.values.map(::squash).filter { it.isNotEmpty() }.toSet()
+    val fields = listOf("manufacturer", "brand").map { props[it].orEmpty() }
+    val equal = fields.map(::squash).filter { it in known }
+    val within = fields.mapNotNull { f -> known.filter { it.length >= 3 && wordsFit(it, f.split(NOT_WORD)) }.singleOrNull() }
+    return (equal + within).distinct()
 }
 
-/** Every list from the TV's maker, by [listMakers]: its manufacturer's, else its brand's. */
+private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
+
+/** The lists whose name (by words) or id (by `-` parts) holds the TV's model as whole words. */
+private fun modelFits(devices: List<ListEntry>, props: Map<String, String?>): List<ListEntry> {
+    val model = squash(props["model"].orEmpty()).takeIf { it.length >= 3 } ?: return emptyList()
+    return devices.filter { wordsFit(model, it.name.split(' ')) || wordsFit(model, it.id.split('-')) }
+}
+
+/**
+ * The one list [modelFits] finds. Null when none or several do, or when that list's maker isn't
+ * the TV's: a wrong list is worse than the maker's lists, which start unticked.
+ */
+fun byModel(devices: List<ListEntry>, props: Map<String, String?>): ListEntry? {
+    val makers = listMakers(devices)
+    val fit = modelFits(devices, props).singleOrNull() ?: return null
+    return fit.takeIf { squash(makers.getValue(it.id)) in tvMakers(makers, props) }
+}
+
+/**
+ * Every list from the TV's maker, by [listMakers]: its manufacturer's, else its brand's. When the
+ * model fits several lists, all of that maker's, only those: a MoGo that says just "MoGo" gets the MoGo lists.
+ */
 fun byMaker(devices: List<ListEntry>, props: Map<String, String?>): List<ListEntry> {
     val makers = listMakers(devices)
-    return tvMakers(props).firstNotNullOfOrNull { m -> devices.filter { squash(makers.getValue(it.id)) == m }.ifEmpty { null } }.orEmpty()
+    val all = tvMakers(makers, props).firstOrNull()?.let { m -> devices.filter { squash(makers.getValue(it.id)) == m } }.orEmpty()
+    return modelFits(devices, props).takeIf { it.size > 1 && all.containsAll(it) } ?: all
 }
 
 /**
