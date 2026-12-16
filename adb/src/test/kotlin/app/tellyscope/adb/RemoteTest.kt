@@ -320,26 +320,36 @@ class RemoteTest {
         assertEquals(2 + Remote.FIRE_SETTINGS.size, sh.ran.size)
     }
 
-    @Test fun searchOpensTheAppWithTheWordsQuoted() = runTest {
-        val sh = FakeShell()
+    @Test fun searchOpensTheAppsSearchByNameWithTheWordsQuoted() = runTest {
+        val sh = FakeShell(mapOf("cmd package query-activities" to ok("$YT_SEARCH\n")))
         assertTrue(Remote(sh).search("com.google.android.youtube.tv", "it's lofi"))
-        assertEquals(listOf("am start -a android.intent.action.SEARCH -p com.google.android.youtube.tv --es query 'it'\\''s lofi' 2>&1"), sh.ran)
+        assertEquals("am start -n '$YT_SEARCH' -a android.intent.action.SEARCH --es query 'it'\\''s lofi' 2>&1", sh.ran.last())
     }
 
     @Test fun anAppThatCantResolveTheSearchSaysNo() = runTest {
-        val sh = FakeShell(mapOf("am start" to ShellResult("Error: Activity not started, unable to resolve Intent", 0)))
+        val sh = FakeShell(mapOf("cmd package query-activities" to ok("No activities found\n")))
         assertFalse(Remote(sh).search("com.netflix.ninja", "dark"))
+        assertTrue(sh.ran.none { it.startsWith("am start") })
+        val refused = FakeShell(mapOf(
+            "cmd package query-activities" to ok("com.netflix.ninja/.Search\n"),
+            "am start" to ShellResult("Error: Activity not started, unable to resolve Intent", 0),
+        ))
+        assertFalse(Remote(refused).search("com.netflix.ninja", "dark"))
     }
 
     @Test fun searchableAsksTheAppNotTheKey() = runTest {
-        val yes = FakeShell(mapOf("cmd package query-activities" to ok("com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity\n")))
+        val yes = FakeShell(mapOf("cmd package query-activities" to ok("$YT_SEARCH\n")))
         assertTrue(Remote(yes).searchable("com.google.android.youtube.tv"))
-        // In the DEFAULT category, as `am start` resolves it, so the check and the launch ask the same thing.
-        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -c android.intent.category.DEFAULT -p com.google.android.youtube.tv"))
+        // No DEFAULT category: an app can leave it out, and [Remote.search] starts the activity by name.
+        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -p com.google.android.youtube.tv"))
         assertFalse(Remote(FakeShell(mapOf("cmd package query-activities" to ok("No activities found\n")))).searchable("com.netflix.ninja"))
         // Not a package name: nothing runs.
         val odd = FakeShell()
         assertFalse(Remote(odd).searchable("x; reboot"))
         assertTrue(odd.ran.isEmpty())
+    }
+
+    private companion object {
+        const val YT_SEARCH = "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity"
     }
 }
