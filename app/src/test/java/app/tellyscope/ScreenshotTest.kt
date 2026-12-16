@@ -1333,12 +1333,24 @@ class ScreenshotTest {
     }
 
     // Now playing: the player card takes the bottom row, and the app row is a swipe away. YouTube takes a search.
-    private fun playingState(playing: Boolean = true, searchable: Boolean = true) = remoteState().let {
+    private fun playingState(playing: Boolean = true, searchable: Boolean = true, art: ByteArray? = null) = remoteState().let {
         val now = NowPlaying("com.google.android.youtube.tv", "Lofi Girl – beats to relax", playing)
         it.copy(
             nowPlaying = mapOf(it.selectedId!! to now),
-            playerExtras = mapOf(it.selectedId!! to PlayerExtras(now.packageName, now.title, art = null, searchable = searchable)),
+            playerExtras = mapOf(it.selectedId!! to PlayerExtras(now.packageName, now.title, art, searchable = searchable)),
         )
+    }
+
+    /** A stand-in for the JPEG the art helper reads off the TV: a dusk sky over hills, no real artwork in the repo. */
+    private val sampleCover: ByteArray by lazy {
+        val b = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888)
+        Canvas(b).apply {
+            drawPaint(Paint().apply { shader = android.graphics.LinearGradient(0f, 0f, 0f, 360f, 0xFF3D2C6B.toInt(), 0xFFE0835A.toInt(), android.graphics.Shader.TileMode.CLAMP) })
+            drawCircle(440f, 230f, 56f, Paint().apply { color = 0xFFFFD27A.toInt(); isAntiAlias = true })
+            drawOval(-120f, 250f, 420f, 520f, Paint().apply { color = 0xFF2A1F45.toInt(); isAntiAlias = true })
+            drawOval(260f, 270f, 800f, 540f, Paint().apply { color = 0xFF1C1533.toInt(); isAntiAlias = true })
+        }
+        ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 85, it) }.toByteArray()
     }
     @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
     @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
@@ -1348,6 +1360,10 @@ class ScreenshotTest {
     }
     @Test fun remote_player_dark() = shot("12_remote_player", dark = true, screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
         RemoteScreen(playingState(), RemoteActions())
+    }
+    // The video's own cover, in the strip's corner and the player's frame, and the colour taken from it.
+    @Test fun remote_player_art() = shot("12_remote_player_art", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(art = sampleCover), RemoteActions())
     }
     @Test fun remote_playingApps() = shot("12_remote_playing_apps", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performTouchInput { swipeLeft() }; Unit }) {
         RemoteScreen(playingState(), RemoteActions())
