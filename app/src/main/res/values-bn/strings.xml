@@ -14,11 +14,11 @@
     <string name="copy_confirm_home">হ্যাঁ, হোম স্ক্রিন বদলান</string>
     <string name="copy_confirm_home_back">হ্যাঁ, আগেরটিতে ফিরে যান</string>
 
-    <string name="copy_explain_stop">%1$s (%2$s) থামায়, যতক্ষণ না আপনি এটি আবার খোলেন।</string>
-    <string name="copy_explain_disable">%1$s (%2$s) বন্ধ করে এবং এটির চলা থামায়। কিছুই মুছে ফেলা হয় না; আপনি এখান থেকে এটি আবার চালু করতে পারবেন।</string>
-    <string name="copy_explain_enable">%1$s (%2$s) আবার চালু করে।</string>
-    <string name="copy_explain_open">টিভিতে %1$s (%2$s) খোলে।</string>
-    <string name="copy_explain_uninstall">%1$s (%2$s) এবং এতে সেভ করা সবকিছু সরিয়ে দেয়। এটি পূর্বাবস্থায় ফেরানো যাবে না; ফিরে পেতে আবার ইনস্টল করুন।</string>
+    <string name="copy_explain_stop">%1$s (%2$s) থামানো হবে, যতক্ষণ না আপনি এটি আবার খোলেন।</string>
+    <string name="copy_explain_disable">%1$s (%2$s) বন্ধ করা হবে এবং এটি আর চলবে না। কিছুই মুছে ফেলা হয় না; আপনি এখান থেকে এটি আবার চালু করতে পারবেন।</string>
+    <string name="copy_explain_enable">%1$s (%2$s) আবার চালু করা হবে।</string>
+    <string name="copy_explain_open">টিভিতে %1$s (%2$s) খোলা হবে।</string>
+    <string name="copy_explain_uninstall">%1$s (%2$s) এবং এতে সেভ করা সবকিছু সরিয়ে ফেলা হবে। এটি পূর্বাবস্থায় ফেরানো যাবে না; ফিরে পেতে আবার ইনস্টল করুন।</string>
 
     <string name="copy_done_stop">%1$s থামানো হয়েছে</string>
     <string name="copy_done_disable">%1$s বন্ধ করা হয়েছে</string>
@@ -83,7 +83,7 @@
     <string name="copy_choose_one">একটি বেছে নিন</string>
     <string name="copy_install_one">ইনস্টল করুন</string>
     <string name="copy_choose_home">একটি হোম স্ক্রিন বেছে নিন</string>
-    <string name="copy_choose_home_text">প্রতিটি টিভির হোম স্ক্রিনের জায়গা নেয়। Tellyscope টিভিতে Play Store-এ এটি খোলে; আপনি রিমোট দিয়ে এটি ইনস্টল করবেন।</string>
+    <string name="copy_choose_home_text">এগুলোর প্রতিটিই টিভির হোম স্ক্রিনের জায়গা নেয়। Tellyscope টিভিতে Play Store-এ এটি খোলে; আপনি রিমোট দিয়ে এটি ইনস্টল করবেন।</string>
     <string name="copy_can_download">কিছু সরাসরি ডাউনলোডও করা যায়।</string>
     <string name="copy_no_launcher_list">হোম স্ক্রিনের তালিকা লোড করা যায়নি। ফোনের ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।</string>
     <string name="copy_recommended">সম্পাদকের পছন্দ</string>
@@ -95,10 +95,10 @@
     <string name="copy_picture_failed">ছবি লোড করা যায়নি</string>
     <string name="copy_uses_service">অ্যাক্সেসিবিলিটি সার্ভিস ব্যবহার করে</string>
     <string name="copy_no_service">ওপেন সোর্স · কোনো অ্যাক্সেসিবিলিটি সার্ভিস নেই</string>
-    <string name="copy_other_launcher">অন্য কোনো লঞ্চার চান? আপনার টিভির Play Store থেকে এটি ইনস্টল করুন, তারপর এখানে ফিরে আসুন। এটি %1$s-এর নিচে দেখাবে।</string>
+    <string name="copy_other_launcher">অন্য কোনো লঞ্চার চান? আপনার টিভির Play Store থেকে এটি ইনস্টল করুন, তারপর এখানে ফিরে আসুন। এটি \"%1$s\" অংশে দেখা যাবে।</string>
     <string name="copy_not_affiliated">Tellyscope এই লঞ্চারগুলো বা এদের ডেভেলপারদের কারও সাথে যুক্ত নয়।</string>
     <string name="copy_get_from_store">Play Store থেকে নিন</string>
-    <string name="copy_store_recommended">Play Store সুপারিশকৃত: এটি নিজে থেকেই আপডেট হয়</string>
+    <string name="copy_store_recommended">Play Store থেকে নেওয়াই ভালো: অ্যাপটি নিজে থেকেই আপডেট হয়</string>
     <string name="copy_download_directly">সরাসরি ডাউনলোড করুন</string>
     <string name="copy_install_home">একটি হোম স্ক্রিন ইনস্টল করুন</string>
     <string name="copy_install_it">আপনার টিভিতে এটি ইনস্টল করুন</string>
@@ -109,7 +109,7 @@
     <string name="copy_open_store_again">আবার Play Store খুলুন</string>
     <string name="copy_make_it_home">এটিকে হোম স্ক্রিন করবেন?</string>
     <string name="copy_is_installed">%1$s ইনস্টল করা হয়েছে।</string>
-    <string name="copy_launcher_later">%1$s ইনস্টল করা হয়েছে। পরে ব্যবহার করতে, টুইক-এ %3$s-এর নিচে এটিতে %2$s বেছে নিন।</string>
+    <string name="copy_launcher_later">%1$s ইনস্টল করা হয়েছে। পরে ব্যবহার করতে, টুইক-এ \"%3$s\" অংশে এটির পাশে \"%2$s\" বেছে নিন।</string>
     <string name="copy_launcher_installed">%1$s ইনস্টল করা হয়েছে। এটি বেছে নিতে রিমোটের হোম চাপুন।</string>
     <string name="copy_launcher_is_home">%1$s ইতিমধ্যেই আপনার হোম স্ক্রিন।</string>
     <string name="copy_no_store">Play Store খোলেনি</string>
@@ -179,16 +179,16 @@
 
     <string name="copy_just_now">এইমাত্র</string>
     <plurals name="copy_seconds_ago">
-        <item quantity="one">%1$d সে. আগে</item>
-        <item quantity="other">%1$d সে. আগে</item>
+        <item quantity="one">%1$d সেকেন্ড আগে</item>
+        <item quantity="other">%1$d সেকেন্ড আগে</item>
     </plurals>
     <plurals name="copy_minutes_ago">
-        <item quantity="one">%1$d মি. আগে</item>
-        <item quantity="other">%1$d মি. আগে</item>
+        <item quantity="one">%1$d মিনিট আগে</item>
+        <item quantity="other">%1$d মিনিট আগে</item>
     </plurals>
     <plurals name="copy_hours_ago">
-        <item quantity="one">%1$d ঘ. আগে</item>
-        <item quantity="other">%1$d ঘ. আগে</item>
+        <item quantity="one">%1$d ঘণ্টা আগে</item>
+        <item quantity="other">%1$d ঘণ্টা আগে</item>
     </plurals>
     <plurals name="copy_days_ago">
         <item quantity="one">%1$d দিন আগে</item>
@@ -232,7 +232,7 @@
 
     <string name="copy_gate_title">তালিকার সবকিছু বন্ধ করা হয়েছে</string>
     <string name="copy_gate_done">cleanyourtv তালিকা এই টিভির জন্য যেসব অ্যাপ প্রস্তাব করে, সেগুলো সব ইতিমধ্যেই বন্ধ করা হয়েছে।</string>
-    <string name="copy_gate_launcher">আরও হালকা করতে, একটি মিনিমাল হোম স্ক্রিনে বদলান। এটি বিজ্ঞাপন ও প্রস্তাবনাসহ টিভির নিজস্ব হোম স্ক্রিনের জায়গা নেয়।</string>
+    <string name="copy_gate_launcher">আরও হালকা করতে, একটি মিনিমাল হোম স্ক্রিনে বদলান। এটি টিভির নিজস্ব হোম স্ক্রিন ও তার বিজ্ঞাপন-সাজেশনের জায়গা নেয়।</string>
     <string name="copy_gate_apps">অ্যাপ ট্যাবে আপনি এখনও প্রতিটি অ্যাপ ধরে বেছে নিতে পারবেন কোনটি রাখবেন বা বন্ধ করবেন।</string>
     <string name="copy_go_to_apps">অ্যাপ-এ যান</string>
     <string name="copy_dont_show_again">আর দেখাবেন না</string>
@@ -259,13 +259,13 @@
     <string name="copy_no_stats_not_allowed">টিভি এই ফোনকে অনুমতি দিলে পরিসংখ্যান দেখা যাবে।</string>
     <string name="copy_no_stats">এখনও কোনো পরিসংখ্যান নেই। টিভি আবার চালু হলে দেখা যাবে।</string>
 
-    <string name="copy_wrong_code">কোডটি কাজ করেনি। টিভিতে দেখানো 6টি সংখ্যা যাচাই করে আবার চেষ্টা করুন।</string>
+    <string name="copy_wrong_code">কোডটি কাজ করেনি। টিভিতে দেখানো 6 অঙ্কের কোড যাচাই করে আবার চেষ্টা করুন।</string>
     <string name="copy_unreachable">টিভি সাড়া দেয়নি। টিভি চালু আছে এবং এই ফোনের মতো একই Wi-Fi-তে আছে কি না যাচাই করে আবার চেষ্টা করুন।</string>
     <string name="copy_pair_instead">টিভি এখনও এই ফোনকে ঢুকতে দেয়নি। টিভির কোড দিয়ে একবার পেয়ার করুন।</string>
     <string name="copy_logged_out">আপনাকে লগ আউট করা হয়েছে</string>
     <string name="copy_logged_out_why">টিভি এই ফোনের অ্যাক্সেস সরিয়ে দিয়েছে। Tellyscope কানেকশন বিচ্ছিন্ন করে অনুরোধ পাঠানো থামিয়েছে, তাই আপনি আবার কানেক্ট না করা পর্যন্ত টিভিতে কিছু দেখাবে না।</string>
-    <string name="copy_logged_out_cause_revoke">টিভিতে ইউএসবি ডিবাগিং অনুমতি প্রত্যাহার করুন বেছে নেওয়া হয়েছিল।</string>
-    <string name="copy_logged_out_cause_remove">অন্য কোনো ফোন থেকে, বা এই ফোনের অন্য কোনো Tellyscope বিল্ড থেকে অন্য সব অ্যাক্সেস সরান ব্যবহার করা হয়েছিল।</string>
+    <string name="copy_logged_out_cause_revoke">টিভিতে \"ইউএসবি ডিবাগিং অনুমতি প্রত্যাহার করুন\" বেছে নেওয়া হয়েছিল।</string>
+    <string name="copy_logged_out_cause_remove">অন্য কোনো ফোন থেকে, বা এই ফোনের অন্য কোনো Tellyscope বিল্ড থেকে \"অন্য সব অ্যাক্সেস সরান\" ব্যবহার করা হয়েছিল।</string>
     <string name="copy_logged_out_of">%1$s থেকে লগ আউট হয়েছে</string>
     <string name="copy_logged_out_just_now">এইমাত্র লগ আউট হয়েছে</string>
     <string name="copy_logged_out_today">আজ %1$s-এ লগ আউট হয়েছে</string>
@@ -303,7 +303,7 @@
 
     <string name="copy_install_refused_signature">টিভির %1$s অন্য একজন ডেভেলপারের, তাই Android এটি বদলাবে না। আপনি নিশ্চিত হলে আগে এটি আনইনস্টল করুন: আপনি ইনস্টল করে থাকলে এখানকার অ্যাপ ট্যাব থেকে, নয়তো টিভিতে।</string>
     <string name="copy_install_refused_downgrade">টিভিতে %1$s-এর নতুন ভার্সন আছে, তাই এটি পুরোনো ভার্সনে ফিরবে না।</string>
-    <string name="copy_install_refused_no_space">টিভিতে জায়গা নেই। সেখানে কিছু বন্ধ বা আনইনস্টল করে আবার চেষ্টা করুন।</string>
+    <string name="copy_install_refused_no_space">টিভিতে জায়গা নেই। সেখানে কোনো অ্যাপ বন্ধ বা আনইনস্টল করে আবার চেষ্টা করুন।</string>
     <string name="copy_install_refused_tv_said_no">টিভি ইনস্টল আটকে দিয়েছে। টিভির নিরাপত্তা সেটিংসে অজানা উৎস থেকে অ্যাপ ইনস্টল বা অ্যাপ যাচাইয়ের অপশন খুঁজে দেখুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="copy_install_refused_tv_too_old">%1$s-এর জন্য এই টিভির চেয়ে নতুন Android ভার্সন দরকার।</string>
     <string name="copy_install_refused_wrong_cpu">এই %1$s অন্য ধরনের প্রসেসরের জন্য তৈরি। এই টিভির জন্য তৈরি ভার্সন খুঁজুন, প্রায়ই সেটি armeabi-v7a বা arm64-v8a চিহ্নিত থাকে।</string>
@@ -417,7 +417,7 @@
     <string name="copy_dns_confirm">চালু করুন</string>
     <string name="copy_animations_title">দ্রুত অ্যানিমেশন</string>
     <string name="copy_animations_state_on">চালু: মেনু দ্বিগুণ গতিতে চলে</string>
-    <string name="copy_animations_state_off">বন্ধ। মেনু আরও দ্রুত লাগাতে চালু করুন।</string>
+    <string name="copy_animations_state_off">বন্ধ। মেনু আরও চটপটে করতে চালু করুন।</string>
     <string name="copy_caches_title">সব অ্যাপের ক্যাশে সাফ করুন</string>
     <string name="copy_caches_text">প্রতিটি অ্যাপের অস্থায়ী ফাইল সাফ করে জায়গা খালি করে। অ্যাপের ডেটা ও সাইন-ইন থেকে যায়।</string>
     <string name="copy_caches_too_old">Android 8 বা নতুন ভার্সন দরকার। এই টিভি এর চেয়ে পুরোনো।</string>
@@ -452,7 +452,7 @@
     <string name="copy_advanced_monitor">অ্যাডভান্সড মনিটর</string>
     <string name="copy_share">Tellyscope শেয়ার করুন</string>
 
-    <string name="copy_reset_tv">টিভিকে কারখানার অবস্থায় রিসেট করুন</string>
+    <string name="copy_reset_tv">টিভিকে কেনার সময়ের অবস্থায় ফেরান</string>
     <string name="copy_reset_keeps">অ্যাপের ডেটা ও সাইন-ইন থেকে যায়</string>
     <plurals name="copy_apps">
         <item quantity="one">%1$d টি অ্যাপ</item>
@@ -501,7 +501,7 @@
     <string name="copy_resetting">রিসেট হচ্ছে…</string>
     <string name="copy_reset_apps_stale">রিসেট হয়ে গেছে, কিন্তু অ্যাপের তালিকা রিফ্রেশ হয়নি। দেখতে টিভিটি আবার খুলুন।</string>
     <string name="copy_reset_button">টিভি রিসেট</string>
-    <string name="copy_reset_done">টিভি কারখানার অবস্থায় রিসেট করা হয়েছে</string>
+    <string name="copy_reset_done">টিভিকে কেনার সময়ের অবস্থায় ফেরানো হয়েছে</string>
     <string name="copy_reset_partly">রিসেট আংশিক হয়েছে</string>
     <plurals name="copy_reset_done_apps_home">
         <item quantity="one">%1$d টি আগে থেকে ইনস্টল থাকা অ্যাপ ফিরে এসেছে, আর %2$s এখন হোম স্ক্রিন।</item>
@@ -517,8 +517,8 @@
     <string name="copy_reset_done_animations">অ্যানিমেশন আবার স্বাভাবিক গতিতে ফিরেছে।</string>
     <string name="copy_reset_kept_data">অ্যাপের ডেটা ও সাইন-ইন যেমন ছিল তেমনই আছে।</string>
     <plurals name="copy_reset_partly_text">
-        <item quantity="one">%1$d টি ধাপ কাজ করেনি। বাকি সবকিছু কারখানার অবস্থায় ফিরেছে। কিছুই হারায়নি।</item>
-        <item quantity="other">%1$d টি ধাপ কাজ করেনি। বাকি সবকিছু কারখানার অবস্থায় ফিরেছে। কিছুই হারায়নি।</item>
+        <item quantity="one">%1$d টি ধাপ কাজ করেনি। বাকি সবকিছু কেনার সময়ের অবস্থায় ফেরানো হয়েছে। কিছুই হারায়নি।</item>
+        <item quantity="other">%1$d টি ধাপ কাজ করেনি। বাকি সবকিছু কেনার সময়ের অবস্থায় ফেরানো হয়েছে। কিছুই হারায়নি।</item>
     </plurals>
     <plurals name="copy_turned_on_all">
         <item quantity="one">%1$d টি অ্যাপ চালু করা হয়েছে</item>
@@ -584,12 +584,12 @@
     <string name="copy_reset_stopped_partway">আপনি মাঝপথে এটি থামিয়েছেন।</string>
     <string name="copy_not_done">বাকি আছে</string>
     <plurals name="copy_left_turn_on">
-        <item quantity="one">%1$d টি অ্যাপ চালু করা</item>
-        <item quantity="other">%1$d টি অ্যাপ চালু করা</item>
+        <item quantity="one">%1$d টি অ্যাপ চালু করা বাকি</item>
+        <item quantity="other">%1$d টি অ্যাপ চালু করা বাকি</item>
     </plurals>
     <plurals name="copy_left_bring_back">
-        <item quantity="one">%1$d টি ফিরিয়ে আনা</item>
-        <item quantity="other">%1$d টি ফিরিয়ে আনা</item>
+        <item quantity="one">%1$d টি ফিরিয়ে আনা বাকি</item>
+        <item quantity="other">%1$d টি ফিরিয়ে আনা বাকি</item>
     </plurals>
     <string name="copy_left_home">হোম স্ক্রিন</string>
     <string name="copy_left_dns">প্রাইভেট ডিএনএস</string>
@@ -597,12 +597,12 @@
     <string name="copy_finish_reset">রিসেট শেষ করুন</string>
 
     <plurals name="copy_to_put_back">
-        <item quantity="one">%1$d টি পরিবর্তন পুনরুদ্ধার করা বাকি</item>
-        <item quantity="other">%1$d টি পরিবর্তন পুনরুদ্ধার করা বাকি</item>
+        <item quantity="one">%1$d টি পরিবর্তন আগের অবস্থায় ফেরানো বাকি</item>
+        <item quantity="other">%1$d টি পরিবর্তন আগের অবস্থায় ফেরানো বাকি</item>
     </plurals>
     <plurals name="copy_restored_title">
-        <item quantity="one">%2$d টি পরিবর্তনের মধ্যে %1$d টি পুনরুদ্ধার করা হয়েছে</item>
-        <item quantity="other">%2$d টি পরিবর্তনের মধ্যে %1$d টি পুনরুদ্ধার করা হয়েছে</item>
+        <item quantity="one">%2$d টি পরিবর্তনের মধ্যে %1$d টি আগের অবস্থায় ফেরানো হয়েছে</item>
+        <item quantity="other">%2$d টি পরিবর্তনের মধ্যে %1$d টি আগের অবস্থায় ফেরানো হয়েছে</item>
     </plurals>
     <plurals name="copy_restored_left">
         <item quantity="one">এই %1$d টি এখনও Tellyscope যেভাবে রেখেছিল সেভাবেই আছে:</item>
@@ -651,7 +651,7 @@
         <item quantity="other">%1$s থেকে · %2$d টি কানেকশন</item>
     </plurals>
     <string name="copy_on_tv">এই টিভির একটি অ্যাপ</string>
-    <string name="copy_access_intro">ADB ব্যবহারের অনুমতি পাওয়া প্রতিটি কম্পিউটার অ্যাপ ইনস্টল বা সরাতে, ফাইল পড়তে এবং স্ক্রিন নিয়ন্ত্রণ করতে পারে।</string>
+    <string name="copy_access_intro">ADB ব্যবহারের অনুমতি পাওয়া প্রতিটি কম্পিউটার অ্যাপ ইনস্টল করতে বা সরাতে, ফাইল পড়তে এবং স্ক্রিন নিয়ন্ত্রণ করতে পারে।</string>
     <string name="copy_this_phone">এই ফোন</string>
     <string name="copy_not_this_phone">এই ফোন নয়</string>
     <string name="copy_yours">আপনার</string>
@@ -691,9 +691,9 @@
     <string name="copy_allow_text_b">", তারপর বেছে নিন: "</string>
     <string name="copy_allow_button">অনুমতি দিন</string>
     <string name="copy_fingerprint_label">টিভিতে এই ফিঙ্গারপ্রিন্ট দেখানো উচিত</string>
-    <string name="copy_fingerprint_hint">অন্য কোনোটি দেখালে টিভিতে বাতিল করুন বেছে নিন।</string>
+    <string name="copy_fingerprint_hint">অন্য কোনোটি দেখালে টিভিতে \"বাতিল করুন\" বেছে নিন।</string>
     <string name="copy_stop_waiting">অপেক্ষা থামান</string>
-    <string name="copy_refused">টিভি এই ফোনকে অনুমতি দেয়নি। হয়তো সময় শেষ হয়ে গেছে, অথবা বাতিল করুন বেছে নেওয়া হয়েছে।</string>
+    <string name="copy_refused">টিভি এই ফোনকে অনুমতি দেয়নি। হয়তো সময় শেষ হয়ে গেছে, অথবা \"বাতিল করুন\" বেছে নেওয়া হয়েছে।</string>
     <string name="copy_ask_again">টিভিকে আবার জিজ্ঞেস করুন</string>
     <string name="copy_checking">টিভি যাচাই করা হচ্ছে…</string>
     <string name="copy_done_title">শুধু এই ফোনের অ্যাক্সেস আছে</string>
@@ -739,8 +739,8 @@
     <string name="vm_list_not_loaded">%1$s তালিকা লোড করা যায়নি। এখনও %2$s-এ আছে।</string>
     <string name="vm_pick_not_loaded">%1$s তালিকা লোড করা যায়নি।</string>
     <plurals name="vm_put_back">
-        <item quantity="one">%1$d টি পরিবর্তন পুনরুদ্ধার করা হয়েছে।</item>
-        <item quantity="other">%1$d টি পরিবর্তন পুনরুদ্ধার করা হয়েছে।</item>
+        <item quantity="one">%1$d টি পরিবর্তন আগের অবস্থায় ফেরানো হয়েছে।</item>
+        <item quantity="other">%1$d টি পরিবর্তন আগের অবস্থায় ফেরানো হয়েছে।</item>
     </plurals>
 
     <string name="vm_tv_refused">টিভি প্রত্যাখ্যান করেছে</string>
@@ -777,7 +777,7 @@
     <string name="data_no_service">%1$s-এর কোনো অ্যাক্সেসিবিলিটি সার্ভিস নেই</string>
     <string name="data_service_not_on">%1$s এখন হোম, কিন্তু এর অ্যাক্সেসিবিলিটি সার্ভিস চালু হয়নি, তাই টিভির হোম বোতাম এখনও নিজের লঞ্চার খুলতে পারে</string>
     <string name="data_service_still_on">%1$s-এর অ্যাক্সেসিবিলিটি সার্ভিস এখনও চালু আছে। টিভির সেটিংস → অ্যাক্সেসিবিলিটি থেকে এটি বন্ধ করুন</string>
-    <string name="data_fire_needs_service">Fire TV-তে হোম কেবল এর নিজের অ্যাক্সেসিবিলিটি সার্ভিসের মাধ্যমেই %1$s খুলতে পারে, তাই কিছুই পরিবর্তন হয়নি</string>
+    <string name="data_fire_needs_service">Fire TV-তে হোম %1$s খুলতে পারে কেবল সেটির অ্যাক্সেসিবিলিটি সার্ভিসের মাধ্যমে, তাই কিছুই পরিবর্তন হয়নি</string>
     <string name="data_fire_service_not_on">টিভি %1$s-এর অ্যাক্সেসিবিলিটি সার্ভিস চালু করেনি, তাই কিছুই পরিবর্তন হয়নি</string>
     <string name="data_fire_service_not_off">টিভি %1$s-এর অ্যাক্সেসিবিলিটি সার্ভিস বন্ধ করেনি, তাই কিছুই পরিবর্তন হয়নি</string>
     <string name="data_service_not_off">আগেরটিতে ফেরানো হয়েছে, কিন্তু %1$s-এর অ্যাক্সেসিবিলিটি সার্ভিস এখনও চালু আছে। টিভির সেটিংস → অ্যাক্সেসিবিলিটি থেকে এটি বন্ধ করুন</string>
@@ -795,10 +795,10 @@
     <string name="data_reset_already_undone">ওই রিসেট আগেই পূর্বাবস্থায় ফেরানো হয়েছে</string>
     <string name="data_reset_tv_kept_home">টিভি %1$s-কেই হোম স্ক্রিন হিসেবে রেখে দিয়েছে</string>
     <string name="data_app_reason">%1$s: %2$s</string>
-    <string name="data_reset_undo_service_left">সব পরিবর্তন পুনরুদ্ধার করা হয়েছে, কিন্তু %1$s</string>
+    <string name="data_reset_undo_service_left">সব পরিবর্তন আগের অবস্থায় ফেরানো হয়েছে, কিন্তু %1$s</string>
     <plurals name="data_reset_undo_partial">
-        <item quantity="one">%2$d টির মধ্যে %1$d টি পরিবর্তন পুনরুদ্ধার করা হয়েছে। %3$s। আবার পূর্বাবস্থায় ফেরালে বাকিগুলোর চেষ্টা করা হবে</item>
-        <item quantity="other">%2$d টির মধ্যে %1$d টি পরিবর্তন পুনরুদ্ধার করা হয়েছে। %3$s। আবার পূর্বাবস্থায় ফেরালে বাকিগুলোর চেষ্টা করা হবে</item>
+        <item quantity="one">%2$d টির মধ্যে %1$d টি পরিবর্তন আগের অবস্থায় ফেরানো হয়েছে। %3$s। আবার পূর্বাবস্থায় ফেরালে বাকিগুলোর চেষ্টা করা হবে</item>
+        <item quantity="other">%2$d টির মধ্যে %1$d টি পরিবর্তন আগের অবস্থায় ফেরানো হয়েছে। %3$s। আবার পূর্বাবস্থায় ফেরালে বাকিগুলোর চেষ্টা করা হবে</item>
     </plurals>
 
     <string name="data_tweak_refused">টিভি পরিবর্তনটি গ্রহণ করেনি</string>
@@ -814,7 +814,7 @@
 
     <string name="data_history_service_off">%1$s-এর অ্যাক্সেসিবিলিটি সার্ভিস বন্ধ করা হয়েছে</string>
     <string name="data_history_service_on">%1$s-এর অ্যাক্সেসিবিলিটি সার্ভিস চালু করা হয়েছে</string>
-    <string name="data_history_reset_undone">টিভি রিসেট যা পরিবর্তন করেছিল তা পুনরুদ্ধার করা হয়েছে</string>
+    <string name="data_history_reset_undone">টিভি রিসেট যা পরিবর্তন করেছিল তা আগের অবস্থায় ফেরানো হয়েছে</string>
     <plurals name="data_history_reset">
         <item quantity="one">টিভি রিসেট · %1$d টি পরিবর্তন</item>
         <item quantity="other">টিভি রিসেট · %1$d টি পরিবর্তন</item>
@@ -877,7 +877,7 @@
     <string name="tabs_lists_credit">তালিকাগুলো cleanyourtv (MIT) থেকে নেওয়া।</string>
     <string name="tabs_android_version">Android %1$s</string>
     <string name="tabs_updated">%1$s-এ আপডেট হয়েছে</string>
-    <string name="tabs_check_updates">আপডেট যাচাই করুন</string>
+    <string name="tabs_check_updates">আপডেট আছে কি না দেখুন</string>
     <string name="tabs_store_sub">অ্যাপ ও অ্যাপের আপডেট পান</string>
     <string name="tabs_store_off">এই টিভিতে বন্ধ</string>
 
@@ -975,7 +975,7 @@
     <string name="advanced_android">Android</string>
     <string name="advanced_updated">আপডেট হয়েছে</string>
     <string name="advanced_this_tv">এই টিভি</string>
-    <string name="advanced_offline_as_of">অফলাইন · %1$s অনুযায়ী</string>
+    <string name="advanced_offline_as_of">অফলাইন · সর্বশেষ তথ্য: %1$s</string>
     <string name="advanced_busiest">সবচেয়ে ব্যস্ত</string>
     <string name="advanced_copy_mac">MAC ঠিকানা কপি করুন</string>
     <string name="advanced_signal_strong_word">শক্তিশালী</string>
@@ -994,7 +994,7 @@
     <string name="advanced_swap">সোয়াপ %2$s-এর মধ্যে %1$s</string>
     <string name="advanced_wifi_on">Wi-Fi · %1$s</string>
     <string name="advanced_since_boot">চালু হওয়ার পর থেকে ↓ %1$s ↑ %2$s</string>
-    <string name="advanced_minute_ago">60 সে. আগে</string>
+    <string name="advanced_minute_ago">60 সেকেন্ড আগে</string>
     <string name="advanced_now">এখন</string>
     <string name="advanced_cpu_share">%1$.0f%% CPU</string>
     <string name="advanced_since_boot_short">চালু হওয়ার পর থেকে %1$s</string>
@@ -1028,7 +1028,7 @@
     <string name="shell_title">%1$s · %2$s</string>
     <string name="shell_banner">%1$s (%2$s)-এর সাথে কানেক্টেড।\nবন্ধ করতে exit টাইপ করুন বা ✕ ট্যাপ করুন।</string>
     <string name="shell_trimmed">আগের লাইনগুলো বাদ দেওয়া হয়েছে: শেষ %1$d টি দেখানো হচ্ছে।</string>
-    <string name="shell_offline_hint">টিভি ফিরে এলে কমান্ডগুলো আবার চলবে।</string>
+    <string name="shell_offline_hint">টিভি ফিরে এলে আবার কমান্ড চালানো যাবে।</string>
     <string name="shell_key_paste">পেস্ট করুন</string>
     <string name="shell_key_up">আগের কমান্ড</string>
     <string name="shell_key_down">পরের কমান্ড</string>
@@ -1094,7 +1094,7 @@
     <string name="report_no_browser">কোনো ব্রাউজার খোলেনি, তাই কিছুই পোস্ট হয়নি। অন্য ডিভাইস থেকে পোস্ট করতে লিংকটি কপি করুন।</string>
     <string name="report_copy_link">লিংক কপি করুন</string>
 
-    <string name="device_as_of">%1$s অনুযায়ী</string>
+    <string name="device_as_of">সর্বশেষ তথ্য: %1$s</string>
     <string name="device_last_seen">শেষ দেখা গেছে %1$s</string>
     <string name="device_last_seen_updating">শেষ দেখা গেছে %1$s · আপডেট হচ্ছে…</string>
     <string name="device_internal_storage">অভ্যন্তরীণ স্টোরেজ</string>
@@ -1198,7 +1198,7 @@
     <string name="remote_playing_on">%1$s-এ চলছে</string>
     <string name="remote_open_player">প্লেয়ার খুলুন</string>
     <string name="remote_search_in">%1$s-এ খুঁজুন</string>
-    <string name="remote_volume_fixed">HDMI-তে ভলিউম নির্দিষ্ট করা আছে। টিভির রিমোট ব্যবহার করুন।</string>
+    <string name="remote_volume_fixed">HDMI-তে ভলিউম বদলানো যায় না। টিভির রিমোট ব্যবহার করুন।</string>
     <string name="remote_dpad">ডি-প্যাড</string>
     <string name="remote_touchpad">টাচপ্যাড</string>
     <string name="remote_touchpad_swipe">সরাতে সোয়াইপ করুন</string>
@@ -1247,11 +1247,11 @@
     <string name="settings_share_text">আমি এইমাত্র Tellyscope পেলাম, একটি ওপেন-সোর্স অ্যাপ যা ফোন থেকেই আপনার Android TV পরিষ্কার করে: বাড়তি অ্যাপ বন্ধ করুন, অ্যাপ ইনস্টল করুন আর ফাইল পাঠান, রুট বা পিসি ছাড়াই। ফ্রি, কোনো ট্র্যাকিং নেই। %1$s</string>
     <string name="settings_title">সেটিংস</string>
     <string name="settings_back_to_tv">টিভির পেজে ফিরে যান</string>
-    <string name="settings_check_updates">আপডেট যাচাই করুন</string>
+    <string name="settings_check_updates">আপডেট আছে কি না দেখুন</string>
     <string name="settings_check_updates_alpha">আলফা বিল্ডে প্রতি 5 মিনিটে GitHub-এ জেনে নেয় Tellyscope-এর নতুন ভার্সন এসেছে কি না। কিছুই ডাউনলোড হয় না।</string>
     <string name="settings_check_updates_release">প্রতি 30 মিনিটে GitHub-এ জেনে নেয় Tellyscope-এর নতুন ভার্সন এসেছে কি না। কিছুই ডাউনলোড হয় না।</string>
-    <string name="settings_key_haptics">কী চাপলে ভাইব্রেট করুন</string>
-    <string name="settings_key_haptics_text">রিমোট-এর প্রতিটি কী-তে একটি ছোট কম্পন।</string>
+    <string name="settings_key_haptics">বোতাম চাপলে ভাইব্রেশন</string>
+    <string name="settings_key_haptics_text">রিমোট-এর প্রতিটি বোতাম চাপলে একটি ছোট কম্পন।</string>
     <string name="settings_report">সমস্যা রিপোর্ট করুন</string>
     <string name="settings_report_text">Tellyscope-এর GitHub-এ একটি ইস্যু খোলে। আগে আপনি লেখাটি দেখে নেবেন।</string>
     <string name="settings_share_hint">কাউকে Tellyscope-এর GitHub পেজের লিংক পাঠান।</string>
@@ -1288,12 +1288,12 @@
     <string name="connect_pairing">পেয়ার করা হচ্ছে…</string>
     <string name="connect_pair">পেয়ার করুন</string>
     <plurals name="connect_more_digits">
-        <item quantity="one">আরও %1$d টি সংখ্যা</item>
-        <item quantity="other">আরও %1$d টি সংখ্যা</item>
+        <item quantity="one">আরও %1$d টি অঙ্ক</item>
+        <item quantity="other">আরও %1$d টি অঙ্ক</item>
     </plurals>
     <string name="connect_android_device">Android ডিভাইস</string>
     <string name="connect_code_title">পেয়ারিং কোড টাইপ করুন</string>
-    <string name="connect_code_text">টিভিতে পেয়ারিং স্ক্রিন খুলুন এবং সেখানে দেখানো 6টি সংখ্যা টাইপ করুন।</string>
+    <string name="connect_code_text">টিভিতে পেয়ারিং স্ক্রিন খুলুন এবং সেখানে দেখানো 6 অঙ্কের কোড টাইপ করুন।</string>
     <string name="connect_from_tv">টিভি থেকে</string>
     <string name="connect_no_answer">টিভি থেকে কোনো সাড়া নেই</string>
     <string name="connect_not_accepted">টিভি কানেকশনটি গ্রহণ করেনি।</string>
@@ -1307,13 +1307,13 @@
     <string name="connect_tv_silent">এই ফোনটি Wi-Fi-তে আছে, কিন্তু টিভি সাড়া দেয়নি।</string>
     <string name="connect_check_on">টিভি কি চালু আছে? কিছু টিভি স্লিপ মোডে গেলে Wi-Fi থেকে বিচ্ছিন্ন হয়ে যায়।</string>
     <string name="connect_check_same_wifi">টিভির মতো একই Wi-Fi? গেস্ট নেটওয়ার্ক এদের আলাদা রাখে।</string>
-    <string name="connect_check_new_address">টিভি কি নতুন ঠিকানা পেয়েছে? টিভির তালিকায় ফিরে গিয়ে আবার স্ক্যান করুন-এ ট্যাপ করুন।</string>
+    <string name="connect_check_new_address">টিভি কি নতুন ঠিকানা পেয়েছে? টিভির তালিকায় ফিরে গিয়ে \"আবার স্ক্যান করুন\"-এ ট্যাপ করুন।</string>
     <string name="connect_bullet">•  %1$s</string>
     <string name="connect_allow_title">আপনার টিভিতে অনুমতি দিন</string>
-    <string name="connect_allow_text_key">আপনার টিভিতে একটি বক্স আসবে। এর কী এই ফোনের কী-এর সাথে মেলে কি না যাচাই করুন, **সবসময় অনুমতি দিন** টিক দিন, তারপর **অনুমতি দিন** বেছে নিন।</string>
-    <string name="connect_allow_text">আপনার টিভিতে একটি বক্স আসবে। **সবসময় অনুমতি দিন** টিক দিন, তারপর **অনুমতি দিন** বেছে নিন।</string>
-    <string name="connect_phone_key">এই ফোনের কী</string>
-    <string name="connect_waiting">টিভির জন্য অপেক্ষা করা হচ্ছে… %1$d সে.</string>
+    <string name="connect_allow_text_key">আপনার টিভিতে একটি বক্স আসবে। এর সিকিউরিটি কী এই ফোনের সিকিউরিটি কী-এর সাথে মেলে কি না যাচাই করুন, **সবসময় অনুমতি দিন**-এ টিক দিন, তারপর **অনুমতি দিন** বেছে নিন।</string>
+    <string name="connect_allow_text">আপনার টিভিতে একটি বক্স আসবে। **সবসময় অনুমতি দিন**-এ টিক দিন, তারপর **অনুমতি দিন** বেছে নিন।</string>
+    <string name="connect_phone_key">এই ফোনের সিকিউরিটি কী</string>
+    <string name="connect_waiting">টিভির জন্য অপেক্ষা করা হচ্ছে… %1$d সেকেন্ড</string>
     <string name="connect_connecting">কানেক্ট হচ্ছে</string>
     <string name="connect_reaching">টিভির সাথে যোগাযোগ করা হচ্ছে…</string>
     <string name="connect_tv_allow_title">ইউএসবি ডিবাগিং-এর অনুমতি দেবেন?</string>
@@ -1366,7 +1366,7 @@
     <string name="scan_add_by_ip">IP ঠিকানা দিয়ে যোগ করুন</string>
     <string name="scan_cant_find">আপনার টিভি খুঁজে পাচ্ছেন না?</string>
     <string name="scan_rescan">আবার স্ক্যান করুন</string>
-    <string name="scan_none_yet_in">এখনও কোনো টিভি নেই। %1$d সে. পর আবার খোঁজা হবে</string>
+    <string name="scan_none_yet_in">এখনও কোনো টিভি নেই। %1$d সেকেন্ড পর আবার খোঁজা হবে</string>
     <string name="scan_android_device">Android ডিভাইস</string>
     <string name="scan_connect">কানেক্ট করুন</string>
     <string name="scan_try_again">আবার চেষ্টা করুন</string>
