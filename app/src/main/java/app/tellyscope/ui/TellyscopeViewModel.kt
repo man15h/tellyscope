@@ -507,6 +507,8 @@ private const val ALERT_CLOSING_MS = 1_000L
 
 /** How often the open Remote asks the TV what it's playing. */
 private const val PLAYING_EVERY_MS = 3_000L
+/** How long the player card stays through reads with nothing playing: Next and Previous leave the app with no playing session for a few seconds. */
+private const val PLAYING_GAP_MS = 8_000L
 /** Reads of one title's art while the app sends none, one per [PLAYING_EVERY_MS]: an app can set the title before its art. */
 private const val ART_READS = 3
 
@@ -2706,10 +2708,15 @@ class TellyscopeViewModel(
         val id = _state.value.selectedId ?: return
         playingJob = viewModelScope.launch {
             var extras: Job? = null
+            var seenAt = 0L
             while (true) {
                 try {
                     val now = source.nowPlaying(id)
-                    _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
+                    if (now != null) seenAt = System.currentTimeMillis()
+                    // An empty read keeps the card for a while, so skipping a track doesn't hide it.
+                    if (now != null || System.currentTimeMillis() - seenAt >= PLAYING_GAP_MS) {
+                        _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
+                    }
                     // In their own job: the art's push and VM start take seconds, and Play/Pause doesn't wait on them.
                     if (now != null && extras?.isActive != true) extras = launch { readExtras(id, now) }
                 } catch (e: CancellationException) {
