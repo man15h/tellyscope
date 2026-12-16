@@ -117,45 +117,64 @@ private fun modelWords(name: String, maker: String, type: Boolean = true): List<
 /** [name] squashed without its [maker] and [TYPE_WORDS]: what two names of one model have in common. */
 private fun core(name: String, maker: String): String = squash(modelWords(name, maker).joinToString(""))
 
-/** Values that agree: equal once squashed, three characters or more, so "TV" or "R1" alone agrees with nothing. */
-private fun agrees(tv: String?, values: List<String>): Boolean =
-    squash(tv.orEmpty()).let { v -> v.length >= 3 && values.any { squash(it) == v } }
+/**
+ * Values that agree: equal once squashed and at least [floor] characters, so "TV" or "R1" alone agrees with
+ * nothing; a code equal to the list's own `device` or `product` may be two ("R4").
+ */
+private fun agrees(tv: String?, values: List<String>, floor: Int = 3): Boolean =
+    squash(tv.orEmpty()).let { v -> v.length >= floor && values.any { squash(it) == v } }
 
 /** A code the TV reports and the list names too, with none equal: the list is another TV's. */
 private fun differs(tv: String?, values: List<String>): Boolean =
     !tv.isNullOrBlank() && values.isNotEmpty() && values.none { squash(it) == squash(tv) }
 
+/** True when the list's index entry says nothing its TV reports: an index from before `reports`, or a header without values. */
+private fun Reports.none() = model.isEmpty() && device.isEmpty() && product.isEmpty() && codes.isEmpty() && names.isEmpty()
+
+/** [s], squashed, is whole words of [entry]'s name or `-` parts of its id, as lists without [Reports] are found. */
+private fun namedAfter(s: String?, entry: ListEntry): Boolean =
+    squash(s.orEmpty()).let { m -> m.length >= 3 && (wordsFit(m, entry.name.split(' ')) || wordsFit(m, entry.id.split('-'))) }
+
 /**
  * The TV's fields that agree with [entry]'s [Reports]: its model with the list's models, codes, other
  * names or own name; its device and product with the list's codes; its device [name] with the list's
- * names. With [ruleOut], empty when the TV's device or product code differs from the list's.
+ * names. With [ruleOut], empty when the TV's device or product code differs from the list's. A list
+ * without [Reports] agrees on a model or device name that is whole words of its name or id.
  */
 private fun agreement(entry: ListEntry, maker: String, props: Map<String, String?>, name: String?, ruleOut: Boolean = true): Set<String> {
     val r = entry.reports
+    if (r.none()) return buildSet {
+        if (namedAfter(props["model"], entry)) add("model")
+        if (name != null && namedAfter(name, entry)) add("name")
+    }
     if (ruleOut && (differs(props["device"], r.device) || differs(props["product"], r.product))) return emptySet()
     val names = (r.names + entry.name).map { core(it, maker) }
     return buildSet {
         if (agrees(props["model"], r.model + r.codes) || core(props["model"].orEmpty(), maker).let { it.length >= 3 && it in names }) add("model")
-        if (agrees(props["device"], r.device + r.codes)) add("device")
-        if (agrees(props["product"], r.product + r.codes)) add("product")
+        if (agrees(props["device"], r.device, floor = 2) || agrees(props["device"], r.codes)) add("device")
+        if (agrees(props["product"], r.product, floor = 2) || agrees(props["product"], r.codes)) add("product")
         if (name != null && core(name, maker).let { it.length >= 3 && it in names }) add("name")
     }
 }
 
 /**
- * Tie-breaks between lists that agree equally: the TV's TCL client type, chipset (`ro.board.platform`) and
- * memory against what the list gives. +1 agrees, -1 differs, 0 when either side has nothing.
+ * The one of [lists] a tie-break picks: the TV's TCL client type, chipset (`ro.board.platform`) or memory
+ * agrees with that list, and every other one names the same field with another value. Headers are free
+ * text, so a value that differs never drops a list on its own; null when no field picks, or two pick apart.
  */
-private fun tieBreak(r: Reports, props: Map<String, String?>): Int {
-    fun one(tv: String?, values: List<String>) = when {
-        tv.isNullOrBlank() || values.isEmpty() -> 0
-        values.any { squash(it) == squash(tv) } -> 1
-        else -> -1
-    }
-    val ram = props["ram_mb"]?.toIntOrNull()?.let { mb ->
-        if (r.ramMb.isEmpty()) 0 else if (r.ramMb.any { abs(it - mb) <= it * RAM_SLACK }) 1 else -1
-    } ?: 0
-    return one(props["client_type"], r.clientType) + one(props["platform"], r.chipset) + ram
+private fun tiePick(lists: List<ListEntry>, props: Map<String, String?>): ListEntry? {
+    fun same(tv: String) = { v: String -> squash(v) == squash(tv) }
+    // Per field, what each list says: null when it names nothing, else whether it agrees with the TV.
+    val fields: List<(Reports) -> Boolean?> = listOfNotNull(
+        props["client_type"]?.takeIf { it.isNotBlank() }?.let { tv -> { r: Reports -> r.clientType.takeIf { it.isNotEmpty() }?.any(same(tv)) } },
+        props["platform"]?.takeIf { it.isNotBlank() }?.let { tv -> { r: Reports -> r.chipset.takeIf { it.isNotEmpty() }?.any(same(tv)) } },
+        props["ram_mb"]?.toIntOrNull()?.let { mb -> { r: Reports -> r.ramMb.takeIf { it.isNotEmpty() }?.any { abs(it - mb) <= it * RAM_SLACK } } },
+    )
+    val picks = fields.mapNotNull { field ->
+        val said = lists.map { field(it.reports) }
+        said.indexOf(true).takeIf { i -> i >= 0 && said.withIndex().all { (j, s) -> j == i || s == false } }?.let { lists[it] }
+    }.distinct()
+    return picks.singleOrNull()
 }
 
 /** How far the RAM a list gives may be from what the TV says: headers round ("about 2.4 GB", "1 GB" for 939 MB). */
@@ -163,9 +182,9 @@ private const val RAM_SLACK = 0.2
 
 /**
  * The TV's list by what it reports, among its maker's lists: the one list its values agree with, where a
- * value other lists of the maker hold too ("Smart TV Pro") needs a second one to agree, and a device or
- * product code that differs rules a list out. Several agree: tie-breaks narrow them, else they are the
- * suggestions. None agrees: lists whose names are close are, where the TV's model or device [name] is whole
+ * value other lists of the maker hold too ("Smart TV Pro") needs a second one or a [tiePick] to agree, and a
+ * device or product code that differs rules a list out. Several agree: a [tiePick] narrows them, else they are
+ * the suggestions. None agrees: lists whose names are close are, where the TV's model or device [name] is whole
  * words of the list's name or the other way round. Nothing close, or no maker: [ListMatch.None].
  */
 fun byValues(devices: List<ListEntry>, props: Map<String, String?>, name: String? = null): ListMatch {
@@ -177,13 +196,12 @@ fun byValues(devices: List<ListEntry>, props: Map<String, String?>, name: String
     if (agreed.isNotEmpty()) {
         val most = agreed.values.maxOf { it.size }
         val top = agreed.filterValues { it.size == most }.keys.toList()
-        val ties = top.associateWith { tieBreak(it.reports, props) }
-        val best = if (top.size > 1) top.filter { ties.getValue(it) == ties.values.max() } else top
-        val one = best.singleOrNull()
-        // Sure on a second value or tie-break, or on a value no other list of the maker holds, ruled out or not.
-        val sure = one != null && (most >= 2 || ties.getValue(one) > 0 ||
-            own.none { it != one && (agreement(it, maker, props, name, ruleOut = false) intersect agreed.getValue(one)).isNotEmpty() })
-        return if (sure) ListMatch.Model(one!!, byValues = true) else ListMatch.Suggest(maker, best, near = false)
+        if (top.size > 1) return tiePick(top, props)?.let { ListMatch.Model(it, byValues = true) } ?: ListMatch.Suggest(maker, top, near = false)
+        val one = top.single()
+        // Sure on a second value, on one no other list of the maker holds (ruled out or not), or on a tie-break among those that do.
+        val sharing = own.filter { it != one && (agreement(it, maker, props, name, ruleOut = false) intersect agreed.getValue(one)).isNotEmpty() }
+        val sure = most >= 2 || sharing.isEmpty() || tiePick(listOf(one) + sharing, props) == one
+        return if (sure) ListMatch.Model(one, byValues = true) else ListMatch.Suggest(maker, top, near = false)
     }
     // Close names, either way round: "MoGo" in "XGIMI MoGo 2 projector", or "MoGo 2" in a TV named "MoGo 2 Pro".
     val tvNames = listOfNotNull(props["model"], name).map { modelWords(it, maker, type = false) }

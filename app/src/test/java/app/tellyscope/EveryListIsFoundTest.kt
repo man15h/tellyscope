@@ -4,9 +4,12 @@ package app.tellyscope
 
 import app.tellyscope.data.DeviceLists
 import app.tellyscope.data.ListEntry
+import app.tellyscope.data.ListIndex
 import app.tellyscope.data.ListMatch
+import app.tellyscope.data.Reports
 import app.tellyscope.data.listMakers
 import app.tellyscope.data.parseIndex
+import app.tellyscope.data.squash
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -55,13 +58,55 @@ class EveryListIsFoundTest {
         ListMatch.None -> NONE
     }
 
-    @Test fun everyListIsFoundByItsOwnValues() {
-        val results = index.devices.associate { it.id to outcome(find(tv(it)), it) }
+    /** Each list's [tv], changed by [change], found in [index]; by list id. */
+    private fun results(index: ListIndex = this.index, change: (Map<String, String?>) -> Map<String, String?> = { it }) =
+        index.devices.associate { it.id to outcome(DeviceLists(tmp.root).find(index, "sn:x", change(tv(it))), it) }
+
+    /** No list lands on another list or on suggestions without it, the right ones end in none, and the counts hold. */
+    private fun check(results: Map<String, String>, exact: Int, suggested: Int) {
         assertEquals(emptyMap<String, String>(), results.filterValues { it !in setOf(EXACT, SUGGESTED, NONE) })
         assertEquals((NO_VALUES + TOO_SHORT).keys, results.filterValues { it == NONE }.keys)
-        // Pinned, so a change that turns exact into suggestions shows here.
-        assertEquals(436, results.count { it.value == EXACT })
-        assertEquals(93, results.count { it.value == SUGGESTED })
+        // Pinned, so a change that turns exact into suggestions shows here; the message names the suggested ones.
+        val among = "among suggestions: ${results.filterValues { it == SUGGESTED }.keys}"
+        assertEquals(among, exact, results.count { it.value == EXACT })
+        assertEquals(among, suggested, results.count { it.value == SUGGESTED })
+    }
+
+    @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 415, suggested = 117)
+
+    /** Headers are free text: a chipset or memory worded otherwise than the TV reports never drops the right list. */
+    @Test fun aTieBreakUnlikeTheHeaderNeverDropsTheList() {
+        check(results { tv -> tv + ("platform" to tv["platform"]?.let { "not-$it" }) }, exact = 411, suggested = 121)
+        check(results { tv -> tv + ("ram_mb" to tv["ram_mb"]?.let { (it.toInt() * 3 / 4).toString() }) }, exact = 415, suggested = 117)
+        check(results { tv -> tv - setOf("platform", "ram_mb", "client_type") }, exact = 411, suggested = 121)
+    }
+
+    /**
+     * An index without `reports`, as published before them or in anyone's own copy of the lists, still finds what
+     * the matcher before them did: a model that is whole words of exactly one list's name or id, of the TV's maker.
+     */
+    @Test fun anIndexWithoutReportsFindsWhatItDidBefore() {
+        val bare = ListIndex(index.commit, index.devices.map { it.copy(reports = Reports()) })
+        fun before(model: String, maker: String): ListEntry? {
+            val m = squash(model).takeIf { it.length >= 3 } ?: return null
+            return bare.devices.filter { wordsFit(m, it.name.split(' ')) || wordsFit(m, it.id.split('-')) }.singleOrNull()
+                ?.takeIf { squash(makers.getValue(it.id)) == squash(maker) }
+        }
+        var found = 0
+        for (e in index.devices) {
+            val maker = makers.getValue(e.id)
+            for (v in e.reports.model + e.reports.device + e.reports.product + e.reports.codes) {
+                val want = before(v, maker) ?: continue
+                found++
+                assertEquals("${e.id}: $v", ListMatch.Model(want, byValues = true), DeviceLists(tmp.root).find(bare, "sn:x", mapOf("manufacturer" to maker, "model" to v)))
+            }
+        }
+        assertEquals(153, found)
+    }
+
+    /** "MoGo 2" is a run of whole words in "XGIMI MoGo 2", as the matcher reads names. */
+    private fun wordsFit(model: String, words: List<String>) = words.indices.any { i ->
+        words.drop(i).runningFold("") { run, w -> run + squash(w) }.drop(1).any { it == model }
     }
 
     @Test fun everyNameAloneFindsItsList() {
@@ -94,13 +139,8 @@ class EveryListIsFoundTest {
             "skyworth-7t861-a23", "skyworth-7t864-h5d", "tcl-ak30a5", "walton-gsmart-2ktv",
         ).associateWith { "no values in the header" }
 
-        /** Lists whose only value is two characters, and a value under three agrees with nothing, as "P7" doesn't. */
-        val TOO_SHORT = mapOf(
-            "acer-ar55ar2851udpro" to "device R4",
-            "challenger-r3" to "device R3",
-            "haam-hm4k75s11tnd" to "model R4",
-            "nokia-r4" to "device and product R4",
-        )
+        /** Lists whose only value is a two-character model, and a model under three agrees with nothing, as "P7" doesn't. */
+        val TOO_SHORT = mapOf("haam-hm4k75s11tnd" to "model R4")
 
         /** Names that are a screen size, not a model: the lists repo's reader should drop them. */
         val NAME_TOO_SHORT = mapOf("tcl-55a300w: TCL 65" to "a screen size")
