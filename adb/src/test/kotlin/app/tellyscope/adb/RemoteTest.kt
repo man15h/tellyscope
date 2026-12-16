@@ -320,6 +320,32 @@ class RemoteTest {
         assertEquals(2 + Remote.FIRE_SETTINGS.size, sh.ran.size)
     }
 
+    @Test fun nextGoesToTheSessionWhenTheAppTakesIt() = runTest {
+        // Prime Video: Next (32) but not Previous (16).
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455))))
+        assertTrue(Remote(sh).press(RemoteKey.NEXT))
+        assertEquals("cmd media_session dispatch next 2>&1", sh.ran.last())
+        assertTrue(Remote(sh).press(RemoteKey.PREVIOUS))
+        assertEquals("input keyevent 88", sh.ran.last())
+    }
+
+    @Test fun aSkipStaysAKeyWithNoSessionOrNoMediaSessionCommand() = runTest {
+        val none = FakeShell()
+        assertTrue(Remote(none).press(RemoteKey.NEXT))
+        assertEquals(listOf(NowPlaying.COMMAND, "input keyevent 87"), none.ran)
+        // Android 9 and older: no `cmd media_session`.
+        val old = FakeShell(mapOf(
+            NowPlaying.COMMAND to ok(playing(actions = 566)),
+            "cmd media_session" to ShellResult("cmd: Can't find service: media_session", 20),
+        ))
+        assertTrue(Remote(old).press(RemoteKey.NEXT))
+        assertEquals("input keyevent 87", old.ran.last())
+        // Other keys never read the sessions.
+        val plain = FakeShell()
+        assertTrue(Remote(plain).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf("input keyevent 85"), plain.ran)
+    }
+
     @Test fun searchOpensTheAppsSearchByNameWithTheWordsQuoted() = runTest {
         val sh = FakeShell(mapOf("cmd package query-activities" to ok("$YT_SEARCH\n")))
         assertTrue(Remote(sh).search("com.google.android.youtube.tv", "it's lofi"))
@@ -348,6 +374,12 @@ class RemoteTest {
         assertFalse(Remote(odd).searchable("x; reboot"))
         assertTrue(odd.ran.isEmpty())
     }
+
+    private fun playing(actions: Long) = """
+        ownerPid=1234, ownerUid=10021, userId=0
+          package=com.amazon.amazonvideo.livingroom
+          state=PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=5000, actions=$actions, custom actions=[], active item id=-1, error=null}
+    """
 
     private companion object {
         const val YT_SEARCH = "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity"

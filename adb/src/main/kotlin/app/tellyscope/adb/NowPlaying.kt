@@ -15,9 +15,18 @@ data class NowPlaying(val packageName: String, val title: String?, val playing: 
          * The session that's playing, or else the first one paused; null when none is either. Sessions
          * are listed most recent first, so a paused app behind the one playing never wins.
          */
-        fun parse(dump: String): NowPlaying? {
-            val sessions = SESSION.split(dump).drop(1).mapNotNull(::session)
-            return sessions.firstOrNull { it.playing } ?: sessions.firstOrNull()
+        fun parse(dump: String): NowPlaying? = pick(dump)?.first
+
+        /**
+         * The `actions=` of the session [parse] picks: what its app says it takes, as PlaybackState's
+         * flags, such as [SKIP_TO_NEXT]. 0 when nothing plays or it doesn't say.
+         */
+        fun actions(dump: String): Long = pick(dump)?.second?.let { ACTIONS.find(it)?.groupValues?.get(1)?.toLongOrNull() } ?: 0L
+
+        /** The session [parse] reads, with its lines. */
+        private fun pick(dump: String): Pair<NowPlaying, String>? {
+            val sessions = SESSION.split(dump).drop(1).mapNotNull { b -> session(b)?.let { it to b } }
+            return sessions.firstOrNull { it.first.playing } ?: sessions.firstOrNull()
         }
 
         /** One session's lines, from its `ownerPid=` to the next; null when it's neither playing nor paused. */
@@ -48,8 +57,13 @@ data class NowPlaying(val packageName: String, val title: String?, val playing: 
         private val PACKAGE = Regex("""(?m)^\s*package=([A-Za-z0-9_.]+)""")
         /** `state=3`, or `state=PLAYING(3)` on newer Android. */
         private val STATE = Regex("""state=PlaybackState \{state=(?:[A-Z_]+\()?(\d+)""")
+        private val ACTIONS = Regex("""state=PlaybackState \{[^}]*\bactions=(\d+)""")
         /** `metadata: size=5, description=…`; Android 8 leaves out the space. */
         private val METADATA = Regex("""(?m)^\s*metadata:\s*size=(\d+), description=(.*)$""")
+
+        /** PlaybackState's flags for Previous and Next. */
+        const val SKIP_TO_PREVIOUS = 16L
+        const val SKIP_TO_NEXT = 32L
 
         private const val PAUSED = 2
         /** Playing, fast-forwarding, rewinding, buffering, and skipping to the previous, next or a queue item. */

@@ -88,8 +88,27 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      * False when the TV answered with an error. Throws if the link is gone. Goes through [keys]
      * while its helper runs, and `input keyevent` when it can't.
      */
-    suspend fun press(key: RemoteKey): Boolean =
-        keys?.press(key.code) ?: (session.shell("input keyevent ${key.code}").exitCode == 0)
+    suspend fun press(key: RemoteKey): Boolean {
+        skip(key)?.let { return it }
+        return keys?.press(key.code) ?: (session.shell("input keyevent ${key.code}").exitCode == 0)
+    }
+
+    /**
+     * Next or Previous sent to the media session of what plays, when its app says it takes it. Some
+     * players (Prime Video) ignore the key on screen and only skip this way; an app that doesn't say
+     * so keeps the key, which Jellyfin's video player takes. Null when it goes as a key instead:
+     * not a skip, the app doesn't take it, or no `cmd media_session` (Android 9 and older).
+     */
+    private suspend fun skip(key: RemoteKey): Boolean? {
+        val (flag, name) = when (key) {
+            RemoteKey.NEXT -> NowPlaying.SKIP_TO_NEXT to "next"
+            RemoteKey.PREVIOUS -> NowPlaying.SKIP_TO_PREVIOUS to "previous"
+            else -> return null
+        }
+        if (NowPlaying.actions(session.shell(NowPlaying.COMMAND).output) and flag == 0L) return null
+        val r = session.shell("cmd media_session dispatch $name 2>&1")
+        return if (r.exitCode == 0 && r.output.isBlank()) true else null
+    }
 
     /** [press] [times] over, stopping at the first key the TV didn't take. */
     suspend fun press(key: RemoteKey, times: Int): Boolean = (1..times).all { press(key) }
