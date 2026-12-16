@@ -75,7 +75,7 @@ class EveryListIsFoundTest {
         assertEquals("not read: ${ids - index.devices.map { it.id }.toSet()}", ids.size, index.devices.size)
     }
 
-    @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 359, suggested = 173)
+    @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 361, suggested = 171)
 
     /**
      * An index without `reports`, as published before them or in anyone's own copy of the lists, still finds what
@@ -170,20 +170,20 @@ class EveryListIsFoundTest {
         val own = worstPerList { mapOf("brand" to makers.getValue(it.id)) }
         assertEquals(
             "among suggestions: ${own.filterValues { it == SUGGESTED }.keys}",
-            mapOf(EXACT to 10, SUGGESTED to 5),
+            mapOf(EXACT to 12, SUGGESTED to 3),
             counts(own),
         )
         val amazon = worstPerList { mapOf("brand" to "Amazon", "manufacturer" to "Amazon") }
         assertEquals(
             "among suggestions: ${amazon.filterValues { it == SUGGESTED }.keys}",
-            mapOf(EXACT to 9, SUGGESTED to 6),
+            mapOf(EXACT to 12, SUGGESTED to 3),
             counts(amazon),
         )
         val absent = fire.getJSONArray("not_in_amazon").let { a -> (0 until a.length()).map { byId.getValue(a.getJSONObject(it).getString("list")) } }
         assertEquals(
             mapOf(
-                "hisense-fire-tv-55qd6qf" to SUGGESTED, "hisense-fire-tv-aftcibfbd1" to EXACT,
-                "xiaomi-f2-fire-tv-aftma2857f" to SUGGESTED, "xiaomi-fire-tv-aftne4e43f" to EXACT,
+                "hisense-fire-tv-55qd6qf" to EXACT, "hisense-fire-tv-aftcibfbd1" to EXACT,
+                "xiaomi-f2-fire-tv-aftma2857f" to EXACT, "xiaomi-fire-tv-aftne4e43f" to EXACT,
             ),
             absent.associate { it.id to outcome(find(tv(it, "Amazon") + ("brand" to "Amazon")), it) },
         )
