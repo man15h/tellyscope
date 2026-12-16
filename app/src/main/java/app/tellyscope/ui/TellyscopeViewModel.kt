@@ -390,6 +390,13 @@ sealed interface SourceCheck {
     data class Refused(val why: UiText) : SourceCheck
 }
 
+/**
+ * What the Remote's player shows beside [NowPlaying], read on the TV: [art], the cover art as JPEG,
+ * belongs to [title] as [packageName] played it, and [searchable] says the app takes a search with words.
+ * [artReads] counts the reads for this title, since an app can set the title before its art is in.
+ */
+class PlayerExtras(val packageName: String, val title: String?, val art: ByteArray?, val searchable: Boolean, val artReads: Int = 1)
+
 data class UiState(
     val scan: ScanUi = ScanUi(),
     val devices: List<Device> = emptyList(),
@@ -428,6 +435,8 @@ data class UiState(
     val volumeFixed: Set<String> = emptySet(),
     /** What each TV is playing, by id, read while its Remote is open; a TV playing nothing has no entry. */
     val nowPlaying: Map<String, NowPlaying> = emptyMap(),
+    /** For each TV in [nowPlaying], the player's cover art and search, read once per title and app. */
+    val playerExtras: Map<String, PlayerExtras> = emptyMap(),
     /** What the Remote shows in the D-pad's place. Per phone, not per TV. */
     val pad: RemotePad = RemotePad.DPAD,
     /** Per TV, whether it allows a virtual mouse and gamepad, once asked: Pointer and the controller's stick need it. */
@@ -498,6 +507,8 @@ private const val ALERT_CLOSING_MS = 1_000L
 
 /** How often the open Remote asks the TV what it's playing. */
 private const val PLAYING_EVERY_MS = 3_000L
+/** Reads of one title's art while the app sends none, one per [PLAYING_EVERY_MS]: an app can set the title before its art. */
+private const val ART_READS = 3
 
 /** Keys that change what the TV plays, so the player card reads it again. */
 private val MEDIA_KEYS = setOf(RemoteKey.PLAY_PAUSE, RemoteKey.PREVIOUS, RemoteKey.NEXT)
@@ -2686,7 +2697,7 @@ class TellyscopeViewModel(
     fun watchPlaying(open: Boolean) {
         playingWanted = open
         // Dropped on the way out, so the next Remote doesn't open on a card that has since gone stale.
-        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap()) }; return }
+        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap(), playerExtras = emptyMap()) }; return }
         if (!paused) readPlaying()
     }
 
@@ -2698,6 +2709,7 @@ class TellyscopeViewModel(
                 try {
                     val now = source.nowPlaying(id)
                     _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
+                    if (now != null) readExtras(id, now)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -2707,6 +2719,21 @@ class TellyscopeViewModel(
                 if (withTimeoutOrNull(PLAYING_EVERY_MS) { playingPoke.receive() } != null) delay(400)
             }
         }
+    }
+
+    /**
+     * The art and search for [now], when the player doesn't have them yet: the art again for each new
+     * title, up to [ART_READS] times while it has none, and the search once per app. The strip is
+     * already up by then, so a slow read only delays the art.
+     */
+    private suspend fun readExtras(id: String, now: NowPlaying) {
+        val had = _state.value.playerExtras[id]
+        val same = had?.takeIf { it.packageName == now.packageName && it.title == now.title }
+        if (same != null && (same.art != null || same.artReads >= ART_READS)) return
+        val searchable = if (had?.packageName == now.packageName) had.searchable else source.searchable(id, now.packageName)
+        val art = source.playingArt(id, now.packageName)
+        val reads = (same?.artReads ?: 0) + 1
+        _state.update { it.copy(playerExtras = it.playerExtras + (id to PlayerExtras(now.packageName, now.title, art, searchable, reads))) }
     }
 
     /** Asks once whether the selected TV allows a virtual mouse and gamepad, for the Remote's Pointer and stick. */
@@ -2922,6 +2949,24 @@ class TellyscopeViewModel(
                 } catch (_: Exception) {
                     Copy.REMOTE_LOST
                 }
+            }
+        }
+        return null
+    }
+
+    /** Opens the app the TV plays on its search for [query]. Returns why it can't, or null once it's on its way. */
+    fun search(query: String): UiText? {
+        if (!Remote.sendable(query)) return Copy.cantType(query)
+        val id = _state.value.selectedId ?: return null
+        val pkg = _state.value.nowPlaying[id]?.packageName ?: return null
+        val label = _state.value.device.apps.firstOrNull { it.packageName == pkg }?.label ?: pkg
+        viewModelScope.launch {
+            _notice.value = try {
+                if (source.search(id, pkg, query)) null else Copy.searchRefused(label)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                Copy.REMOTE_LOST
             }
         }
         return null

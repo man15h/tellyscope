@@ -3,7 +3,8 @@ package app.tellyscope.adb
 
 /**
  * What the TV is playing, from its media sessions: the app ([packageName]), a [title] when the app
- * gives one, and whether it's [playing] or paused. Nothing else is read: no cover art, and no length.
+ * gives one, and whether it's [playing] or paused. Nothing else is read here: no length, and the cover
+ * art comes from [ArtHelper].
  */
 data class NowPlaying(val packageName: String, val title: String?, val playing: Boolean) {
     companion object {

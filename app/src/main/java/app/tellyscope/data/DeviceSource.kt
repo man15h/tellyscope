@@ -235,6 +235,15 @@ interface DeviceSource {
     /** What the TV is playing, for the Remote's player card; null when nothing plays or is paused. Throws when it's gone. */
     suspend fun nowPlaying(deviceId: String): NowPlaying? = null
 
+    /** The cover art [packageName] shows for what it plays, as JPEG; null when it sends none. Throws when it's gone. */
+    suspend fun playingArt(deviceId: String, packageName: String): ByteArray? = null
+
+    /** Whether [packageName] opens on its search with words passed in, for the player's search box. Throws when it's gone. */
+    suspend fun searchable(deviceId: String, packageName: String): Boolean = false
+
+    /** Opens [packageName] on its search for [query]; false when it didn't open. Throws when it's gone. */
+    suspend fun search(deviceId: String, packageName: String, query: String): Boolean = false
+
     /**
      * The TV lets Tellyscope add a virtual mouse or gamepad (`/dev/uhid`, Android 10 and later on
      * most TVs): the Remote's Pointer needs it, and so does the game controller's stick. Throws when it's gone.

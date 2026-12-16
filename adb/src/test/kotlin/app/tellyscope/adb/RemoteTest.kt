@@ -319,4 +319,26 @@ class RemoteTest {
         assertEquals(UpdateScreen.FIRE_NONE, Remote(sh).openUpdates(fireOs = true))
         assertEquals(2 + Remote.FIRE_SETTINGS.size, sh.ran.size)
     }
+
+    @Test fun searchOpensTheAppWithTheWordsQuoted() = runTest {
+        val sh = FakeShell()
+        assertTrue(Remote(sh).search("com.google.android.youtube.tv", "it's lofi"))
+        assertEquals(listOf("am start -a android.intent.action.SEARCH -p com.google.android.youtube.tv --es query 'it'\\''s lofi' 2>&1"), sh.ran)
+    }
+
+    @Test fun anAppThatCantResolveTheSearchSaysNo() = runTest {
+        val sh = FakeShell(mapOf("am start" to ShellResult("Error: Activity not started, unable to resolve Intent", 0)))
+        assertFalse(Remote(sh).search("com.netflix.ninja", "dark"))
+    }
+
+    @Test fun searchableAsksTheAppNotTheKey() = runTest {
+        val yes = FakeShell(mapOf("cmd package query-activities" to ok("com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity\n")))
+        assertTrue(Remote(yes).searchable("com.google.android.youtube.tv"))
+        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -p com.google.android.youtube.tv"))
+        assertFalse(Remote(FakeShell(mapOf("cmd package query-activities" to ok("No activities found\n")))).searchable("com.netflix.ninja"))
+        // Not a package name: nothing runs.
+        val odd = FakeShell()
+        assertFalse(Remote(odd).searchable("x; reboot"))
+        assertTrue(odd.ran.isEmpty())
+    }
 }

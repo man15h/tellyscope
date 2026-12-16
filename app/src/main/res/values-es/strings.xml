@@ -373,6 +373,7 @@
     <string name="copy_player_cant_open">No se pudo abrir %1$s en la TV</string>
     <string name="copy_player_nothing_opens">Nada en la TV puede abrir %1$s</string>
     <string name="copy_cant_open">La TV no pudo abrir %1$s. Si está desactivada, actívala en Apps.</string>
+    <string name="copy_search_refused">%1$s no abrió su búsqueda.</string>
     <string name="copy_left_dock_one">%1$s se desinstaló, así que su botón se quitó del control remoto.</string>
     <plurals name="copy_left_dock">
         <item quantity="one">Se desinstaló %1$d app, así que su botón se quitó del control remoto.</item>
@@ -1184,6 +1185,7 @@
     <string name="remote_paused">En pausa</string>
     <string name="remote_playing_on">Reproduciendo en %1$s</string>
     <string name="remote_open_player">Abrir el reproductor</string>
+    <string name="remote_search_in">Buscar en %1$s</string>
     <string name="remote_volume_fixed">El volumen es fijo por HDMI. Usa el control remoto de la TV.</string>
     <string name="remote_dpad">Cruceta</string>
     <string name="remote_touchpad">Panel táctil</string>

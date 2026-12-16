@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -80,6 +81,7 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -123,6 +125,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
@@ -220,6 +223,8 @@ data class RemoteActions(
     val checkVolume: () -> Unit = {},
     /** Reads what the TV plays into [UiState.nowPlaying] while true, as the Remote opens; stops with false. */
     val watchPlaying: (Boolean) -> Unit = {},
+    /** Opens the app the TV plays on its search for the words; returns why it can't, or null once it's sent. */
+    val search: (String) -> UiText? = { null },
     /** What goes in the D-pad's place, kept for this phone. */
     val pad: (RemotePad) -> Unit = {},
     /** The game controller's ✕: back to the Remote. */
@@ -350,10 +355,14 @@ fun RemoteScreen(
     val playing = if (live) state.nowPlaying[device.id] else null
     var player by rememberSaveable { mutableStateOf(false) }
     val playingApp = playing?.let { now -> state.device.apps.firstOrNull { it.packageName == now.packageName } }
+    val extras = playing?.let { now -> state.playerExtras[device.id]?.takeIf { it.packageName == now.packageName } }
+    // Art read for the title before stays off the next one until its own is in.
+    val artBytes = extras?.takeIf { it.title == playing?.title }?.art
+    val art = remember(artBytes) { artBytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }
     // Playback that stops under the open player closes it, so it doesn't come back unasked with the next video.
     LaunchedEffect(playing == null) { if (playing == null) player = false }
     if (player && playing != null) CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
-        PlayerSheet(name(device), playing, playingApp, live, actions.press, onDismiss = { player = false })
+        PlayerSheet(name(device), playing, playingApp, art, live, actions.press, search = actions.search.takeIf { extras?.searchable == true }, onDismiss = { player = false })
     }
     if (picking) OpenAppSheet(name(device), streamingApps, services, onOpen = { picking = false; actions.launch(Docked(it.packageName, it.label)) }, onDismiss = { picking = false })
 
@@ -494,7 +503,7 @@ fun RemoteScreen(
                             Spacer(Modifier.height(DOTS_HEIGHT))
                         }
                         else PlayerCarousel(
-                            player = { PlayerCard(now, playingApp, live, actions.press, onOpen = { player = true }) },
+                            player = { PlayerCard(now, playingApp, art, live, actions.press, onOpen = { player = true }) },
                             apps = buttons,
                         )
                     }
@@ -1430,14 +1439,14 @@ private fun Dot(on: Boolean) {
 }
 
 /**
- * What the TV is playing, as a strip like Android's media notification: the app's icon where cover
- * art would go (the TV gives none), the title over the app, and Play/Pause, all on the app's own
- * colour. Play/Pause is round while it plays and squarer while paused, so the shape says which it is
- * before the icon does. A tap anywhere else opens [PlayerSheet].
+ * What the TV is playing, as a strip like Android's media notification: the cover [art], or the
+ * app's icon when the app sends none, the title over the app, and Play/Pause, all on the art's or
+ * the app's colour. Play/Pause is round while it plays and squarer while paused, so the shape says
+ * which it is before the icon does. A tap anywhere else opens [PlayerSheet].
  */
 @Composable
-private fun PlayerCard(now: NowPlaying, app: AppInfo?, enabled: Boolean, press: suspend (RemoteKey) -> Boolean, onOpen: () -> Unit) {
-    val tint = playerTint(app)
+private fun PlayerCard(now: NowPlaying, app: AppInfo?, art: Bitmap?, enabled: Boolean, press: suspend (RemoteKey) -> Boolean, onOpen: () -> Unit) {
+    val tint = playerTint(app, art)
     val name = app?.label ?: now.packageName
     val paused = stringResource(R.string.remote_paused)
     val open = stringResource(R.string.remote_open_player)
@@ -1450,7 +1459,8 @@ private fun PlayerCard(now: NowPlaying, app: AppInfo?, enabled: Boolean, press: 
             .pointerInput(onOpen) { detectTapGestures { onOpen() } },
     ) {
         Row(Modifier.padding(start = 12.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (app != null) AppIcon(app, Modifier.size(48.dp))
+            if (art != null) Cover(art, Modifier.size(48.dp).clip(MaterialTheme.shapes.small))
+            else if (app != null) AppIcon(app, Modifier.size(48.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 // With no title, the app moves up to take its line.
@@ -1469,15 +1479,31 @@ private fun PlayerCard(now: NowPlaying, app: AppInfo?, enabled: Boolean, press: 
 }
 
 /**
- * The player, opened from the strip: the TV it plays on, the app's icon large where cover art would
- * go, the full title, and Previous, Play/Pause and Next big enough to find without looking.
+ * The player, opened from the strip: the TV it plays on, the cover [art] (or the app's icon large in
+ * its place), the full title, Previous, Play/Pause and Next big enough to find without looking, and
+ * a box that opens the app on its [search] when the app takes one. It opens all the way: half open,
+ * the keys sat below the fold.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlayerSheet(tv: String, now: NowPlaying, app: AppInfo?, enabled: Boolean, press: suspend (RemoteKey) -> Boolean, onDismiss: () -> Unit) {
-    val tint = playerTint(app)
+private fun PlayerSheet(
+    tv: String,
+    now: NowPlaying,
+    app: AppInfo?,
+    art: Bitmap?,
+    enabled: Boolean,
+    press: suspend (RemoteKey) -> Boolean,
+    search: ((String) -> UiText?)?,
+    onDismiss: () -> Unit,
+) {
+    val tint = playerTint(app, art)
     val name = app?.label ?: now.packageName
-    ModalBottomSheet(onDismissRequest = onDismiss, containerColor = tint, contentColor = Color.White) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = tint,
+        contentColor = Color.White,
+    ) {
         Column(Modifier.padding(horizontal = PageMargin).padding(bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (now.playing) { PlayingBars(Color.White); Spacer(Modifier.width(8.dp)) }
@@ -1487,7 +1513,10 @@ private fun PlayerSheet(tv: String, now: NowPlaying, app: AppInfo?, enabled: Boo
             Box(
                 Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(MaterialTheme.shapes.extraLarge).background(Color.White.copy(alpha = 0.12f)),
                 contentAlignment = Alignment.Center,
-            ) { if (app != null) AppIcon(app, Modifier.size(96.dp)) }
+            ) {
+                if (art != null) Cover(art, Modifier.fillMaxSize())
+                else if (app != null) AppIcon(app, Modifier.size(96.dp))
+            }
             Spacer(Modifier.height(20.dp))
             // The strip cuts a long title short; here it reads in full.
             Text(now.title ?: name, style = MaterialTheme.typography.titleLarge)
@@ -1502,8 +1531,58 @@ private fun PlayerSheet(tv: String, now: NowPlaying, app: AppInfo?, enabled: Boo
                     Icon(RemoteIcons.SkipNext, null, Modifier.size(28.dp), tint = Color.White)
                 }
             }
+            if (search != null) {
+                Spacer(Modifier.height(24.dp))
+                PlayerSearch(name, enabled, search, onSent = onDismiss)
+            }
         }
     }
+}
+
+/** Cover art, cropped to fill [modifier]'s box. */
+@Composable
+private fun Cover(art: Bitmap, modifier: Modifier) {
+    val image = remember(art) { art.asImageBitmap() }
+    Image(image, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
+}
+
+/**
+ * "Search YouTube": the words go to the app the TV plays, which opens on its results. The player
+ * closes once they're sent, so the D-pad is there to pick a result. A refusal shows under the box.
+ */
+@Composable
+private fun PlayerSearch(app: String, enabled: Boolean, search: (String) -> UiText?, onSent: () -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    fun send() {
+        val words = query.trim().ifEmpty { return }
+        error = search(words)?.resolve(context)
+        if (error == null) onSent()
+    }
+    val white = Color.White
+    OutlinedTextField(
+        value = query,
+        onValueChange = { query = it; error = null },
+        enabled = enabled,
+        placeholder = { Text(stringResource(R.string.remote_search_in, app)) },
+        leadingIcon = { Icon(Icons.Default.Search, null) },
+        supportingText = if (error != null) ({ Text(error.orEmpty()) }) else null,
+        isError = error != null,
+        singleLine = true,
+        shape = CircleShape,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { send() }),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = white, unfocusedTextColor = white, cursorColor = white,
+            focusedContainerColor = white.copy(alpha = 0.16f), unfocusedContainerColor = white.copy(alpha = 0.16f),
+            focusedBorderColor = white, unfocusedBorderColor = Color.Transparent,
+            focusedLeadingIconColor = white, unfocusedLeadingIconColor = white.copy(alpha = 0.8f),
+            focusedPlaceholderColor = white.copy(alpha = 0.7f), unfocusedPlaceholderColor = white.copy(alpha = 0.7f),
+            errorTextColor = white, errorContainerColor = white.copy(alpha = 0.16f), errorSupportingTextColor = white,
+        ),
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 /** White Play/Pause on the player's colour: round while it plays, squarer while paused. */
@@ -1519,12 +1598,12 @@ private fun PlayPauseKey(playing: Boolean, enabled: Boolean, press: suspend (Rem
 }
 
 /**
- * The player's colour: the app icon's strongest colour, darkened so white reads on it in light and
- * dark alike, as a media notification takes its colour from the cover art. Grey-blue with no icon.
+ * The player's colour: the cover art's strongest colour, else the app icon's, darkened so white reads
+ * on it in light and dark alike, as a media notification takes its colour. Grey-blue with neither.
  */
 @Composable
-private fun playerTint(app: AppInfo?): Color = remember(app?.icon, app?.iconColor) {
-    val vivid = app?.icon?.takeIf { it.size <= 256 * 1024 }?.let { bytes ->
+private fun playerTint(app: AppInfo?, art: Bitmap?): Color = remember(app?.icon, app?.iconColor, art) {
+    val vivid = art?.let { vividColor(it) } ?: app?.icon?.takeIf { it.size <= 256 * 1024 }?.let { bytes ->
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { vividColor(it) }
     } ?: app?.iconColor?.let { Color(it) }
     lerp(vivid ?: PLAYER_FALLBACK, Color.Black, 0.45f)

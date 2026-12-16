@@ -363,6 +363,7 @@
     <string name="copy_player_cant_open">%1$s TV पर नहीं खुल सकी</string>
     <string name="copy_player_nothing_opens">TV पर कुछ भी %1$s को नहीं खोल सकता</string>
     <string name="copy_cant_open">TV, %1$s को खोल नहीं सका। अगर यह बंद है, तो इसे ऐप्स में चालू करें।</string>
+    <string name="copy_search_refused">%1$s अपनी खोज नहीं खोल पाया।</string>
     <string name="copy_left_dock_one">%1$s अनइंस्टॉल हो गया, इसलिए उसका बटन रिमोट से हट गया।</string>
     <plurals name="copy_left_dock">
         <item quantity="one">%1$d ऐप अनइंस्टॉल हो गया, इसलिए उसका बटन रिमोट से हट गया।</item>
@@ -1127,6 +1128,7 @@
     <string name="remote_paused">रुका हुआ</string>
     <string name="remote_playing_on">%1$s पर चल रहा है</string>
     <string name="remote_open_player">प्लेयर खोलें</string>
+    <string name="remote_search_in">%1$s में खोजें</string>
     <string name="remote_volume_fixed">HDMI पर आवाज़ तय रहती है। TV का रिमोट इस्तेमाल करें।</string>
     <string name="remote_dpad">D-पैड</string>
     <string name="remote_touchpad">टचपैड</string>

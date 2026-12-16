@@ -108,6 +108,23 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
     /** What the TV is playing; null when nothing is playing or paused. */
     suspend fun nowPlaying(): NowPlaying? = NowPlaying.parse(session.shell(NowPlaying.COMMAND).output)
 
+    /**
+     * Whether [packageName] takes Android's search request, so [search] can open it on its results.
+     * Not every app answers the Search key, and this asks the app itself rather than the key. False
+     * where `cmd package` can't say (Android 6 and older).
+     */
+    suspend fun searchable(packageName: String): Boolean {
+        if (!Actions.PACKAGE.matches(packageName)) return false
+        val out = session.shell("cmd package query-activities --brief -a $SEARCH -p $packageName 2>/dev/null").output
+        return out.lineSequence().any { it.trim().startsWith("$packageName/") }
+    }
+
+    /** Opens [packageName] on its search for [query], already checked with [sendable]. False when it didn't open. */
+    suspend fun search(packageName: String, query: String): Boolean {
+        require(Actions.PACKAGE.matches(packageName) && sendable(query))
+        return start("-a $SEARCH -p $packageName --es query ${shellQuote(query)}")
+    }
+
     /** The top of the TV's media volume, from `dumpsys audio`; null when it doesn't say. */
     suspend fun volumeMax(): Int? = musicMax(session.shell("dumpsys audio 2>/dev/null | grep -A12 '^- STREAM_MUSIC:'").output)
 
@@ -207,6 +224,9 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
 
     companion object {
         const val MAX_TEXT = 200
+
+        /** Android's search request; the words go in its `query` extra. */
+        private const val SEARCH = "android.intent.action.SEARCH"
 
         /** Fire TV's Settings, from Amazon's launcher: Fire OS 6 and later, then Fire OS 5. */
         val FIRE_SETTINGS = listOf("com.amazon.tv.launcher/.ui.MainSettingsActivity", "com.amazon.tv.launcher/.ui.SettingsActivity")

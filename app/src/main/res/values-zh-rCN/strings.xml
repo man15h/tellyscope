@@ -353,6 +353,7 @@
     <string name="copy_player_cant_open">无法在电视上打开 %1$s</string>
     <string name="copy_player_nothing_opens">电视上没有应用能打开 %1$s</string>
     <string name="copy_cant_open">电视无法打开 %1$s。如果它已停用，请在“应用”中启用。</string>
+    <string name="copy_search_refused">%1$s 未能打开搜索。</string>
     <string name="copy_left_dock_one">%1$s 已被卸载，因此其按钮已从遥控器中移除。</string>
     <plurals name="copy_left_dock">
         <item quantity="other">%1$d 个应用已被卸载，因此其按钮已从遥控器中移除。</item>
@@ -1065,6 +1066,7 @@
     <string name="remote_paused">已暂停</string>
     <string name="remote_playing_on">正在 %1$s 上播放</string>
     <string name="remote_open_player">打开播放器</string>
+    <string name="remote_search_in">在 %1$s 中搜索</string>
     <string name="remote_volume_fixed">通过 HDMI 时音量是固定的。请使用电视的遥控器。</string>
     <string name="remote_dpad">方向键</string>
     <string name="remote_touchpad">触控板</string>

@@ -383,6 +383,7 @@
     <string name="copy_player_cant_open">Не удалось открыть %1$s на телевизоре</string>
     <string name="copy_player_nothing_opens">На телевизоре нечем открыть %1$s</string>
     <string name="copy_cant_open">Телевизору не удалось открыть %1$s. Если приложение отключено, включите его в разделе «Приложения».</string>
+    <string name="copy_search_refused">Приложение %1$s не открыло поиск.</string>
     <string name="copy_left_dock_one">%1$s удалено, поэтому его кнопка убрана с пульта.</string>
     <plurals name="copy_left_dock">
         <item quantity="one">%1$d приложение удалено, поэтому его кнопка убрана с пульта.</item>
@@ -1251,6 +1252,7 @@
     <string name="remote_paused">На паузе</string>
     <string name="remote_playing_on">Воспроизводится на %1$s</string>
     <string name="remote_open_player">Открыть плеер</string>
+    <string name="remote_search_in">Поиск в приложении %1$s</string>
     <string name="remote_volume_fixed">По HDMI громкость фиксирована. Используйте пульт телевизора.</string>
     <string name="remote_dpad">Крестовина</string>
     <string name="remote_touchpad">Тачпад</string>

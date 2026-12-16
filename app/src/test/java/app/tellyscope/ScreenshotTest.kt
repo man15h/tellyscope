@@ -133,6 +133,7 @@ import app.tellyscope.ui.PlayerFlow
 import app.tellyscope.ui.PlayerStore
 import app.tellyscope.ui.WelcomeScreen
 import app.tellyscope.ui.RebootDialog
+import app.tellyscope.ui.PlayerExtras
 import app.tellyscope.ui.RemoteActions
 import app.tellyscope.ui.RemoteScreen
 import app.tellyscope.ui.Restart
@@ -1331,9 +1332,13 @@ class ScreenshotTest {
         compose.onNodeWithText("OK").assertDoesNotExist()
     }
 
-    // Now playing: the player card takes the bottom row, and the app row is a swipe away.
-    private fun playingState(playing: Boolean = true) = remoteState().let {
-        it.copy(nowPlaying = mapOf(it.selectedId!! to NowPlaying("com.google.android.youtube.tv", "Lofi Girl – beats to relax", playing)))
+    // Now playing: the player card takes the bottom row, and the app row is a swipe away. YouTube takes a search.
+    private fun playingState(playing: Boolean = true, searchable: Boolean = true) = remoteState().let {
+        val now = NowPlaying("com.google.android.youtube.tv", "Lofi Girl – beats to relax", playing)
+        it.copy(
+            nowPlaying = mapOf(it.selectedId!! to now),
+            playerExtras = mapOf(it.selectedId!! to PlayerExtras(now.packageName, now.title, art = null, searchable = searchable)),
+        )
     }
     @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
     @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
@@ -1359,6 +1364,17 @@ class ScreenshotTest {
         compose.waitForIdle()
         compose.onNodeWithText("Playing on", substring = true).assertExists()
         listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
+    }
+
+    @Test fun thePlayerSearchesOnlyAnAppThatTakesIt() {
+        var searchable by mutableStateOf(true)
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(playingState(searchable = searchable), RemoteActions()) } }
+        compose.onNodeWithText("Lofi Girl – beats to relax").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Search YouTube").assertExists()
+        searchable = false
+        compose.waitForIdle()
+        compose.onNodeWithText("Search YouTube").assertDoesNotExist()
     }
 
     @Test fun nothingPlayingHasNoPlayerCard() {

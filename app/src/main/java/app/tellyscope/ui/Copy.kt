@@ -647,6 +647,9 @@ object Copy {
     fun notOnTv(name: String, fire: Boolean = false) = UiText(if (fire) R.string.copy_not_on_tv_fire else R.string.copy_not_on_tv, name)
     fun cantOpen(label: String) = UiText(R.string.copy_cant_open, label)
 
+    /** The player's search: the app the TV plays didn't open on its search. */
+    fun searchRefused(label: String) = UiText(R.string.copy_search_refused, label)
+
     /** Open on TV in the Files tab: how it went, and the prompt that offers [app.tellyscope.data.PLAYER] when nothing plays the file. */
     fun openedFile(file: String) = UiText(R.string.copy_player_opened, file)
     fun openedFileIn(file: String, app: String) = UiText(R.string.copy_player_opened_in, file, app)
