@@ -1156,18 +1156,20 @@ class AdbDeviceSource(
      */
     private suspend fun resolve(deviceId: String, tvApps: suspend () -> List<AppInfo>): Resolved {
         val index = lists.index() ?: return Resolved(null, null, null, null)
-        // After the props: the device name from Settings → About, which the owner can change, so never a rule key;
-        // then what only [byValues] compares, with the memory last as /proc/meminfo may not answer.
+        // One line per getprop, then what only [byValues] compares, the memory as one line even when /proc/meminfo
+        // doesn't answer, and last the device name from Settings → About: the owner can change it, so it is never a
+        // rule key, and however many lines it prints, nothing before it shifts.
         val out = session(deviceId).shell(
-            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk").joinToString("; ") { "getprop $it" } + "; settings get global device_name; " +
-                VALUE_PROPS.values.joinToString("; ") { "getprop $it" } + "; grep MemTotal /proc/meminfo",
+            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk" + VALUE_PROPS.values).joinToString("; ") { "getprop $it" } +
+                "; grep MemTotal /proc/meminfo || echo; settings get global device_name",
         ).output.lines().map { it.trim().ifEmpty { null } }
-        val values = MATCH_KEYS.size + 2
+        val sdk = MATCH_KEYS.size
+        val ram = sdk + 1 + VALUE_PROPS.size
         val props = MATCH_KEYS.withIndex().associate { (i, k) -> k to out.getOrNull(i) } +
-            VALUE_PROPS.keys.withIndex().associate { (i, k) -> k to out.getOrNull(values + i) } +
-            ("ram_mb" to out.getOrNull(values + VALUE_PROPS.size)?.let { MEM_TOTAL.find(it) }?.groupValues?.get(1)?.toLongOrNull()?.let { (it / 1024).toString() })
+            VALUE_PROPS.keys.withIndex().associate { (i, k) -> k to out.getOrNull(sdk + 1 + i) } +
+            ("ram_mb" to out.getOrNull(ram)?.let { MEM_TOTAL.find(it) }?.groupValues?.get(1)?.toLongOrNull()?.let { (it / 1024).toString() })
         val key = key(deviceId)
-        val found = lists.find(index, key, props, out.getOrNull(MATCH_KEYS.size + 1)?.takeIf { it != "null" })
+        val found = lists.find(index, key, props, out.getOrNull(ram + 1)?.takeIf { it != "null" })
         var list = (found as? ListMatch.Model)?.let { lists.list(it.entry) }
         val match = if (found is ListMatch.Model && found.byValues && list != null && (appCheck(list, tvApps()) ?: 1.0) < APP_CHECK_AGREES) {
             ListMatch.Suggest(listMakers(index.devices).getValue(found.entry.id), listOf(found.entry), near = false)
@@ -1179,7 +1181,7 @@ class AdbDeviceSource(
             list = fetched.sortedByDescending { appCheck(it, installed) ?: 0.0 }.ifEmpty { null }?.let { merge(match.maker, it) }
         }
         keep[key] = list?.keep.orEmpty()
-        return Resolved(index, match, list, out.getOrNull(MATCH_KEYS.size)?.toIntOrNull())
+        return Resolved(index, match, list, out.getOrNull(sdk)?.toIntOrNull())
     }
 
     override suspend fun press(deviceId: String, key: RemoteKey) = send(deviceId, key, held = false)

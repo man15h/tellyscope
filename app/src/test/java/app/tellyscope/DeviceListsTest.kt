@@ -171,7 +171,7 @@ class DeviceListsTest {
     @Test fun aMoGoThatSaysJustMoGoGetsTheMoGoListsToChooseFrom() {
         val m = findMogo("Chengdu XGIMI Technology Co., Ltd.", "MoGo") as ListMatch.Suggest
         assertEquals("XGIMI", m.maker)
-        assertTrue(m.near)
+        assertFalse(m.near)
         assertEquals(fourMogos, m.entries.map { it.id })
         // Another maker's MoGo is not among them.
         val other = ListIndex(null, mogos.devices + entry("acme-mogo", "Acme MoGo"))
@@ -240,8 +240,8 @@ class DeviceListsTest {
         ),
     )
 
-    private fun findSony(vararg props: Pair<String, String>) =
-        DeviceLists(tmp.root).find(sonys, "sn:x", mapOf("manufacturer" to "Sony", *props))
+    private fun findSony(vararg props: Pair<String, String>, index: ListIndex = sonys) =
+        DeviceLists(tmp.root).find(index, "sn:x", mapOf("manufacturer" to "Sony", *props))
 
     @Test fun aValueTwoListsShareNeedsASecondOne() {
         val both = findSony("model" to "BRAVIA 4K GB") as ListMatch.Suggest
@@ -250,6 +250,21 @@ class DeviceListsTest {
         assertEquals(ListMatch.Model(sonys.devices[0], byValues = true), findSony("model" to "BRAVIA 4K GB", "device" to "BRAVIA_ATV3_4K"))
         // The chipset breaks the tie.
         assertEquals(ListMatch.Model(sonys.devices[0], byValues = true), findSony("model" to "BRAVIA 4K GB", "platform" to "mt5895"))
+    }
+
+    @Test fun aTieBreakNeverDropsAList() {
+        // A chipset no list names: both stay.
+        assertEquals(2, (findSony("model" to "BRAVIA 4K GB", "platform" to "mt9999") as ListMatch.Suggest).entries.size)
+        // One list doesn't name a chipset, so the chipset can't rule it out: all three stay.
+        val three = ListIndex(null, sonys.devices + entry("sony-c", "Sony BRAVIA C", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV5"))))
+        assertEquals(3, (findSony("model" to "BRAVIA 4K GB", "platform" to "mt5895", index = three) as ListMatch.Suggest).entries.size)
+    }
+
+    @Test fun aTwoCharacterCodeAgreesWithTheListsOwnDevice() {
+        val acer = ListIndex(null, listOf(entry("acer-r4", "Acer R4 TV", Reports(device = listOf("R4"))), entry("acer-r3", "Acer R3 TV", Reports(device = listOf("R3")))))
+        assertEquals(ListMatch.Model(acer.devices[0], byValues = true), DeviceLists(tmp.root).find(acer, "sn:x", mapOf("manufacturer" to "Acer", "device" to "R4")))
+        // Not as a model: "R4" there is too short.
+        assertEquals(ListMatch.None, DeviceLists(tmp.root).find(acer, "sn:x", mapOf("manufacturer" to "Acer", "model" to "R4")))
     }
 
     @Test fun aDeviceCodeThatDiffersRulesAListOut() {
