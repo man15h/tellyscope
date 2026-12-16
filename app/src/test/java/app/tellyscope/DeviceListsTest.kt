@@ -278,8 +278,8 @@ class DeviceListsTest {
         assertEquals(listOf("sony-b", "sony-d"), both.entries.map { it.id })
     }
 
-    @Test fun theBrandsListsComeFirstWhenTheManufacturerIsAnotherMakers() {
-        // A Toshiba made by Hisense: Toshiba's lists, and Hisense's too, as the TV names both.
+    @Test fun theBrandPicksTheMakerBeforeTheManufacturer() {
+        // A Toshiba made by Hisense: Toshiba's lists, not Hisense's.
         val index = ListIndex(
             null,
             listOf(
