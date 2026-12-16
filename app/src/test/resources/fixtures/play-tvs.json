@@ -1,6 +1,6 @@
 {
  "source": "Google Play's public device list, https://storage.googleapis.com/play_public/supported_devices.csv, Last-Modified 2026-12-15, read 2026-12-16. Manufacturer: from a public getprop dump or maker page where one gives it; XGIMI's from its maker page.",
- "index": "e754a3ee2e2744c8a757d084d7cdb6e811b74009",
+ "index": "b6a31249d7e4a36aa6abc6ed586c8518b3fab6a7",
  "rule": "Per list, the Play rows with one of its own device codes under its own maker as Retail Branding. model: a row has the list's model too, those rows are TVs. adds: the list names no model and Play gives one. several: Play gives several models for the code, each a TV. differs: the list's model is not Play's, which gives one.",
  "tvs": [
   {"list": "acer-ar3-r3", "group": "adds", "brand": "Acer", "manufacturer": null, "model": "R3", "device": "R3"},
