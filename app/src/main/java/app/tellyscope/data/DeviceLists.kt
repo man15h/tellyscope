@@ -83,19 +83,25 @@ private fun tvMakers(makers: Map<String, String>, props: Map<String, String?>): 
 
 private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
 
-/** The lists whose name (by words) or id (by `-` parts) holds the TV's model as whole words. */
-private fun modelFits(devices: List<ListEntry>, props: Map<String, String?>): List<ListEntry> {
-    val model = squash(props["model"].orEmpty()).takeIf { it.length >= 3 } ?: return emptyList()
-    return devices.filter { wordsFit(model, it.name.split(' ')) || wordsFit(model, it.id.split('-')) }
+/**
+ * The lists whose name (by words) or id (by `-` parts) holds the TV's Android device [name] as whole
+ * words, when all are from the TV's maker; else those that hold its model. The name is the owner's to
+ * change, so "Living room", or another maker's model, leaves it to the model.
+ */
+private fun modelFits(devices: List<ListEntry>, makers: Map<String, String>, props: Map<String, String?>, name: String?): List<ListEntry> {
+    fun fits(s: String?) = squash(s.orEmpty()).takeIf { it.length >= 3 }
+        ?.let { m -> devices.filter { wordsFit(m, it.name.split(' ')) || wordsFit(m, it.id.split('-')) } }.orEmpty()
+    val tv = tvMakers(makers, props)
+    return fits(name).takeIf { it.isNotEmpty() && it.all { e -> squash(makers.getValue(e.id)) in tv } } ?: fits(props["model"])
 }
 
 /**
  * The one list [modelFits] finds. Null when none or several do, or when that list's maker isn't
  * the TV's: a wrong list is worse than the maker's lists, which start unticked.
  */
-fun byModel(devices: List<ListEntry>, props: Map<String, String?>): ListEntry? {
+fun byModel(devices: List<ListEntry>, props: Map<String, String?>, name: String? = null): ListEntry? {
     val makers = listMakers(devices)
-    val fit = modelFits(devices, props).singleOrNull() ?: return null
+    val fit = modelFits(devices, makers, props, name).singleOrNull() ?: return null
     return fit.takeIf { squash(makers.getValue(it.id)) in tvMakers(makers, props) }
 }
 
@@ -103,10 +109,10 @@ fun byModel(devices: List<ListEntry>, props: Map<String, String?>): ListEntry? {
  * Every list from the TV's maker, by [listMakers]: its manufacturer's, else its brand's. When the
  * model fits several lists, all of that maker's, only those: a MoGo that says just "MoGo" gets the MoGo lists.
  */
-fun byMaker(devices: List<ListEntry>, props: Map<String, String?>): List<ListEntry> {
+fun byMaker(devices: List<ListEntry>, props: Map<String, String?>, name: String? = null): List<ListEntry> {
     val makers = listMakers(devices)
     val all = tvMakers(makers, props).firstOrNull()?.let { m -> devices.filter { squash(makers.getValue(it.id)) == m } }.orEmpty()
-    return modelFits(devices, props).takeIf { it.size > 1 && all.containsAll(it) } ?: all
+    return modelFits(devices, makers, props, name).takeIf { it.size > 1 && all.containsAll(it) } ?: all
 }
 
 /**
@@ -499,14 +505,14 @@ class DeviceLists(
 
     /**
      * The list for a TV: the one picked by hand for [key], else the first whose rule matches
-     * [props], else the one named after its model. Without one, every list from its maker.
+     * [props], else the one named after its device [name] or model. Without one, every list from its maker.
      */
-    fun find(index: ListIndex, key: String, props: Map<String, String?>): ListMatch {
+    fun find(index: ListIndex, key: String, props: Map<String, String?>, name: String? = null): ListMatch {
         val one = picked(key)?.let { id -> index.devices.firstOrNull { it.id == id } }
             ?: index.devices.firstOrNull { matches(it.match, props) }
-            ?: byModel(index.devices, props)
+            ?: byModel(index.devices, props, name)
         if (one != null) return ListMatch.Model(one)
-        val maker = byMaker(index.devices, props)
+        val maker = byMaker(index.devices, props, name)
         return if (maker.isEmpty()) ListMatch.None else ListMatch.Maker(listMakers(index.devices).getValue(maker.first().id), maker)
     }
 

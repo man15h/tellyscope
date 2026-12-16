@@ -1148,12 +1148,13 @@ class AdbDeviceSource(
     /** This TV's list (picked, else matched, else its maker's), with its keep entries recorded for [apps] and [act]. */
     private suspend fun resolve(deviceId: String): Resolved {
         val index = lists.index() ?: return Resolved(null, null, null, null)
+        // Last, after the props: the device name from Settings → About, which the owner can change, so never a rule key.
         val out = session(deviceId).shell(
-            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk").joinToString("; ") { "getprop $it" },
+            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk").joinToString("; ") { "getprop $it" } + "; settings get global device_name",
         ).output.lines().map { it.trim().ifEmpty { null } }
         val props = MATCH_KEYS.withIndex().associate { (i, k) -> k to out.getOrNull(i) }
         val key = key(deviceId)
-        val match = lists.find(index, key, props)
+        val match = lists.find(index, key, props, out.getOrNull(MATCH_KEYS.size + 1)?.takeIf { it != "null" })
         val list = when (match) {
             is ListMatch.Model -> lists.list(match.entry)
             // Fetched together, as a maker can have dozens. A list that fails its checksum is left out; the rest still count.
