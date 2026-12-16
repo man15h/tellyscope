@@ -40,6 +40,19 @@ class NowPlayingTest {
         assertEquals(0L, NowPlaying.actions(dump()))
     }
 
+    @Test fun audioGivesThePlayingAppsUid() {
+        val d = """
+  AudioPlaybackConfiguration piid:15 type:android.media.SoundPool u/pid:1000/3998 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:575 type:android.media.MediaPlayer u/pid:10045/21005 state:paused attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:600 type:android.media.AudioTrack u/pid:10050/22000 state:started attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
+  AudioPlaybackConfiguration piid:623 type:android.media.AudioTrack u/pid:10082/27478 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE flags=0x800 tags= bundle=null
+"""
+        // Android's own uid and a sound that isn't media don't count; a playing app wins over a paused one.
+        assertEquals(10082 to true, NowPlaying.audio(d))
+        assertEquals(10045 to false, NowPlaying.audio(d.lines().take(3).joinToString("\n")))
+        assertEquals(null, NowPlaying.audio(""))
+    }
+
     @Test fun aTitleKeepsItsOwnCommas() {
         val d = dump(session("org.jellyfin.androidtv", "2", "metadata: size=4, description=Dune, Part Two, Jellyfin, null"))
         assertEquals(NowPlaying("org.jellyfin.androidtv", "Dune, Part Two", false), NowPlaying.parse(d))

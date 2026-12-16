@@ -2,7 +2,7 @@
 package app.tellyscope.adb
 
 /**
- * What the TV is playing, from its media sessions: the app ([packageName]), a [title] when the app
+ * What the TV is playing, from its media sessions or its audio: the app ([packageName]), a [title] when the app
  * gives one, and whether it's [playing] or paused. Nothing else is read here: no length, and the cover
  * art comes from [ArtHelper].
  */
@@ -10,6 +10,25 @@ data class NowPlaying(val packageName: String, val title: String?, val playing: 
     companion object {
         /** `dumpsys media_session`, which the shell user may read on every Android TV and Fire TV. */
         const val COMMAND = "dumpsys media_session 2>/dev/null"
+        /** The TV's audio players, one line each, from Android 8. */
+        const val AUDIO_COMMAND = "dumpsys audio 2>/dev/null | grep AudioPlaybackConfiguration"
+
+        /**
+         * The app whose media audio plays, as its uid, and whether it plays or is paused; null for
+         * none. For a player that tells its media session nothing (Jellyfin's video), where [parse]
+         * finds nothing. A playing one wins over a paused one; Android's own uids (below 10000) never count.
+         */
+        fun audio(dump: String): Pair<Int, Boolean>? {
+            val players = AUDIO.findAll(dump).mapNotNull { m ->
+                val uid = m.groupValues[1].toIntOrNull()?.takeIf { it >= FIRST_APP_UID } ?: return@mapNotNull null
+                when (m.groupValues[2]) {
+                    "started" -> uid to true
+                    "paused" -> uid to false
+                    else -> null
+                }
+            }.toList()
+            return players.firstOrNull { it.second } ?: players.firstOrNull()
+        }
 
         /**
          * The session that's playing, or else the first one paused; null when none is either. Sessions
@@ -60,6 +79,10 @@ data class NowPlaying(val packageName: String, val title: String?, val playing: 
         private val ACTIONS = Regex("""state=PlaybackState \{[^}]*\bactions=(\d+)""")
         /** `metadata: size=5, description=…`; Android 8 leaves out the space. */
         private val METADATA = Regex("""(?m)^\s*metadata:\s*size=(\d+), description=(.*)$""")
+
+        /** `AudioPlaybackConfiguration piid:623 type:android.media.AudioTrack u/pid:10082/27478 state:started attr:AudioAttributes: usage=USAGE_MEDIA …` */
+        private val AUDIO = Regex("""AudioPlaybackConfiguration piid:\d+ type:\S+ u/pid:(\d+)/\d+ state:(\w+) attr:AudioAttributes: usage=USAGE_MEDIA\b""")
+        private const val FIRST_APP_UID = 10_000
 
         /** PlaybackState's flags for Previous and Next. */
         const val SKIP_TO_PREVIOUS = 16L

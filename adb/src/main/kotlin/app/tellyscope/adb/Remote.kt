@@ -124,8 +124,27 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         return press(key, steps)
     }
 
-    /** What the TV is playing; null when nothing is playing or paused. */
-    suspend fun nowPlaying(): NowPlaying? = NowPlaying.parse(session.shell(NowPlaying.COMMAND).output)
+    /**
+     * What the TV is playing, from its media sessions, or else from its audio for an app whose
+     * session says nothing; null when nothing is playing or paused.
+     */
+    suspend fun nowPlaying(): NowPlaying? {
+        val fromSession = NowPlaying.parse(session.shell(NowPlaying.COMMAND).output)
+        if (fromSession?.playing == true) return fromSession
+        val fromAudio = audio()
+        return fromAudio?.takeIf { it.playing } ?: fromSession ?: fromAudio
+    }
+
+    /**
+     * The app playing media audio, with no title, for a player whose media session says nothing
+     * ([NowPlaying.audio]). Null when none plays or the uid names no single app.
+     */
+    private suspend fun audio(): NowPlaying? {
+        val (uid, playing) = NowPlaying.audio(session.shell(NowPlaying.AUDIO_COMMAND).output) ?: return null
+        val pkg = session.shell("cmd package list packages --uid $uid 2>/dev/null").output.lineSequence()
+            .mapNotNull { PACKAGE_LINE.find(it)?.groupValues?.get(1) }.singleOrNull() ?: return null
+        return NowPlaying(pkg, null, playing)
+    }
 
     /**
      * Whether [packageName] takes Android's search request, so [search] can open it on its results.
@@ -250,6 +269,9 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
 
     companion object {
         const val MAX_TEXT = 200
+
+        /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
+        private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
 
         /** Android's search request; the words go in its `query` extra. */
         private const val SEARCH = "android.intent.action.SEARCH"

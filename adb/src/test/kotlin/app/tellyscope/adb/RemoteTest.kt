@@ -320,6 +320,21 @@ class RemoteTest {
         assertEquals(2 + Remote.FIRE_SETTINGS.size, sh.ran.size)
     }
 
+    @Test fun aPlayerWithASilentSessionIsFoundByItsAudio() = runTest {
+        val jellyfin = "  AudioPlaybackConfiguration piid:623 type:android.media.AudioTrack u/pid:10082/27478 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE"
+        val sh = FakeShell(mapOf(
+            NowPlaying.AUDIO_COMMAND to ok(jellyfin),
+            "cmd package list packages --uid 10082" to ok("package:org.jellyfin.androidtv uid:10082\n"),
+        ))
+        assertEquals(NowPlaying("org.jellyfin.androidtv", null, true), Remote(sh).nowPlaying())
+        // A playing session wins, and the audio isn't read.
+        val both = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), NowPlaying.AUDIO_COMMAND to ok(jellyfin)))
+        assertEquals("com.amazon.amazonvideo.livingroom", Remote(both).nowPlaying()?.packageName)
+        assertEquals(listOf(NowPlaying.COMMAND), both.ran)
+        // Nothing playing anywhere.
+        assertEquals(null, Remote(FakeShell()).nowPlaying())
+    }
+
     @Test fun nextGoesToTheSessionWhenTheAppTakesIt() = runTest {
         // Prime Video: Next (32) but not Previous (16).
         val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455))))
