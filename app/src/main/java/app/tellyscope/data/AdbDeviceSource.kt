@@ -1081,18 +1081,21 @@ class AdbDeviceSource(
     }
 
     override suspend fun suggestions(deviceId: String, apps: suspend () -> List<AppInfo>): Suggestions = try {
-        val r = resolve(deviceId)
+        var read: List<AppInfo>? = null
+        val tvApps: suspend () -> List<AppInfo> = { read ?: apps().also { read = it } }
+        val r = resolve(deviceId, tvApps)
         when {
             r.index == null -> Suggestions.Unavailable()
             r.match == ListMatch.None -> Suggestions.NoList(r.index.commit, r.index.devices)
             r.list == null -> Suggestions.Unavailable(r.index.devices)
             else -> {
-                val tvApps = apps()
+                val installed = tvApps()
                 val hidden = lists.hidden(key(deviceId))
                 Suggestions.Ready(
-                    r.index.commit, r.list, r.sdk, suggest(r.list, tvApps, r.sdk, hidden), r.index.devices,
-                    byMaker = r.match is ListMatch.Maker,
-                    hidden = notSuggested(r.list, tvApps, hidden),
+                    r.index.commit, r.list, r.sdk, suggest(r.list, installed, r.sdk, hidden), r.index.devices,
+                    // Until the suggestions screen: lists to choose from show merged, nothing ticked, as a maker's did.
+                    byMaker = r.match is ListMatch.Suggest,
+                    hidden = notSuggested(r.list, installed, hidden),
                 )
             }
         }
@@ -1145,22 +1148,34 @@ class AdbDeviceSource(
 
     private class Resolved(val index: ListIndex?, val match: ListMatch?, val list: DeviceList?, val sdk: Int?)
 
-    /** This TV's list (picked, else matched, else its maker's), with its keep entries recorded for [apps] and [act]. */
-    private suspend fun resolve(deviceId: String): Resolved {
+    /**
+     * This TV's list (picked, else matched, else the lists to choose from, merged), with its keep entries recorded for
+     * [apps] and [act]. A list found by the TV's values alone counts only when [appCheck] finds enough of it on the TV
+     * ([tvApps]); otherwise it is one to choose. Lists to choose from go best [appCheck] first.
+     */
+    private suspend fun resolve(deviceId: String, tvApps: suspend () -> List<AppInfo>): Resolved {
         val index = lists.index() ?: return Resolved(null, null, null, null)
-        // Last, after the props: the device name from Settings → About, which the owner can change, so never a rule key.
+        // After the props: the device name from Settings → About, which the owner can change, so never a rule key;
+        // then what only [byValues] compares, with the memory last as /proc/meminfo may not answer.
         val out = session(deviceId).shell(
-            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk").joinToString("; ") { "getprop $it" } + "; settings get global device_name",
+            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk").joinToString("; ") { "getprop $it" } + "; settings get global device_name; " +
+                VALUE_PROPS.values.joinToString("; ") { "getprop $it" } + "; grep MemTotal /proc/meminfo",
         ).output.lines().map { it.trim().ifEmpty { null } }
-        val props = MATCH_KEYS.withIndex().associate { (i, k) -> k to out.getOrNull(i) }
+        val values = MATCH_KEYS.size + 2
+        val props = MATCH_KEYS.withIndex().associate { (i, k) -> k to out.getOrNull(i) } +
+            VALUE_PROPS.keys.withIndex().associate { (i, k) -> k to out.getOrNull(values + i) } +
+            ("ram_mb" to out.getOrNull(values + VALUE_PROPS.size)?.let { MEM_TOTAL.find(it) }?.groupValues?.get(1)?.toLongOrNull()?.let { (it / 1024).toString() })
         val key = key(deviceId)
-        val match = lists.find(index, key, props, out.getOrNull(MATCH_KEYS.size + 1)?.takeIf { it != "null" })
-        val list = when (match) {
-            is ListMatch.Model -> lists.list(match.entry)
-            // Fetched together, as a maker can have dozens. A list that fails its checksum is left out; the rest still count.
-            is ListMatch.Maker -> coroutineScope { match.entries.map { async { lists.list(it) } }.awaitAll() }
-                .filterNotNull().ifEmpty { null }?.let { merge(match.maker, it) }
-            ListMatch.None -> null
+        val found = lists.find(index, key, props, out.getOrNull(MATCH_KEYS.size + 1)?.takeIf { it != "null" })
+        var list = (found as? ListMatch.Model)?.let { lists.list(it.entry) }
+        val match = if (found is ListMatch.Model && found.byValues && list != null && (appCheck(list, tvApps()) ?: 1.0) < APP_CHECK_AGREES) {
+            ListMatch.Suggest(listMakers(index.devices).getValue(found.entry.id), listOf(found.entry), near = false)
+        } else found
+        if (match is ListMatch.Suggest) {
+            // Fetched together, as there can be dozens. A list that fails its checksum is left out; the rest still count.
+            val fetched = coroutineScope { match.entries.map { async { lists.list(it) } }.awaitAll() }.filterNotNull()
+            val installed = tvApps()
+            list = fetched.sortedByDescending { appCheck(it, installed) ?: 0.0 }.ifEmpty { null }?.let { merge(match.maker, it) }
         }
         keep[key] = list?.keep.orEmpty()
         return Resolved(index, match, list, out.getOrNull(MATCH_KEYS.size)?.toIntOrNull())
@@ -1724,6 +1739,9 @@ private const val HOTSPOT_POLL_MS = 2_000L
 
 /** A wireless-debugging instance name: it's in the mDNS lookup that finds the TV's port. */
 private val WIFI_GUID = Regex("adb-[A-Za-z0-9._-]{1,60}")
+
+/** `MemTotal:  2014520 kB` from /proc/meminfo, for [byValues]. */
+private val MEM_TOTAL = Regex("""MemTotal:\s*(\d+)\s*kB""")
 
 /** How long a picked file's session gets to answer before it counts as dropped. */
 private val PROBE_WAIT = 3.seconds

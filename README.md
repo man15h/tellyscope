@@ -73,7 +73,7 @@ Tellyscope talks to your Android TV, Google TV, NVIDIA Shield or Fire TV over Wi
 - See the TV's free space, CPU, memory and network speed, and what's paired with it or plugged in.
 - See which apps use the CPU, memory and network, with their processes, connections and the data each has used.
 - Turn off the apps your TV came with, and turn them back on any time. Tellyscope matches your TV to one of 330+ tested lists (adapted from [cleanyourtv](https://github.com/Gathin23/cleanyourtv), kept in [tellyscope-devices](../../../tellyscope-devices)) and shows every app it will turn off before it does. If turning an app off breaks something else, Tellyscope says what before you do it.
-- Untick the apps you use, or a whole group from its heading, and it can stop suggesting them. No list for your model? Pick from the maker's lists, or choose apps by hand.
+- Untick the apps you use, or a whole group from its heading, and it can stop suggesting them. No list for your model? Pick from the lists that come closest, or choose apps by hand.
 - Use your own debloat lists instead, from a copy of tellyscope-devices.
 - See what's running and what's on the TV, search for an app, and open or stop it.
 - Uninstall the apps you added yourself.
