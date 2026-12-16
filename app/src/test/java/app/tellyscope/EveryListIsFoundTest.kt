@@ -143,6 +143,51 @@ class EveryListIsFoundTest {
         assertEquals(69, play.getJSONArray("other_brands").length())
     }
 
+    /**
+     * Fire TVs as Amazon's device list has them (`fire-tvs.json`, whose `rule` says how they were picked): each
+     * reports a row's model code and its list's code name. Amazon gives no brand, so each runs twice: with the
+     * list's maker as brand, and with brand and manufacturer "Amazon"; a TV reported to Tellyscope keeps the
+     * manufacturer it reported. Counted per list by its worst TV.
+     */
+    @Test fun everyFireTvListIsFoundByWhatAmazonSaysItsTvReports() {
+        val fire = JSONObject(File("src/test/resources/fixtures/fire-tvs.json").readText())
+        val tvs = fire.getJSONArray("tvs").let { a -> (0 until a.length()).map { a.getJSONObject(it) } }
+        val byId = index.devices.associateBy { it.id }
+        fun rank(o: String) = listOf(EXACT, SUGGESTED, NONE).indexOf(o).let { if (it < 0) 3 else it }
+        fun worstPerList(brand: (ListEntry) -> Map<String, String>): Map<String, String> {
+            val worst = mutableMapOf<String, String>()
+            for (t in tvs) {
+                val e = byId.getValue(t.getString("list"))
+                val reported = t.optString("manufacturer").takeIf { it.isNotEmpty() }?.let { mapOf("manufacturer" to it) }.orEmpty()
+                val props = reported + brand(e) + mapOf("model" to t.getString("model"), "device" to t.getString("device"))
+                worst[e.id] = listOfNotNull(worst[e.id], outcome(find(props), e)).maxBy(::rank)
+            }
+            return worst
+        }
+        fun counts(r: Map<String, String>) = r.values.groupingBy { if (it in setOf(EXACT, SUGGESTED, NONE)) it else ANOTHER }.eachCount()
+
+        val own = worstPerList { mapOf("brand" to makers.getValue(it.id)) }
+        assertEquals(
+            "among suggestions: ${own.filterValues { it == SUGGESTED }.keys}",
+            mapOf(EXACT to 11, SUGGESTED to 4),
+            counts(own),
+        )
+        val amazon = worstPerList { mapOf("brand" to "Amazon", "manufacturer" to "Amazon") }
+        assertEquals(mapOf(EXACT to 7, SUGGESTED to 2, NONE to 4, ANOTHER to 2), counts(amazon))
+        assertEquals(
+            setOf("insignia-ns42f201na22", "insignia-ns55f301na25", "tcl-32sf560-fire-tv", "toshiba-fire-tv-aftha004"),
+            amazon.filterValues { it == NONE }.keys,
+        )
+        assertEquals(
+            mapOf("tcl-58s571f-fire-tv" to "amazon-fire-tv-aftdec012e as exact", "tcl-43s450f-ca" to "amazon-fire-tv-aftdec012e as exact"),
+            amazon.filterValues { it !in setOf(EXACT, SUGGESTED, NONE) },
+        )
+        assertEquals(4, fire.getJSONArray("not_in_amazon").length())
+        // Issue #290's TV as its report has it, brand unknown: manufacturer "Amazon" alone finds nothing.
+        val reported = byId.getValue("insignia-ns55f301na25")
+        assertEquals(NONE, outcome(find(mapOf("manufacturer" to "Amazon", "model" to "AFTDCT31", "device" to "duckie")), reported))
+    }
+
     @Test fun everyNameAloneFindsItsList() {
         val results = index.devices.flatMap { e ->
             e.reports.names.map { n -> "${e.id}: $n" to outcome(find(mapOf("manufacturer" to makers.getValue(e.id)), n), e) }
@@ -165,6 +210,7 @@ class EveryListIsFoundTest {
         const val EXACT = "exact"
         const val SUGGESTED = "among suggestions"
         const val NONE = "none"
+        const val ANOTHER = "another list"
 
         /** Lists whose header names only the retail name: no model, code or product for a TV to report. */
         val NO_VALUES = listOf(
