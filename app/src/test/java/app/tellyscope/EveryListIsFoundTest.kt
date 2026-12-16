@@ -73,6 +73,12 @@ class EveryListIsFoundTest {
         assertEquals(among, suggested, results.count { it.value == SUGGESTED })
     }
 
+    @Test fun theIndexReadsWhole() {
+        val ids = JSONObject(File("src/test/resources/fixtures/lists-index.json").readText()).getJSONArray("devices")
+            .let { a -> (0 until a.length()).map { a.getJSONObject(it).getString("id") } }
+        assertEquals("not read: ${ids - index.devices.map { it.id }.toSet()}", ids.size, index.devices.size)
+    }
+
     @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 370, suggested = 162)
 
     /** Headers are free text: a chipset or memory worded otherwise than the TV reports never drops the right list. */
