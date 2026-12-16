@@ -16,7 +16,7 @@
     <string name="copy_confirm_open">نعم، افتحه</string>
     <string name="copy_confirm_uninstall">نعم، أزل تثبيته</string>
     <string name="copy_confirm_home">نعم، بدّل الشاشة الرئيسية</string>
-    <string name="copy_confirm_home_back">نعم، أعد التبديل</string>
+    <string name="copy_confirm_home_back">نعم، ارجع إلى السابقة</string>
 
     <!-- %1$s is the app's label, %2$s its package id -->
     <string name="copy_explain_stop">يوقف %1$s (%2$s) حتى تفتحه مرة أخرى.</string>
@@ -50,13 +50,13 @@
     <string name="copy_current">الحالي</string>
     <string name="copy_make_home">تعيين كرئيسية</string>
     <string name="copy_change_home">تغيير الشاشة الرئيسية</string>
-    <string name="copy_change_home_text">ثبّت مشغلاً آخر من اختيارات المحرر، أو بدّل إلى مشغل موجود مسبقاً على التلفاز.</string>
+    <string name="copy_change_home_text">ثبّت مشغّل تطبيقات آخر من اختيارات المحرر، أو بدّل إلى مشغّل تطبيقات موجود مسبقاً على التلفاز.</string>
     <string name="copy_home_settings">إعدادات الشاشة الرئيسية</string>
     <string name="copy_make_home_title">تعيين %1$s كشاشة رئيسية؟</string>
 
     <!-- explainReplace paragraphs; %1$s the new launcher, %2$s the TV's built-in one -->
-    <string name="copy_explain_replace_opens">يفتح زر الرئيسية %1$s. ولمنع التلفاز من العودة تلقائياً، يعطّل Tellyscope المشغل المدمج في التلفاز وهو %2$s.</string>
-    <string name="copy_explain_replace_only">هذا هو المشغل الوحيد الذي يعطّله التطبيق. المشغلات التي أضفتها تبقى مفعّلة ويمكنك التبديل بينها في أي وقت.</string>
+    <string name="copy_explain_replace_opens">يفتح زر الرئيسية %1$s. ولمنع التلفاز من العودة تلقائياً، يعطّل Tellyscope مشغّل التطبيقات المدمج في التلفاز وهو %2$s.</string>
+    <string name="copy_explain_replace_only">هذا هو مشغّل التطبيقات الوحيد الذي يعطّله التطبيق. مشغّلات التطبيقات التي أضفتها تبقى مفعّلة ويمكنك التبديل بينها في أي وقت.</string>
     <string name="copy_explain_replace_undo">التراجع في السجل يفعّل %1$s مرة أخرى.</string>
     <!-- %1$s is the Google TV launcher being disabled -->
     <string name="copy_google_features">بعض ميزات Google TV، مثل صف التطبيقات وتبويب البث المباشر، جزء من %1$s وستختفي معه.</string>
@@ -78,7 +78,7 @@
 
     <string name="copy_service_title">تشغيل خدمة إمكانية الوصول لـ %1$s؟</string>
     <!-- %1$s the launcher, %2$s the one Home may open without its service -->
-    <string name="copy_explain_service">يحافظ ذلك على فتح %1$s عند الضغط على زر الرئيسية. وبدونها، قد يستمر زر الرئيسية في هذا التلفاز بفتح %2$s.\n\nيمكن لخدمة إمكانية الوصول رؤية ما يظهر على الشاشة. شغّلها فقط إذا كنت تثق بـ %1$s.\n\nالتراجع في السجل، أو تعيين مشغل آخر كشاشة رئيسية، يوقف تشغيلها.</string>
+    <string name="copy_explain_service">يحافظ ذلك على فتح %1$s عند الضغط على زر الرئيسية. وبدونها، قد يستمر زر الرئيسية في هذا التلفاز بفتح %2$s.\n\nيمكن لخدمة إمكانية الوصول رؤية ما يظهر على الشاشة. شغّلها فقط إذا كنت تثق بـ %1$s.\n\nالتراجع في السجل، أو تعيين مشغّل تطبيقات آخر كشاشة رئيسية، يوقف تشغيلها.</string>
 
     <string name="copy_turn_it_on">تشغيلها</string>
     <string name="copy_switch_without">التبديل بدونها</string>
@@ -87,14 +87,14 @@
     <string name="copy_got_it">فهمت</string>
     <string name="copy_service_off">خدمة إمكانية الوصول متوقفة</string>
     <string name="copy_service_off_title">قد يفتح زر الرئيسية %1$s</string>
-    <string name="copy_tv_own_launcher">مشغل التلفاز نفسه</string>
+    <string name="copy_tv_own_launcher">مشغّل التطبيقات في التلفاز نفسه</string>
 
     <!-- Installing a home screen -->
     <string name="copy_better_home">احصل على شاشة رئيسية أفضل</string>
     <!-- %1$s is the current launcher's name, or copy_the_tvs_home_screen -->
-    <string name="copy_better_home_text">استبدل %1$s بمشغل خالٍ من الإعلانات. مجاني على متجر Play ويمكنك العودة في أي وقت.</string>
+    <string name="copy_better_home_text">استبدل %1$s بمشغّل تطبيقات خالٍ من الإعلانات. مجاني على متجر Play ويمكنك العودة في أي وقت.</string>
     <!-- Fire OS: there's no Play Store and Tellyscope installs it. %1$s as in copy_better_home_text -->
-    <string name="copy_better_home_text_fire">استبدل %1$s بمشغل خالٍ من الإعلانات؛ ويمكنك العودة في أي وقت.</string>
+    <string name="copy_better_home_text_fire">استبدل %1$s بمشغّل تطبيقات خالٍ من الإعلانات؛ ويمكنك العودة في أي وقت.</string>
     <string name="copy_the_tvs_home_screen">الشاشة الرئيسية للتلفاز</string>
     <string name="copy_choose_one">اختر واحداً</string>
     <string name="copy_install_one">ثبّته</string>
@@ -112,8 +112,8 @@
     <string name="copy_uses_service">يستخدم خدمة إمكانية الوصول</string>
     <string name="copy_no_service">مفتوح المصدر · بدون خدمة إمكانية الوصول</string>
     <!-- %1$s is copy_on_this_tv -->
-    <string name="copy_other_launcher">تفضّل مشغلاً آخر؟ ثبّته من متجر Play على التلفاز ثم عد إلى هنا. سيظهر ضمن %1$s.</string>
-    <string name="copy_not_affiliated">لا يتبع Tellyscope أياً من هذه المشغلات أو مطوريها.</string>
+    <string name="copy_other_launcher">تفضّل مشغّل تطبيقات آخر؟ ثبّته من متجر Play على التلفاز ثم عد إلى هنا. سيظهر ضمن %1$s.</string>
+    <string name="copy_not_affiliated">لا يتبع Tellyscope أياً من مشغّلات التطبيقات هذه أو مطوريها.</string>
     <string name="copy_get_from_store">الحصول عليه من متجر Play</string>
     <string name="copy_store_recommended">يُفضّل متجر Play: يحدّث نفسه تلقائياً</string>
     <string name="copy_download_directly">تحميل مباشر</string>
@@ -136,7 +136,7 @@
     <string name="copy_choose_another">اختر آخر</string>
     <string name="copy_not_installed">%1$s غير مثبّت</string>
     <string name="copy_wasnt_installed">لم يتم تثبيت %1$s</string>
-    <string name="copy_not_installed_text">أُغلق متجر Play على التلفاز قبل اكتمال التثبيت. إذا ذكر المتجر أنه غير متاح لهذا التلفاز، فاختر مشغلاً آخر.</string>
+    <string name="copy_not_installed_text">أُغلق متجر Play على التلفاز قبل اكتمال التثبيت. إذا ذكر المتجر أنه غير متاح لهذا التلفاز، فاختر مشغّل تطبيقات آخر.</string>
 
     <!-- Installing a launcher's APK (Fire OS, or Download directly): from its developer's GitHub, installed over adb. %1$s the launcher's name -->
     <string name="copy_install_launcher">تثبيت %1$s</string>
@@ -195,7 +195,7 @@
     <string name="copy_pick_another">اختر ملفاً آخر</string>
     <string name="copy_try_download_again">إعادة محاولة التحميل</string>
     <!-- The launcher list from data/ failed its signature or checksum check: shown, and ticked, before anything installs -->
-    <string name="copy_unverified_title">تعذر التحقق من قائمة المشغلات</string>
+    <string name="copy_unverified_title">تعذر التحقق من قائمة مشغّلات التطبيقات</string>
     <string name="copy_unverified_text">لم يتمكن Tellyscope من تأكيد أن هذه هي القائمة المنشورة رسمياً. إذا تغيّرت القائمة خلال الدقائق القليلة الماضية، فحاول لاحقاً. ثبّت الآن فقط إذا كنت تثق بالقائمة وموقّعها.</string>
     <string name="copy_unverified_list">القائمة</string>
     <string name="copy_unverified_signer">الموقّع (SHA-256)</string>
@@ -208,36 +208,36 @@
     <!-- Time and sizes -->
     <string name="copy_just_now">الآن</string>
     <plurals name="copy_seconds_ago">
-        <item quantity="zero">منذ %1$d ث</item>
+        <item quantity="zero">منذ %1$d ثانية</item>
         <item quantity="one">منذ ثانية واحدة</item>
         <item quantity="two">منذ ثانيتين</item>
         <item quantity="few">منذ %1$d ثوانٍ</item>
         <item quantity="many">منذ %1$d ثانية</item>
-        <item quantity="other">منذ %1$d ث</item>
+        <item quantity="other">منذ %1$d ثانية</item>
     </plurals>
     <plurals name="copy_minutes_ago">
-        <item quantity="zero">منذ %1$d د</item>
+        <item quantity="zero">منذ %1$d دقيقة</item>
         <item quantity="one">منذ دقيقة واحدة</item>
         <item quantity="two">منذ دقيقتين</item>
         <item quantity="few">منذ %1$d دقائق</item>
         <item quantity="many">منذ %1$d دقيقة</item>
-        <item quantity="other">منذ %1$d د</item>
+        <item quantity="other">منذ %1$d دقيقة</item>
     </plurals>
     <plurals name="copy_hours_ago">
-        <item quantity="zero">منذ %1$d س</item>
+        <item quantity="zero">منذ %1$d ساعة</item>
         <item quantity="one">منذ ساعة واحدة</item>
         <item quantity="two">منذ ساعتين</item>
         <item quantity="few">منذ %1$d ساعات</item>
         <item quantity="many">منذ %1$d ساعة</item>
-        <item quantity="other">منذ %1$d س</item>
+        <item quantity="other">منذ %1$d ساعة</item>
     </plurals>
     <plurals name="copy_days_ago">
-        <item quantity="zero">منذ %1$d ي</item>
+        <item quantity="zero">منذ %1$d يوم</item>
         <item quantity="one">منذ يوم واحد</item>
         <item quantity="two">منذ يومين</item>
         <item quantity="few">منذ %1$d أيام</item>
         <item quantity="many">منذ %1$d يوماً</item>
-        <item quantity="other">منذ %1$d ي</item>
+        <item quantity="other">منذ %1$d يوم</item>
     </plurals>
 
     <!-- Compact uptime: days, hours, minutes -->
@@ -306,14 +306,14 @@
 
     <string name="copy_reading_apps">جارٍ قراءة تطبيقات التلفاز…</string>
     <string name="copy_reading_apps_line">يستغرق هذا بضع ثوانٍ.</string>
-    <string name="copy_tv_offline">التلفاز غير متصل</string>
+    <string name="copy_tv_offline">التلفاز غير متاح</string>
     <string name="copy_off_wifi_line">اتصل بشبكة Wi-Fi نفسها التي يتصل بها التلفاز. سيعيد Tellyscope الاتصال فور اتصالك.</string>
     <string name="copy_running_offline">ستظهر التطبيقات قيد التشغيل هنا بمجرد اتصال التلفاز.</string>
     <string name="copy_apps_offline">ستظهر التطبيقات هنا بمجرد اتصال التلفاز.</string>
 
     <!-- Connection state, next to the status dot -->
     <string name="copy_state_online">متصل</string>
-    <string name="copy_state_offline">غير متصل</string>
+    <string name="copy_state_offline">غير متاح</string>
     <string name="copy_state_not_allowed">غير مسموح</string>
     <string name="copy_state_waiting">جارٍ الاتصال</string>
     <string name="copy_state_needs_pairing">يحتاج إلى رمز الاقتران</string>
@@ -335,7 +335,7 @@
     <string name="copy_logged_out_why">أزال التلفاز صلاحية وصول هذا الهاتف. قَطع Tellyscope الاتصال وتوقف عن السؤال، لذا لن تظهر نوافذ على التلفاز حتى تتصل مجدداً.</string>
     <!-- Names of options in the TV's Developer options menu -->
     <string name="copy_logged_out_cause_revoke">تم اختيار «إبطال تفويضات تصحيح أخطاء USB» على التلفاز.</string>
-    <string name="copy_logged_out_cause_remove">تم استخدام «إزالة جميع الأذونات الأخرى» من هاتف آخر أو من نسخة أخرى من Tellyscope على هذا الهاتف.</string>
+    <string name="copy_logged_out_cause_remove">تم استخدام «إزالة كل وصول آخر» من هاتف آخر أو من نسخة أخرى من Tellyscope على هذا الهاتف.</string>
     <string name="copy_logged_out_of">تم تسجيل الخروج من %1$s</string>
     <string name="copy_logged_out_just_now">تم تسجيل الخروج للتو</string>
     <!-- %1$s is a time of day, like 23:00 -->
@@ -347,7 +347,7 @@
         <item quantity="two">تم تسجيل الخروج منذ يومين</item>
         <item quantity="few">تم تسجيل الخروج منذ %1$d أيام</item>
         <item quantity="many">تم تسجيل الخروج منذ %1$d يوماً</item>
-        <item quantity="other">تم تسجيل الخروج منذ %1$d يوماً</item>
+        <item quantity="other">تم تسجيل الخروج منذ %1$d يوم</item>
     </plurals>
 
     <!-- Health line at the top of a TV's page -->
@@ -429,12 +429,12 @@
     <string name="copy_fire_settings_opened">تم فتح الإعدادات على التلفاز. انتقل إلى My Fire TV (أو Device &amp; Software على التلفازات)، ثم About، ثم Check for updates.</string>
     <string name="copy_no_fire_update_screen">لا يستطيع Tellyscope فتح الإعدادات على هذا التلفاز. على التلفاز، انتقل إلى Settings ثم My Fire TV (أو Device &amp; Software على التلفازات)، ثم About، ثم Check for updates.</string>
     <string name="copy_reboot_refused">رفض التلفاز إعادة التشغيل. استخدم الريموت الخاص به أو زر الطاقة بدلاً من ذلك.</string>
-    <string name="copy_reboot_ignored">لم يُعد التلفاز التشغيل. استخدم الريموت الخاص به أو زر الطاقة بدلاً من ذلك.</string>
+    <string name="copy_reboot_ignored">لم تتم إعادة تشغيل التلفاز. استخدم الريموت الخاص به أو زر الطاقة بدلاً من ذلك.</string>
     <!-- Lower case: shown after the TV's state -->
     <string name="copy_remote_offline_wake">يعمل مجدداً فور إعادة الاتصال</string>
     <string name="copy_type_hint">حدد مربع نص على التلفاز، مثل مربع البحث، ثم اكتب هنا.</string>
     <string name="copy_backspace">حذف آخر حرف كتبته على التلفاز</string>
-    <string name="copy_screen_off">الشاشة متوقفة</string>
+    <string name="copy_screen_off">الشاشة مطفأة</string>
     <string name="copy_screen_on">الشاشة تعمل</string>
     <!-- Lower case: shown after copy_screen_off -->
     <string name="copy_screen_off_wake">اضغط أي زر لإيقاظها</string>
@@ -460,7 +460,7 @@
     <string name="copy_reboot_title">إعادة تشغيل التلفاز؟</string>
     <string name="copy_reboot_text">سيُطفأ التلفاز ويعاد تشغيله. سيعيد Tellyscope الاتصال تلقائياً عند عودته، غالباً خلال دقيقة.</string>
     <string name="copy_restarting_title">جارٍ إعادة التشغيل…</string>
-    <string name="copy_restarting_text">يُعيد التلفاز التشغيل. سيعيد Tellyscope الاتصال تلقائياً.</string>
+    <string name="copy_restarting_text">جارٍ إعادة تشغيل التلفاز. سيعيد Tellyscope الاتصال تلقائياً.</string>
     <string name="copy_restart_late_title">لم يعد التلفاز بعد</string>
     <string name="copy_restart_late_status">لم يعد بعد</string>
     <string name="copy_restart_late_text">مرّت دقيقة. تحتاج بعض التلفازات وقتاً أطول للبدء؛ سينتظر زر إعادة المحاولة دقيقة أخرى.</string>
@@ -507,7 +507,7 @@
         <item quantity="other">تمت إزالة تثبيت %1$d تطبيق، لذا غادرت أزرارها الريموت.</item>
     </plurals>
     <string name="copy_restarting_soon">سيعيد Tellyscope الاتصال تلقائياً عند عودة التلفاز، غالباً خلال بضع دقائق.</string>
-    <string name="copy_restarting_long">يستغرق وقتاً أطول. توقف بعض التلفازات تصحيح أخطاء الشبكة عند إعادة التشغيل. إذا لم يعد، فأعد تشغيله من خيارات المطوّر في التلفاز.</string>
+    <string name="copy_restarting_long">يستغرق وقتاً أطول. توقف بعض التلفازات تصحيح أخطاء الشبكة عند إعادة التشغيل. إذا لم يعد، فشغّله مجدداً من خيارات المطوّر في التلفاز.</string>
 
     <!-- TV tweaks -->
     <string name="copy_tweaks">تعديلات التلفاز</string>
@@ -553,7 +553,7 @@
     <string name="copy_warning_title">حاسوب آخر متصل بهذا التلفاز</string>
     <string name="copy_warning_text">يمكنه فعل كل ما يفعله Tellyscope: تثبيت أو إزالة التطبيقات، وقراءة الملفات، والتحكم بالشاشة.</string>
     <string name="copy_its_mine">هذا جهازي</string>
-    <string name="copy_remove_access">إزالة جميع الأذونات الأخرى…</string>
+    <string name="copy_remove_access">إزالة كل وصول آخر…</string>
     <string name="copy_connected_now">متصل الآن</string>
     <string name="copy_who_has_access">من يملك صلاحية الوصول</string>
     <string name="copy_history">السجل</string>
@@ -619,7 +619,7 @@
         <item quantity="many">%1$d تطبيقاً عطّلتها %2$s مسبقاً تبقى معطّلة.</item>
         <item quantity="other">%1$d تطبيق عطّلته %2$s مسبقاً يبقى معطّلاً.</item>
     </plurals>
-    <string name="copy_reset_leaves">تبقى التطبيقات والمشغلات التي ثبّتها مثبتة.</string>
+    <string name="copy_reset_leaves">تبقى التطبيقات ومشغّلات التطبيقات التي ثبّتها مثبتة.</string>
     <string name="copy_the_maker">الشركة المصنّعة</string>
     <string name="copy_nothing_to_reset_title">لا يوجد ما يُعاد ضبطه</string>
     <string name="copy_nothing_to_reset_on">جميع التطبيقات المثبتة مسبقاً مفعّلة.</string>
@@ -661,12 +661,12 @@
     <string name="copy_reset_done_animations">عادت الحركات إلى السرعة الطبيعية.</string>
     <string name="copy_reset_kept_data">بقيت بيانات التطبيقات وتسجيلات الدخول محفوظة.</string>
     <plurals name="copy_reset_partly_text">
-        <item quantity="zero">لم تنجح أي خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="one">لم تنجح خطوة واحدة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="two">لم تنجح خطوتان. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="few">لم تنجح %1$d خطوات. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="many">لم تنجح %1$d خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="other">لم تنجح %1$d خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
+        <item quantity="zero">لم تفشل أي خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
+        <item quantity="one">فشلت خطوة واحدة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
+        <item quantity="two">فشلت خطوتان. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
+        <item quantity="few">فشلت %1$d خطوات. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
+        <item quantity="many">فشلت %1$d خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
+        <item quantity="other">فشلت %1$d خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
     </plurals>
     <plurals name="copy_turned_on_all">
         <item quantity="zero">تم تفعيل %1$d تطبيقات</item>
@@ -678,12 +678,12 @@
     </plurals>
     <!-- %1$d done of %2$d apps -->
     <plurals name="copy_turned_on_some">
-        <item quantity="zero">تم تفعيل %1$d من %2$d تطبيقات</item>
-        <item quantity="one">تم تفعيل %1$d من %2$d تطبيق واحد</item>
-        <item quantity="two">تم تفعيل %1$d من %2$d تطبيقين</item>
-        <item quantity="few">تم تفعيل %1$d من %2$d تطبيقات</item>
-        <item quantity="many">تم تفعيل %1$d من %2$d تطبيقاً</item>
-        <item quantity="other">تم تفعيل %1$d من %2$d تطبيق</item>
+        <item quantity="zero">تم تفعيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="one">تم تفعيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="two">تم تفعيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="few">تم تفعيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="many">تم تفعيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="other">تم تفعيل %1$d من أصل %2$d من التطبيقات</item>
     </plurals>
     <plurals name="copy_brought_back_all">
         <item quantity="zero">تمت إعادة %1$d تطبيقات</item>
@@ -694,12 +694,12 @@
         <item quantity="other">تمت إعادة %1$d تطبيق</item>
     </plurals>
     <plurals name="copy_brought_back_some">
-        <item quantity="zero">تمت إعادة %1$d من %2$d تطبيقات</item>
-        <item quantity="one">تمت إعادة %1$d من %2$d تطبيق واحد</item>
-        <item quantity="two">تمت إعادة %1$d من %2$d تطبيقين</item>
-        <item quantity="few">تمت إعادة %1$d من %2$d تطبيقات</item>
-        <item quantity="many">تمت إعادة %1$d من %2$d تطبيقاً</item>
-        <item quantity="other">تمت إعادة %1$d من %2$d تطبيق</item>
+        <item quantity="zero">تمت إعادة %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="one">تمت إعادة %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="two">تمت إعادة %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="few">تمت إعادة %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="many">تمت إعادة %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="other">تمت إعادة %1$d من أصل %2$d من التطبيقات</item>
     </plurals>
     <string name="copy_is_home">%1$s هو الشاشة الرئيسية</string>
     <string name="copy_still_home">%1$s لا يزال الشاشة الرئيسية</string>
@@ -728,12 +728,12 @@
         <item quantity="other">تم تعطيل %1$d تطبيق</item>
     </plurals>
     <plurals name="copy_turned_off_some">
-        <item quantity="zero">تم تعطيل %1$d من %2$d تطبيقات</item>
-        <item quantity="one">تم تعطيل %1$d من %2$d تطبيق واحد</item>
-        <item quantity="two">تم تعطيل %1$d من %2$d تطبيقين</item>
-        <item quantity="few">تم تعطيل %1$d من %2$d تطبيقات</item>
-        <item quantity="many">تم تعطيل %1$d من %2$d تطبيقاً</item>
-        <item quantity="other">تم تعطيل %1$d من %2$d تطبيق</item>
+        <item quantity="zero">تم تعطيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="one">تم تعطيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="two">تم تعطيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="few">تم تعطيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="many">تم تعطيل %1$d من أصل %2$d من التطبيقات</item>
+        <item quantity="other">تم تعطيل %1$d من أصل %2$d من التطبيقات</item>
     </plurals>
     <string name="copy_still_on">%1$s لا يزال مفعّلاً</string>
 
@@ -807,12 +807,12 @@
     </plurals>
     <!-- Restore everything dialog. The count is every change it tried. -->
     <plurals name="copy_restored_title">
-        <item quantity="zero">تمت استعادة %1$d من %2$d تغييرات</item>
-        <item quantity="one">تمت استعادة %1$d من %2$d تغيير واحد</item>
-        <item quantity="two">تمت استعادة %1$d من %2$d تغييرين</item>
-        <item quantity="few">تمت استعادة %1$d من %2$d تغييرات</item>
-        <item quantity="many">تمت استعادة %1$d من %2$d تغييراً</item>
-        <item quantity="other">تمت استعادة %1$d من %2$d تغيير</item>
+        <item quantity="zero">تمت استعادة %1$d من أصل %2$d من التغييرات</item>
+        <item quantity="one">تمت استعادة %1$d من أصل %2$d من التغييرات</item>
+        <item quantity="two">تمت استعادة %1$d من أصل %2$d من التغييرات</item>
+        <item quantity="few">تمت استعادة %1$d من أصل %2$d من التغييرات</item>
+        <item quantity="many">تمت استعادة %1$d من أصل %2$d من التغييرات</item>
+        <item quantity="other">تمت استعادة %1$d من أصل %2$d من التغييرات</item>
     </plurals>
     <!-- The count is how many didn't go back; one line for each follows. -->
     <plurals name="copy_restored_left">
@@ -880,12 +880,12 @@
     <!-- One line of what Restore everything does, under the card and in its confirm. -->
     <string name="copy_restore_line">• %1$s</string>
     <plurals name="copy_others_connected">
-        <item quantity="zero">%1$d آخرون متصلون الآن</item>
-        <item quantity="one">آخر واحد متصل الآن</item>
-        <item quantity="two">آخران متصلان الآن</item>
-        <item quantity="few">%1$d آخرون متصلون الآن</item>
-        <item quantity="many">%1$d آخر متصل الآن</item>
-        <item quantity="other">%1$d آخرون متصلون الآن</item>
+        <item quantity="zero">%1$d أجهزة أخرى متصلة الآن</item>
+        <item quantity="one">جهاز آخر متصل الآن</item>
+        <item quantity="two">جهازان آخران متصلان الآن</item>
+        <item quantity="few">%1$d أجهزة أخرى متصلة الآن</item>
+        <item quantity="many">%1$d جهازاً آخر متصل الآن</item>
+        <item quantity="other">%1$d جهاز آخر متصل الآن</item>
     </plurals>
     <plurals name="copy_connections">
         <item quantity="zero">%1$d اتصالات</item>
@@ -914,14 +914,14 @@
     <string name="copy_waiting_text">نافذة «سماح» الخاصة به معروضة على التلفاز الآن. لا يمكنه فعل أي شيء حتى تختار «سماح» هناك. ليس لك؟ اختر «رفض».</string>
     <string name="copy_answer">رد</string>
     <string name="copy_new_chip">جديد</string>
-    <string name="copy_new_key_text">سُمح له على التلفاز بينما لم يكن Tellyscope يراقب. ليس لك؟ أزل جميع الأذونات الأخرى.</string>
+    <string name="copy_new_key_text">سُمح له على التلفاز بينما لم يكن Tellyscope يراقب. ليس لك؟ أزل كل وصول آخر.</string>
     <string name="copy_allowed_computers">الحواسيب المسموح لها</string>
     <string name="copy_unnamed_computer">حاسوب بلا اسم</string>
     <string name="copy_cant_check_connected">لا يوضّح هذا التلفاز من المتصل حالياً.</string>
     <string name="copy_cant_check_allowed">لا يسرد هذا التلفاز الحواسيب المسموح لها.</string>
     <string name="copy_nobody_allowed">لا يوجد أي حاسوب مسموح له. يجب السماح للجهاز التالي الذي يتصل على التلفاز.</string>
-    <string name="copy_access_foot_link">لا يوضّح التلفاز أي حاسوب مسموح له يقف وراء الاتصال. إذا لم تتعرف على عنوان ما، فأزل جميع الأذونات الأخرى.</string>
-    <string name="copy_access_foot_all">لا يستطيع أندرويد إزالة حاسوب واحد بمفرده: سيؤدي هذا إلى مسح كل حاسوب ثم تعيد السماح لـ Tellyscope.</string>
+    <string name="copy_access_foot_link">لا يوضّح التلفاز أي حاسوب مسموح له يقف وراء الاتصال. إذا لم تتعرف على عنوان ما، فأزل كل وصول آخر.</string>
+    <string name="copy_access_foot_all">لا يستطيع أندرويد إزالة حاسوب واحد بمفرده: سيزيل هذا جميع الحواسيب من القائمة، ثم تعيد السماح لـ Tellyscope.</string>
     <string name="copy_never_seen">لم يُرَ أبداً</string>
     <string name="copy_last_seen_just_now">شوهد للتو</string>
     <!-- %1$s is a time of day, like 23:00 -->
@@ -933,13 +933,13 @@
         <item quantity="two">شوهد منذ يومين</item>
         <item quantity="few">شوهد منذ %1$d أيام</item>
         <item quantity="many">شوهد منذ %1$d يوماً</item>
-        <item quantity="other">شوهد منذ %1$d يوماً</item>
+        <item quantity="other">شوهد منذ %1$d يوم</item>
     </plurals>
     <string name="copy_last_seen_long_ago">شوهد منذ أكثر من شهر</string>
 
     <!-- Remove all other access -->
-    <string name="copy_remove_title">إزالة جميع الأذونات الأخرى</string>
-    <string name="copy_confirm_title">إزالة جميع الأذونات الأخرى؟</string>
+    <string name="copy_remove_title">إزالة كل وصول آخر</string>
+    <string name="copy_confirm_title">إزالة كل وصول آخر؟</string>
     <string name="copy_confirm_text">سيفقد كل حاسوب سمح له هذا التلفاز صلاحية الوصول، بما في ذلك حواسيبك الخاصة: ستحتاج إلى السماح لها مجدداً.</string>
     <string name="copy_confirm_remote">سيعيد Tellyscope الاتصال فوراً. أبقِ ريموت التلفاز في متناول يدك؛ سيطلب منك التلفاز السماح لهذا الهاتف.</string>
     <string name="copy_confirm_button">إزالة الوصول</string>
@@ -947,8 +947,8 @@
     <string name="copy_revoking">جارٍ إزالة الوصول…</string>
     <string name="copy_allow_title">اسمح لهذا الهاتف على التلفاز</string>
     <!-- copy_allow_text_a, copy_allow_always (bold) and copy_allow_text_b make one sentence, in that order -->
-    <string name="copy_allow_text_a">"تمت إزالة الأذونات الأخرى. يسأل التلفاز الآن «Allow USB debugging؟». فعّل خيار "</string>
-    <string name="copy_allow_always">Always allow from this computer</string>
+    <string name="copy_allow_text_a">"تمت إزالة كل وصول آخر. يسأل التلفاز الآن «هل تريد السماح بتصحيح أخطاء USB؟». حدّد خيار "</string>
+    <string name="copy_allow_always">السماح دائماً من هذا الحاسوب</string>
     <string name="copy_allow_text_b">"، ثم اختر "</string>
     <string name="copy_allow_button">سماح</string>
     <string name="copy_fingerprint_label">يجب أن يعرض التلفاز هذه البصمة</string>
@@ -976,12 +976,12 @@
     <string name="copy_manual_intro">لم يقبل هذا التلفاز طلب Tellyscope، لذا يتطلب الأمر خطوتين على التلفاز. وبعدها سيتمكن هذا الهاتف وحده من استخدام ADB عليه، وستحتاج حواسيبك إلى السماح مجدداً.</string>
     <string name="copy_manual_step_1">افتح خيارات المطوّر على التلفاز</string>
     <!-- Menu path in Android TV's settings -->
-    <string name="copy_manual_step_1_text">سيفتحها Tellyscope لك. إذا لم يحدث شيء على التلفاز، فانتقل إلى Settings ← Device Preferences ← Developer options.</string>
+    <string name="copy_manual_step_1_text">سيفتحها Tellyscope لك. إذا لم يحدث شيء على التلفاز، فانتقل إلى Settings → Device Preferences → Developer options.</string>
     <string name="copy_open_on_tv">فتح على التلفاز</string>
     <string name="copy_manual_step_2">اختر «Revoke USB debugging authorisations»</string>
     <string name="copy_manual_step_2_text">ثم عد إلى هنا وسيسأل Tellyscope التلفاز للسماح لهذا الهاتف مجدداً.</string>
     <string name="copy_manual_done">لقد أبطلتها</string>
-    <string name="copy_dev_options_failed">تعذر فتح خيارات المطوّر على التلفاز. انتقل إلى Settings ← Device Preferences ← Developer options.</string>
+    <string name="copy_dev_options_failed">تعذر فتح خيارات المطوّر على التلفاز. انتقل إلى Settings → Device Preferences → Developer options.</string>
 
     <!-- Connected devices -->
     <string name="copy_devices_title">الأجهزة المتصلة</string>
@@ -1056,13 +1056,13 @@
     <string name="data_failed_disable">لم يعطّل التلفاز %1$s</string>
     <string name="data_failed_enable">لم يفعّل التلفاز %1$s</string>
     <string name="data_failed_open">لم يفتح التلفاز %1$s</string>
-    <string name="data_failed_uninstall">لم يزل التلفاز تثبيت %1$s</string>
+    <string name="data_failed_uninstall">رفض التلفاز إزالة تثبيت %1$s</string>
     <string name="data_tv_refused">رفض التلفاز</string>
     <!-- %1$s is the TV's address. -->
-    <string name="data_offline">%1$s غير متصل</string>
+    <string name="data_offline">%1$s غير متاح</string>
 
     <string name="data_no_service">لا يملك %1$s خدمة إمكانية الوصول</string>
-    <string name="data_service_not_on">أصبح %1$s الشاشة الرئيسية الآن، لكن خدمة إمكانية الوصول الخاصة به لم تُشغّل، لذا قد يستمر زر الرئيسية في التلفاز بفتح مشغله الخاص</string>
+    <string name="data_service_not_on">أصبح %1$s الشاشة الرئيسية الآن، لكن خدمة إمكانية الوصول الخاصة به لم تُشغّل، لذا قد يستمر زر الرئيسية في التلفاز بفتح مشغّل التطبيقات الخاص به</string>
     <string name="data_service_still_on">خدمة إمكانية الوصول لـ %1$s لا تزال قيد التشغيل. أوقفها في إعدادات التلفاز ← إمكانية الوصول</string>
     <string name="data_fire_needs_service">على Fire TV، يمكن لزر الرئيسية فتح %1$s عبر خدمة إمكانية الوصول فقط، لذا لم يتغير شيء</string>
     <string name="data_fire_service_not_on">لم يشغّل التلفاز خدمة إمكانية الوصول لـ %1$s، لذا لم يتغير شيء</string>
@@ -1075,7 +1075,7 @@
     <!-- %1$s is a reason starting "switched back, but …". -->
     <string name="data_uninstall_after_service">%1$s. لم تتم إزالة تثبيت أي شيء</string>
     <!-- %1$s is a lowercase reason. -->
-    <string name="data_uninstall_home_not_back">لم تُعد الشاشة الرئيسية: %1$s. لم تتم إزالة تثبيت أي شيء</string>
+    <string name="data_uninstall_home_not_back">لم تتم العودة إلى الشاشة الرئيسية السابقة: %1$s. لم تتم إزالة تثبيت أي شيء</string>
 
     <string name="data_restore_home">الشاشة الرئيسية</string>
     <string name="data_restore_dns">DNS الخاص</string>
@@ -1090,19 +1090,19 @@
     <string name="data_reset_undo_service_left">تمت استعادة كل تغيير، لكن %1$s</string>
     <!-- %1$d of %2$d changes; %3$s is the first reason, capitalised. -->
     <plurals name="data_reset_undo_partial">
-        <item quantity="zero">تمت استعادة %1$d من %2$d تغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
-        <item quantity="one">تمت استعادة %1$d من %2$d تغيير واحد. %3$s. إعادة التراجع تحاول الباقي</item>
-        <item quantity="two">تمت استعادة %1$d من %2$d تغييرين. %3$s. إعادة التراجع تحاول الباقي</item>
-        <item quantity="few">تمت استعادة %1$d من %2$d تغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
-        <item quantity="many">تمت استعادة %1$d من %2$d تغييراً. %3$s. إعادة التراجع تحاول الباقي</item>
-        <item quantity="other">تمت استعادة %1$d من %2$d تغيير. %3$s. إعادة التراجع تحاول الباقي</item>
+        <item quantity="zero">تمت استعادة %1$d من أصل %2$d من التغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
+        <item quantity="one">تمت استعادة %1$d من أصل %2$d من التغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
+        <item quantity="two">تمت استعادة %1$d من أصل %2$d من التغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
+        <item quantity="few">تمت استعادة %1$d من أصل %2$d من التغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
+        <item quantity="many">تمت استعادة %1$d من أصل %2$d من التغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
+        <item quantity="other">تمت استعادة %1$d من أصل %2$d من التغييرات. %3$s. إعادة التراجع تحاول الباقي</item>
     </plurals>
 
     <string name="data_tweak_refused">لم يقبل التلفاز التغيير</string>
     <string name="data_dns_too_old">يتطلب DNS الخاص أندرويد 9 أو أحدث، وهذا التلفاز أقدم</string>
     <!-- %1$s is the Private DNS host. -->
     <string name="data_dns_unreachable">لم يستطع التلفاز الاستعلام عن أي عنوان عبر %1$s، فأُعيد DNS الخاص. قد تحجب الشبكة DNS المشفّر (المنفذ 853)</string>
-    <string name="data_dns_stuck">لم يستطع التلفاز الاستعلام عن أي عنوان عبر %1$s، وفشلت إعادة DNS الخاص السابق. قد يكون التلفاز غير متصل حتى تتراجع عن ذلك في السجل</string>
+    <string name="data_dns_stuck">لم يستطع التلفاز الاستعلام عن أي عنوان عبر %1$s، وفشلت إعادة DNS الخاص السابق. قد يكون التلفاز غير متاح حتى تتراجع عن ذلك في السجل</string>
 
     <string name="data_lists_not_https">يجب أن يبدأ العنوان بـ https://</string>
     <string name="data_lists_unreachable">تعذر الوصول إلى هذا العنوان. تحقق منه ومن إنترنت الهاتف</string>
@@ -1170,12 +1170,12 @@
     </plurals>
     <!-- %1$d apps off out of %2$d suggested; picked by %2$d -->
     <plurals name="tabs_suggested_some_off">
-        <item quantity="zero">%1$d من %2$d تطبيقات مقترحة معطّلة</item>
-        <item quantity="one">%1$d من %2$d تطبيق مقترح معطّل</item>
-        <item quantity="two">%1$d من %2$d تطبيقين مقترحين معطّلين</item>
-        <item quantity="few">%1$d من %2$d تطبيقات مقترحة معطّلة</item>
-        <item quantity="many">%1$d من %2$d تطبيقاً مقترحاً معطّلاً</item>
-        <item quantity="other">%1$d من %2$d تطبيق مقترح معطّل</item>
+        <item quantity="zero">%1$d من أصل %2$d من التطبيقات المقترحة معطّلة</item>
+        <item quantity="one">%1$d من أصل %2$d من التطبيقات المقترحة معطّلة</item>
+        <item quantity="two">%1$d من أصل %2$d من التطبيقات المقترحة معطّلة</item>
+        <item quantity="few">%1$d من أصل %2$d من التطبيقات المقترحة معطّلة</item>
+        <item quantity="many">%1$d من أصل %2$d من التطبيقات المقترحة معطّلة</item>
+        <item quantity="other">%1$d من أصل %2$d من التطبيقات المقترحة معطّلة</item>
     </plurals>
     <string name="tabs_suggested_no_list">لا توجد قائمة لهذا التلفاز بعد</string>
     <plurals name="tabs_not_suggested">
@@ -1286,12 +1286,12 @@
         <item quantity="other">عدم اقتراح الـ %1$d غير المحدّدة مجدداً</item>
     </plurals>
     <plurals name="lists_disable_warned">
-        <item quantity="zero">قد يعطّل أي منها شيئاً على التلفاز.</item>
-        <item quantity="one">قد يعطّل هذا التطبيق شيئاً على التلفاز.</item>
-        <item quantity="two">قد يعطّل هذان التطبيقان شيئاً على التلفاز.</item>
-        <item quantity="few">قد يعطّل %1$d من هذه التطبيقات شيئاً على التلفاز.</item>
-        <item quantity="many">قد يعطّل %1$d من هذه التطبيقات شيئاً على التلفاز.</item>
-        <item quantity="other">قد يعطّل %1$d من هذه شيئاً على التلفاز.</item>
+        <item quantity="zero">لن يتسبب أي منها في خلل على التلفاز.</item>
+        <item quantity="one">قد يتسبب واحد منها في خلل على التلفاز.</item>
+        <item quantity="two">قد يتسبب اثنان منها في خلل على التلفاز.</item>
+        <item quantity="few">قد يتسبب %1$d منها في خلل على التلفاز.</item>
+        <item quantity="many">قد يتسبب %1$d منها في خلل على التلفاز.</item>
+        <item quantity="other">قد يتسبب %1$d منها في خلل على التلفاز.</item>
     </plurals>
     <string name="lists_not_suggested">غير مقترحة (%1$d)</string>
     <string name="lists_suggest_again">الاقتراح مجدداً</string>
@@ -1316,7 +1316,7 @@
     <string name="advanced_on_for">يعمل منذ</string>
     <string name="advanced_screen">الشاشة</string>
     <string name="advanced_screen_on">تعمل</string>
-    <string name="advanced_screen_off">متوقفة</string>
+    <string name="advanced_screen_off">مطفأة</string>
     <string name="advanced_percent">%1$d%%</string>
     <string name="advanced_percent_whole">%1$.0f%%</string>
     <string name="advanced_memory">الذاكرة</string>
@@ -1335,7 +1335,7 @@
     <string name="advanced_android">أندرويد</string>
     <string name="advanced_updated">محدّث</string>
     <string name="advanced_this_tv">هذا التلفاز</string>
-    <string name="advanced_offline_as_of">غير متصل · اعتباراً من %1$s</string>
+    <string name="advanced_offline_as_of">غير متاح · آخر تحديث: %1$s</string>
     <string name="advanced_busiest">الأكثر انشغالاً</string>
     <string name="advanced_copy_mac">نسخ عنوان MAC</string>
     <string name="advanced_signal_strong_word">قوية</string>
@@ -1403,8 +1403,8 @@
         <item quantity="many">%1$d تطبيقاً قيد التشغيل</item>
         <item quantity="other">%1$d تطبيق قيد التشغيل</item>
     </plurals>
-    <string name="shell_open">الصدفة (Shell)</string>
-    <string name="shell_close">إغلاق الصدفة (Shell)</string>
+    <string name="shell_open">Shell</string>
+    <string name="shell_close">إغلاق Shell</string>
     <string name="shell_title">%1$s · %2$s</string>
     <string name="shell_banner">متصل بـ %1$s (%2$s).\nاكتب exit أو اضغط ✕ للإغلاق.</string>
     <string name="shell_trimmed">تم إسقاط الأسطر السابقة: يُعرض آخر %1$d.</string>
@@ -1468,11 +1468,11 @@
     <string name="report_posted_title">هل نشرته؟ أضف البقية كتعليق</string>
     <plurals name="report_posted_apps_cut">
         <item quantity="zero">لم يتسع أي تطبيق في الرابط. إضافتها تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
-        <item quantity="one">لم يتسع تطبيق واحد في الرابط. إضافته تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
+        <item quantity="one">تطبيق واحد لم يتسع له الرابط. إضافته تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
         <item quantity="two">لم يتسع تطبيقان في الرابط. إضافتهما تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
         <item quantity="few">لم تتسع %1$d تطبيقات في الرابط. إضافتها تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
         <item quantity="many">لم يتسع %1$d تطبيقاً في الرابط. إضافتها تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
-        <item quantity="other">لم تتسع %1$d تطبيقات في الرابط. إضافتها تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
+        <item quantity="other">لم يتسع الرابط لـ %1$d تطبيق. إضافتها تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
     </plurals>
     <string name="report_posted_part_cut">لم يتسع جزء من التقرير في الرابط. إضافته تساعدنا في العثور على المشكلة.</string>
     <string name="report_not_now">ليس الآن</string>
@@ -1488,7 +1488,7 @@
 
     <!-- DeviceScreen.kt -->
     <!-- %1$s is how long ago, like "5 minutes ago", or tabs_last_visit -->
-    <string name="device_as_of">اعتباراً من %1$s</string>
+    <string name="device_as_of">آخر تحديث: %1$s</string>
     <!-- %1$s is how long ago, like "2 hours ago"; over the TV's saved stats while it's away -->
     <string name="device_last_seen">شوهد آخر مرة %1$s</string>
     <!-- The same, while the TV is online and the saved copy on screen is being replaced by fresh reads -->
@@ -1507,7 +1507,7 @@
     <string name="device_restore_text">سيعود هذا التلفاز إلى حالته قبل أول تغيير أجراه Tellyscope:</string>
     <string name="device_restore_button">استعادة</string>
     <string name="device_rename_title">إعادة تسمية هذا التلفاز</string>
-    <string name="device_rename_text">يرى هذا الهاتف الاسم فقط. لن يتغير شيء على التلفاز.</string>
+    <string name="device_rename_text">لا يرى الاسم إلا هذا الهاتف. لن يتغير شيء على التلفاز.</string>
     <string name="device_save">حفظ</string>
     <!-- %1$s is the TV's name -->
     <string name="device_forget_title">نسيان %1$s؟</string>
@@ -1517,8 +1517,8 @@
     <string name="device_not_allowed_text">تم إيقاف وصول التصحيح أو إعادة ضبطه أو رفضه. توقف Tellyscope عن السؤال حتى لا تمتلئ شاشة التلفاز بالنوافذ.</string>
     <string name="device_connect_again">إعادة الاتصال</string>
     <!-- "Always allow from this computer" is the TV's own wording -->
-    <string name="device_not_allowed_hint">ثم اضغط «سماح» على التلفاز وفعّل «Always allow from this computer».</string>
-    <string name="device_offline">غير متصل</string>
+    <string name="device_not_allowed_hint">ثم اضغط «سماح» على التلفاز وحدّد «السماح دائماً من هذا الحاسوب».</string>
+    <string name="device_offline">غير متاح</string>
     <!-- %1$s is how long ago, like "5 minutes ago", or device_a_while_ago -->
     <string name="device_offline_text">شوهد آخر مرة %1$s. سيعيد الاتصال تلقائياً عند عودة التلفاز للعمل.</string>
     <string name="device_a_while_ago">منذ فترة</string>
@@ -1537,23 +1537,23 @@
     <!-- GuideCard.kt: turning on debugging. **…** marks the TV's own menu names; keep the stars. -->
     <!-- A brand chip: any TV not listed -->
     <string name="guide_brand_other">أخرى</string>
-    <string name="guide_unlock_google_tv">على التلفاز: **Settings ← System ← About**. اضغط موافق على **Android TV OS build** 7 مرات حتى يظهر أنك أصبحت مطوّراً.</string>
-    <string name="guide_unlock_build">على التلفاز: **Settings ← Device Preferences ← About**. اضغط موافق على **Build** 7 مرات.</string>
-    <string name="guide_unlock_fire_tv">على التلفاز: **Settings ← My Fire TV ← About**. اضغط موافق على الصف الأول، اسم Fire TV الخاص بك، 7 مرات.</string>
-    <string name="guide_unlock_other">على التلفاز، افتح **Settings**. هل يوجد **System**؟ إذن فهو Google TV: انتقل إلى **System ← About** واضغط موافق على **Android TV OS build** 7 مرات. هل يوجد **Device Preferences**؟ إذن فهو Android TV: انتقل إلى **Device Preferences ← About** واضغط موافق على **Build** 7 مرات.</string>
+    <string name="guide_unlock_google_tv">على التلفاز: **Settings → System → About**. اضغط موافق على **Android TV OS build** 7 مرات حتى يظهر أنك أصبحت مطوّراً.</string>
+    <string name="guide_unlock_build">على التلفاز: **Settings → Device Preferences → About**. اضغط موافق على **Build** 7 مرات.</string>
+    <string name="guide_unlock_fire_tv">على التلفاز: **Settings → My Fire TV → About**. اضغط موافق على الصف الأول، اسم Fire TV الخاص بك، 7 مرات.</string>
+    <string name="guide_unlock_other">على التلفاز، افتح **Settings**. هل يوجد **System**؟ إذن فهو Google TV: انتقل إلى **System → About** واضغط موافق على **Android TV OS build** 7 مرات. هل يوجد **Device Preferences**؟ إذن فهو Android TV: انتقل إلى **Device Preferences → About** واضغط موافق على **Build** 7 مرات.</string>
     <string name="guide_debug_title_wireless">تشغيل تصحيح الأخطاء اللاسلكي</string>
     <string name="guide_debug_done_wireless">تصحيح الأخطاء اللاسلكي مفعّل</string>
     <string name="guide_debug_title_adb">تشغيل تصحيح أخطاء ADB</string>
     <string name="guide_debug_done_adb">تصحيح أخطاء ADB مفعّل</string>
-    <string name="guide_debug_google_tv">عد إلى **System ← Developer options**. شغّل **Wireless debugging**. تسميه التلفازات الأقدم **USB debugging**.</string>
-    <string name="guide_debug_android_tv">عد إلى **Device Preferences ← Developer options**. شغّل **Wireless debugging**. تملك التلفازات الأقدم **USB debugging** و**Network debugging** بدلاً من ذلك: شغّل كليهما.</string>
-    <string name="guide_debug_fire_tv">عد إلى **My Fire TV ← Developer options**. شغّل **ADB debugging**.</string>
-    <string name="guide_debug_xiaomi">عد إلى **Device Preferences ← Developer options**. شغّل **Wireless debugging**. تسميه التلفازات الأقدم **USB debugging**.</string>
-    <string name="guide_debug_xgimi">عد إلى **Device Preferences ← Developer options**. شغّل **Wireless debugging**. تملك أجهزة العرض الأقدم **USB debugging** ثم **Network debugging** إن كان مدرجاً: شغّل كليهما.</string>
+    <string name="guide_debug_google_tv">عد إلى **System → Developer options**. شغّل **Wireless debugging**. تسميه التلفازات الأقدم **USB debugging**.</string>
+    <string name="guide_debug_android_tv">عد إلى **Device Preferences → Developer options**. شغّل **Wireless debugging**. تملك التلفازات الأقدم **USB debugging** و**Network debugging** بدلاً من ذلك: شغّل كليهما.</string>
+    <string name="guide_debug_fire_tv">عد إلى **My Fire TV → Developer options**. شغّل **ADB debugging**.</string>
+    <string name="guide_debug_xiaomi">عد إلى **Device Preferences → Developer options**. شغّل **Wireless debugging**. تسميه التلفازات الأقدم **USB debugging**.</string>
+    <string name="guide_debug_xgimi">عد إلى **Device Preferences → Developer options**. شغّل **Wireless debugging**. تملك أجهزة العرض الأقدم **USB debugging** ثم **Network debugging** إن كان مدرجاً: شغّل كليهما.</string>
     <string name="guide_debug_other">ارجع مستوى واحداً وافتح **Developer options**. شغّل **Wireless debugging**. تملك التلفازات الأقدم **USB debugging** وبعضها **Network debugging** أيضاً: شغّل ما هو متوفر.</string>
-    <string name="guide_pair_google_tv">**System ← Developer options ← Wireless debugging ← Pair device with pairing code**</string>
-    <string name="guide_pair_android_tv">**Device Preferences ← Developer options ← Wireless debugging ← Pair device with pairing code**</string>
-    <string name="guide_pair_other">**Developer options ← Wireless debugging ← Pair device with pairing code**</string>
+    <string name="guide_pair_google_tv">**System → Developer options → Wireless debugging → Pair device with pairing code**</string>
+    <string name="guide_pair_android_tv">**Device Preferences → Developer options → Wireless debugging → Pair device with pairing code**</string>
+    <string name="guide_pair_other">**Developer options → Wireless debugging → Pair device with pairing code**</string>
     <string name="guide_pick_tv">اختر تلفازك</string>
     <string name="guide_unlock_title">فتح خيارات المطوّر</string>
     <string name="guide_unlock_done">تم فتح خيارات المطوّر</string>
@@ -1573,9 +1573,9 @@
     </plurals>
     <string name="guide_done">تم</string>
     <string name="guide_tip_same_wifi">أبقِ الهاتف والتلفاز على شبكة Wi-Fi نفسها. غالباً ما تفصل شبكات الضيوف الأجهزة عن بعضها.</string>
-    <string name="guide_tip_debugging_off">هل أُوقف تصحيح الأخطاء تلقائياً؟ تعيده بعض التلفازات إلى الإيقاف بعد إعادة التشغيل. أعد تشغيله وستجد هذه الشاشة التلفاز مجدداً.</string>
+    <string name="guide_tip_debugging_off">هل أُوقف تصحيح الأخطاء تلقائياً؟ تعيده بعض التلفازات إلى الإيقاف بعد إعادة التشغيل. شغّله من جديد وستجد هذه الشاشة التلفاز مجدداً.</string>
     <string name="guide_tip_vega">لم تظهر خيارات المطوّر بعد 7 ضغطات؟ تعمل أجهزة Fire TV الأحدث بنظام Vega OS وهو ليس أندرويد، ولا يستطيع Tellyscope الوصول إليها.</string>
-    <string name="guide_tip_by_ip">لا يزال لا شيء؟ أضف التلفاز بعنوان IP الخاص به من إعدادات الشبكة في التلفاز.</string>
+    <string name="guide_tip_by_ip">لم يظهر شيء بعد؟ أضف التلفاز بعنوان IP الخاص به من إعدادات الشبكة في التلفاز.</string>
     <string name="guide_help_title">يتعذر العثور على تلفازك؟</string>
     <string name="guide_add_by_ip">إضافة بعنوان IP</string>
     <string name="guide_close">إغلاق</string>
@@ -1624,7 +1624,7 @@
     <string name="remote_touchpad_tap">انقر للموافقة</string>
     <string name="remote_pointer">المؤشر</string>
     <string name="remote_pointer_drag">اسحب لتحريك المؤشر</string>
-    <string name="remote_pointer_tap">انقر للنقر · إصبعان للتمرير</string>
+    <string name="remote_pointer_tap">المس للنقر · إصبعان للتمرير</string>
     <string name="remote_pointer_refused">لا يسمح هذا التلفاز بذلك</string>
     <string name="remote_controller">وحدة تحكم الألعاب</string>
     <string name="remote_mode_dpad_line">أسهم وموافق، مثل ريموت التلفاز</string>
@@ -1673,8 +1673,8 @@
     <string name="settings_title">الإعدادات</string>
     <string name="settings_back_to_tv">العودة إلى صفحة التلفاز</string>
     <string name="settings_check_updates">التحقق من التحديثات</string>
-    <string name="settings_check_updates_alpha">كل 5 دقائق في نسخ alpha، يسأل GitHub ما إذا صدر إصدار أحدث من Tellyscope. لا يتم تحميل أي شيء.</string>
-    <string name="settings_check_updates_release">كل 30 دقيقة، يسأل GitHub ما إذا صدر إصدار أحدث من Tellyscope. لا يتم تحميل أي شيء.</string>
+    <string name="settings_check_updates_alpha">كل 5 دقائق في نسخ alpha، يسأل Tellyscope موقع GitHub عمّا إذا صدر إصدار أحدث. لا يتم تنزيل أي شيء.</string>
+    <string name="settings_check_updates_release">كل 30 دقيقة، يسأل Tellyscope موقع GitHub عمّا إذا صدر إصدار أحدث. لا يتم تنزيل أي شيء.</string>
     <string name="settings_key_haptics">اهتزاز عند ضغط الأزرار</string>
     <string name="settings_key_haptics_text">نبضة خفيفة مع كل زر في الريموت.</string>
     <string name="settings_report">الإبلاغ عن مشكلة</string>
@@ -1685,8 +1685,8 @@
     <string name="whats_new_back">العودة إلى الإعدادات</string>
     <string name="whats_new_installed">مثبّت</string>
     <string name="whats_new_new">جديد</string>
-    <string name="whats_new_improved">محسّن</string>
-    <string name="whats_new_fixed">مُصلح</string>
+    <string name="whats_new_improved">تحسينات</string>
+    <string name="whats_new_fixed">إصلاحات</string>
     <string name="whats_new_update_out">صدر Tellyscope %1$s</string>
     <string name="whats_new_you_have">لديك %1$s.</string>
     <string name="whats_new_update">تحديث</string>
@@ -1734,7 +1734,7 @@
     <string name="connect_not_accepted">لم يقبل التلفاز الاتصال.</string>
     <string name="connect_check_awake">هل التلفاز مشغّل ومستيقظ؟</string>
     <string name="connect_check_denied">هل أُغلقت النافذة على التلفاز أم تم الضغط على رفض؟ حاول مجدداً وسيُسأل مرة أخرى.</string>
-    <string name="connect_check_restart">توقف بعض التلفازات التصحيح بعد إعادة التشغيل. أعد تشغيله.</string>
+    <string name="connect_check_restart">توقف بعض التلفازات التصحيح بعد إعادة التشغيل. شغّله مجدداً.</string>
     <string name="connect_cant_reach">يتعذر الوصول إلى التلفاز</string>
     <string name="connect_off_wifi">هذا الهاتف غير متصل بشبكة Wi-Fi. اتصل بشبكة Wi-Fi نفسها مع التلفاز ثم حاول مجدداً.</string>
     <string name="connect_off_wifi_waiting">هذا الهاتف غير متصل بشبكة Wi-Fi. اتصل بشبكة Wi-Fi نفسها مع التلفاز. سيتابع Tellyscope بمجرد اتصالك.</string>
@@ -1747,8 +1747,8 @@
     <string name="connect_bullet">•  %1$s</string>
     <string name="connect_allow_title">اسمح على تلفازك</string>
     <!-- **…** marks bold text; keep the marks around the TV's button names -->
-    <string name="connect_allow_text_key">ستظهر نافذة على تلفازك. تحقق من تطابق مفتاحها مع مفتاح هذا الهاتف، ثم فعّل **Always allow** واختر **Allow**.</string>
-    <string name="connect_allow_text">ستظهر نافذة على تلفازك. فعّل **Always allow** واختر **Allow**.</string>
+    <string name="connect_allow_text_key">ستظهر نافذة على تلفازك. تحقق من تطابق مفتاحها مع مفتاح هذا الهاتف، ثم حدّد **السماح دائماً** واختر **سماح**.</string>
+    <string name="connect_allow_text">ستظهر نافذة على تلفازك. حدّد **السماح دائماً** ثم اختر **سماح**.</string>
     <string name="connect_phone_key">مفتاح هذا الهاتف</string>
     <!-- %1$d is seconds waited so far -->
     <string name="connect_waiting">بانتظار التلفاز… %1$d ث</string>
@@ -1832,7 +1832,7 @@
     <string name="scan_off_wifi_title">هذا الهاتف غير متصل بشبكة Wi-Fi</string>
     <string name="scan_off_wifi_text">اتصل بشبكة Wi-Fi نفسها مع تلفازك. سيبحث Tellyscope عنه مجدداً فور اتصالك.</string>
     <string name="scan_open_wifi">فتح إعدادات Wi-Fi</string>
-    <string name="scan_ip_hint">ستجده على التلفاز ضمن Settings ← Network ← شبكة Wi-Fi الخاصة بك.</string>
+    <string name="scan_ip_hint">ستجده على التلفاز ضمن الإعدادات ← الشبكة ← شبكة Wi-Fi الخاصة بك.</string>
     <!-- %1$s is the phone's address range, in CIDR form -->
     <string name="scan_subnet">شبكة Wi-Fi الخاصة بك: %1$s</string>
     <string name="scan_cancel">إلغاء</string>
@@ -1898,7 +1898,7 @@
     <!-- Nearby devices permission (also shown on the welcome screen) -->
     <string name="permission_title">العثور على التلفازات على شبكة Wi-Fi</string>
     <string name="permission_local_network_text">يسأل أندرويد قبل أن يتواصل التطبيق مع الأجهزة الأخرى على شبكة Wi-Fi. يتصل Tellyscope فقط بالتلفازات التي تختارها.</string>
-    <string name="permission_denied">بدون ذلك، لا يستطيع Tellyscope رؤية أي تلفاز. في الإعدادات، افتح Permissions ← Nearby devices واختر Allow.</string>
+    <string name="permission_denied">بدون ذلك، لا يستطيع Tellyscope رؤية أي تلفاز. في الإعدادات، افتح «الأذونات» ← «الأجهزة المجاورة» واختر «السماح».</string>
     <string name="permission_open_settings">فتح الإعدادات</string>
     <string name="permission_ask_again">السؤال مجدداً</string>
 
