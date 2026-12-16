@@ -190,6 +190,12 @@ class DeviceListsTest {
         assertEquals(2, (find("XGIMI", "Halo+", name = "TCL X100") as ListMatch.Maker).entries.size)
     }
 
+    @Test fun aDeviceNameVaguerThanTheModelLeavesItToTheModel() {
+        // "MoGo" fits four lists, the model one: the model's list, not the four.
+        assertEquals("xgimi-mogo-2", (findMogo("XGIMI", "MoGo 2", name = "MoGo") as ListMatch.Model).entry.id)
+        assertEquals(ListMatch.Model(fakes.devices[0]), find("XGIMI", "MoGo 2", name = "MoGo"))
+    }
+
     @Test fun theMakerIsFoundInsideALongCompanyName() {
         assertEquals(ListMatch.Model(fakes.devices[0]), find("Chengdu XGIMI Tech Co., Ltd.", "MoGo 2"))
         assertEquals(listOf("xgimi-mogo-2", "xgimi-horizon"), (find("Chengdu XGIMI Tech Co., Ltd.", "Halo+") as ListMatch.Maker).entries.map { it.id })

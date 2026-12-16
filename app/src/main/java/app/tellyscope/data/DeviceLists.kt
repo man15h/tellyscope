@@ -85,14 +85,16 @@ private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
 
 /**
  * The lists whose name (by words) or id (by `-` parts) holds the TV's Android device [name] as whole
- * words, when all are from the TV's maker; else those that hold its model. The name is the owner's to
- * change, so "Living room", or another maker's model, leaves it to the model.
+ * words, when all are from the TV's maker and fewer than its model fits; else those that hold its model.
+ * The name is the owner's to change, so "Living room", another maker's model, or a vaguer name than the
+ * model leaves it to the model.
  */
 private fun modelFits(devices: List<ListEntry>, makers: Map<String, String>, props: Map<String, String?>, name: String?): List<ListEntry> {
     fun fits(s: String?) = squash(s.orEmpty()).takeIf { it.length >= 3 }
         ?.let { m -> devices.filter { wordsFit(m, it.name.split(' ')) || wordsFit(m, it.id.split('-')) } }.orEmpty()
     val tv = tvMakers(makers, props)
-    return fits(name).takeIf { it.isNotEmpty() && it.all { e -> squash(makers.getValue(e.id)) in tv } } ?: fits(props["model"])
+    val model = fits(props["model"])
+    return fits(name).takeIf { n -> n.isNotEmpty() && n.all { squash(makers.getValue(it.id)) in tv } && (model.isEmpty() || n.size < model.size) } ?: model
 }
 
 /**
