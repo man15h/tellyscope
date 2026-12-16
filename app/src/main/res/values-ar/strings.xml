@@ -397,6 +397,8 @@
     <string name="copy_install_refused_broken">هذا الملف ليس تطبيقاً صالحاً للتشغيل. قد يكون تالفاً أو نزل جزء منه فقط؛ حاول تحميله مجدداً.</string>
     <string name="copy_install_refused_unknown">لم يثبّت التلفاز %1$s.</string>
     <string name="copy_not_an_app">هذا الملف ليس تطبيق أندرويد. اختر ملف .apk، أو عدة ملفات .apk مجزأة، أو حزمة .apks أو .xapk.</string>
+    <!-- %1$s is the file's name -->
+    <string name="copy_not_an_app_file">%1$s ليس تطبيق أندرويد، أو أنه تالف.</string>
     <string name="copy_sideload_lost">فُقد الاتصال بالتلفاز أثناء العملية. تحقق من أنه لا يزال مشغلاً ومتصلاً ثم حاول مجدداً.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
@@ -407,6 +409,8 @@
     <string name="copy_send_failed">تعذر إرسال %1$s. تحقق من أن التلفاز لا يزال متصلاً وأن لديه مساحة كافية.</string>
     <string name="copy_send_failed_off_wifi">تعذر إرسال %1$s. هذا الهاتف غير متصل بشبكة Wi-Fi.</string>
     <string name="copy_save_failed">تعذر حفظ %1$s. تحقق من أن التلفاز لا يزال متصلاً وأن الهاتف يملك مساحة كافية.</string>
+    <!-- %1$s is the file's name -->
+    <string name="copy_get_failed">تعذر جلب %1$s من التلفاز. تحقق من أن التلفاز لا يزال متصلاً وأن الهاتف يملك مساحة كافية.</string>
     <string name="copy_deleted">تم حذف %1$s من التلفاز</string>
     <string name="copy_cancelled_send">تم الإلغاء. لم يُترك شيء على التلفاز.</string>
     <string name="copy_cancelled_save">تم الإلغاء. لم يُحفظ شيء.</string>
@@ -492,6 +496,7 @@
     <string name="copy_player_cant_open">تعذر فتح %1$s على التلفاز</string>
     <string name="copy_player_nothing_opens">لا يستطيع أي شيء على التلفاز فتح %1$s</string>
     <string name="copy_cant_open">تعذر على التلفاز فتح %1$s. إذا كان معطّلاً، ففعّله في التطبيقات.</string>
+    <string name="copy_search_refused">لم يفتح %1$s البحث الخاص به.</string>
     <string name="copy_left_dock_one">تمت إزالة تثبيت %1$s، لذا غادر زره الريموت.</string>
     <plurals name="copy_left_dock">
         <item quantity="zero">تمت إزالة تثبيت %1$d تطبيقات، لذا غادرت أزرارها الريموت.</item>
@@ -1138,7 +1143,6 @@
     <string name="tabs_tweaks">التعديلات</string>
     <string name="tabs_remote">الريموت</string>
     <string name="tabs_install_app">تثبيت تطبيق</string>
-    <string name="tabs_upload_files">رفع ملفات</string>
     <!-- Fills "As of %1$s" on the storage card when the TV was never seen -->
     <string name="tabs_last_visit">آخر زيارة</string>
     <string name="tabs_files_offline">اتصل بالتلفاز لرؤية ملفاته.</string>
@@ -1605,6 +1609,14 @@
     <string name="remote_mute">كتم الصوت أو إلغاء كتمه</string>
     <string name="remote_volume_up">رفع الصوت</string>
     <string name="remote_volume_down">خفض الصوت</string>
+    <string name="remote_previous">السابق</string>
+    <string name="remote_next">التالي</string>
+    <string name="remote_play">تشغيل</string>
+    <string name="remote_pause">إيقاف مؤقت</string>
+    <string name="remote_paused">متوقف مؤقتاً</string>
+    <string name="remote_playing_on">قيد التشغيل على %1$s</string>
+    <string name="remote_open_player">فتح المشغّل</string>
+    <string name="remote_search_in">البحث في %1$s</string>
     <string name="remote_volume_fixed">مستوى الصوت ثابت عبر HDMI. استخدم ريموت التلفاز.</string>
     <string name="remote_dpad">لوحة الاتجاهات</string>
     <string name="remote_touchpad">لوحة اللمس</string>
@@ -1755,9 +1767,8 @@
     <string name="transfers_disabling">جارٍ التعطيل…</string>
     <string name="transfers_debloat">تنظيف التطبيقات</string>
     <string name="transfers_send_file">إرسال ملف</string>
-    <!-- Menu item: send a file to this folder on the TV; %1$s is the folder's name -->
-    <string name="transfers_to_folder">إلى %1$s</string>
-    <string name="transfers_tap_to_save">اضغط على ملف لفتحه على التلفاز، أو حفظه، أو حذفه.</string>
+    <string name="transfers_tap_to_save">اضغط على ملف لفتحه على التلفاز، أو تثبيته، أو حفظه، أو حذفه.</string>
+    <string name="transfers_install_on_tv">التثبيت على التلفاز</string>
     <string name="transfers_save">حفظ على هاتفك</string>
     <string name="transfers_delete">حذف على التلفاز</string>
     <!-- %1$s is the file's name -->
@@ -1782,6 +1793,8 @@
         <item quantity="other">%1$d جزء</item>
     </plurals>
     <string name="transfers_sending_percent">جارٍ الإرسال إلى التلفاز · %1$d%%</string>
+    <!-- Copying an app file from the TV to the phone before installing it -->
+    <string name="transfers_getting">جارٍ جلبه من التلفاز</string>
     <string name="transfers_installing">جارٍ التثبيت على التلفاز…</string>
     <!-- %1$s is the TV's own message, untranslated -->
     <string name="transfers_tv_said">قال التلفاز: %1$s</string>
@@ -1906,4 +1919,19 @@
     <string name="welcome_step_1">شغّل تصحيح الأخطاء على تلفازك. توضح الشاشة التالية الطريقة حسب علامته التجارية.</string>
     <string name="welcome_step_2">يعثر Tellyscope على التلفاز على شبكة Wi-Fi الخاصة بك.</string>
     <string name="welcome_step_3">أدخل الرمز الذي يعرضه التلفاز، أو اختر سماح عندما يطلب ذلك.</string>
+    <!-- Mirroring: the notification while the phone's screen is on the TV -->
+    <string name="mirror_channel">انعكاس الشاشة</string>
+    <string name="mirror_note">انعكاس الشاشة على %1$s</string>
+    <string name="mirror_note_silent">انعكاس الشاشة على %1$s، بدون صوت</string>
+    <string name="mirror_starting">جارٍ البدء على %1$s…</string>
+    <string name="mirror_end_tv_left">توقف البث: أغلق التلفاز انعكاس الشاشة</string>
+    <string name="mirror_end_capture">توقف البث: أوقف أندرويد التقاط الشاشة</string>
+    <string name="mirror_end_offline">توقف البث: تعذر الوصول إلى التلفاز</string>
+    <string name="mirror_end_link">توقف البث: انقطع الاتصال بالتلفاز</string>
+    <string name="mirror_end_not_installed">توقف البث: رفض التلفاز تثبيت مستقبِل انعكاس الشاشة</string>
+    <string name="mirror_end_no_answer">توقف البث: لم يبدأ مستقبِل انعكاس الشاشة على التلفاز</string>
+    <string name="mirror_end_too_old">توقف البث: يحتاج هذا التلفاز إلى أندرويد 10 أو أحدث</string>
+    <!-- Overview's Cast tile -->
+    <string name="transfers_cast">بث</string>
+    <string name="transfers_stop_casting">إيقاف البث</string>
 </resources>
