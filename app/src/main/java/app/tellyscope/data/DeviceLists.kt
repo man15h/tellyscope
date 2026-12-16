@@ -102,6 +102,9 @@ private fun tvMakers(makers: Map<String, String>, props: Map<String, String?>): 
     return (equal + within).distinct()
 }
 
+/** The maker a Fire TV reports, squashed, whoever built it. */
+private const val FIRE_TV_MAKER = "amazon"
+
 private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
 
 /** Words a TV's or list's name adds around the model: "XGIMI MoGo 2 projector" is MoGo 2. */
@@ -169,7 +172,7 @@ private fun gives(entry: ListEntry, field: String): Boolean = with(entry.reports
 }
 
 /**
- * The TV's list by what it reports, among its maker's lists: a device or product code that
+ * The TV's list by what it reports, among its maker's lists, or every maker's for "Amazon": a device or product code that
  * differs rules a list out, and a list loses to one that agrees on a value it [gives] otherwise. One list left:
  * the TV's, where a list alone on a value other lists hold too ("Smart TV Pro") needs a second one.
  * Several left: they are the suggestions. None agrees: lists whose names are close are, where the TV's model or device [name] is whole
@@ -178,9 +181,10 @@ private fun gives(entry: ListEntry, field: String): Boolean = with(entry.reports
 fun byValues(devices: List<ListEntry>, props: Map<String, String?>, name: String? = null): ListMatch {
     val makers = listMakers(devices)
     val tv = tvMakers(makers, props).firstOrNull() ?: return ListMatch.None
-    val own = devices.filter { squash(makers.getValue(it.id)) == tv }
-    val maker = own.firstOrNull()?.let { makers.getValue(it.id) } ?: return ListMatch.None
-    fun agreementOf(e: ListEntry, ruleOut: Boolean = true) = agreement(e, maker, props, name, ruleOut)
+    val maker = devices.firstOrNull { squash(makers.getValue(it.id)) == tv }?.let { makers.getValue(it.id) } ?: return ListMatch.None
+    // A Fire TV another maker builds reports "Amazon" as its manufacturer (issue #290), so it may be any maker's list.
+    val own = if (tv == FIRE_TV_MAKER) devices else devices.filter { squash(makers.getValue(it.id)) == tv }
+    fun agreementOf(e: ListEntry, ruleOut: Boolean = true) = agreement(e, makers.getValue(e.id), props, name, ruleOut)
     val agreed = own.associateWith { agreementOf(it) }.filterValues { it.isNotEmpty() }
     if (agreed.isNotEmpty()) {
         val all = agreed.keys.toList()
