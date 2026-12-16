@@ -2735,6 +2735,9 @@ class TellyscopeViewModel(
         if (!paused) readPlaying()
     }
 
+    /** Each TV's deck as last read, by id, so [Remote.remembered] keeps a player that drops its session. For as long as the app runs. */
+    private val seen = HashMap<String, List<NowPlaying>>()
+
     private fun readPlaying() {
         playingJob?.cancel()
         val id = _state.value.selectedId ?: return
@@ -2744,7 +2747,8 @@ class TellyscopeViewModel(
             while (true) {
                 try {
                     val known = RemoteButtons.streamingApps(_state.value.device.apps, SharedLists.state.value.streaming).mapTo(HashSet()) { it.packageName }
-                    val deck = source.players(id, known)
+                    val deck = Remote.remembered(source.players(id, known), seen[id].orEmpty())
+                    if (deck.isNotEmpty()) seen[id] = deck
                     val now = deck.firstOrNull()
                     if (now != null) seenAt = System.currentTimeMillis()
                     // An empty read keeps the card for a while, so skipping a track doesn't hide it.
