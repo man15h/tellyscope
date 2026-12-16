@@ -11,6 +11,7 @@ import app.tellyscope.data.ListGroup
 import app.tellyscope.data.ListIndex
 import app.tellyscope.data.ListMatch
 import app.tellyscope.data.ListPackage
+import app.tellyscope.data.Reports
 import app.tellyscope.data.UiText
 import app.tellyscope.data.matches
 import app.tellyscope.data.notSuggested
@@ -124,7 +125,7 @@ class DeviceListsTest {
         assertEquals(ListMatch.None, lists.find(index, "sn:two", mapOf("manufacturer" to "Zeta", "model" to "Z1")))
     }
 
-    private fun entry(id: String, name: String) = ListEntry(id, name, null, 30, "devices/$id.json", "0".repeat(64))
+    private fun entry(id: String, name: String, reports: Reports = Reports()) = ListEntry(id, name, null, 30, "devices/$id.json", "0".repeat(64), reports)
 
     private val fakes = ListIndex(
         null,
@@ -142,13 +143,12 @@ class DeviceListsTest {
 
     @Test fun oneListNamedAfterTheModelIsTheTvsList() {
         // Case, spaces and dashes don't count.
-        assertEquals(ListMatch.Model(fakes.devices[0]), find("Xgimi", "MOGO-2"))
+        assertEquals(ListMatch.Model(fakes.devices[0], byValues = true), find("Xgimi", "MOGO-2"))
     }
 
-    @Test fun twoListsForTheModelFallBackToTheMaker() {
-        val m = find("TCL", "P7") as ListMatch.Maker
-        assertEquals("TCL", m.maker)
-        assertEquals(listOf("tcl-p7-2021", "tcl-p7-2023", "tcl-x100"), m.entries.map { it.id })
+    @Test fun aModelTooShortToAgreeFindsNoList() {
+        // "P7" is two letters: it agrees with nothing, and no maker's lists stand in any more.
+        assertEquals(ListMatch.None, find("TCL", "P7"))
     }
 
     private val mogos = ListIndex(
@@ -166,73 +166,94 @@ class DeviceListsTest {
     private fun findMogo(manufacturer: String, model: String, index: ListIndex = mogos, name: String? = null) =
         DeviceLists(tmp.root).find(index, "sn:x", mapOf("manufacturer" to manufacturer, "model" to model), name)
 
-    @Test fun aMoGoThatSaysJustMoGoGetsTheMoGoLists() {
-        val m = findMogo("Chengdu XGIMI Technology Co., Ltd.", "MoGo") as ListMatch.Maker
+    private val fourMogos = listOf("xgimi-mogo-2", "xgimi-mogo-3-pro", "xgimi-mogo-4", "xgimi-mogo-4-laser")
+
+    @Test fun aMoGoThatSaysJustMoGoGetsTheMoGoListsToChooseFrom() {
+        val m = findMogo("Chengdu XGIMI Technology Co., Ltd.", "MoGo") as ListMatch.Suggest
         assertEquals("XGIMI", m.maker)
-        assertEquals(listOf("xgimi-mogo-2", "xgimi-mogo-3-pro", "xgimi-mogo-4", "xgimi-mogo-4-laser"), m.entries.map { it.id })
-        // One of the fits from another maker: every XGIMI list, not a guess among them.
+        assertTrue(m.near)
+        assertEquals(fourMogos, m.entries.map { it.id })
+        // Another maker's MoGo is not among them.
         val other = ListIndex(null, mogos.devices + entry("acme-mogo", "Acme MoGo"))
-        assertEquals(5, (findMogo("XGIMI", "MoGo", other) as ListMatch.Maker).entries.size)
+        assertEquals(fourMogos, (findMogo("XGIMI", "MoGo", other) as ListMatch.Suggest).entries.map { it.id })
     }
 
     @Test fun theDeviceNameFindsTheListBeforeTheModel() {
         val xgimi = "Chengdu XGIMI Technology Co., Ltd."
         assertEquals("xgimi-mogo-3-pro", (findMogo(xgimi, "MoGo", name = "XGIMI MoGo 3 Pro") as ListMatch.Model).entry.id)
-        // No MoGo 2 Pro list: the model decides, and "MoGo" fits four.
-        assertEquals(4, (findMogo(xgimi, "MoGo", name = "XGIMI MoGo 2 Pro") as ListMatch.Maker).entries.size)
+        // No MoGo 2 Pro list: the close ones to choose from.
+        assertEquals(fourMogos, (findMogo(xgimi, "MoGo", name = "XGIMI MoGo 2 Pro") as ListMatch.Suggest).entries.map { it.id })
     }
 
     @Test fun aDeviceNameThatFitsNoListOfTheMakersLeavesItToTheModel() {
-        assertEquals(4, (findMogo("XGIMI", "MoGo", name = "Living room") as ListMatch.Maker).entries.size)
-        assertEquals(ListMatch.Model(fakes.devices[0]), find("XGIMI", "MoGo 2", name = "Living room"))
+        assertEquals(fourMogos, (findMogo("XGIMI", "MoGo", name = "Living room") as ListMatch.Suggest).entries.map { it.id })
+        assertEquals(ListMatch.Model(fakes.devices[0], byValues = true), find("XGIMI", "MoGo 2", name = "Living room"))
         // Renamed to another maker's model: not taken.
-        assertEquals(ListMatch.Model(fakes.devices[0]), find("XGIMI", "MoGo 2", name = "TCL X100"))
-        assertEquals(2, (find("XGIMI", "Halo+", name = "TCL X100") as ListMatch.Maker).entries.size)
+        assertEquals(ListMatch.Model(fakes.devices[0], byValues = true), find("XGIMI", "MoGo 2", name = "TCL X100"))
+        assertEquals(ListMatch.None, find("XGIMI", "Halo+", name = "TCL X100"))
     }
 
     @Test fun aDeviceNameVaguerThanTheModelLeavesItToTheModel() {
-        // "MoGo" fits four lists, the model one: the model's list, not the four.
         assertEquals("xgimi-mogo-2", (findMogo("XGIMI", "MoGo 2", name = "MoGo") as ListMatch.Model).entry.id)
-        assertEquals(ListMatch.Model(fakes.devices[0]), find("XGIMI", "MoGo 2", name = "MoGo"))
+        assertEquals(ListMatch.Model(fakes.devices[0], byValues = true), find("XGIMI", "MoGo 2", name = "MoGo"))
     }
 
     @Test fun theMakerIsFoundInsideALongCompanyName() {
-        assertEquals(ListMatch.Model(fakes.devices[0]), find("Chengdu XGIMI Tech Co., Ltd.", "MoGo 2"))
-        assertEquals(listOf("xgimi-mogo-2", "xgimi-horizon"), (find("Chengdu XGIMI Tech Co., Ltd.", "Halo+") as ListMatch.Maker).entries.map { it.id })
-        assertEquals(2, (find("Zeta", "Halo+", brand = "XGIMI-Tech") as ListMatch.Maker).entries.size)
+        assertEquals(ListMatch.Model(fakes.devices[0], byValues = true), find("Chengdu XGIMI Tech Co., Ltd.", "MoGo 2"))
+        assertEquals(ListMatch.Model(fakes.devices[0], byValues = true), find("Zeta", "MoGo 2", brand = "XGIMI-Tech"))
     }
 
     @Test fun theMakerMustBeWholeWordsNotPartOfOne() {
-        assertEquals(ListMatch.None, find("XGIMITech", "Halo+"))
-        assertEquals(ListMatch.None, find("Shenzhen Xgimix Co", "Halo+"))
+        assertEquals(ListMatch.None, find("XGIMITech", "MoGo 2"))
+        assertEquals(ListMatch.None, find("Shenzhen Xgimix Co", "MoGo 2"))
         // Two makers in one name, or one too short to be told from a word, find none.
-        assertEquals(ListMatch.None, find("TCL XGIMI Joint Venture", "Halo+"))
-        assertEquals(ListMatch.None, findMogo("Vu Technologies", "Z1"))
-        assertEquals(1, (findMogo("Vu", "Z1") as ListMatch.Maker).entries.size)
+        assertEquals(ListMatch.None, find("TCL XGIMI Joint Venture", "MoGo 2"))
+        assertEquals(ListMatch.None, findMogo("Vu Technologies", "Premium"))
+        assertEquals("vu-premium", (findMogo("Vu", "Premium") as ListMatch.Model).entry.id)
     }
 
     @Test fun theModelMustBeWholeWordsNotPartOfOne() {
-        // "X10" is not "X100": the maker's lists, unticked, instead of the wrong model's.
-        assertTrue(find("TCL", "X10") is ListMatch.Maker)
-        assertEquals(ListMatch.Model(fakes.devices[4]), find("TCL", "X100"))
+        // "X10" is not "X100": no list rather than the wrong model's.
+        assertEquals(ListMatch.None, find("TCL", "X10"))
+        assertEquals(ListMatch.Model(fakes.devices[4], byValues = true), find("TCL", "X100"))
     }
 
     @Test fun theBrandFindsTheMakerWhenTheManufacturerDoesnt() {
         // Like a Philips TV, which reports its factory, TPV, as manufacturer.
-        assertEquals(ListMatch.Model(fakes.devices[0]), find("Zeta", "MoGo 2", brand = "XGIMI"))
-        assertEquals(2, (find("Zeta", "Halo+", brand = "XGIMI") as ListMatch.Maker).entries.size)
-    }
-
-    @Test fun aModelWithNoListGetsEveryListFromItsMaker() {
-        val m = find("XGIMI", "Halo+") as ListMatch.Maker
-        assertEquals(listOf("xgimi-mogo-2", "xgimi-horizon"), m.entries.map { it.id })
-        // A list named after the model, but from another maker, is not this TV's.
-        assertEquals(ListMatch.None, find("Zeta", "MoGo 2"))
+        assertEquals(ListMatch.Model(fakes.devices[0], byValues = true), find("Zeta", "MoGo 2", brand = "XGIMI"))
     }
 
     @Test fun noListForTheModelOrMakerIsNone() {
+        // No merged maker's list any more: a model with no list is none.
+        assertEquals(ListMatch.None, find("XGIMI", "Halo+"))
+        // A list named after the model, but from another maker, is not this TV's.
+        assertEquals(ListMatch.None, find("Zeta", "MoGo 2"))
         assertEquals(ListMatch.None, find("Zeta", "Z1"))
         assertEquals(ListMatch.None, find("", ""))
+    }
+
+    private val sonys = ListIndex(
+        null,
+        listOf(
+            entry("sony-a", "Sony BRAVIA A", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV3_4K"), chipset = listOf("mt5895"))),
+            entry("sony-b", "Sony BRAVIA B", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV2"), chipset = listOf("mt9612"))),
+        ),
+    )
+
+    private fun findSony(vararg props: Pair<String, String>) =
+        DeviceLists(tmp.root).find(sonys, "sn:x", mapOf("manufacturer" to "Sony", *props))
+
+    @Test fun aValueTwoListsShareNeedsASecondOne() {
+        val both = findSony("model" to "BRAVIA 4K GB") as ListMatch.Suggest
+        assertFalse(both.near)
+        assertEquals(listOf("sony-a", "sony-b"), both.entries.map { it.id })
+        assertEquals(ListMatch.Model(sonys.devices[0], byValues = true), findSony("model" to "BRAVIA 4K GB", "device" to "BRAVIA_ATV3_4K"))
+        // The chipset breaks the tie.
+        assertEquals(ListMatch.Model(sonys.devices[0], byValues = true), findSony("model" to "BRAVIA 4K GB", "platform" to "mt5895"))
+    }
+
+    @Test fun aDeviceCodeThatDiffersRulesAListOut() {
+        assertEquals(ListMatch.None, findSony("model" to "BRAVIA 4K GB", "device" to "BRAVIA_ATV9"))
     }
 
     @Test fun aKeepInOneOfTheMakersListsProtectsAnAppAnotherTurnsOff() {
