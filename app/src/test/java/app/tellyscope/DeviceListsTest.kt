@@ -137,8 +137,8 @@ class DeviceListsTest {
         ),
     )
 
-    private fun find(manufacturer: String, model: String, brand: String? = null) =
-        DeviceLists(tmp.root).find(fakes, "sn:x", mapOf("manufacturer" to manufacturer, "model" to model, "brand" to brand))
+    private fun find(manufacturer: String, model: String, brand: String? = null, name: String? = null) =
+        DeviceLists(tmp.root).find(fakes, "sn:x", mapOf("manufacturer" to manufacturer, "model" to model, "brand" to brand), name)
 
     @Test fun oneListNamedAfterTheModelIsTheTvsList() {
         // Case, spaces and dashes don't count.
@@ -163,8 +163,8 @@ class DeviceListsTest {
         ),
     )
 
-    private fun findMogo(manufacturer: String, model: String, index: ListIndex = mogos) =
-        DeviceLists(tmp.root).find(index, "sn:x", mapOf("manufacturer" to manufacturer, "model" to model))
+    private fun findMogo(manufacturer: String, model: String, index: ListIndex = mogos, name: String? = null) =
+        DeviceLists(tmp.root).find(index, "sn:x", mapOf("manufacturer" to manufacturer, "model" to model), name)
 
     @Test fun aMoGoThatSaysJustMoGoGetsTheMoGoLists() {
         val m = findMogo("Chengdu XGIMI Technology Co., Ltd.", "MoGo") as ListMatch.Maker
@@ -173,6 +173,21 @@ class DeviceListsTest {
         // One of the fits from another maker: every XGIMI list, not a guess among them.
         val other = ListIndex(null, mogos.devices + entry("acme-mogo", "Acme MoGo"))
         assertEquals(5, (findMogo("XGIMI", "MoGo", other) as ListMatch.Maker).entries.size)
+    }
+
+    @Test fun theDeviceNameFindsTheListBeforeTheModel() {
+        val xgimi = "Chengdu XGIMI Technology Co., Ltd."
+        assertEquals("xgimi-mogo-3-pro", (findMogo(xgimi, "MoGo", name = "XGIMI MoGo 3 Pro") as ListMatch.Model).entry.id)
+        // No MoGo 2 Pro list: the model decides, and "MoGo" fits four.
+        assertEquals(4, (findMogo(xgimi, "MoGo", name = "XGIMI MoGo 2 Pro") as ListMatch.Maker).entries.size)
+    }
+
+    @Test fun aDeviceNameThatFitsNoListOfTheMakersLeavesItToTheModel() {
+        assertEquals(4, (findMogo("XGIMI", "MoGo", name = "Living room") as ListMatch.Maker).entries.size)
+        assertEquals(ListMatch.Model(fakes.devices[0]), find("XGIMI", "MoGo 2", name = "Living room"))
+        // Renamed to another maker's model: not taken.
+        assertEquals(ListMatch.Model(fakes.devices[0]), find("XGIMI", "MoGo 2", name = "TCL X100"))
+        assertEquals(2, (find("XGIMI", "Halo+", name = "TCL X100") as ListMatch.Maker).entries.size)
     }
 
     @Test fun theMakerIsFoundInsideALongCompanyName() {
