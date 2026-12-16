@@ -235,8 +235,8 @@ class DeviceListsTest {
     private val sonys = ListIndex(
         null,
         listOf(
-            entry("sony-a", "Sony BRAVIA A", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV3_4K"), chipset = listOf("mt5895"))),
-            entry("sony-b", "Sony BRAVIA B", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV2"), chipset = listOf("mt9612"))),
+            entry("sony-a", "Sony BRAVIA A", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV3_4K"))),
+            entry("sony-b", "Sony BRAVIA B", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV2"))),
         ),
     )
 
@@ -248,16 +248,6 @@ class DeviceListsTest {
         assertFalse(both.near)
         assertEquals(listOf("sony-a", "sony-b"), both.entries.map { it.id })
         assertEquals(ListMatch.Model(sonys.devices[0], byValues = true), findSony("model" to "BRAVIA 4K GB", "device" to "BRAVIA_ATV3_4K"))
-        // The chipset breaks the tie.
-        assertEquals(ListMatch.Model(sonys.devices[0], byValues = true), findSony("model" to "BRAVIA 4K GB", "platform" to "mt5895"))
-    }
-
-    @Test fun aTieBreakNeverDropsAList() {
-        // A chipset no list names: both stay.
-        assertEquals(2, (findSony("model" to "BRAVIA 4K GB", "platform" to "mt9999") as ListMatch.Suggest).entries.size)
-        // One list doesn't name a chipset, so the chipset can't rule it out: all three stay.
-        val three = ListIndex(null, sonys.devices + entry("sony-c", "Sony BRAVIA C", Reports(model = listOf("BRAVIA 4K GB"), device = listOf("BRAVIA_ATV5"))))
-        assertEquals(3, (findSony("model" to "BRAVIA 4K GB", "platform" to "mt5895", index = three) as ListMatch.Suggest).entries.size)
     }
 
     @Test fun aTwoCharacterCodeAgreesWithTheListsOwnDevice() {

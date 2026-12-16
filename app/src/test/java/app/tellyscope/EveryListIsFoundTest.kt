@@ -22,7 +22,7 @@ import java.io.File
 
 /**
  * Every list is found by a TV that reports what the list's header says, not only the MoGo. The index is a copy
- * of the lists repo's `index.json` at b6a31249d7e4a36aa6abc6ed586c8518b3fab6a7, its first with `reports`.
+ * of the lists repo's `index.json` at 9905de7111deee8d3a1c79f49ed836833f9d3ffe, the TV's own values only.
  * This proves the matcher finds a list from the header's values; whether a real TV reports them, only real TVs show.
  * org.json is Android's, so this runs under Robolectric.
  */
@@ -38,7 +38,7 @@ class EveryListIsFoundTest {
 
     /**
      * A TV that reports [e]'s maker and its values together: the first model, device and product, a code
-     * (property unknown) in the first of those the header leaves empty, and its chipset, RAM and TCL client type.
+     * (property unknown) in the first of those the header leaves empty.
      */
     private fun tv(e: ListEntry, maker: String = makers.getValue(e.id)): Map<String, String?> {
         val r = e.reports
@@ -46,11 +46,7 @@ class EveryListIsFoundTest {
         val values = mapOf("model" to r.model, "device" to r.device, "product" to r.product)
             .mapValues { (_, v) -> v.firstOrNull() }
             .mapValues { (_, v) -> v ?: codes.removeFirstOrNull() }
-        return mapOf("manufacturer" to maker) + values + mapOf(
-            "platform" to r.chipset.firstOrNull(),
-            "ram_mb" to r.ramMb.firstOrNull()?.toString(),
-            "client_type" to r.clientType.firstOrNull(),
-        )
+        return mapOf("manufacturer" to maker) + values
     }
 
     private fun outcome(m: ListMatch, e: ListEntry): String = when (m) {
@@ -59,9 +55,9 @@ class EveryListIsFoundTest {
         ListMatch.None -> NONE
     }
 
-    /** Each list's [tv], changed by [change], found in [index]; by list id. */
-    private fun results(index: ListIndex = this.index, change: (Map<String, String?>) -> Map<String, String?> = { it }) =
-        index.devices.associate { it.id to outcome(DeviceLists(tmp.root).find(index, "sn:x", change(tv(it))), it) }
+    /** Each list's [tv], found in [index]; by list id. */
+    private fun results(index: ListIndex = this.index) =
+        index.devices.associate { it.id to outcome(DeviceLists(tmp.root).find(index, "sn:x", tv(it)), it) }
 
     /** No list lands on another list or on suggestions without it, the right ones end in none, and the counts hold. */
     private fun check(results: Map<String, String>, exact: Int, suggested: Int) {
@@ -79,14 +75,7 @@ class EveryListIsFoundTest {
         assertEquals("not read: ${ids - index.devices.map { it.id }.toSet()}", ids.size, index.devices.size)
     }
 
-    @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 370, suggested = 162)
-
-    /** Headers are free text: a chipset or memory worded otherwise than the TV reports never drops the right list. */
-    @Test fun aTieBreakUnlikeTheHeaderNeverDropsTheList() {
-        check(results { tv -> tv + ("platform" to tv["platform"]?.let { "not-$it" }) }, exact = 363, suggested = 169)
-        check(results { tv -> tv + ("ram_mb" to tv["ram_mb"]?.let { (it.toInt() * 3 / 4).toString() }) }, exact = 368, suggested = 164)
-        check(results { tv -> tv - setOf("platform", "ram_mb", "client_type") }, exact = 360, suggested = 172)
-    }
+    @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 360, suggested = 172)
 
     /**
      * An index without `reports`, as published before them or in anyone's own copy of the lists, still finds what
