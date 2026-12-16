@@ -10,6 +10,7 @@ import app.tellyscope.data.Reports
 import app.tellyscope.data.listMakers
 import app.tellyscope.data.parseIndex
 import app.tellyscope.data.squash
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -72,13 +73,13 @@ class EveryListIsFoundTest {
         assertEquals(among, suggested, results.count { it.value == SUGGESTED })
     }
 
-    @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 415, suggested = 117)
+    @Test fun everyListIsFoundByItsOwnValues() = check(results(), exact = 370, suggested = 162)
 
     /** Headers are free text: a chipset or memory worded otherwise than the TV reports never drops the right list. */
     @Test fun aTieBreakUnlikeTheHeaderNeverDropsTheList() {
-        check(results { tv -> tv + ("platform" to tv["platform"]?.let { "not-$it" }) }, exact = 411, suggested = 121)
-        check(results { tv -> tv + ("ram_mb" to tv["ram_mb"]?.let { (it.toInt() * 3 / 4).toString() }) }, exact = 415, suggested = 117)
-        check(results { tv -> tv - setOf("platform", "ram_mb", "client_type") }, exact = 411, suggested = 121)
+        check(results { tv -> tv + ("platform" to tv["platform"]?.let { "not-$it" }) }, exact = 363, suggested = 169)
+        check(results { tv -> tv + ("ram_mb" to tv["ram_mb"]?.let { (it.toInt() * 3 / 4).toString() }) }, exact = 368, suggested = 164)
+        check(results { tv -> tv - setOf("platform", "ram_mb", "client_type") }, exact = 360, suggested = 172)
     }
 
     /**
@@ -107,6 +108,44 @@ class EveryListIsFoundTest {
     /** "MoGo 2" is a run of whole words in "XGIMI MoGo 2", as the matcher reads names. */
     private fun wordsFit(model: String, words: List<String>) = words.indices.any { i ->
         words.drop(i).runningFold("") { run, w -> run + squash(w) }.drop(1).any { it == model }
+    }
+
+    /**
+     * TVs as Google Play's device list has them (`play-tvs.json`, whose `rule` says how they were picked): each
+     * reports a Play row's brand, model and code name, and a manufacturer only where one is sourced. Counted per
+     * list by its worst TV, by group. Lists whose code Play has only under other brands are named there, not run.
+     */
+    @Test fun everyListIsFoundByWhatPlaySaysItsTvReports() {
+        val play = JSONObject(File("src/test/resources/fixtures/play-tvs.json").readText())
+        val tvs = play.getJSONArray("tvs").let { a -> (0 until a.length()).map { a.getJSONObject(it) } }
+        val byId = index.devices.associateBy { it.id }
+        val wrong = mutableListOf<String>()
+        val suggested = mutableSetOf<String>()
+        val groups = mutableMapOf<String, MutableSet<String>>()
+        for (t in tvs) {
+            val e = byId.getValue(t.getString("list"))
+            val props = mapOf(
+                "brand" to t.getString("brand"),
+                "manufacturer" to t.optString("manufacturer").takeUnless { t.isNull("manufacturer") },
+                "model" to t.getString("model"),
+                "device" to t.getString("device"),
+            )
+            when (val o = outcome(find(props), e)) {
+                EXACT -> {}
+                SUGGESTED -> suggested += e.id
+                else -> wrong += "${e.id} from $props: $o"
+            }
+            groups.getOrPut(t.getString("group")) { mutableSetOf() } += e.id
+        }
+        assertEquals(emptyList<String>(), wrong)
+        val counts = groups.mapValues { (_, ids) -> listOf(ids.size, ids.count { it !in suggested }, ids.count { it in suggested }) }
+        // Lists, exact, among suggestions.
+        assertEquals(
+            "among suggestions: $suggested",
+            mapOf("model" to listOf(151, 53, 98), "adds" to listOf(117, 82, 35), "several" to listOf(42, 21, 21), "differs" to listOf(7, 6, 1)),
+            counts,
+        )
+        assertEquals(69, play.getJSONArray("other_brands").length())
     }
 
     @Test fun everyNameAloneFindsItsList() {

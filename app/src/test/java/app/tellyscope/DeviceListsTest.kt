@@ -271,6 +271,26 @@ class DeviceListsTest {
         assertEquals(ListMatch.None, findSony("model" to "BRAVIA 4K GB", "device" to "BRAVIA_ATV9"))
     }
 
+    @Test fun aValueAListDoesntGiveNeverCountsAgainstIt() {
+        // Like sony-kd-43x8200e, which gives only its device: a TV adding the model doesn't make the sibling that names it exact.
+        val two = ListIndex(null, listOf(sonys.devices[1], entry("sony-d", "Sony KD-43X8200E", Reports(device = listOf("BRAVIA_ATV2")))))
+        val both = findSony("model" to "BRAVIA 4K GB", "device" to "BRAVIA_ATV2", index = two) as ListMatch.Suggest
+        assertEquals(listOf("sony-b", "sony-d"), both.entries.map { it.id })
+    }
+
+    @Test fun theBrandsListsComeFirstWhenTheManufacturerIsAnotherMakers() {
+        // A Toshiba made by Hisense: Toshiba's lists, and Hisense's too, as the TV names both.
+        val index = ListIndex(
+            null,
+            listOf(
+                entry("toshiba-x", "Toshiba X", Reports(model = listOf("Toshiba TV"), device = listOf("hayward"))),
+                entry("hisense-y", "Hisense Y", Reports(model = listOf("Hisense TV"), device = listOf("hayward"))),
+            ),
+        )
+        val props = mapOf("manufacturer" to "Hisense", "brand" to "Toshiba", "model" to "Toshiba TV", "device" to "hayward")
+        assertEquals(ListMatch.Model(index.devices[0], byValues = true), DeviceLists(tmp.root).find(index, "sn:x", props))
+    }
+
     @Test fun aKeepInOneOfTheMakersListsProtectsAnAppAnotherTurnsOff() {
         val a = DeviceList("tcl-p7-2021", "TCL P7 2021", "Android TV 11", 30, setOf("com.tcl.hdmi"), listOf(ListGroup("Junk", listOf(ListPackage("com.tcl.ads", null, false)))))
         val b = DeviceList(
