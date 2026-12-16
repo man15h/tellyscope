@@ -2,6 +2,7 @@
 package app.tellyscope.adb
 
 import kotlinx.coroutines.CancellationException
+import java.net.URLEncoder
 import kotlin.math.roundToInt
 
 /**
@@ -151,11 +152,15 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      * Not every app answers the Search key, and this asks the app itself rather than the key. False
      * where `cmd package` can't say (Android 6 and older).
      */
-    suspend fun searchable(packageName: String): Boolean = searchActivity(packageName) != null
+    suspend fun searchable(packageName: String): Boolean = packageName in SEARCH_LINKS || searchActivity(packageName) != null
 
     /** Opens [packageName] on its search for [query], already checked with [sendable]. False when it didn't open. */
     suspend fun search(packageName: String, query: String): Boolean {
         require(Actions.PACKAGE.matches(packageName) && sendable(query))
+        SEARCH_LINKS[packageName]?.let { link ->
+            val url = link + URLEncoder.encode(query, "UTF-8").replace("+", "%20")
+            return start("-a $VIEW -d ${shellQuote(url)} -p $packageName")
+        }
         val activity = searchActivity(packageName) ?: return false
         return start("-n ${shellQuote(activity)} -a $SEARCH --es query ${shellQuote(query)}")
     }
@@ -275,6 +280,12 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
 
         /** Android's search request; the words go in its `query` extra. */
         private const val SEARCH = "android.intent.action.SEARCH"
+        private const val VIEW = "android.intent.action.VIEW"
+        /**
+         * Apps with no search activity that open on their results from a link, the words appended
+         * URL-encoded. YouTube on Android TV takes no search request, but its results link opens it there.
+         */
+        private val SEARCH_LINKS = mapOf("com.google.android.youtube.tv" to "https://www.youtube.com/results?search_query=")
 
         /** Fire TV's Settings, from Amazon's launcher: Fire OS 6 and later, then Fire OS 5. */
         val FIRE_SETTINGS = listOf("com.amazon.tv.launcher/.ui.MainSettingsActivity", "com.amazon.tv.launcher/.ui.SettingsActivity")

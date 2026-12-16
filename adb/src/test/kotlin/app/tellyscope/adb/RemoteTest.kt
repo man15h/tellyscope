@@ -362,9 +362,20 @@ class RemoteTest {
     }
 
     @Test fun searchOpensTheAppsSearchByNameWithTheWordsQuoted() = runTest {
-        val sh = FakeShell(mapOf("cmd package query-activities" to ok("$YT_SEARCH\n")))
-        assertTrue(Remote(sh).search("com.google.android.youtube.tv", "it's lofi"))
-        assertEquals("am start -n '$YT_SEARCH' -a android.intent.action.SEARCH --es query 'it'\\''s lofi' 2>&1", sh.ran.last())
+        val sh = FakeShell(mapOf("cmd package query-activities" to ok("$VLC_SEARCH\n")))
+        assertTrue(Remote(sh).search("org.videolan.vlc", "it's lofi"))
+        assertEquals("am start -n '$VLC_SEARCH' -a android.intent.action.SEARCH --es query 'it'\\''s lofi' 2>&1", sh.ran.last())
+    }
+
+    @Test fun youTubeSearchesByItsResultsLink() = runTest {
+        val sh = FakeShell()
+        // YouTube on Android TV has no search activity; its link opens the results instead.
+        assertTrue(Remote(sh).searchable("com.google.android.youtube.tv"))
+        assertTrue(Remote(sh).search("com.google.android.youtube.tv", "it's lofi & more"))
+        assertEquals(
+            listOf("am start -a android.intent.action.VIEW -d 'https://www.youtube.com/results?search_query=it%27s%20lofi%20%26%20more' -p com.google.android.youtube.tv 2>&1"),
+            sh.ran,
+        )
     }
 
     @Test fun anAppThatCantResolveTheSearchSaysNo() = runTest {
@@ -379,10 +390,10 @@ class RemoteTest {
     }
 
     @Test fun searchableAsksTheAppNotTheKey() = runTest {
-        val yes = FakeShell(mapOf("cmd package query-activities" to ok("$YT_SEARCH\n")))
-        assertTrue(Remote(yes).searchable("com.google.android.youtube.tv"))
+        val yes = FakeShell(mapOf("cmd package query-activities" to ok("$VLC_SEARCH\n")))
+        assertTrue(Remote(yes).searchable("org.videolan.vlc"))
         // No DEFAULT category: an app can leave it out, and [Remote.search] starts the activity by name.
-        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -p com.google.android.youtube.tv"))
+        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -p org.videolan.vlc"))
         assertFalse(Remote(FakeShell(mapOf("cmd package query-activities" to ok("No activities found\n")))).searchable("com.netflix.ninja"))
         // Not a package name: nothing runs.
         val odd = FakeShell()
@@ -397,6 +408,6 @@ class RemoteTest {
     """
 
     private companion object {
-        const val YT_SEARCH = "com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity"
+        const val VLC_SEARCH = "org.videolan.vlc/.StartActivity"
     }
 }
