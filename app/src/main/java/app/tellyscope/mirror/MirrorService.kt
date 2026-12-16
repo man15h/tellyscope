@@ -12,6 +12,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.hardware.display.DisplayManager
+import android.media.AudioManager
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Build
@@ -94,6 +95,8 @@ class MirrorService : Service() {
     private var projection: MediaProjection? = null
     private val stopAsked = CompletableDeferred<Unit>()
     private var tv: String? = null
+    /** True while Cast holds the phone's media sound muted, so the end puts back only what it took. */
+    @Volatile private var phoneMuted = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -178,6 +181,7 @@ class MirrorService : Service() {
                 val withSound = Build.VERSION.SDK_INT >= 29 &&
                     ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED &&
                     SoundCapture(p, stream).let { s -> s.start().also { if (it) sound = s } }
+                if (withSound) quietPhone()
                 _state.value = MirrorState.Live(tv)
                 notify(note(getString(if (withSound) R.string.mirror_note else R.string.mirror_note_silent, tv)))
                 // The receiver sends nothing after its first answer, so the end of its stream is the TV leaving.
@@ -199,6 +203,7 @@ class MirrorService : Service() {
         } finally {
             withContext(NonCancellable + Dispatchers.IO) {
                 if (Build.VERSION.SDK_INT >= 29) sound?.stop()
+                restorePhone()
                 encoder?.stop()
                 runCatching { session.close() }
             }
@@ -222,6 +227,26 @@ class MirrorService : Service() {
         }
         val token = ByteArray(16).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
         return MirrorReceiver(session).start(apk, info, token) { _state.value = MirrorState.Installing(tv) }
+    }
+
+    /**
+     * Mutes the phone's media sound while the TV plays it. The capture copies each app's sound before the
+     * phone's volume is applied, so the TV still gets it at full level. An app that refuses capture, silent
+     * on the TV already, goes quiet on the phone too. Left alone when the user had it muted already.
+     */
+    private fun quietPhone() {
+        val audio = getSystemService(AudioManager::class.java)
+        if (audio.isVolumeFixed || audio.isStreamMute(AudioManager.STREAM_MUSIC)) return
+        phoneMuted = runCatching { audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, 0) }.isSuccess
+    }
+
+    /** The phone's sound back as it was, at the volume it had, when Cast ends. */
+    private fun restorePhone() {
+        if (!phoneMuted) return
+        phoneMuted = false
+        runCatching {
+            getSystemService(AudioManager::class.java).adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_UNMUTE, 0)
+        }
     }
 
     /**
@@ -249,6 +274,7 @@ class MirrorService : Service() {
     override fun onDestroy() {
         scope.cancel()
         projection?.stop()
+        restorePhone()
         if (_state.value !is MirrorState.Ended) _state.value = MirrorState.Off
         super.onDestroy()
     }
