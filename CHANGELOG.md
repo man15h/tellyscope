@@ -15,14 +15,17 @@ fails CI until this file has a section for its version.
 
 ## 0.18.0 — 2026-12-15
 
-- **New:** The Remote shows what's playing on the TV as a strip that opens a full player, with the app buttons a swipe away. [#497](../../pull/497)
+- **New:** The Remote shows what's playing on the TV as a strip that opens a full player with the video's cover art and a search box, with the app buttons a swipe away. [#497](../../pull/497), [#505](../../pull/505)
+- **New:** Cast your phone's screen and sound to the TV. [#500](../../pull/500)
 - **New:** In Files, an app file (.apk, .apkm, .apks, .xapk) offers Install on TV. [#499](../../pull/499)
 - **New:** Czech support, translated by @MufCZ. [#493](../../pull/493)
+- **New:** Bangla support, machine-made; corrections welcome. [#507](../../pull/507)
 - **Improved:** Tellyscope is on Google Play for everyone, and the README links straight to it. [#476](../../pull/476)
 - **Fixed:** The search finds a TV on the phone's own hotspot, and connecting to it no longer waits for Wi-Fi. [#485](../../pull/485)
 - **Fixed:** A volume tap on the Remote now moves the TV's volume one step; holding the key still moves it quickly. [#492](../../pull/492)
 - **Fixed:** Make Home no longer gives up on TVs that take a moment to switch. [#481](../../pull/481)
 - **Fixed:** Add your TV no longer shows an empty band at the top on first setup. [#498](../../pull/498)
+- **Fixed:** Debloat finds the right lists for TVs and projectors that report a full company name or a vague model, using the device name from the TV's About page too. [#504](../../pull/504)
 
 ## 0.17.0 — 2026-11-25
 
