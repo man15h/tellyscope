@@ -145,10 +145,10 @@ class DeviceListsTest {
         assertEquals(ListMatch.Model(fakes.devices[0]), find("Xgimi", "MOGO-2"))
     }
 
-    @Test fun twoListsForTheModelFromItsMakerAreTheMakerMatch() {
+    @Test fun twoListsForTheModelFallBackToTheMaker() {
         val m = find("TCL", "P7") as ListMatch.Maker
         assertEquals("TCL", m.maker)
-        assertEquals(listOf("tcl-p7-2021", "tcl-p7-2023"), m.entries.map { it.id })
+        assertEquals(listOf("tcl-p7-2021", "tcl-p7-2023", "tcl-x100"), m.entries.map { it.id })
     }
 
     private val mogos = ListIndex(
