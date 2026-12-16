@@ -1504,7 +1504,8 @@ private fun PlayerSheet(
         containerColor = tint,
         contentColor = Color.White,
     ) {
-        Column(Modifier.padding(horizontal = PageMargin).padding(bottom = 24.dp)) {
+        // Scrolls, so the search box stays in reach with the keyboard up on a short phone or in landscape.
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = PageMargin).padding(bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (now.playing) { PlayingBars(Color.White); Spacer(Modifier.width(8.dp)) }
                 Text(stringResource(R.string.remote_playing_on, tv), style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.8f))

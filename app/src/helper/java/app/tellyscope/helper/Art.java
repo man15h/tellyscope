@@ -16,9 +16,10 @@ import java.util.List;
 /**
  * Runs on the TV as the shell user, through {@code app_process}, and prints the cover art of the
  * media session of the package in its one argument: one line of base64 JPEG, or nothing when the
- * app sends none. {@code dumpsys media_session} names the art but can't show it; the shell holds
- * MEDIA_CONTENT_CONTROL, so it may read the sessions themselves. It only reads: no writes, no
- * network. The app pushes it, runs it once per title and deletes it.
+ * app sends none. {@code dumpsys media_session} names the art but can't show it; the shell may read
+ * the sessions themselves from Android 10, on STATUS_BAR_SERVICE (10 and 11) or MEDIA_CONTENT_CONTROL
+ * (12 and later). Older, getActiveSessions throws, so the app doesn't run it there. It only reads: no
+ * writes, no network. The app pushes it, runs it once per title and deletes it.
  */
 public final class Art {
     /** Long side, in px: sharp across a phone's width, and a few dozen KB as JPEG. */

@@ -41,6 +41,11 @@ class ArtHelper(private val session: AdbSession, private val dex: ByteArray) {
     companion object {
         const val PATH = "/data/local/tmp/tellyscope-art.jar"
         const val MAIN = "app.tellyscope.helper.Art"
+        /**
+         * Android 10, the first where the shell may read other apps' media sessions: STATUS_BAR_SERVICE
+         * on 10 and 11, MEDIA_CONTENT_CONTROL from 12. Older, the helper would only throw, so it isn't run.
+         */
+        const val MIN_SDK = 29
         /** A VM start on a slow TV, as [KeyHelper.START_TIMEOUT]; past it the icon stays. */
         val TIMEOUT = 15.seconds
 

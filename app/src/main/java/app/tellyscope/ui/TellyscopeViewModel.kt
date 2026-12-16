@@ -2705,11 +2705,13 @@ class TellyscopeViewModel(
         playingJob?.cancel()
         val id = _state.value.selectedId ?: return
         playingJob = viewModelScope.launch {
+            var extras: Job? = null
             while (true) {
                 try {
                     val now = source.nowPlaying(id)
                     _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
-                    if (now != null) readExtras(id, now)
+                    // In their own job: the art's push and VM start take seconds, and Play/Pause doesn't wait on them.
+                    if (now != null && extras?.isActive != true) extras = launch { readExtras(id, now) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -2723,17 +2725,23 @@ class TellyscopeViewModel(
 
     /**
      * The art and search for [now], when the player doesn't have them yet: the art again for each new
-     * title, up to [ART_READS] times while it has none, and the search once per app. The strip is
-     * already up by then, so a slow read only delays the art.
+     * title, up to [ART_READS] times while it has none, and the search once per app. It runs beside
+     * the poll, so a slow read only delays the art; a failed one is tried again on the next poll.
      */
     private suspend fun readExtras(id: String, now: NowPlaying) {
         val had = _state.value.playerExtras[id]
         val same = had?.takeIf { it.packageName == now.packageName && it.title == now.title }
         if (same != null && (same.art != null || same.artReads >= ART_READS)) return
-        val searchable = if (had?.packageName == now.packageName) had.searchable else source.searchable(id, now.packageName)
-        val art = source.playingArt(id, now.packageName)
-        val reads = (same?.artReads ?: 0) + 1
-        _state.update { it.copy(playerExtras = it.playerExtras + (id to PlayerExtras(now.packageName, now.title, art, searchable, reads))) }
+        try {
+            val searchable = if (had?.packageName == now.packageName) had.searchable else source.searchable(id, now.packageName)
+            val art = source.playingArt(id, now.packageName)
+            val reads = (same?.artReads ?: 0) + 1
+            _state.update { it.copy(playerExtras = it.playerExtras + (id to PlayerExtras(now.packageName, now.title, art, searchable, reads))) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // The player keeps what it had; the next poll asks again.
+        }
     }
 
     /** Asks once whether the selected TV allows a virtual mouse and gamepad, for the Remote's Pointer and stick. */

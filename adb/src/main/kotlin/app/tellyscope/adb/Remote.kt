@@ -110,12 +110,13 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
 
     /**
      * Whether [packageName] takes Android's search request, so [search] can open it on its results.
-     * Not every app answers the Search key, and this asks the app itself rather than the key. False
-     * where `cmd package` can't say (Android 6 and older).
+     * Not every app answers the Search key, and this asks the app itself rather than the key. It asks
+     * in the DEFAULT category, as `am start` resolves, so an app whose search activity only `am start`
+     * can't reach counts as not taking it. False where `cmd package` can't say (Android 6 and older).
      */
     suspend fun searchable(packageName: String): Boolean {
         if (!Actions.PACKAGE.matches(packageName)) return false
-        val out = session.shell("cmd package query-activities --brief -a $SEARCH -p $packageName 2>/dev/null").output
+        val out = session.shell("cmd package query-activities --brief -a $SEARCH -c $DEFAULT -p $packageName 2>/dev/null").output
         return out.lineSequence().any { it.trim().startsWith("$packageName/") }
     }
 
@@ -227,6 +228,8 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
 
         /** Android's search request; the words go in its `query` extra. */
         private const val SEARCH = "android.intent.action.SEARCH"
+        /** The category `am start` adds to every request it resolves. */
+        private const val DEFAULT = "android.intent.category.DEFAULT"
 
         /** Fire TV's Settings, from Amazon's launcher: Fire OS 6 and later, then Fire OS 5. */
         val FIRE_SETTINGS = listOf("com.amazon.tv.launcher/.ui.MainSettingsActivity", "com.amazon.tv.launcher/.ui.SettingsActivity")

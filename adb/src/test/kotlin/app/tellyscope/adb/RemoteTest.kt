@@ -334,7 +334,8 @@ class RemoteTest {
     @Test fun searchableAsksTheAppNotTheKey() = runTest {
         val yes = FakeShell(mapOf("cmd package query-activities" to ok("com.google.android.youtube.tv/com.google.android.apps.youtube.tv.activity.ShellActivity\n")))
         assertTrue(Remote(yes).searchable("com.google.android.youtube.tv"))
-        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -p com.google.android.youtube.tv"))
+        // In the DEFAULT category, as `am start` resolves it, so the check and the launch ask the same thing.
+        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -c android.intent.category.DEFAULT -p com.google.android.youtube.tv"))
         assertFalse(Remote(FakeShell(mapOf("cmd package query-activities" to ok("No activities found\n")))).searchable("com.netflix.ninja"))
         // Not a package name: nothing runs.
         val odd = FakeShell()

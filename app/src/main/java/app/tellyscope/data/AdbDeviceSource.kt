@@ -1218,7 +1218,8 @@ class AdbDeviceSource(
 
     override suspend fun nowPlaying(deviceId: String) = Remote(session(deviceId)).nowPlaying()
 
-    override suspend fun playingArt(deviceId: String, packageName: String) = ArtHelper(session(deviceId), helperDex).read(packageName)
+    override suspend fun playingArt(deviceId: String, packageName: String) =
+        if ((sdk(deviceId) ?: 0) < ArtHelper.MIN_SDK) null else ArtHelper(session(deviceId), helperDex).read(packageName)
 
     override suspend fun searchable(deviceId: String, packageName: String) = Remote(session(deviceId)).searchable(packageName)
 
