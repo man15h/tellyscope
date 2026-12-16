@@ -1354,6 +1354,16 @@ class ScreenshotTest {
     }
     @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
     @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
+    // The deck: YouTube in front with nothing to play takes Search, and Spotify, paused behind it, peeks in from the left.
+    private fun deckState() = remoteState().let {
+        val idle = NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true)
+        it.copy(
+            nowPlaying = mapOf(it.selectedId!! to idle),
+            olderPlayers = mapOf(it.selectedId!! to listOf(NowPlaying("com.spotify.tv.android", "Blinding Lights", playing = false))),
+            playerExtras = mapOf(it.selectedId!! to PlayerExtras(idle.packageName, null, null, searchable = true)),
+        )
+    }
+    @Test fun remote_idle() = shot("12_remote_idle", screen = true) { RemoteScreen(deckState(), RemoteActions()) }
     @Test fun remote_paused() = shot("12_remote_paused", screen = true) { RemoteScreen(playingState(playing = false), RemoteActions()) }
     @Test fun remote_player() = shot("12_remote_player", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
         RemoteScreen(playingState(), RemoteActions())

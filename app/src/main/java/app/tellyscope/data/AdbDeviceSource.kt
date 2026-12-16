@@ -1231,7 +1231,7 @@ class AdbDeviceSource(
 
     override suspend fun volumeFixed(deviceId: String) = Remote(session(deviceId)).volumeFixed()
 
-    override suspend fun nowPlaying(deviceId: String) = Remote(session(deviceId)).nowPlaying()
+    override suspend fun players(deviceId: String, known: Set<String>) = Remote(session(deviceId)).players(known)
 
     override suspend fun playingArt(deviceId: String, packageName: String) =
         if ((sdk(deviceId) ?: 0) < ArtHelper.MIN_SDK) null else ArtHelper(session(deviceId), helperDex).read(packageName)

@@ -326,13 +326,36 @@ class RemoteTest {
             NowPlaying.AUDIO_COMMAND to ok(jellyfin),
             "cmd package list packages --uid 10082" to ok("package:org.jellyfin.androidtv uid:10082\n"),
         ))
-        assertEquals(NowPlaying("org.jellyfin.androidtv", null, true), Remote(sh).nowPlaying())
+        assertEquals(listOf(NowPlaying("org.jellyfin.androidtv", null, true)), Remote(sh).players(emptySet()))
         // A playing session wins, and the audio isn't read.
         val both = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), NowPlaying.AUDIO_COMMAND to ok(jellyfin)))
-        assertEquals("com.amazon.amazonvideo.livingroom", Remote(both).nowPlaying()?.packageName)
-        assertEquals(listOf(NowPlaying.COMMAND), both.ran)
+        assertEquals(listOf("com.amazon.amazonvideo.livingroom"), Remote(both).players(emptySet()).map { it.packageName })
+        assertEquals(listOf(NowPlaying.COMMAND, Commands.RESUMED), both.ran)
         // Nothing playing anywhere.
-        assertEquals(null, Remote(FakeShell()).nowPlaying())
+        assertEquals(emptyList(), Remote(FakeShell()).players(emptySet()))
+    }
+
+    @Test fun thePlayerInFrontLeadsTheDeckEvenWithNothingToPlay() = runTest {
+        val youTube = "  mResumedActivity: ActivityRecord{1a2b u0 com.google.android.youtube.tv/.MainActivity t12}\n"
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), Commands.RESUMED to ok(youTube)))
+        assertEquals(
+            listOf(NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true), NowPlaying("com.amazon.amazonvideo.livingroom", null, true)),
+            Remote(sh).players(setOf("com.google.android.youtube.tv")),
+        )
+        // The home screen isn't a player, so the one playing stays the main one.
+        val home = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), Commands.RESUMED to ok(youTube.replace("youtube.tv", "tvlauncher"))))
+        assertEquals(listOf("com.amazon.amazonvideo.livingroom"), Remote(home).players(setOf("com.google.android.youtube.tv")).map { it.packageName })
+    }
+
+    @Test fun theDeckPutsTheAppInFrontFirstAndKeepsTheRestInOrder() {
+        val spotify = NowPlaying("com.spotify.tv.android", "Song", false)
+        val prime = NowPlaying("com.amazon.amazonvideo.livingroom", null, true)
+        val vlc = NowPlaying("org.videolan.vlc", null, false)
+        val all = listOf(spotify, prime, vlc)
+        assertEquals(listOf(vlc, spotify, prime), Remote.deck(all, "org.videolan.vlc", frontPlays = true))
+        assertEquals(listOf(prime, spotify, vlc), Remote.deck(all, "com.android.settings", frontPlays = false))
+        assertEquals(listOf(spotify, vlc), Remote.deck(listOf(spotify, vlc), null, frontPlays = false))
+        assertEquals(emptyList(), Remote.deck(emptyList(), "com.android.settings", frontPlays = false))
     }
 
     @Test fun nextGoesToTheSessionWhenTheAppTakesIt() = runTest {

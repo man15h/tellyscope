@@ -1183,6 +1183,8 @@
     <string name="remote_play">Reproducir</string>
     <string name="remote_pause">Pausar</string>
     <string name="remote_paused">En pausa</string>
+    <string name="remote_nothing_playing">No se reproduce nada</string>
+    <string name="remote_open_on">Abierto en %1$s</string>
     <string name="remote_playing_on">Reproduciendo en %1$s</string>
     <string name="remote_open_player">Abrir el reproductor</string>
     <string name="remote_search_in">Buscar en %1$s</string>

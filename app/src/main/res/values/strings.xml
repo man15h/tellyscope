@@ -1388,6 +1388,8 @@
     <string name="remote_play">Play</string>
     <string name="remote_pause">Pause</string>
     <string name="remote_paused">Paused</string>
+    <string name="remote_nothing_playing">Nothing playing</string>
+    <string name="remote_open_on">Open on %1$s</string>
     <string name="remote_playing_on">Playing on %1$s</string>
     <string name="remote_open_player">Open the player</string>
     <string name="remote_search_in">Search %1$s</string>

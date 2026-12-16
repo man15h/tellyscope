@@ -1351,6 +1351,8 @@
     <string name="remote_play">Reproduzir</string>
     <string name="remote_pause">Pausar</string>
     <string name="remote_paused">Pausado</string>
+    <string name="remote_nothing_playing">Nada tocando</string>
+    <string name="remote_open_on">Aberto em %1$s</string>
     <string name="remote_playing_on">Tocando em %1$s</string>
     <string name="remote_open_player">Abrir o player</string>
     <string name="remote_search_in">Buscar no %1$s</string>

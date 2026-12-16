@@ -126,14 +126,20 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
     }
 
     /**
-     * What the TV is playing, from its media sessions, or else from its audio for an app whose
-     * session says nothing; null when nothing is playing or paused.
+     * The Remote's players, the main one first ([deck]): every app playing or paused, from its media
+     * session, or from its audio for an app whose session says nothing, and the app in front with
+     * nothing to play when it's one of [known] or has a session. Empty when nothing plays and no
+     * player is in front.
      */
-    suspend fun nowPlaying(): NowPlaying? {
-        val fromSession = NowPlaying.parse(session.shell(NowPlaying.COMMAND).output)
-        if (fromSession?.playing == true) return fromSession
-        val fromAudio = audio()
-        return fromAudio?.takeIf { it.playing } ?: fromSession ?: fromAudio
+    suspend fun players(known: Set<String>): List<NowPlaying> {
+        val dump = session.shell(NowPlaying.COMMAND).output
+        val sessions = NowPlaying.all(dump).toMutableList()
+        if (sessions.none { it.playing }) audio()?.takeIf { a -> sessions.none { it.packageName == a.packageName } }?.let {
+            if (it.playing) sessions.add(0, it) else sessions.add(it)
+        }
+        val front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
+        val player = front != null && (front in known || front in NowPlaying.sessionApps(dump))
+        return deck(sessions, front, player)
     }
 
     /**
@@ -274,6 +280,20 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
 
     companion object {
         const val MAX_TEXT = 200
+
+        /**
+         * [players] in the Remote's order, the main one first: the app in front ([front]) when it's a
+         * player, with nothing to play if it has nothing ([frontPlays] says it's a player), else
+         * the one playing, else the most recent. The rest keep the TV's order, most recent first.
+         */
+        fun deck(players: List<NowPlaying>, front: String?, frontPlays: Boolean): List<NowPlaying> {
+            val main = players.firstOrNull { it.packageName == front }
+                ?: front?.takeIf { frontPlays }?.let { NowPlaying(it, null, playing = false, idle = true) }
+                ?: players.firstOrNull { it.playing }
+                ?: players.firstOrNull()
+                ?: return emptyList()
+            return listOf(main) + players.filter { it.packageName != main.packageName }
+        }
 
         /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
         private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
