@@ -115,7 +115,7 @@
     <string name="copy_other_launcher">تفضّل مشغّل تطبيقات آخر؟ ثبّته من متجر Play على التلفاز ثم عد إلى هنا. سيظهر ضمن %1$s.</string>
     <string name="copy_not_affiliated">لا يتبع Tellyscope أياً من مشغّلات التطبيقات هذه أو مطوريها.</string>
     <string name="copy_get_from_store">الحصول عليه من متجر Play</string>
-    <string name="copy_store_recommended">يُفضّل متجر Play: يحدّث نفسه تلقائياً</string>
+    <string name="copy_store_recommended">يُنصح بمتجر Play: يحدّث نفسه تلقائياً</string>
     <string name="copy_download_directly">تحميل مباشر</string>
     <string name="copy_install_home">تثبيت شاشة رئيسية</string>
     <string name="copy_install_it">ثبّته على التلفاز</string>
@@ -561,7 +561,7 @@
     <string name="copy_share">مشاركة Tellyscope</string>
 
     <!-- Reset TV -->
-    <string name="copy_reset_tv">إعادة ضبط التلفاز إلى حالته المصنعية</string>
+    <string name="copy_reset_tv">إرجاع التلفاز إلى ما كان عليه عند الشراء</string>
     <string name="copy_reset_keeps">يحفظ بيانات التطبيقات وتسجيلات الدخول</string>
     <plurals name="copy_apps">
         <item quantity="zero">%1$d تطبيقات</item>
@@ -636,7 +636,7 @@
     <string name="copy_resetting">جارٍ إعادة الضبط…</string>
     <string name="copy_reset_apps_stale">تمت إعادة الضبط، لكن لم تتحدث قائمة التطبيقات. افتح التلفاز مرة أخرى لرؤيتها.</string>
     <string name="copy_reset_button">إعادة ضبط التلفاز</string>
-    <string name="copy_reset_done">تمت إعادة ضبط التلفاز إلى حالته المصنعية</string>
+    <string name="copy_reset_done">أُرجع التلفاز إلى ما كان عليه عند الشراء</string>
     <string name="copy_reset_partly">تمت إعادة الضبط جزئياً</string>
     <!-- After a reset; %2$s is the launcher now on Home -->
     <plurals name="copy_reset_done_apps_home">
@@ -661,12 +661,12 @@
     <string name="copy_reset_done_animations">عادت الحركات إلى السرعة الطبيعية.</string>
     <string name="copy_reset_kept_data">بقيت بيانات التطبيقات وتسجيلات الدخول محفوظة.</string>
     <plurals name="copy_reset_partly_text">
-        <item quantity="zero">لم تفشل أي خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="one">فشلت خطوة واحدة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="two">فشلت خطوتان. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="few">فشلت %1$d خطوات. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="many">فشلت %1$d خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
-        <item quantity="other">فشلت %1$d خطوة. وعاد كل شيء آخر إلى حالته المصنعية ولم يُفقد شيء.</item>
+        <item quantity="zero">لم تفشل أي خطوة. وعاد كل شيء آخر إلى ما كان عليه عند الشراء ولم يُفقد شيء.</item>
+        <item quantity="one">فشلت خطوة واحدة. وعاد كل شيء آخر إلى ما كان عليه عند الشراء ولم يُفقد شيء.</item>
+        <item quantity="two">فشلت خطوتان. وعاد كل شيء آخر إلى ما كان عليه عند الشراء ولم يُفقد شيء.</item>
+        <item quantity="few">فشلت %1$d خطوات. وعاد كل شيء آخر إلى ما كان عليه عند الشراء ولم يُفقد شيء.</item>
+        <item quantity="many">فشلت %1$d خطوة. وعاد كل شيء آخر إلى ما كان عليه عند الشراء ولم يُفقد شيء.</item>
+        <item quantity="other">فشلت %1$d خطوة. وعاد كل شيء آخر إلى ما كان عليه عند الشراء ولم يُفقد شيء.</item>
     </plurals>
     <plurals name="copy_turned_on_all">
         <item quantity="zero">تم تفعيل %1$d تطبيقات</item>
@@ -909,7 +909,7 @@
     <string name="copy_this_phone">هذا الهاتف</string>
     <string name="copy_not_this_phone">ليس هذا الهاتف</string>
     <string name="copy_yours">خاص بك</string>
-    <string name="copy_waiting_chip">بانتظار</string>
+    <string name="copy_waiting_chip">قيد الانتظار</string>
     <string name="copy_waiting_line">بانتظار سماحك له على التلفاز</string>
     <string name="copy_waiting_text">نافذة «سماح» الخاصة به معروضة على التلفاز الآن. لا يمكنه فعل أي شيء حتى تختار «سماح» هناك. ليس لك؟ اختر «رفض».</string>
     <string name="copy_answer">رد</string>
@@ -919,7 +919,7 @@
     <string name="copy_unnamed_computer">حاسوب بلا اسم</string>
     <string name="copy_cant_check_connected">لا يوضّح هذا التلفاز من المتصل حالياً.</string>
     <string name="copy_cant_check_allowed">لا يسرد هذا التلفاز الحواسيب المسموح لها.</string>
-    <string name="copy_nobody_allowed">لا يوجد أي حاسوب مسموح له. يجب السماح للجهاز التالي الذي يتصل على التلفاز.</string>
+    <string name="copy_nobody_allowed">لا يوجد أي حاسوب مسموح له. يجب السماح على التلفاز للحاسوب التالي الذي يتصل.</string>
     <string name="copy_access_foot_link">لا يوضّح التلفاز أي حاسوب مسموح له يقف وراء الاتصال. إذا لم تتعرف على عنوان ما، فأزل كل وصول آخر.</string>
     <string name="copy_access_foot_all">لا يستطيع أندرويد إزالة حاسوب واحد بمفرده: سيزيل هذا جميع الحواسيب من القائمة، ثم تعيد السماح لـ Tellyscope.</string>
     <string name="copy_never_seen">لم يُرَ أبداً</string>
@@ -967,7 +967,7 @@
     <string name="copy_still_open_text">لا يزال Tellyscope يرى %1$s على %2$s. زال وصوله، لكن التلفاز يبقي الاتصال مفتوحاً حتى ينتهي. أعد تشغيل التلفاز لإنهائه.</string>
     <string name="copy_check_again">تحقق مجدداً</string>
     <string name="copy_restart_tv">إعادة تشغيل التلفاز</string>
-    <string name="copy_restarting_to_check">جارٍ إعادة تشغيل التلفاز للتحقق…</string>
+    <string name="copy_restarting_to_check">جارٍ إعادة تشغيل التلفاز…</string>
     <!-- %1$s is an IP address -->
     <string name="copy_connection_from">اتصال من %1$s</string>
     <string name="copy_unconfirmed_title">تم الإبطال على التلفاز</string>
@@ -979,7 +979,7 @@
     <string name="copy_manual_step_1_text">سيفتحها Tellyscope لك. إذا لم يحدث شيء على التلفاز، فانتقل إلى Settings → Device Preferences → Developer options.</string>
     <string name="copy_open_on_tv">فتح على التلفاز</string>
     <string name="copy_manual_step_2">اختر «Revoke USB debugging authorisations»</string>
-    <string name="copy_manual_step_2_text">ثم عد إلى هنا وسيسأل Tellyscope التلفاز للسماح لهذا الهاتف مجدداً.</string>
+    <string name="copy_manual_step_2_text">ثم عد إلى هنا وسيطلب Tellyscope من التلفاز السماح لهذا الهاتف مجدداً.</string>
     <string name="copy_manual_done">لقد أبطلتها</string>
     <string name="copy_dev_options_failed">تعذر فتح خيارات المطوّر على التلفاز. انتقل إلى Settings → Device Preferences → Developer options.</string>
 
@@ -1062,7 +1062,7 @@
     <string name="data_offline">%1$s غير متاح</string>
 
     <string name="data_no_service">لا يملك %1$s خدمة إمكانية الوصول</string>
-    <string name="data_service_not_on">أصبح %1$s الشاشة الرئيسية الآن، لكن خدمة إمكانية الوصول الخاصة به لم تُشغّل، لذا قد يستمر زر الرئيسية في التلفاز بفتح مشغّل التطبيقات الخاص به</string>
+    <string name="data_service_not_on">أصبح %1$s الشاشة الرئيسية الآن، لكن خدمة إمكانية الوصول الخاصة به لم تُشغّل، لذا قد يستمر زر الرئيسية في التلفاز بفتح مشغّل التطبيقات الأصلي للتلفاز</string>
     <string name="data_service_still_on">خدمة إمكانية الوصول لـ %1$s لا تزال قيد التشغيل. أوقفها في إعدادات التلفاز ← إمكانية الوصول</string>
     <string name="data_fire_needs_service">على Fire TV، يمكن لزر الرئيسية فتح %1$s عبر خدمة إمكانية الوصول فقط، لذا لم يتغير شيء</string>
     <string name="data_fire_service_not_on">لم يشغّل التلفاز خدمة إمكانية الوصول لـ %1$s، لذا لم يتغير شيء</string>
@@ -1161,7 +1161,7 @@
     <!-- %1$s is the name of a debloat list, usually the TV model -->
     <string name="tabs_suggested_none">لا يوجد شيء من قائمة %1$s على هذا التلفاز</string>
     <plurals name="tabs_suggested_all_off">
-        <item quantity="zero">لا توجد تطبيقات مقترحة معطّلة</item>
+        <item quantity="zero">جميع التطبيقات المقترحة معطّلة</item>
         <item quantity="one">التطبيق المقترح معطّل</item>
         <item quantity="two">التطبيقان المقترحان معطّلان</item>
         <item quantity="few">جميع التطبيقات المقترحة الـ %1$d معطّلة</item>
@@ -1283,10 +1283,10 @@
         <item quantity="two">عدم اقتراح التطبيقين غير المحدّدين مجدداً</item>
         <item quantity="few">عدم اقتراح التطبيقات الـ %1$d غير المحدّدة مجدداً</item>
         <item quantity="many">عدم اقتراح التطبيقات الـ %1$d غير المحدّدة مجدداً</item>
-        <item quantity="other">عدم اقتراح الـ %1$d غير المحدّدة مجدداً</item>
+        <item quantity="other">عدم اقتراح التطبيقات الـ %1$d غير المحدّدة مجدداً</item>
     </plurals>
     <plurals name="lists_disable_warned">
-        <item quantity="zero">لن يتسبب أي منها في خلل على التلفاز.</item>
+        <item quantity="zero">لا يُتوقع أن يتسبب أي منها في خلل على التلفاز.</item>
         <item quantity="one">قد يتسبب واحد منها في خلل على التلفاز.</item>
         <item quantity="two">قد يتسبب اثنان منها في خلل على التلفاز.</item>
         <item quantity="few">قد يتسبب %1$d منها في خلل على التلفاز.</item>
@@ -1301,8 +1301,8 @@
     <string name="lists_about_demo">شاهد العرض التوضيحي على YouTube</string>
     <string name="lists_about_licence">برنامج حر بموجب رخصة GNU GPL v3.</string>
     <!-- %1$s is the first 12 characters of a git commit -->
-    <string name="lists_about_lists_commit">قوائم الأجهزة مقتبسة من cleanyourtv بقلم Gathin (رخصة MIT)، commit %1$s.</string>
-    <string name="lists_about_lists_pending">قوائم الأجهزة مقتبسة من cleanyourtv بقلم Gathin (رخصة MIT)، بمجرد تحميلها.</string>
+    <string name="lists_about_lists_commit">قوائم الأجهزة مقتبسة من cleanyourtv من إعداد Gathin (رخصة MIT)، الإيداع %1$s.</string>
+    <string name="lists_about_lists_pending">قوائم الأجهزة مقتبسة من cleanyourtv من إعداد Gathin (رخصة MIT)، بمجرد تحميلها.</string>
     <string name="lists_about_libraries">يستخدم Kadb (Apache 2.0) وspake2-java (GPL v3). نصوص التراخيص الكاملة موجودة في ملف NOTICE.</string>
     <string name="lists_about_close">إغلاق</string>
 
@@ -1342,7 +1342,7 @@
     <string name="advanced_signal_good_word">جيدة</string>
     <string name="advanced_signal_weak_word">ضعيفة</string>
     <string name="advanced_signal_very_weak_word">ضعيفة جداً</string>
-    <string name="advanced_not_running">غير قيد التشغيل</string>
+    <string name="advanced_not_running">لا يعمل</string>
     <string name="advanced_split_apps">التطبيقات</string>
     <string name="advanced_split_system">النظام</string>
     <string name="advanced_split_waiting">بانتظار التخزين</string>
@@ -1412,8 +1412,8 @@
     <string name="shell_key_paste">لصق</string>
     <string name="shell_key_up">الأمر السابق</string>
     <string name="shell_key_down">الأمر التالي</string>
-    <string name="shell_confirm">يغيّر هذا التلفاز. هل تريد تشغيله؟ [y/N]</string>
-    <string name="shell_confirm_answered">يغيّر هذا التلفاز. هل تريد تشغيله؟ [y/N] %1$s</string>
+    <string name="shell_confirm">يغيّر هذا الأمر التلفاز. هل تريد تنفيذه؟ [y/N]</string>
+    <string name="shell_confirm_answered">يغيّر هذا الأمر التلفاز. هل تريد تنفيذه؟ [y/N] %1$s</string>
     <string name="shell_no_history">لا تُسجّل عمليات Shell في السجل، لذا لا يوجد تراجع بضغطة واحدة.</string>
     <string name="shell_not_run">لم يُنفّذ.</string>
     <string name="shell_not_shell">تعمل هنا أوامر adb shell فقط.</string>
@@ -1467,7 +1467,7 @@
     <string name="report_add_rest_text">هذا هو التعليق. لا يستطيع GitHub تعبئة تعليق من رابط، لذا ينسخه Tellyscope ويفتح بلاغك: اضغط مربع التعليق هناك والصق.</string>
     <string name="report_posted_title">هل نشرته؟ أضف البقية كتعليق</string>
     <plurals name="report_posted_apps_cut">
-        <item quantity="zero">لم يتسع أي تطبيق في الرابط. إضافتها تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
+        <item quantity="zero">لم يُستبعد أي تطبيق من الرابط.</item>
         <item quantity="one">تطبيق واحد لم يتسع له الرابط. إضافته تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
         <item quantity="two">لم يتسع تطبيقان في الرابط. إضافتهما تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
         <item quantity="few">لم تتسع %1$d تطبيقات في الرابط. إضافتها تساعد cleanyourtv في كتابة القائمة الكاملة.</item>
@@ -1530,7 +1530,7 @@
     <string name="device_app_running">قيد التشغيل</string>
     <string name="device_app_background">يعمل في الخلفية</string>
     <string name="device_app_on_screen">على الشاشة</string>
-    <string name="device_app_not_running">غير قيد التشغيل</string>
+    <string name="device_app_not_running">لا يعمل</string>
     <!-- %1$s is why the app can't be changed -->
     <string name="device_app_protected">محمي: %1$s</string>
 
@@ -1717,7 +1717,7 @@
     <string name="connect_pair">إقران</string>
     <!-- On the Pair button while the code is incomplete -->
     <plurals name="connect_more_digits">
-        <item quantity="zero">أدخل الأرقام المتبقية</item>
+        <item quantity="zero">لا أرقام متبقية</item>
         <item quantity="one">رقم واحد متبقٍ</item>
         <item quantity="two">رقمان متبقيان</item>
         <item quantity="few">%1$d أرقام متبقية</item>
@@ -1733,7 +1733,7 @@
     <string name="connect_no_answer">لا يوجد رد من التلفاز</string>
     <string name="connect_not_accepted">لم يقبل التلفاز الاتصال.</string>
     <string name="connect_check_awake">هل التلفاز مشغّل ومستيقظ؟</string>
-    <string name="connect_check_denied">هل أُغلقت النافذة على التلفاز أم تم الضغط على رفض؟ حاول مجدداً وسيُسأل مرة أخرى.</string>
+    <string name="connect_check_denied">هل أُغلقت النافذة على التلفاز أم تم الضغط على رفض؟ حاول مجدداً وسيسألك التلفاز مرة أخرى.</string>
     <string name="connect_check_restart">توقف بعض التلفازات التصحيح بعد إعادة التشغيل. شغّله مجدداً.</string>
     <string name="connect_cant_reach">يتعذر الوصول إلى التلفاز</string>
     <string name="connect_off_wifi">هذا الهاتف غير متصل بشبكة Wi-Fi. اتصل بشبكة Wi-Fi نفسها مع التلفاز ثم حاول مجدداً.</string>
@@ -1741,7 +1741,7 @@
     <string name="connect_waiting_wifi">بانتظار Wi-Fi…</string>
     <string name="connect_tv_silent">هذا الهاتف متصل بـ Wi-Fi، لكن التلفاز لم يستجب.</string>
     <string name="connect_check_on">هل التلفاز مشغّل؟ تفصل بعض التلفازات اتصال Wi-Fi عند الدخول في وضع السكون.</string>
-    <string name="connect_check_same_wifi">هل هما على شبكة Wi-Fi نفسها؟ تفصل شبكة الضيوف الأجهزة عن بعضها.</string>
+    <string name="connect_check_same_wifi">هل الهاتف على شبكة Wi-Fi نفسها مع التلفاز؟ تفصل شبكة الضيوف الأجهزة عن بعضها.</string>
     <string name="connect_check_new_address">هل حصل التلفاز على عنوان جديد؟ ارجع إلى التلفازات واضغط إعادة البحث.</string>
     <!-- One item of a bulleted list -->
     <string name="connect_bullet">•  %1$s</string>
@@ -1847,7 +1847,7 @@
     <string name="screen_back">رجوع</string>
     <string name="screen_back_to_tv">العودة إلى صفحة التلفاز</string>
     <!-- Screen-reader label for a step or app that hasn't started yet. -->
-    <string name="screen_waiting">بانتظار</string>
+    <string name="screen_waiting">في الانتظار</string>
 
     <!-- A result row's reason, the TV's own words or ours, ended as a sentence. -->
     <string name="result_reason">%1$s.</string>
@@ -1909,7 +1909,7 @@
     <!-- Last line when the release notes are cut short. -->
     <string name="update_more_notes">…والمزيد على GitHub</string>
     <string name="update_download">تحميل APK</string>
-    <string name="update_release">فحص الإصدار</string>
+    <string name="update_release">عرض الإصدار</string>
     <string name="update_cancel">إلغاء</string>
 
     <!-- Welcome -->
