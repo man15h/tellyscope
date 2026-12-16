@@ -295,6 +295,23 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
             return listOf(main) + players.filter { it.packageName != main.packageName }
         }
 
+        /**
+         * [deck] with the players [seen] on earlier reads that have since left it, as Android's
+         * recents keep an app: YouTube drops its media session once another app is in front. One kept
+         * that way shows as it last did, paused. The main one stays first; the rest keep the order
+         * they were last seen in, and a player new to the deck goes nearest. At most [MAX_PLAYERS].
+         */
+        fun remembered(deck: List<NowPlaying>, seen: List<NowPlaying>): List<NowPlaying> {
+            val main = deck.firstOrNull() ?: return emptyList()
+            val live = deck.drop(1).associateBy { it.packageName }
+            val fresh = deck.drop(1).filter { p -> seen.none { it.packageName == p.packageName } }
+            val kept = seen.filter { it.packageName != main.packageName }.map { live[it.packageName] ?: it.copy(playing = false) }
+            return (listOf(main) + fresh + kept).take(MAX_PLAYERS)
+        }
+
+        /** The most players [remembered] keeps, the main one included. */
+        const val MAX_PLAYERS = 10
+
         /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
         private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
 

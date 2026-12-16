@@ -102,6 +102,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -651,6 +652,10 @@ private fun KeySurface(
     val haptic = LocalHapticFeedback.current
     val haptics = LocalKeyHaptics.current
     val interactions = remember { MutableInteractionSource() }
+    // The gesture below outlives a recomposition, so it reads the latest press: in the player deck
+    // a page can change players under it, and a stale one would send the key to the wrong app.
+    val pressNow by rememberUpdatedState(press)
+    val repeatNow by rememberUpdatedState(repeat)
     Surface(
         shape = shape,
         color = color,
@@ -674,14 +679,14 @@ private fun KeySurface(
                         if (up != null) {
                             up.consume()
                             if (haptics) haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
-                            scope.launch { press(key) }
+                            scope.launch { pressNow(key) }
                             interactions.tryEmit(PressInteraction.Release(p))
                         } else interactions.tryEmit(PressInteraction.Cancel(p))
                         return@awaitEachGesture
                     }
                     if (haptics) haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
                     var held = true
-                    scope.launch { repeatWhileHeld(key, { held }, repeat = repeat, press = press) }
+                    scope.launch { repeatWhileHeld(key, { held }, repeat = repeatNow, press = pressNow) }
                     // Consumed so the Remote knows a key took the tap and keeps the keyboard up.
                     waitForUpOrCancellation()?.consume()
                     held = false

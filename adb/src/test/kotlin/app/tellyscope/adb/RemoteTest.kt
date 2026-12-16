@@ -358,6 +358,19 @@ class RemoteTest {
         assertEquals(emptyList(), Remote.deck(emptyList(), "com.android.settings", frontPlays = false))
     }
 
+    @Test fun theDeckKeepsAPlayerThatDroppedItsSession() {
+        val youTube = NowPlaying("com.google.android.youtube.tv", "Wavy", true)
+        val spotify = NowPlaying("com.spotify.tv.android", "Song", false)
+        val vlc = NowPlaying("org.videolan.vlc", null, false)
+        // YouTube left the TV's sessions once Spotify came to front: it stays nearest, paused.
+        assertEquals(listOf(spotify, youTube.copy(playing = false)), Remote.remembered(listOf(spotify), listOf(youTube, spotify)))
+        // A player new to the deck goes nearest; one still in the TV's sessions shows as it is now.
+        assertEquals(listOf(spotify, vlc, youTube), Remote.remembered(listOf(spotify, vlc, youTube), listOf(youTube, spotify)))
+        assertEquals(emptyList(), Remote.remembered(emptyList(), listOf(youTube)))
+        val many = (1..12).map { NowPlaying("app.n$it", null, false) }
+        assertEquals(Remote.MAX_PLAYERS, Remote.remembered(listOf(spotify), many).size)
+    }
+
     @Test fun nextGoesToTheSessionWhenTheAppTakesIt() = runTest {
         // Prime Video: Next (32) but not Previous (16).
         val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455))))
