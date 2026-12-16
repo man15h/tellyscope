@@ -1,0 +1,35 @@
+{
+ "source": "Amazon's Fire TV device specifications, https://developer.amazon.com/docs/device-specs/device-specifications-fire-tv-edition-smart-tv-na.html (the -emea, -apac and streaming-media-player pages carry the same 88 devices), read 2026-12-16. amazon: the row's friendlyName.",
+ "index": "c24bdb3cb0c94a82516f65b8b0321877db704a60",
+ "rule": "Per Fire TV list, the Amazon rows whose buildModel is the model code in the list's first header line. model: that code. device: the list's own code name; Amazon's codename field is its project name (AFTDEC012E is desheng there, ginza on the TVs), not ro.product.device. No brand or manufacturer: Amazon gives neither. A row with a source instead of an amazon name is a TV reported to Tellyscope, with the manufacturer it reported.",
+ "tvs": [
+  {"list": "amazon-fire-tv-aftdec012e", "amazon": "Fire TV - TCL S4/S5/Q5/Q6 Series 4K UHD HDR LED (2024)", "model": "AFTDEC012E", "device": "ginza"},
+  {"list": "amazon-fire-tv-afteu014", "amazon": "Grundig Vision 7, 4K - Fire TV (2019)", "model": "AFTEU014", "device": "greta"},
+  {"list": "amazon-fire-tv-afttiff43", "amazon": "Fire TV Omni QLED Series (2022)", "model": "AFTTIFF43", "device": "brandenburg"},
+  {"list": "amazon-fire-tv-afttiff43", "amazon": "Fire TV Omni Series (2021)", "model": "AFTTIFF43", "device": "brandenburg"},
+  {"list": "amazon-fire-tv-stick-2020", "amazon": "Fire TV Stick - 3rd Gen (2020)", "model": "AFTSSS", "device": "sheldonp"},
+  {"list": "amazon-fire-tv-stick-4k-2018", "amazon": "Nebula Soundbar - Fire TV Edition (2019)", "model": "AFTMM", "device": "mantis"},
+  {"list": "amazon-fire-tv-stick-4k-2018", "amazon": "TCL Soundbar with Built-in Subwoofer - Fire TV Edition (2019)", "model": "AFTMM", "device": "mantis"},
+  {"list": "amazon-fire-tv-stick-4k-2018", "amazon": "Fire TV Stick 4K - 1st Gen (2018)", "model": "AFTMM", "device": "mantis"},
+  {"list": "amazon-fire-tv-stick-4k-2023", "amazon": "Fire TV Stick 4K - 2nd Gen (2023) - 8 GB", "model": "AFTKM", "device": "karat"},
+  {"list": "amazon-fire-tv-stick-4k-max-2021", "amazon": "Fire TV Stick 4K Max - 1st Gen (2021)", "model": "AFTKA", "device": "kara"},
+  {"list": "amazon-fire-tv-stick-4k-max-2023", "amazon": "Fire TV Stick 4K Max - 2nd Gen (2023) - 16 GB", "model": "AFTKRT", "device": "karat"},
+  {"list": "amazon-fire-tv-stick-lite-2020", "amazon": "Fire TV Stick HD Alexa Voice Remote (2024)", "model": "AFTSS", "device": "sheldon"},
+  {"list": "amazon-fire-tv-stick-lite-2020", "amazon": "Fire TV Stick Lite - 1st Gen (2020)", "model": "AFTSS", "device": "sheldon"},
+  {"list": "insignia-ns42f201na22", "amazon": "Insignia HD - Fire TV (2018-2020)", "model": "AFTEAMR311", "device": "blanche"},
+  {"list": "insignia-ns55f301na25", "amazon": "Toshiba 4K UHD - Fire TV (2020)", "model": "AFTDCT31", "device": "duckie"},
+  {"list": "insignia-ns55f301na25", "amazon": "Insignia 4K UHD - Fire TV (2020)", "model": "AFTDCT31", "device": "duckie"},
+  {"list": "insignia-ns55f301na25", "source": "Tellyscope issue #290, an Insignia Fire TV: its report title is ro.product.manufacturer, model and (device), \"Amazon AFTDCT31 (duckie)\". Its brand is not in the report.", "manufacturer": "Amazon", "model": "AFTDCT31", "device": "duckie"},
+  {"list": "tcl-32sf560-fire-tv", "amazon": "TCL 32\" FHD, 40\" FHD Fire TV (2023)", "model": "AFTSHN02", "device": "shine"},
+  {"list": "tcl-58s571f-fire-tv", "amazon": "Fire TV - TCL S4/S5/Q5/Q6 Series 4K UHD HDR LED (2024)", "model": "AFTDEC012E", "device": "ginza"},
+  {"list": "tcl-43s450f-ca", "amazon": "Fire TV - TCL S4/S5/Q5/Q6 Series 4K UHD HDR LED (2024)", "model": "AFTDEC012E", "device": "ginza"},
+  {"list": "toshiba-fire-tv-aftha004", "amazon": "Fire TV - Hisense 4K UHD (2022)", "model": "AFTHA004", "device": "hazel"},
+  {"list": "toshiba-fire-tv-aftha004", "amazon": "Toshiba 4K UHD - Fire TV (2022)", "model": "AFTHA004", "device": "hazel"}
+ ],
+ "not_in_amazon": [
+  {"list": "hisense-fire-tv-55qd6qf", "model": "AFTOLCBC82"},
+  {"list": "hisense-fire-tv-aftcibfbd1", "model": "AFTCIBFBD1"},
+  {"list": "xiaomi-f2-fire-tv-aftma2857f", "model": "AFTMA2857F"},
+  {"list": "xiaomi-fire-tv-aftne4e43f", "model": "AFTNE4E43F"}
+ ]
+}
