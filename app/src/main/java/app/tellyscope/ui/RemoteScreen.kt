@@ -247,8 +247,8 @@ data class RemoteActions(
     val checkVolume: () -> Unit = {},
     /** Reads what the TV plays into [UiState.nowPlaying] while true, as the Remote opens; stops with false. */
     val watchPlaying: (Boolean) -> Unit = {},
-    /** Opens the app the TV plays on its search for the words; returns why it can't, or null once it's sent. */
-    val search: (String) -> UiText? = { null },
+    /** Opens the app (a package name) on its search for the words; returns why it can't, or null once it's sent. */
+    val search: (String, String) -> UiText? = { _, _ -> null },
     /** What goes in the D-pad's place, kept for this phone. */
     val pad: (RemotePad) -> Unit = {},
     /** The game controller's ✕: back to the Remote. */
@@ -385,11 +385,12 @@ fun RemoteScreen(
     val artBytes = extras?.takeIf { it.title == playing?.title }?.art
     val art = remember(artBytes) { artBytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }
     val searchable = extras?.searchable == true
-    // The app playing or paused behind an idle one in front, as a second card.
+    // A second card for the app playing or paused behind an idle or paused one in front.
     val behind = playing?.behind
     val behindApp = behind?.let { b -> state.device.apps.firstOrNull { it.packageName == b.packageName } }
     val behindBytes = behind?.let { b -> state.behindExtras[device.id]?.takeIf { it.packageName == b.packageName && it.title == b.title }?.art }
     val behindArt = remember(behindBytes) { behindBytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }
+    val behindSearchable = behind?.let { b -> state.behindExtras[device.id]?.takeIf { it.packageName == b.packageName }?.searchable } == true
     // Its keys go to it, not to the app in front.
     val behindPackage = behind?.packageName
     val pressBehind: suspend (RemoteKey) -> Boolean = { key -> if (behindPackage != null) actions.pressFor(behindPackage, key) else actions.press(key) }
@@ -561,7 +562,9 @@ fun RemoteScreen(
                 PlayerPanel(
                     opened, if (openBehind) behindApp else playingApp, if (openBehind) behindArt else art, live,
                     if (openBehind) pressBehind else actions.press,
-                    search = actions.search.takeIf { searchable && !openBehind }, typing = typing, insets = insets, onDismiss = { player = null },
+                    search = opened?.packageName?.takeIf { if (openBehind) behindSearchable else searchable }
+                        ?.let { pkg -> { words: String -> actions.search(pkg, words) } },
+                    typing = typing, insets = insets, onDismiss = { player = null },
                 )
             }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(insets))
@@ -1442,7 +1445,7 @@ private val DOTS_HEIGHT = 14.dp
 
 /**
  * The bottom row while the TV has a player: the [players] cards, the first showing (a second is the app
- * playing behind an idle one), and the app row a swipe to the right, as it is when nothing plays. The
+ * behind an idle or paused one), and the app row a swipe to the right, as it is when nothing plays. The
  * dots under them say which shows and that there's more. While a swipe moves the row, the last card
  * shrinks toward the round button of an app pill, and grows back on the way in, following the finger.
  * A swipe only browses. When the card turns to another [app], one opened from the app row, the first
@@ -1711,7 +1714,7 @@ private fun BoxScope.PlayerPanel(
                     }
                     if (search != null) {
                         Spacer(Modifier.height(12.dp))
-                        PlayerSearch(name, enabled, search, onSent = onDismiss)
+                        PlayerSearch(name, enabled, search, tone, onSent = onDismiss)
                     }
                 }
                 IconButton(onDismiss, Modifier.align(Alignment.TopEnd).padding(4.dp).animateEnterExit(enter = fadeIn(tween(delayMillis = 150)), exit = fadeOut(tween(100)))) {
@@ -1771,11 +1774,12 @@ private fun Cover(art: Bitmap, modifier: Modifier) {
 }
 
 /**
- * "Search YouTube": the words go to the app the TV plays, which opens on its results. The player
+ * "Search YouTube": the words go to the app the player shows, which opens on its results. The player
  * closes once they're sent, so the D-pad is there to pick a result. A refusal shows under the box.
+ * On a cover ([tone]) the box takes its colour.
  */
 @Composable
-private fun PlayerSearch(app: String, enabled: Boolean, search: (String) -> UiText?, onSent: () -> Unit) {
+private fun PlayerSearch(app: String, enabled: Boolean, search: (String) -> UiText?, tone: Color?, onSent: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val context = LocalContext.current
@@ -1797,10 +1801,20 @@ private fun PlayerSearch(app: String, enabled: Boolean, search: (String) -> UiTe
         shape = CircleShape,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { send() }),
-        colors = OutlinedTextFieldDefaults.colors(
+        colors = if (tone == null) OutlinedTextFieldDefaults.colors(
             focusedContainerColor = field, unfocusedContainerColor = field, errorContainerColor = field,
             unfocusedBorderColor = Color.Transparent,
-        ),
+        ) else {
+            // A lighter shade of the cover's colour with white words, as the rest of the player.
+            val shade = lerp(tone, Color.White, 0.2f)
+            OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = shade, unfocusedContainerColor = shade, errorContainerColor = shade,
+                unfocusedBorderColor = Color.Transparent, focusedBorderColor = Color.White,
+                focusedTextColor = Color.White, unfocusedTextColor = Color.White, cursorColor = Color.White,
+                focusedPlaceholderColor = ON_COVER_FAINT, unfocusedPlaceholderColor = ON_COVER_FAINT,
+                focusedLeadingIconColor = ON_COVER_FAINT, unfocusedLeadingIconColor = ON_COVER_FAINT,
+            )
+        },
         modifier = Modifier.fillMaxWidth(),
     )
 }

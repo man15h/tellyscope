@@ -347,6 +347,32 @@ class RemoteTest {
         assertEquals("com.amazon.amazonvideo.livingroom", Remote(home).nowPlaying(setOf("com.google.android.youtube.tv"))?.packageName)
     }
 
+    @Test fun anAppBehindAPausedOneComesAlong() = runTest {
+        val youTube = "  mResumedActivity: ActivityRecord{1a2b u0 com.google.android.youtube.tv/.MainActivity t12}\n"
+        val paused = """
+            ownerPid=2345, ownerUid=10080, userId=0
+              package=com.google.android.youtube.tv
+              state=PlaybackState {state=2, position=1000, buffered position=0, speed=0.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+              metadata: size=2, description=A video, A channel, null
+        """
+        val vlc = """
+            ownerPid=3456, ownerUid=10090, userId=0
+              package=org.videolan.vlc
+              state=PlaybackState {state=3, position=1000, buffered position=0, speed=1.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+              metadata: size=3, description=A song, An artist, An album
+        """
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(paused + vlc), Commands.RESUMED to ok(youTube)))
+        val card = Remote(sh).nowPlaying(setOf("com.google.android.youtube.tv"))
+        assertEquals("com.google.android.youtube.tv", card?.packageName)
+        assertEquals("org.videolan.vlc", card?.behind?.packageName)
+        // Paused from its own card, it keeps the card.
+        val both = FakeShell(mapOf(NowPlaying.COMMAND to ok(paused + vlc.replace("state=3", "state=2")), Commands.RESUMED to ok(youTube)))
+        assertEquals("org.videolan.vlc", Remote(both).nowPlaying(setOf("com.google.android.youtube.tv"))?.behind?.packageName)
+        // Behind one playing, none.
+        val playing = FakeShell(mapOf(NowPlaying.COMMAND to ok(paused.replace("state=2", "state=3") + vlc), Commands.RESUMED to ok(youTube)))
+        assertEquals(null, Remote(playing).nowPlaying(setOf("com.google.android.youtube.tv"))?.behind)
+    }
+
     @Test fun theCardShowsTheAppInFrontElseTheOnePlaying() {
         val spotify = NowPlaying("com.spotify.tv.android", "Song", false)
         val prime = NowPlaying("com.amazon.amazonvideo.livingroom", null, true)
@@ -461,6 +487,13 @@ class RemoteTest {
             listOf("am start -a android.intent.action.VIEW -d 'https://www.youtube.com/results?search_query=it%27s%20lofi%20%26%20more' -p com.google.android.youtube.tv 2>&1"),
             sh.ran,
         )
+    }
+
+    @Test fun spotifySearchesByItsOwnLink() = runTest {
+        val sh = FakeShell()
+        assertTrue(Remote(sh).searchable("com.spotify.tv.android"))
+        assertTrue(Remote(sh).search("com.spotify.tv.android", "blinding lights"))
+        assertEquals(listOf("am start -a android.intent.action.VIEW -d 'spotify:search:blinding%20lights' -p com.spotify.tv.android 2>&1"), sh.ran)
     }
 
     @Test fun anAppThatCantResolveTheSearchSaysNo() = runTest {
