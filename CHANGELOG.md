@@ -26,7 +26,7 @@ fails CI until this file has a section for its version.
 
 ## 0.18.0 — 2026-12-15
 
-- **New:** The Remote shows what's playing, with a full player and search. [#497](../../pull/497), [#505](../../pull/505), [#510](../../pull/510)
+- **New:** The Remote shows what's playing, with a full player and search. [#497](../../pull/497), [#505](../../pull/505), [#510](../../pull/510), [#520](../../pull/520)
 - **New:** Cast your phone's screen and sound to the TV. [#500](../../pull/500), [#509](../../pull/509)
 - **New:** Install app files (.apk, .apkm, .apks, .xapk) on the TV from Files. [#499](../../pull/499)
 - **New:** Czech support, translated by @MufCZ. [#493](../../pull/493)
@@ -37,6 +37,8 @@ fails CI until this file has a section for its version.
 - **Fixed:** Finds and connects to a TV on the phone's hotspot. [#485](../../pull/485)
 - **Fixed:** A volume tap moves the TV's volume one step. [#492](../../pull/492)
 - **Fixed:** Debloat finds the right lists for more TVs and projectors. [#504](../../pull/504), [#506](../../pull/506)
+- **Fixed:** The Apps tab fills again after a brief network drop. [#520](../../pull/520)
+- **Fixed:** A saved TV that asks for its pairing code again offers Pair. [#502](../../pull/502)
 
 ## 0.17.0 — 2026-11-25
 
