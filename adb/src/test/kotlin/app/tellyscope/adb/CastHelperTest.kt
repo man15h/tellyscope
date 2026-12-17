@@ -18,7 +18,7 @@ class CastHelperTest {
         assertEquals(listOf("CLASSPATH=${CastHelper.PATH} app_process / ${CastHelper.MAIN} ${CastHelper.PATH} 1920 1080 2>/dev/null; rm -f ${CastHelper.PATH}"), sh.execs)
     }
 
-    @Test fun aVendorLibrarysLinesBeforeReadyAreSkipped() = runBlocking {
+    @Test fun aVendorLibrarysLinesBeforeReadyAreSkipped() = runBlocking<Unit> {
         // What a MediaTek TV's graphics library prints to stdout as the helper starts.
         val sh = FakeShell().apply { execOutput = "Init wrapper sys mutex successful. Pid:26047\nopen mma dev failed\nready\n" }
         assertIs<MirrorStart.Open>(CastHelper(sh, dex).start())
