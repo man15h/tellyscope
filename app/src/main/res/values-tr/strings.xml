@@ -1183,7 +1183,7 @@
     <string name="access_show_more">Daha fazla göster</string>
     <string name="access_back_to_tv">TV sayfasına dön</string>
     <string name="access_checking">Kontrol ediliyor…</string>
-    <string name="settings_share_text">Tellyscope\'u keşfettim: Android TV\'nizi telefonunuzdan temizleyen açık kaynaklı bir uygulama. Gereksiz uygulamaları kapatın, uygulama yükleyin ve dosya gönderin; root ya da bilgisayar gerekmez. Ücretsiz, izleme yok. %1$s</string>
+    <string name="settings_share_text">Tellyscope\'u keşfettim: Google TV, Android TV ya da Fire TV\'nizi telefonunuzdan yöneten ücretsiz, açık kaynaklı bir uygulama. Gereksiz uygulamaları temizleyin ve reklamları kaldırın, TV\'ye yayın yapın, uygulama yükleyin, dosya gönderin, başlatıcıyı değiştirin ya da bir kabuk açın. 5 MB\'tan küçük; root ya da bilgisayar gerekmez, izleme yok. %1$s</string>
     <string name="settings_title">Ayarlar</string>
     <string name="settings_back_to_tv">TV sayfasına dön</string>
     <string name="settings_check_updates">Güncellemeleri kontrol et</string>
@@ -1193,7 +1193,7 @@
     <string name="settings_key_haptics_text">Kumanda\'daki her tuş için kısa bir titreşim.</string>
     <string name="settings_report">Sorun bildir</string>
     <string name="settings_report_text">Tellyscope\'un GitHub sayfasında bir sorun kaydı açar. Metni önce siz görürsünüz.</string>
-    <string name="settings_share_hint">Birine Tellyscope\'un GitHub sayfasının bağlantısını gönderin.</string>
+    <string name="settings_share_hint">Birine Tellyscope\'un Play Store bağlantısını gönderin.</string>
     <string name="settings_whats_new">Yenilikler</string>
     <string name="settings_whats_new_text">Bu sürümde ve öncekilerde neler değişti.</string>
     <string name="whats_new_back">Ayarlar\'a dön</string>

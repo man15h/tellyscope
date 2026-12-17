@@ -1673,7 +1673,7 @@
 
     <!-- SettingsScreen -->
     <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">اكتشفت للتو Tellyscope، تطبيق مفتوح المصدر ينظّف تلفاز أندرويد من هاتفك: عطّل التطبيقات غير المرغوبة وثبّت التطبيقات وأرسل الملفات، دون روت ودون حاسوب. مجاني وبدون تتبع. %1$s</string>
+    <string name="settings_share_text">اكتشفت للتو Tellyscope، تطبيق مجاني مفتوح المصدر يدير Google TV أو Android TV أو Fire TV من هاتفك: أزِل التطبيقات غير المرغوبة والإعلانات، وابثّ إلى التلفاز، وثبّت التطبيقات يدويًا، وأرسل الملفات، وبدّل المشغّل، أو افتح Shell. أقل من 5 ميغابايت، دون روت ودون حاسوب، وبلا تتبع. %1$s</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_back_to_tv">العودة إلى صفحة التلفاز</string>
     <string name="settings_check_updates">التحقق من التحديثات</string>
@@ -1683,7 +1683,7 @@
     <string name="settings_key_haptics_text">نبضة خفيفة مع كل زر في الريموت.</string>
     <string name="settings_report">الإبلاغ عن مشكلة</string>
     <string name="settings_report_text">يفتح بلاغاً على صفحة Tellyscope في GitHub. سترى النص أولاً.</string>
-    <string name="settings_share_hint">أرسل لشخص ما رابط صفحة Tellyscope على GitHub.</string>
+    <string name="settings_share_hint">أرسل لشخص ما رابط Tellyscope على متجر Play.</string>
     <string name="settings_whats_new">ما الجديد</string>
     <string name="settings_whats_new_text">ما الذي تغيّر في هذا الإصدار والإصدارات السابقة له.</string>
     <string name="whats_new_back">العودة إلى الإعدادات</string>

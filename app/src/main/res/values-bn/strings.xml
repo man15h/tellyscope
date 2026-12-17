@@ -1248,7 +1248,7 @@
     <string name="access_back_to_tv">টিভির পেজে ফিরে যান</string>
     <string name="access_checking">যাচাই করা হচ্ছে…</string>
 
-    <string name="settings_share_text">আমি এইমাত্র Tellyscope পেলাম, একটি ওপেন-সোর্স অ্যাপ যা ফোন থেকেই আপনার Android TV পরিষ্কার করে: বাড়তি অ্যাপ বন্ধ করুন, অ্যাপ ইনস্টল করুন আর ফাইল পাঠান, রুট বা পিসি ছাড়াই। ফ্রি, কোনো ট্র্যাকিং নেই। %1$s</string>
+    <string name="settings_share_text">আমি এইমাত্র Tellyscope পেলাম, একটি ফ্রি, ওপেন-সোর্স অ্যাপ যা ফোন থেকেই আপনার Google TV, Android TV বা Fire TV চালায়: বাড়তি অ্যাপ সরান আর বিজ্ঞাপন বন্ধ করুন, টিভিতে কাস্ট করুন, অ্যাপ সাইডলোড করুন, ফাইল পাঠান, লঞ্চার বদলান বা Shell খুলুন। ৫ MB-এর কম, রুট বা পিসি লাগে না, কোনো ট্র্যাকিং নেই। %1$s</string>
     <string name="settings_title">সেটিংস</string>
     <string name="settings_back_to_tv">টিভির পেজে ফিরে যান</string>
     <string name="settings_check_updates">আপডেট আছে কি না দেখুন</string>
@@ -1258,7 +1258,7 @@
     <string name="settings_key_haptics_text">রিমোট-এর প্রতিটি বোতাম চাপলে একটি ছোট কম্পন।</string>
     <string name="settings_report">সমস্যা রিপোর্ট করুন</string>
     <string name="settings_report_text">Tellyscope-এর GitHub-এ একটি ইস্যু খোলে। আগে আপনি লেখাটি দেখে নেবেন।</string>
-    <string name="settings_share_hint">কাউকে Tellyscope-এর GitHub পেজের লিংক পাঠান।</string>
+    <string name="settings_share_hint">কাউকে Tellyscope-এর Play Store লিংক পাঠান।</string>
     <string name="settings_whats_new">নতুন কী আছে</string>
     <string name="settings_whats_new_text">এই ভার্সন আর আগের ভার্সনগুলোতে কী পরিবর্তন হয়েছে।</string>
     <string name="whats_new_back">সেটিংস-এ ফিরে যান</string>

@@ -153,6 +153,7 @@ import app.tellyscope.ui.WhatsNewScreen
 import app.tellyscope.data.Changelog
 import app.tellyscope.data.Update
 import app.tellyscope.ui.UpdateDialog
+import app.tellyscope.ui.PLAY_LISTING
 import app.tellyscope.ui.SHARE_TEXT
 import app.tellyscope.data.RELEASES
 import androidx.compose.ui.platform.UriHandler
@@ -701,7 +702,7 @@ class ScreenshotTest {
         assertEquals(Intent.ACTION_SEND, send.action)
         assertEquals("text/plain", send.type)
         assertEquals(SHARE_TEXT.text(), send.getStringExtra(Intent.EXTRA_TEXT))
-        assertTrue(SHARE_TEXT.text().endsWith(RELEASES.removeSuffix("/releases")))
+        assertTrue(SHARE_TEXT.text().endsWith(PLAY_LISTING))
     }
 
     @Test fun tabs_menuResetOpensReset() = assertEquals(listOf("reset"), pickFromMenu(Copy.RESET_TV.text()))
