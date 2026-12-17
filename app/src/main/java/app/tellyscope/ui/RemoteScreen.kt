@@ -28,7 +28,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -523,6 +522,7 @@ fun RemoteScreen(
                             Spacer(Modifier.height(DOTS_HEIGHT))
                         }
                         else PlayerDeck(
+                            now.packageName,
                             player = { small ->
                                 PlayerCard(now, playingApp, art, live, actions.press, searchable, open = opened != null, onOpen = { player = now.packageName }, small = small)
                             },
@@ -1404,9 +1404,8 @@ private fun ServiceRow(
     }
 }
 
-/** How much of the app row shows past the player card, so it's clear there's more to swipe to. */
-private val PEEK = 24.dp
-private val PEEK_GAP = 8.dp
+/** The gap between the player and the app row while a swipe moves them. */
+private val PAGE_GAP = 8.dp
 private val PLAYER_HEIGHT = 72.dp
 /** The player card as a swipe takes it away: a round button the height of the app pills. */
 private val PLAYER_SMALL = 48.dp
@@ -1416,34 +1415,21 @@ private val DOTS_HEIGHT = 14.dp
 
 /**
  * The bottom row while the TV has a player: the [player] card showing, and the app row a swipe to the
- * right, its edge peeking in, exactly as it is when nothing plays. Dots under them say which shows.
+ * right, as it is when nothing plays. The dots under them say which shows and that there's more.
  * While a swipe moves the row, the card shrinks toward the round button of an app pill, and grows
- * back on the way in, following the finger. A swipe only browses.
+ * back on the way in, following the finger. A swipe only browses. When the card turns to another
+ * [app], one opened from the app row, the card comes back into view.
  */
 @Composable
-private fun PlayerDeck(player: @Composable (Float) -> Unit, apps: @Composable () -> Unit) {
-    val scope = rememberCoroutineScope()
+private fun PlayerDeck(app: String, player: @Composable (Float) -> Unit, apps: @Composable () -> Unit) {
     val pager = rememberPagerState { 2 }
+    LaunchedEffect(app) { if (pager.currentPage != 0) pager.animateScrollToPage(0) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth()) {
-            HorizontalPager(
-                pager,
-                contentPadding = PaddingValues(end = PEEK + PEEK_GAP),
-                pageSpacing = PEEK_GAP,
-                modifier = Modifier.fillMaxWidth(),
-            ) { page ->
-                Box(Modifier.fillMaxWidth().height(PLAYER_HEIGHT), contentAlignment = Alignment.Center) {
-                    // How far the card is from showing: 0 in front, 1 a page off to the left.
-                    if (page == 0) player(abs(pager.getOffsetDistanceInPages(0)).coerceAtMost(1f)) else apps()
-                }
+        HorizontalPager(pager, pageSpacing = PAGE_GAP, modifier = Modifier.fillMaxWidth()) { page ->
+            Box(Modifier.fillMaxWidth().height(PLAYER_HEIGHT), contentAlignment = Alignment.Center) {
+                // How far the card is from showing: 0 in front, 1 a page off to the left.
+                if (page == 0) player(abs(pager.getOffsetDistanceInPages(0)).coerceAtMost(1f)) else apps()
             }
-            // The app row's edge is a hint, not a button: a tap there turns the page instead of
-            // pressing whatever happens to sit under it.
-            if (pager.currentPage == 0) Box(
-                Modifier.align(Alignment.CenterEnd).width(PEEK).height(PLAYER_HEIGHT).pointerInput(Unit) {
-                    detectTapGestures { scope.launch { pager.animateScrollToPage(1) } }
-                },
-            )
         }
         Dots(pager.pageCount, pager.currentPage)
     }

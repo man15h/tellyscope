@@ -118,7 +118,8 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      * Next or Previous sent to the media session of what plays, when its app says it takes it. Some
      * players (Prime Video) ignore the key on screen and only skip this way; an app that doesn't say
      * so keeps the key, which Jellyfin's video player takes. Null when it goes as a key instead:
-     * not a skip, the app doesn't take it, or no `cmd media_session` (Android 9 and older).
+     * not a skip, the app doesn't take it, Android would hand it to another app
+     * ([NowPlaying.keysReachPlayer]), or no `cmd media_session` (Android 9 and older).
      */
     private suspend fun skip(key: RemoteKey): Boolean? {
         val (flag, name) = when (key) {
@@ -126,7 +127,8 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
             RemoteKey.PREVIOUS -> NowPlaying.SKIP_TO_PREVIOUS to "previous"
             else -> return null
         }
-        if (NowPlaying.actions(session.shell(NowPlaying.COMMAND).output) and flag == 0L) return null
+        val dump = session.shell(NowPlaying.COMMAND).output
+        if (NowPlaying.actions(dump) and flag == 0L || !NowPlaying.keysReachPlayer(dump)) return null
         val r = session.shell("cmd media_session dispatch $name 2>&1")
         return if (r.exitCode == 0 && r.output.isBlank()) true else null
     }

@@ -368,6 +368,16 @@ class RemoteTest {
         assertEquals("input keyevent 88", sh.ran.last())
     }
 
+    @Test fun aSkipStaysAKeyWhenAndroidWouldWakeAnotherApp() = runTest {
+        // YouTube stopped, but Android still holds it as the app for media keys: Next would open it.
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455, button = "com.google.android.youtube.tv"))))
+        assertTrue(Remote(sh).press(RemoteKey.NEXT))
+        assertEquals("input keyevent 87", sh.ran.last())
+        val none = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455, button = "null"))))
+        assertTrue(Remote(none).press(RemoteKey.NEXT))
+        assertEquals("input keyevent 87", none.ran.last())
+    }
+
     @Test fun aSkipStaysAKeyWithNoSessionOrNoMediaSessionCommand() = runTest {
         val none = FakeShell()
         assertTrue(Remote(none).press(RemoteKey.NEXT))
@@ -441,7 +451,8 @@ class RemoteTest {
         assertTrue(odd.ran.isEmpty())
     }
 
-    private fun playing(actions: Long) = """
+    private fun playing(actions: Long, button: String = "com.amazon.amazonvideo.livingroom") = """
+          Media button session is $button/session (userId=0)
         ownerPid=1234, ownerUid=10021, userId=0
           package=com.amazon.amazonvideo.livingroom
           state=PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=5000, actions=$actions, custom actions=[], active item id=-1, error=null}
