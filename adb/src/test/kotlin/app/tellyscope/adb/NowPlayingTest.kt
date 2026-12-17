@@ -23,7 +23,7 @@ class NowPlayingTest {
 
     @Test fun aPlayingSessionGivesItsAppAndTitle() {
         val d = dump(session("com.google.android.youtube.tv", "3", "metadata: size=5, description=Lofi Girl, beats to relax, null"))
-        assertEquals(listOf(NowPlaying("com.google.android.youtube.tv", "Lofi Girl", true)), NowPlaying.all(d))
+        assertEquals(listOf(NowPlaying("com.google.android.youtube.tv", "Lofi Girl", true, artist = "beats to relax")), NowPlaying.all(d))
     }
 
     @Test fun actionsAreThePlayingSessions() {
@@ -54,7 +54,7 @@ class NowPlayingTest {
 
     @Test fun aTitleKeepsItsOwnCommas() {
         val d = dump(session("org.jellyfin.androidtv", "2", "metadata: size=4, description=Dune, Part Two, Jellyfin, null"))
-        assertEquals(listOf(NowPlaying("org.jellyfin.androidtv", "Dune, Part Two", false)), NowPlaying.all(d))
+        assertEquals(listOf(NowPlaying("org.jellyfin.androidtv", "Dune, Part Two", false, artist = "Jellyfin")), NowPlaying.all(d))
     }
 
     @Test fun newerAndroidNamesTheStateAndOlderLeavesOutTheSpace() {
@@ -73,7 +73,7 @@ class NowPlayingTest {
         // Stopped Netflix and Spotify's second session don't count; Prime says it doesn't take Previous.
         assertEquals(
             listOf(
-                NowPlaying("com.spotify.tv.android", "Song", false),
+                NowPlaying("com.spotify.tv.android", "Song", false, artist = "Artist"),
                 NowPlaying("com.google.android.youtube.tv", "Video", true),
                 NowPlaying("com.amazon.amazonvideo.livingroom", null, true, previous = false),
             ),
