@@ -338,7 +338,10 @@ class RemoteTest {
     @Test fun thePlayerInFrontShowsEvenWithNothingToPlay() = runTest {
         val youTube = "  mResumedActivity: ActivityRecord{1a2b u0 com.google.android.youtube.tv/.MainActivity t12}\n"
         val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), Commands.RESUMED to ok(youTube)))
-        assertEquals(NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true), Remote(sh).nowPlaying(setOf("com.google.android.youtube.tv")))
+        // Prime, still playing behind it, comes along as the second card.
+        val behind = Remote(sh).nowPlaying(setOf("com.google.android.youtube.tv"))?.behind
+        assertEquals(NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true, behind = behind), Remote(sh).nowPlaying(setOf("com.google.android.youtube.tv")))
+        assertEquals("com.amazon.amazonvideo.livingroom", behind?.packageName)
         // The home screen isn't a player, so the one playing stays the main one.
         val home = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), Commands.RESUMED to ok(youTube.replace("youtube.tv", "tvlauncher"))))
         assertEquals("com.amazon.amazonvideo.livingroom", Remote(home).nowPlaying(setOf("com.google.android.youtube.tv"))?.packageName)

@@ -6,6 +6,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /** runBlocking, not runTest, as in [KeyHelperTest]: the reads run on a real IO thread under a real timeout. */
@@ -27,5 +28,12 @@ class SessionWatchTest {
         val refused = FakeShell()
         assertEquals(0, SessionWatch(refused, dex).changes().count())
         assertEquals("rm -f ${SessionWatch.PATH}", refused.ran.last())
+    }
+
+    @Test fun controlWaitsForARunningHelper() = runBlocking {
+        // Not collected, nothing runs: the caller presses the key instead.
+        val sh = FakeShell().apply { execOutput = "ready\n" }
+        assertFalse(SessionWatch(sh, dex).control("com.spotify.tv.android", RemoteKey.PLAY_PAUSE))
+        assertTrue(sh.execs.isEmpty())
     }
 }

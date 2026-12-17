@@ -483,6 +483,7 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
                 snackbar = snackbar,
                 actions = RemoteActions(
                     press = vm::press,
+                    pressFor = vm::pressFor,
                     repeat = vm::repeat,
                     type = vm::type,
                     reboot = vm::reboot,
