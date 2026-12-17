@@ -511,6 +511,10 @@ const val ANSWERING = "request"
 /** How long Fire OS takes to hand focus from its closed alert to the prompt under it. */
 private const val ALERT_CLOSING_MS = 1_000L
 
+/** Reads of the TV's app list on open before the Apps tab gives up, [APPS_RETRY_MS] apart. */
+private const val APPS_READS = 3
+private const val APPS_RETRY_MS = 2_000L
+
 /** How often the open Remote asks the TV what it's playing. */
 private const val PLAYING_EVERY_MS = 3_000L
 /** How often it asks for [PLAYING_GAP_MS] after a media key. */
@@ -1002,6 +1006,20 @@ class TellyscopeViewModel(
         watch(device)
     }
 
+    /** [DeviceSource.apps], up to [APPS_READS] times [APPS_RETRY_MS] apart; the last failure is thrown. */
+    private suspend fun readApps(id: String): List<AppInfo> {
+        repeat(APPS_READS - 1) {
+            try {
+                return source.apps(id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                delay(APPS_RETRY_MS)
+            }
+        }
+        return source.apps(id)
+    }
+
     /** History and what Restore everything may turn on, read together so the count never lags the list. */
     private suspend fun historyOf(id: String) = source.history(id) to source.restorable(id)
 
@@ -1037,8 +1055,9 @@ class TellyscopeViewModel(
             // A TV that drops mid-read throws; the live flow ends and the offline card takes over.
             try {
                 // Read first: update {} may run its block again, and must never call the TV.
+                // A read the network cuts short is tried again: a TV that stays online keeps its Apps tab empty otherwise.
                 val read = try {
-                    source.apps(id)
+                    readApps(id)
                 } catch (e: Exception) {
                     apps.completeExceptionally(e)
                     updateDevice(id) { it.copy(appsLoading = false) }
