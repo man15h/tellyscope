@@ -175,6 +175,7 @@ import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.RemoteKey
 import app.tellyscope.data.RemotePad
 import app.tellyscope.data.AppInfo
+import app.tellyscope.data.AppNames
 import app.tellyscope.data.DeviceState
 import app.tellyscope.data.Dock
 import app.tellyscope.data.Docked
@@ -1525,7 +1526,7 @@ private fun PlayerCard(
 ) {
     val tint = playerTint(app, art)
     val tone = coverTone(art)
-    val name = app?.label ?: now.packageName
+    val name = app?.label ?: AppNames.fallback(now.packageName)
     val paused = stringResource(if (now.idle) R.string.remote_nothing_playing else R.string.remote_paused)
     val openLabel = stringResource(R.string.remote_open_player)
     val c = MaterialTheme.colorScheme
@@ -1665,7 +1666,7 @@ private fun BoxScope.PlayerPanel(
         val p = shown ?: return@AnimatedVisibility
         val tint = playerTint(app, art)
         val tone = coverTone(art)
-        val name = app?.label ?: p.packageName
+        val name = app?.label ?: AppNames.fallback(p.packageName)
         val c = MaterialTheme.colorScheme
         val faint = if (tone != null) ON_COVER_FAINT else c.onSurfaceVariant
         Surface(
