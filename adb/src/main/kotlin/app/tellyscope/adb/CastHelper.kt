@@ -25,7 +25,12 @@ class CastHelper(private val session: AdbSession, private val dex: ByteArray, pr
             session.push(dex, PATH)
             val started = session.exec("CLASSPATH=$PATH app_process / $MAIN $PATH$size 2>/dev/null; rm -f $PATH")
             p = started
-            val first = withTimeoutOrNull(startTimeout) { runInterruptible(Dispatchers.IO) { started.stdout.readUtf8Line() } }
+            // A vendor's graphics library may print its own lines first, as MediaTek's does: skip to ours.
+            val first = withTimeoutOrNull(startTimeout) {
+                runInterruptible(Dispatchers.IO) {
+                    generateSequence { started.stdout.readUtf8Line() }.firstOrNull { it == READY || it == OLD }
+                }
+            }
             when (first) {
                 READY -> return MirrorStart.Open(started)
                 OLD -> {

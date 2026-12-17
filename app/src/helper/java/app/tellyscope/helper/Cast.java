@@ -4,11 +4,14 @@ package app.tellyscope.helper;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.PixelFormat;
+import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
 import android.media.MediaFormat;
 import android.os.Build;
 import android.util.DisplayMetrics;
@@ -109,18 +112,33 @@ public final class Cast {
 
     /** A black backdrop over the whole screen, and the picture's layer above it, sized when the first config comes. */
     private static void show() {
-        backdrop = new SurfaceControl.Builder().setName("tellyscope-cast-backdrop").setBufferSize(screenW, screenH).build();
-        Surface b = new Surface(backdrop);
-        Canvas c = b.lockCanvas(null);
-        c.drawColor(Color.BLACK);
-        b.unlockCanvasAndPost(c);
-        b.release();
+        backdrop = new SurfaceControl.Builder().setName("tellyscope-cast-backdrop").setBufferSize(screenW, screenH)
+                .setFormat(PixelFormat.TRANSLUCENT).build();
+        paintBackdrop(null);
         picture = new SurfaceControl.Builder().setName("tellyscope-cast").setBufferSize(screenW, screenH).build();
         surface = new Surface(picture);
         new SurfaceControl.Transaction()
                 .setLayer(backdrop, Integer.MAX_VALUE - 1).setVisibility(backdrop, true)
                 .setLayer(picture, Integer.MAX_VALUE).setVisibility(picture, true)
                 .apply();
+    }
+
+    /**
+     * Black, with a clear {@code hole} where the picture goes. A TV's hardware decoder may put its frames on a
+     * video plane under every layer, such as Amlogic's, and shows them only where the layers above are clear.
+     */
+    private static void paintBackdrop(Rect hole) {
+        Surface b = new Surface(backdrop);
+        Canvas c = b.lockCanvas(null);
+        c.drawColor(Color.BLACK, PorterDuff.Mode.SRC);
+        if (hole != null) {
+            c.save();
+            c.clipRect(hole);
+            c.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
+            c.restore();
+        }
+        b.unlockCanvasAndPost(c);
+        b.release();
     }
 
     /** Takes the layers away; once only, from the stream's end or from Back, whichever comes first. */
@@ -179,12 +197,17 @@ public final class Cast {
         @SuppressWarnings("deprecation") // setGeometry is the API 29 call; its replacements came in 31 and 33.
         SurfaceControl.Transaction t = new SurfaceControl.Transaction()
                 .setBufferSize(picture, width, height)
-                .setGeometry(picture, null, new Rect(x, y, x + w, y + h), Surface.ROTATION_0);
+                .setGeometry(picture, new Rect(0, 0, width, height), new Rect(x, y, x + w, y + h), Surface.ROTATION_0);
         t.apply();
+        paintBackdrop(new Rect(x, y, x + w, y + h));
         MediaFormat format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height);
         format.setByteBuffer("csd-0", ByteBuffer.wrap(csd));
-        if (Build.VERSION.SDK_INT >= 30) format.setInteger(MediaFormat.KEY_LOW_LATENCY, 1);
         MediaCodec c = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC);
+        // Asking a decoder without the feature for it fails configure(), as Android's OMX.google one does.
+        if (Build.VERSION.SDK_INT >= 30 && c.getCodecInfo().getCapabilitiesForType(MediaFormat.MIMETYPE_VIDEO_AVC)
+                .isFeatureSupported(MediaCodecInfo.CodecCapabilities.FEATURE_LowLatency)) {
+            format.setInteger(MediaFormat.KEY_LOW_LATENCY, 1);
+        }
         c.configure(format, surface, null, 0);
         c.start();
         codec = c;
