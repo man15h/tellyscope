@@ -1578,8 +1578,7 @@ private fun PlayerCard(
 }
 /**
  * Previous, Play/Pause and Next, in the strip or the open player, all three the same size; Previous is
- * dimmed for an app that says it doesn't take it. [onCover]: on a cover's tone, Previous and Next sit on
- * a faint white circle and Play/Pause is white.
+ * dimmed for an app that says it doesn't take it. [onCover]: on a cover's tone Play/Pause is white.
  */
 /** Previous, Play/Pause and Next, in the strip or the open player; Previous is dimmed for an app that says it doesn't take it. */
 @Composable
@@ -1595,10 +1594,9 @@ private fun PlayerKeys(
     onCover: Boolean = false,
     onLift: Boolean = false,
 ) {
-    val skip = if (onCover) Color.White.copy(alpha = 0.15f) else Color.Transparent
     Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
         KeySurface(
-            RemoteKey.PREVIOUS, stringResource(R.string.remote_previous), enabled && now.previous, press, CircleShape, skip,
+            RemoteKey.PREVIOUS, stringResource(R.string.remote_previous), enabled && now.previous, press, CircleShape, Color.Transparent,
             Modifier.shared(PLAYER_PREVIOUS, visibility).size(key).alpha(if (now.previous) 1f else 0.38f), onLift = onLift,
         ) {
             Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipPrevious, null, Modifier.size(key * 0.6f)) }
@@ -1608,7 +1606,7 @@ private fun PlayerKeys(
             onLift = onLift, modifier = Modifier.shared(PLAYER_PLAY, visibility),
         )
         KeySurface(
-            RemoteKey.NEXT, stringResource(R.string.remote_next), enabled, press, CircleShape, skip,
+            RemoteKey.NEXT, stringResource(R.string.remote_next), enabled, press, CircleShape, Color.Transparent,
             Modifier.shared(PLAYER_NEXT, visibility).size(key), onLift = onLift,
         ) {
             Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipNext, null, Modifier.size(key * 0.6f)) }
