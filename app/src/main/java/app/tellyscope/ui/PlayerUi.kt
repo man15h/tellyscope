@@ -93,7 +93,7 @@ fun PlayerDialog(p: PlayerFlow, tv: String, actions: PlayerActions) {
                         } else {
                             IconButtonText(LauncherIcons.Download, Copy.DOWNLOAD_AND_INSTALL.resolve(), Modifier.fillMaxWidth(), onClick = actions.download)
                         }
-                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { cancel() }
+                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { cancel() }
                     }
                 }
             },
@@ -118,6 +118,7 @@ fun PlayerDialog(p: PlayerFlow, tv: String, actions: PlayerActions) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             IconButtonText(OpenInNew, Copy.GET_FROM_STORE.resolve(), Modifier.fillMaxWidth(), onClick = actions.store)
                             TextButton(onClick = actions.download, enabled = release != null, modifier = Modifier.fillMaxWidth()) { Text(Copy.DOWNLOAD_ANYWAY.resolve()) }
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { cancel() }
                         }
                     }
                 },
