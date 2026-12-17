@@ -668,7 +668,7 @@ class TellyscopeViewModel(
         viewModelScope.launch {
             MirrorService.state.drop(1).collect { s ->
                 if (s !is MirrorState.Ended) return@collect
-                if (s.said.isNotEmpty()) log(UiText.Raw("Cast on ${s.tv}: ${s.said.joinToString(" | ")}"))
+                if (s.said.isNotEmpty()) log(UiText.Raw("Cast: ${s.said.joinToString(" | ")}"))
                 endText(s.why)?.let { _notice.value = UiText(it) }
             }
         }
