@@ -31,8 +31,8 @@ android {
         minSdk = 26
         targetSdk = 37
         // A PR into main must raise both past the latest v* tag (.github/workflows/release-check.yml).
-        versionCode = 30
-        versionName = "0.17.0"
+        versionCode = 31
+        versionName = "0.18.0"
 
         // An alpha tag (release.yml, vX.Y.Z-alpha.N on dev) passes -Ptellyscope.alpha=N:
         // a separate app ID, so it installs next to the release.
@@ -74,7 +74,7 @@ android {
     // Only the languages Tellyscope is translated into: drops the ~80 other locales AndroidX and
     // Material ship (about 440 KB). A new values-xx/strings.xml adds its code here too.
     androidResources {
-        localeFilters += listOf("en", "es", "zh-rCN", "ja", "ru", "hi", "tr", "pt-rBR")
+        localeFilters += listOf("en", "es", "zh-rCN", "ja", "ru", "hi", "tr", "pt-rBR", "cs", "bn", "ar")
         // Lists them for Android 13+'s per-app language setting (default locale: res/resources.properties).
         generateLocaleConfig = true
     }
@@ -129,7 +129,7 @@ android {
     }
 }
 
-// The TV helpers (src/helper: Labels, and the remote's Keys): plain Java against android.jar, dexed on
+// The TV helpers (src/helper: Labels, the remote's Keys, the player's Art and Watch, and the Play build's Cast): plain Java against android.jar, dexed on
 // their own and shipped as one asset. They run on the TV through app_process, so they must not touch
 // app code or libraries.
 val compileLabelHelper by tasks.registering(JavaCompile::class) {
@@ -182,6 +182,27 @@ val bundleChangelog by tasks.registering(BundleChangelog::class) {
     outputDir = layout.buildDirectory.dir("generated/changelog/assets")
 }
 
+/** The TV side of Cast in the GitHub build: :receiver's release APK, which the phone installs on the TV from this asset. */
+val receiverApk by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
+abstract class BundleReceiver : DefaultTask() {
+    @get:InputFiles abstract val apkDir: ConfigurableFileCollection
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction fun copy() {
+        val out = outputDir.get().asFile.also { it.deleteRecursively(); it.mkdirs() }
+        apkDir.asFileTree.matching { include("*.apk") }.singleFile.copyTo(out.resolve("mirror-receiver.apk"))
+    }
+}
+
+val bundleReceiver by tasks.registering(BundleReceiver::class) {
+    apkDir.from(receiverApk)
+    outputDir = layout.buildDirectory.dir("generated/receiver/assets")
+}
+
 /** Fails the build when a release APK grows past the 5 MB budget. CI's `build` and release.yml both assemble release. */
 abstract class CheckApkSize : DefaultTask() {
     @get:InputFiles abstract val apkDir: DirectoryProperty
@@ -231,6 +252,10 @@ androidComponents {
         variant.sources.assets?.addGeneratedSourceDirectory(dexLabelHelper, DexLabelHelper::outputDir)
         variant.sources.assets?.addGeneratedSourceDirectory(bundleChangelog, BundleChangelog::outputDir)
     }
+    // Cast's receiver APK goes in the GitHub build only: Play wants no APK inside the app, so its Cast runs the helper.
+    onVariants(selector().withFlavor("store" to "github")) { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(bundleReceiver, BundleReceiver::outputDir)
+    }
     onVariants(selector().withBuildType("release")) { variant ->
         val name = variant.name.replaceFirstChar { it.uppercase() }
         val sizeCheck = tasks.register<CheckApkSize>("check${name}ApkSize") {
@@ -259,6 +284,7 @@ configurations.configureEach {
 
 dependencies {
     implementation(project(":adb"))
+    receiverApk(project(":receiver", "receiverApk"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

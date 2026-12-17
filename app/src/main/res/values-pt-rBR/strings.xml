@@ -359,6 +359,7 @@
     <string name="copy_install_refused_broken">Este arquivo não é um app que funciona. Pode estar danificado ou só meio baixado; tente baixar de novo.</string>
     <string name="copy_install_refused_unknown">A TV não instalou %1$s.</string>
     <string name="copy_not_an_app">Esse arquivo não é um app Android. Escolha um .apk, vários .apk divididos, ou um pacote .apks ou .xapk.</string>
+    <string name="copy_not_an_app_file">%1$s não é um app Android, ou está danificado.</string>
     <string name="copy_sideload_lost">Perdi a TV no meio. Verifique se ela continua ligada e conectada e tente de novo.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
@@ -369,6 +370,7 @@
     <string name="copy_send_failed">Não deu para enviar %1$s. Verifique se a TV continua conectada e tem espaço.</string>
     <string name="copy_send_failed_off_wifi">Não deu para enviar %1$s. Este celular não está no Wi-Fi.</string>
     <string name="copy_save_failed">Não deu para salvar %1$s. Verifique se a TV continua conectada e o celular tem espaço.</string>
+    <string name="copy_get_failed">Não deu para copiar %1$s da TV. Verifique se a TV continua conectada e o celular tem espaço.</string>
     <string name="copy_deleted">%1$s excluído da TV</string>
     <string name="copy_cancelled_send">Cancelado. Nada ficou na TV.</string>
     <string name="copy_cancelled_save">Cancelado. Nada foi salvo.</string>
@@ -447,6 +449,7 @@
     <string name="copy_player_cant_open">Não foi possível abrir %1$s na TV</string>
     <string name="copy_player_nothing_opens">Nada na TV consegue abrir %1$s</string>
     <string name="copy_cant_open">A TV não conseguiu abrir %1$s. Se estiver desativado, ative em Apps.</string>
+    <string name="copy_search_refused">O %1$s não abriu a busca.</string>
     <string name="copy_left_dock_one">%1$s foi desinstalado, então o botão saiu do Controle.</string>
     <plurals name="copy_left_dock">
         <item quantity="one">%1$d app foi desinstalado, então o botão saiu do Controle.</item>
@@ -943,7 +946,6 @@
     <string name="tabs_tweaks">Ajustes</string>
     <string name="tabs_remote">Controle</string>
     <string name="tabs_install_app">Instalar app</string>
-    <string name="tabs_upload_files">Enviar arquivos</string>
     <!-- Fills "As of %1$s" on the storage card when the TV was never seen -->
     <string name="tabs_last_visit">a última visita</string>
     <string name="tabs_files_offline">Conecte à TV para ver os arquivos dela.</string>
@@ -1262,6 +1264,9 @@
     <string name="device_offline_text">Vista %1$s. Reconecta sozinha quando a TV voltar a ligar.</string>
     <string name="device_a_while_ago">há um tempo</string>
     <string name="device_reconnect">Reconectar</string>
+    <string name="device_pair_title">Parear de novo</string>
+    <string name="device_pair_text">A TV quer parear este celular de novo.</string>
+    <string name="device_pair_code">Digite o código de 6 dígitos que aparece na TV.</string>
     <string name="device_nothing_here">Nada aqui ainda.</string>
     <!-- %1$s is what the user searched for -->
     <string name="device_nothing_matches">Nada corresponde a \"%1$s\".</string>
@@ -1344,6 +1349,15 @@
     <string name="remote_mute">Silenciar ou ativar som</string>
     <string name="remote_volume_up">Aumentar volume</string>
     <string name="remote_volume_down">Diminuir volume</string>
+    <string name="remote_previous">Anterior</string>
+    <string name="remote_next">Próximo</string>
+    <string name="remote_play">Reproduzir</string>
+    <string name="remote_pause">Pausar</string>
+    <string name="remote_paused">Pausado</string>
+    <string name="remote_nothing_playing">Nada tocando</string>
+    <string name="remote_open_player">Abrir o player</string>
+    <string name="remote_close_player">Fechar o player</string>
+    <string name="remote_search_in">Buscar no %1$s</string>
     <string name="remote_volume_fixed">O volume é fixo pelo HDMI. Use o controle da TV.</string>
     <string name="remote_dpad">Direcional</string>
     <string name="remote_touchpad">Touchpad</string>
@@ -1395,8 +1409,8 @@
     <string name="access_checking">Conferindo…</string>
 
     <!-- SettingsScreen -->
-    <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">Acabei de descobrir o Tellyscope, um app de código aberto que limpa sua Android TV pelo celular: desative apps que não usa, instale apps e envie arquivos, sem root e sem PC. Grátis, sem rastreamento. %1$s</string>
+    <!-- Sent through the share sheet; %1$s is the Play Store listing -->
+    <string name="settings_share_text">Acabei de achar esse app grátis que tira os apps inúteis e os anúncios da TV pelo celular, e ainda dá para transmitir e instalar apps. Funciona em qualquer Google TV, Android TV ou Fire TV. %1$s</string>
     <string name="settings_title">Configurações</string>
     <string name="settings_back_to_tv">Voltar para a página da TV</string>
     <string name="settings_check_updates">Procurar atualizações</string>
@@ -1406,7 +1420,7 @@
     <string name="settings_key_haptics_text">Um toque curto a cada tecla do Controle.</string>
     <string name="settings_report">Relatar um problema</string>
     <string name="settings_report_text">Abre uma issue no GitHub do Tellyscope. Você vê o texto antes.</string>
-    <string name="settings_share_hint">Envie para alguém o link da página do Tellyscope no GitHub.</string>
+    <string name="settings_share_hint">Envie para alguém o link do Tellyscope na Play Store.</string>
     <string name="settings_whats_new">Novidades</string>
     <string name="settings_whats_new_text">O que mudou nesta versão e nas anteriores.</string>
     <string name="whats_new_back">Voltar para Configurações</string>
@@ -1490,9 +1504,8 @@
     <string name="transfers_disabling">Desativando…</string>
     <string name="transfers_debloat">Limpar</string>
     <string name="transfers_send_file">Enviar arquivo</string>
-    <!-- Menu item: send a file to this folder on the TV; %1$s is the folder's name -->
-    <string name="transfers_to_folder">Para %1$s</string>
-    <string name="transfers_tap_to_save">Toque em um arquivo para abrir na TV, salvar ou excluir.</string>
+    <string name="transfers_tap_to_save">Toque em um arquivo para abrir na TV, instalar, salvar ou excluir.</string>
+    <string name="transfers_install_on_tv">Instalar na TV</string>
     <string name="transfers_save">Salvar no celular</string>
     <string name="transfers_delete">Excluir da TV</string>
     <string name="transfers_delete_title">Excluir %1$s da TV?</string>
@@ -1511,6 +1524,7 @@
         <item quantity="other">%1$d partes</item>
     </plurals>
     <string name="transfers_sending_percent">Enviando para a TV · %1$d%%</string>
+    <string name="transfers_getting">Copiando da TV</string>
     <string name="transfers_installing">Instalando na TV…</string>
     <!-- %1$s is the TV's own message, untranslated -->
     <string name="transfers_tv_said">A TV disse: %1$s</string>
@@ -1635,5 +1649,18 @@
     <string name="welcome_step_1">Ative a depuração na sua TV. A próxima tela mostra como, para a sua marca.</string>
     <string name="welcome_step_2">O Tellyscope acha a TV no seu Wi-Fi.</string>
     <string name="welcome_step_3">Digite o código que a TV mostra, ou escolha Permitir quando ela pedir.</string>
+    <string name="mirror_channel">Espelhamento</string>
+    <string name="mirror_note">Espelhando em %1$s</string>
+    <string name="mirror_note_silent">Espelhando em %1$s, sem som</string>
+    <string name="mirror_starting">Iniciando em %1$s…</string>
+    <string name="mirror_end_tv_left">A transmissão parou: a TV fechou o espelhamento</string>
+    <string name="mirror_end_capture">A transmissão parou: o Android parou a captura de tela</string>
+    <string name="mirror_end_offline">A transmissão parou: não foi possível alcançar a TV</string>
+    <string name="mirror_end_link">A transmissão parou: a conexão com a TV caiu</string>
+    <string name="mirror_end_not_installed">A transmissão parou: a TV não instalou o receptor</string>
+    <string name="mirror_end_no_answer">A transmissão parou: o receptor não abriu na TV</string>
+    <string name="mirror_end_too_old">A transmissão parou: esta TV precisa do Android 10 ou mais recente</string>
+    <string name="transfers_cast">Transmitir</string>
+    <string name="transfers_stop_casting">Parar transmissão</string>
 </resources>
 

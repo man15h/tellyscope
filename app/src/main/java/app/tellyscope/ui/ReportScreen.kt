@@ -31,7 +31,6 @@ import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -275,8 +274,10 @@ private fun PostedCard(posted: Report, notNow: () -> Unit, addRest: () -> Unit) 
                 style = MaterialTheme.typography.bodyMedium,
             )
             ButtonRow(Modifier.padding(top = 8.dp)) {
-                TextButton(onClick = notNow) { Text(stringResource(R.string.report_not_now)) }
-                FilledTonalButton(onClick = addRest) { Text(stringResource(R.string.report_add_rest)) }
+                TextButton(onClick = notNow, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.onPrimaryContainer)) {
+                    Text(stringResource(R.string.report_not_now))
+                }
+                Button(onClick = addRest) { Text(stringResource(R.string.report_add_rest)) }
             }
         }
     }

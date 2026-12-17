@@ -362,6 +362,8 @@
     <string name="copy_install_refused_broken">This file isn\'t a working app. It may be damaged or only half downloaded; try getting it again.</string>
     <string name="copy_install_refused_unknown">The TV didn\'t install %1$s.</string>
     <string name="copy_not_an_app">That file isn\'t an Android app. Pick an .apk, several split .apk files, or an .apks or .xapk bundle.</string>
+    <!-- %1$s is the file's name -->
+    <string name="copy_not_an_app_file">%1$s isn\'t an Android app, or it\'s damaged.</string>
     <string name="copy_sideload_lost">Lost the TV partway through. Check it\'s still on and connected, then try again.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
@@ -372,6 +374,8 @@
     <string name="copy_send_failed">Couldn\'t send %1$s. Check the TV is still connected and has space.</string>
     <string name="copy_send_failed_off_wifi">Couldn\'t send %1$s. This phone isn\'t on Wi-Fi.</string>
     <string name="copy_save_failed">Couldn\'t save %1$s. Check the TV is still connected and the phone has space.</string>
+    <!-- %1$s is the file's name -->
+    <string name="copy_get_failed">Couldn\'t get %1$s from the TV. Check the TV is still connected and the phone has space.</string>
     <string name="copy_deleted">Deleted %1$s from the TV</string>
     <string name="copy_cancelled_send">Cancelled. Nothing was left on the TV.</string>
     <string name="copy_cancelled_save">Cancelled. Nothing was saved.</string>
@@ -453,6 +457,7 @@
     <string name="copy_player_cant_open">Couldn\'t open %1$s on the TV</string>
     <string name="copy_player_nothing_opens">Nothing on the TV can open %1$s</string>
     <string name="copy_cant_open">The TV couldn\'t open %1$s. If it\'s disabled, enable it in Apps.</string>
+    <string name="copy_search_refused">%1$s didn\'t open its search.</string>
     <string name="copy_left_dock_one">%1$s was uninstalled, so its button left the Remote.</string>
     <plurals name="copy_left_dock">
         <item quantity="one">%1$d app was uninstalled, so its button left the Remote.</item>
@@ -955,7 +960,6 @@
     <string name="tabs_tweaks">Tweaks</string>
     <string name="tabs_remote">Remote</string>
     <string name="tabs_install_app">Install app</string>
-    <string name="tabs_upload_files">Upload files</string>
     <!-- Fills "As of %1$s" on the storage card when the TV was never seen -->
     <string name="tabs_last_visit">the last visit</string>
     <string name="tabs_files_offline">Connect to the TV to see its files.</string>
@@ -1291,6 +1295,10 @@
     <string name="device_offline_text">Last seen %1$s. It reconnects on its own when the TV is back on.</string>
     <string name="device_a_while_ago">a while ago</string>
     <string name="device_reconnect">Reconnect</string>
+    <!-- Over the 6 code boxes on the Overview of a saved TV that asks to pair again; the menu path follows -->
+    <string name="device_pair_title">Pair again</string>
+    <string name="device_pair_text">The TV wants this phone paired again.</string>
+    <string name="device_pair_code">Type the 6-digit code shown on the TV.</string>
     <string name="device_nothing_here">Nothing here yet.</string>
     <!-- %1$s is what the user searched for -->
     <string name="device_nothing_matches">Nothing matches \"%1$s\".</string>
@@ -1379,6 +1387,15 @@
     <string name="remote_mute">Mute or unmute</string>
     <string name="remote_volume_up">Volume up</string>
     <string name="remote_volume_down">Volume down</string>
+    <string name="remote_previous">Previous</string>
+    <string name="remote_next">Next</string>
+    <string name="remote_play">Play</string>
+    <string name="remote_pause">Pause</string>
+    <string name="remote_paused">Paused</string>
+    <string name="remote_nothing_playing">Nothing playing</string>
+    <string name="remote_open_player">Open the player</string>
+    <string name="remote_close_player">Close the player</string>
+    <string name="remote_search_in">Search %1$s</string>
     <string name="remote_volume_fixed">Volume is fixed over HDMI. Use the TV\'s remote.</string>
     <string name="remote_dpad">D-pad</string>
     <string name="remote_touchpad">Touchpad</string>
@@ -1430,8 +1447,8 @@
     <string name="access_checking">Checking…</string>
 
     <!-- SettingsScreen -->
-    <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">I just found Tellyscope, an open-source app that cleans up your Android TV from your phone: turn off the bloat, install apps and send files, with no root and no PC. Free, no tracking. %1$s</string>
+    <!-- Sent through the share sheet; %1$s is the Play Store listing -->
+    <string name="settings_share_text">I just found this free app that clears the junk apps and ads off your TV from your phone, and you can also cast and sideload apps. It works on any Google TV, Android TV or Fire TV. %1$s</string>
     <string name="settings_title">Settings</string>
     <string name="settings_back_to_tv">Back to the TV\'s page</string>
     <string name="settings_check_updates">Check for updates</string>
@@ -1441,7 +1458,7 @@
     <string name="settings_key_haptics_text">A short tick for each key on the Remote.</string>
     <string name="settings_report">Report a problem</string>
     <string name="settings_report_text">Opens an issue on Tellyscope’s GitHub. You see the text first.</string>
-    <string name="settings_share_hint">Send someone the link to Tellyscope’s GitHub page.</string>
+    <string name="settings_share_hint">Send someone the Play Store link to Tellyscope.</string>
     <string name="settings_whats_new">What’s new</string>
     <string name="settings_whats_new_text">What changed in this version and the ones before it.</string>
     <string name="whats_new_back">Back to Settings</string>
@@ -1525,9 +1542,8 @@
     <string name="transfers_disabling">Disabling…</string>
     <string name="transfers_debloat">Debloat</string>
     <string name="transfers_send_file">Send file</string>
-    <!-- Menu item: send a file to this folder on the TV; %1$s is the folder's name -->
-    <string name="transfers_to_folder">To %1$s</string>
-    <string name="transfers_tap_to_save">Tap a file to open it on the TV, save it or delete it.</string>
+    <string name="transfers_tap_to_save">Tap a file to open it on the TV, install it, save it or delete it.</string>
+    <string name="transfers_install_on_tv">Install on TV</string>
     <string name="transfers_save">Save to your phone</string>
     <string name="transfers_delete">Delete on TV</string>
     <!-- %1$s is the file's name -->
@@ -1548,6 +1564,8 @@
         <item quantity="other">%1$d parts</item>
     </plurals>
     <string name="transfers_sending_percent">Sending to the TV · %1$d%%</string>
+    <!-- Copying an app file from the TV to the phone before installing it -->
+    <string name="transfers_getting">Getting it from the TV</string>
     <string name="transfers_installing">Installing on the TV…</string>
     <!-- %1$s is the TV's own message, untranslated -->
     <string name="transfers_tv_said">The TV said: %1$s</string>
@@ -1672,4 +1690,19 @@
     <string name="welcome_step_1">Turn on debugging on your TV. The next screen shows how for your brand.</string>
     <string name="welcome_step_2">Tellyscope finds the TV on your Wi-Fi.</string>
     <string name="welcome_step_3">Type the code the TV shows, or choose Allow when it asks.</string>
+    <!-- Mirroring: the notification while the phone's screen is on the TV -->
+    <string name="mirror_channel">Mirroring</string>
+    <string name="mirror_note">Mirroring to %1$s</string>
+    <string name="mirror_note_silent">Mirroring to %1$s, without sound</string>
+    <string name="mirror_starting">Starting on %1$s…</string>
+    <string name="mirror_end_tv_left">Casting stopped: the TV closed the mirror</string>
+    <string name="mirror_end_capture">Casting stopped: Android stopped the screen capture</string>
+    <string name="mirror_end_offline">Casting stopped: couldn\'t reach the TV</string>
+    <string name="mirror_end_link">Casting stopped: the connection to the TV dropped</string>
+    <string name="mirror_end_not_installed">Casting stopped: the TV wouldn\'t install the mirror receiver</string>
+    <string name="mirror_end_no_answer">Casting stopped: the mirror receiver didn\'t start on the TV</string>
+    <string name="mirror_end_too_old">Casting stopped: this TV needs Android 10 or newer</string>
+    <!-- Overview's Cast tile -->
+    <string name="transfers_cast">Cast</string>
+    <string name="transfers_stop_casting">Stop casting</string>
 </resources>

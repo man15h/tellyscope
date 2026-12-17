@@ -73,7 +73,7 @@ Tellyscope talks to your Android TV, Google TV, NVIDIA Shield or Fire TV over Wi
 - See the TV's free space, CPU, memory and network speed, and what's paired with it or plugged in.
 - See which apps use the CPU, memory and network, with their processes, connections and the data each has used.
 - Turn off the apps your TV came with, and turn them back on any time. Tellyscope matches your TV to one of 330+ tested lists (adapted from [cleanyourtv](https://github.com/Gathin23/cleanyourtv), kept in [tellyscope-devices](../../../tellyscope-devices)) and shows every app it will turn off before it does. If turning an app off breaks something else, Tellyscope says what before you do it.
-- Untick the apps you use, or a whole group from its heading, and it can stop suggesting them. No list for your model? Pick from the maker's lists, or choose apps by hand.
+- Untick the apps you use, or a whole group from its heading, and it can stop suggesting them. No list for your model? Pick from the lists that come closest, or choose apps by hand.
 - Use your own debloat lists instead, from a copy of tellyscope-devices.
 - See what's running and what's on the TV, search for an app, and open or stop it.
 - Uninstall the apps you added yourself.
@@ -81,9 +81,10 @@ Tellyscope talks to your Android TV, Google TV, NVIDIA Shield or Fire TV over Wi
 - Open the TV's Play Store, or the Appstore on Fire TV, to get apps and app updates.
 - Put a different home screen on the TV (Projectivy, FLauncher, AT4K or Monet) and switch back to the TV's own any time. Only the TV's own launcher is ever turned off, and a launcher's accessibility service turns on only if you say yes.
 - Android TV gets a launcher from its Play Store, or straight from its developer's GitHub releases after a warning (FLauncher from a community fork that keeps it updated). Fire TV has no Play Store, so Tellyscope downloads Projectivy from its developer's GitHub releases. The Play Store build of Tellyscope downloads nothing from GitHub: on Fire TV you download Projectivy in the TV's browser and pick the file. Signatures: see [what the lists can't do](#the-shared-lists).
-- Send files to the TV's Download and Movies folders, and save files from there to your phone.
+- Send files to the TV's Download and Movies folders, and save files from there to your phone. An app there (.apk, .apkm, .apks or .xapk) installs on the TV with Install on TV, the same way as Install app.
 - Play videos, music and pictures from those folders on the TV, in a gallery or a browser when that's all the TV has. If nothing on the TV can open a file, Tellyscope offers VLC from the TV's Play Store, or the Appstore on a Fire TV, and in the GitHub build also from VideoLAN after a warning. Only a VLC signed by VideoLAN is installed.
 - Use your phone as a remote: D-pad or touchpad, Back, Home, Menu, mute and volume, and type on the TV with your phone's keyboard. It can vibrate on each key.
+- Cast your phone's screen to the TV, with its sound on Android 10 or newer: the phone goes quiet while it casts and its volume comes back when you stop. It keeps going while you use other apps, until you tap Stop casting in Tellyscope or Stop in its notification. The first time, the GitHub build installs a small receiver app on the TV to show it. The Play Store build installs nothing: a helper shows it, on TVs with Android 10 or newer, and Back on the TV's remote ends it.
 - Use your phone as a mouse pointer on the TV (drag to move, tap to click, two fingers to scroll), or turn it sideways as a game controller laid out like a classic Nintendo pad.
 - Open Netflix, YouTube, Plex and 20 more streaming apps with one tap (pick up to three), or open any app on the TV.
 - Turn the screen off and keep the music playing (Android 13 or older), or restart the TV.
@@ -102,10 +103,10 @@ Tellyscope talks to your Android TV, Google TV, NVIDIA Shield or Fire TV over Wi
 
 ## Languages
 
-English, Español, Português (Brasil), Türkçe, 简体中文, 日本語, Русский and हिन्दी.
+English, Español, Português (Brasil), Türkçe, Čeština, العربية, 简体中文, 日本語, Русский, हिन्दी and বাংলা.
 
 - Tellyscope follows your phone's language. On Android 13 or newer you can also pick one just for Tellyscope in **Settings → Apps → Tellyscope → Language**.
-- Türkçe and Português (Brasil) were translated by people; the others are machine-made. Corrections are welcome as a PR to `app/src/main/res/values-<lang>/strings.xml`.
+- Türkçe, Português (Brasil), Čeština and العربية were translated by people; the others are machine-made. Corrections are welcome as a PR to `app/src/main/res/values-<lang>/strings.xml`.
 
 ## Safety rules
 
@@ -116,8 +117,8 @@ Debloating a TV can break it if done carelessly. Tellyscope keeps to these rules
 3. **Protected list.** Apps the TV needs to boot, update, stay on Wi-Fi, show web pages, show its home screen or take input can't be stopped or disabled, with no override. A TV's list can only add warnings, never remove protection, and packages only one maker's TVs have are protected from tellyscope-devices' `protected.json` (see [what the lists can't do](#the-shared-lists)). When you switch home screens, the old launcher is turned off only after Home is checked to open the new one.
 4. **You see it first.** Every change names the apps it touches and asks before it runs.
 5. **No root, no exploits.** Only what ADB allows on a stock TV.
-6. **Nothing left on the TV.** Two small helpers run from `/data/local/tmp`: one reads app names and icons and is deleted at once, the other runs the Remote and is deleted when the Remote closes. A TV that won't take an APK streamed into its installer gets a copy there instead, deleted once the install ends. Pointer and the game controller add a virtual mouse or gamepad through `/dev/uhid` (Android 10 and later); it goes when the Remote closes.
-7. **Private.** No ads, tracking or accounts. The only internet requests fetch the [shared lists](#the-shared-lists), and in the GitHub build also check for a new version every 30 minutes, which you can turn off in Settings, and download Projectivy from its developer's GitHub releases, or VLC from VideoLAN's downloads (get.videolan.org and its mirrors), when you ask for it. The Play Store build has no update check and downloads nothing from GitHub or VideoLAN. Everything else stays on your Wi-Fi, except the DNS lookup of each TV's name during the scan.
+6. **Nothing left on the TV.** Two small helpers run from `/data/local/tmp`: one reads app names and icons and is deleted at once, the other runs the Remote and is deleted when the Remote closes. A TV that won't take an APK streamed into its installer gets a copy there instead, deleted once the install ends. Pointer and the game controller add a virtual mouse or gamepad through `/dev/uhid` (Android 10 and later); it goes when the Remote closes. Casting in the Play Store build uses a third helper, deleted as soon as it starts. Casting in the GitHub build is the one thing that stays: its receiver app (`app.tellyscope.mirror`) is kept so the next cast starts at once. It has no icon on the TV, ADB can start it but apps you install on the TV can't, and it uninstalls like any app you added.
+7. **Private.** No ads, tracking or accounts. The only internet requests fetch the [shared lists](#the-shared-lists), and in the GitHub build also check for a new version every 30 minutes, which you can turn off in Settings, and download Projectivy from its developer's GitHub releases, or VLC from VideoLAN's downloads (get.videolan.org and its mirrors), when you ask for it. The Play Store build has no update check and downloads nothing from GitHub or VideoLAN. Everything else stays on your Wi-Fi, except the DNS lookup of each TV's name during the scan. A cast screen and its sound go to the TV inside the ADB connection, so nothing new listens on your Wi-Fi; apps that block screen capture, such as most paid video, show black on the TV.
 
 ## The shared lists
 
@@ -158,7 +159,7 @@ Made a video or written a post about Tellyscope? [Open an issue](../../issues/ne
 
 ## Building
 
-Modules: `:app` (the phone app, Kotlin and Jetpack Compose), `:adb` (pure Kotlin ADB library on [Kadb](https://github.com/flyfishxu/Kadb)), `app/src/helper` (the on-TV label helper) and `:cli` (a desktop smoke test, not shipped). You need JDK 25 and the Android SDK with platform 37.
+Modules: `:app` (the phone app, Kotlin and Jetpack Compose), `:adb` (pure Kotlin ADB library on [Kadb](https://github.com/flyfishxu/Kadb)), `:receiver` (the TV side of Cast in the GitHub build, a small Java app bundled in `:app`), `app/src/helper` (the on-TV helpers: labels, the Remote's keys, and Cast in the Play build) and `:cli` (a desktop smoke test, not shipped). You need JDK 25 and the Android SDK with platform 37.
 
 ```sh
 ./gradlew build          # assemble, unit tests and lint

@@ -76,7 +76,7 @@ public final class Labels {
     }
 
     /** No Context in a bare app_process; build the system one the way the framework does for itself. */
-    private static Context systemContext() throws Exception {
+    static Context systemContext() throws Exception {
         Class<?> at = Class.forName("android.app.ActivityThread");
         java.lang.reflect.Constructor<?> ctor = at.getDeclaredConstructor();
         ctor.setAccessible(true);

@@ -106,10 +106,11 @@ fun ScanScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            // No back arrow means an empty bar, so the page starts under the status bar instead.
+            if (onBack != null) TopAppBar(
                 title = {},
                 navigationIcon = {
-                    if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.scan_back)) }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.scan_back)) }
                 },
             )
         },

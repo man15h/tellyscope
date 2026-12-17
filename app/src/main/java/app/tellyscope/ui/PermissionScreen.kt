@@ -27,7 +27,18 @@ import app.tellyscope.R
  */
 @Composable
 fun PermissionScreen(denied: Boolean, canAsk: Boolean, onAllow: () -> Unit, onSettings: () -> Unit) {
-    Scaffold { pad ->
+    // The next step sits in the bottom bar, as on every other step-by-step screen.
+    Scaffold(
+        bottomBar = {
+            ActionBar {
+                if (!denied) Button(onClick = onAllow) { Text(stringResource(R.string.screen_continue)) }
+                else {
+                    if (canAsk) TextButton(onClick = onAllow) { Text(stringResource(R.string.permission_ask_again)) }
+                    Button(onClick = onSettings) { Text(stringResource(R.string.permission_open_settings)) }
+                }
+            }
+        },
+    ) { pad ->
         Column(
             Modifier.fillMaxSize().padding(pad).padding(horizontal = PageMargin, vertical = 48.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -44,12 +55,6 @@ fun PermissionScreen(denied: Boolean, canAsk: Boolean, onAllow: () -> Unit, onSe
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error,
                 )
-                ButtonRow {
-                    if (canAsk) TextButton(onClick = onAllow) { Text(stringResource(R.string.permission_ask_again)) }
-                    Button(onClick = onSettings) { Text(stringResource(R.string.permission_open_settings)) }
-                }
-            } else {
-                ButtonRow { Button(onClick = onAllow) { Text(stringResource(R.string.screen_continue)) } }
             }
         }
     }

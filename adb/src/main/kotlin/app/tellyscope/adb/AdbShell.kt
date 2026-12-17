@@ -5,6 +5,7 @@ import okio.BufferedSink
 import okio.BufferedSource
 import okio.Sink
 import okio.Source
+import okio.blackholeSink
 import java.io.File
 
 /** The one thing collectors and actions need from a connection. Faked in tests. */
@@ -42,10 +43,24 @@ interface AdbSession : AdbShell, AdbTransfer, AutoCloseable {
 
     /** A shell-v2 `sh` for [TvShell], or null when the TV has no shell v2. Throws [java.io.IOException] if the link is gone. */
     suspend fun openShell(): ShellChannel? = null
+
+    /**
+     * Opens a stream to a socket on the device by its ADB service name (`localabstract:<name>`), what
+     * `adb forward` reaches. Throws [java.io.IOException] if nothing listens there or the link is gone.
+     */
+    suspend fun connect(service: String): AdbPipe = throw java.io.IOException("not supported")
 }
 
 /** A running command's stdin and stdout, with no terminal in between. Closing it ends the command's stdin. */
 interface AdbPipe : AutoCloseable {
     val stdin: BufferedSink
     val stdout: BufferedSource
+
+    /**
+     * Blocks until the command's output ends, reading past whatever it prints on the way: a TV's own
+     * libraries may print lines of their own (MediaTek's graphics library does), which aren't an end.
+     */
+    fun awaitEnd() {
+        stdout.readAll(blackholeSink())
+    }
 }
