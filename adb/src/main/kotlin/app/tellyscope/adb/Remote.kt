@@ -163,8 +163,8 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      * The Remote's player ([main]): the app in front when it's one of [known] or has a session, with
      * nothing to play if it has nothing, else the app playing or paused, from its media session, or
      * from its audio for an app whose session says nothing. Null when nothing plays and no player is in front.
-     * An app in front with nothing to play carries the app playing behind it, else the one most recently
-     * paused, as [NowPlaying.behind], so its card stays when it's paused from there.
+     * An app in front with nothing to play, or paused, carries the app playing behind it, else the one most
+     * recently paused, as [NowPlaying.behind], so its card stays when it's paused from there.
      */
     suspend fun nowPlaying(known: Set<String>): NowPlaying? {
         val dump = session.shell(NowPlaying.COMMAND).output
@@ -174,7 +174,7 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         }
         val front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
         val player = front != null && (front in known || front in NowPlaying.sessionApps(dump))
-        val card = main(sessions, front, player) ?: return null
+        val card = main(sessions, front, player)?.let { if (it.packageName == front) it else it.copy(away = true) } ?: return null
         if (card.playing) return card
         val others = sessions.filter { !it.idle && it.packageName != card.packageName }
         // Paused too, it stays: pausing it from its own card mustn't take the card away.
