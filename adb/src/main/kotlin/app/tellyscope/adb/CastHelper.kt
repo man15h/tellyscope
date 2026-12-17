@@ -19,16 +19,25 @@ class CastHelper(private val session: AdbSession, private val dex: ByteArray, pr
 
     suspend fun start(): MirrorStart {
         var p: AdbPipe? = null
+        // What it printed instead of an answer, the last few lines: for a report, when it doesn't start.
+        val said = ArrayDeque<String>()
         try {
             // A bare app_process has no display to ask, so the size comes from `wm size`.
             val size = screenSize(session.shell("wm size").output)?.let { (w, h) -> " $w $h" }.orEmpty()
             session.push(dex, PATH)
-            val started = session.exec("CLASSPATH=$PATH app_process / $MAIN $PATH$size 2>/dev/null; rm -f $PATH")
+            val started = session.exec("CLASSPATH=$PATH app_process / $MAIN $PATH$size 2>&1; rm -f $PATH")
             p = started
             // A vendor's graphics library may print its own lines first, as MediaTek's does: skip to ours.
             val first = withTimeoutOrNull(startTimeout) {
                 runInterruptible(Dispatchers.IO) {
-                    generateSequence { started.stdout.readUtf8Line() }.firstOrNull { it == READY || it == OLD }
+                    generateSequence { started.stdout.readUtf8Line() }.firstOrNull { line ->
+                        (line == READY || line == OLD).also { ours ->
+                            if (!ours && line.isNotBlank()) synchronized(said) {
+                                said.addLast(line)
+                                if (said.size > SAID_LINES) said.removeFirst()
+                            }
+                        }
+                    }
                 }
             }
             when (first) {
@@ -47,7 +56,7 @@ class CastHelper(private val session: AdbSession, private val dex: ByteArray, pr
         p?.close()
         // The shell line removes it too; this covers a run that never got that far.
         withContext(NonCancellable) { runCatching { session.shell("rm -f $PATH") } }
-        return MirrorStart.NoAnswer
+        return MirrorStart.NoAnswer(synchronized(said) { said.toList() })
     }
 
     companion object {
@@ -55,6 +64,7 @@ class CastHelper(private val session: AdbSession, private val dex: ByteArray, pr
         const val MAIN = "app.tellyscope.helper.Cast"
         const val READY = "ready"
         const val OLD = "old"
+        const val SAID_LINES = 5
         /** A VM start on a slow TV, as for the other helpers. */
         val START_TIMEOUT = 15.seconds
 

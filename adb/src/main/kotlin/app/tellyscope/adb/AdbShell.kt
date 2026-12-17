@@ -5,6 +5,7 @@ import okio.BufferedSink
 import okio.BufferedSource
 import okio.Sink
 import okio.Source
+import okio.blackholeSink
 import java.io.File
 
 /** The one thing collectors and actions need from a connection. Faked in tests. */
@@ -54,4 +55,12 @@ interface AdbSession : AdbShell, AdbTransfer, AutoCloseable {
 interface AdbPipe : AutoCloseable {
     val stdin: BufferedSink
     val stdout: BufferedSource
+
+    /**
+     * Blocks until the command's output ends, reading past whatever it prints on the way: a TV's own
+     * libraries may print lines of their own (MediaTek's graphics library does), which aren't an end.
+     */
+    fun awaitEnd() {
+        stdout.readAll(blackholeSink())
+    }
 }

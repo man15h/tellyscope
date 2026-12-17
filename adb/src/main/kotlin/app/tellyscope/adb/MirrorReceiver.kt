@@ -22,8 +22,8 @@ sealed interface MirrorStart {
     class Open(val pipe: AdbPipe) : MirrorStart
     /** The TV wouldn't install the receiver. */
     data class NotInstalled(val refused: InstallResult.Refused) : MirrorStart
-    /** The receiver didn't start, or never answered on its socket. */
-    data object NoAnswer : MirrorStart
+    /** The receiver didn't start, or never answered on its socket; [said] is the TV side's last lines, for a report. */
+    data class NoAnswer(val said: List<String> = emptyList()) : MirrorStart
     /** The TV is older than Android 10, where the Play build's helper can't draw ([CastHelper]). */
     data object TooOld : MirrorStart
 }
@@ -51,7 +51,7 @@ class MirrorReceiver(private val session: AdbSession, private val startTimeout: 
         // Both are hex only, so they need no quoting.
         val socket = SOCKET + "-" + ByteArray(16).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
         session.shell("am start -n $PACKAGE/$ACTIVITY --es token $token --es socket $socket 2>&1")
-        return withTimeoutOrNull(startTimeout) { open(token, socket) } ?: MirrorStart.NoAnswer
+        return withTimeoutOrNull(startTimeout) { open(token, socket) } ?: MirrorStart.NoAnswer()
     }
 
     /** Takes the receiver off the TV. It's an app Tellyscope installed, so a plain uninstall. */
