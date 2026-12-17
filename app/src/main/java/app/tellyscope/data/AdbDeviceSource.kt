@@ -32,6 +32,7 @@ import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
 import app.tellyscope.adb.KeyHelper
 import app.tellyscope.adb.ArtHelper
+import app.tellyscope.adb.SessionWatch
 import app.tellyscope.adb.LabelHelper
 import app.tellyscope.adb.LanScanner
 import app.tellyscope.adb.NetworkStats
@@ -64,6 +65,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -1232,6 +1234,10 @@ class AdbDeviceSource(
     override suspend fun volumeFixed(deviceId: String) = Remote(session(deviceId)).volumeFixed()
 
     override suspend fun nowPlaying(deviceId: String, known: Set<String>) = Remote(session(deviceId)).nowPlaying(known)
+
+    override fun playingChanges(deviceId: String): Flow<Unit> = flow {
+        if ((sdk(deviceId) ?: 0) >= SessionWatch.MIN_SDK) emitAll(SessionWatch(session(deviceId), helperDex).changes())
+    }
 
     override suspend fun playingArt(deviceId: String, packageName: String) =
         if ((sdk(deviceId) ?: 0) < ArtHelper.MIN_SDK) null else ArtHelper(session(deviceId), helperDex).read(packageName)

@@ -101,6 +101,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -606,8 +607,11 @@ class TellyscopeViewModel(
     private var playingJob: Job? = null
     /** The Remote is open and wants that read, so [resume] starts it again after [pause] stopped it. */
     private var playingWanted = false
-    /** A media key went through: [watchPlaying] reads again without waiting out its interval. */
-    private val playingPoke = Channel<Unit>(Channel.CONFLATED)
+    /**
+     * [watchPlaying] reads again without waiting out its interval: true for a media key that went through,
+     * which the app takes a moment to act on; false for a change the TV reported, already made.
+     */
+    private val playingPoke = Channel<Boolean>(Channel.CONFLATED)
     /**
      * Per TV, the letters the Remote typed that are still in the TV's text box, as far as the phone
      * knows. Backspace deletes only these: on an empty box Delete acts as Back, and YouTube closes.
@@ -2647,7 +2651,7 @@ class TellyscopeViewModel(
                     typed.remove(id)
                     (if (held) source.repeat(id, key) else source.press(id, key)).also {
                         if (!it) _notice.value = Copy.KEY_REFUSED
-                        else if (key in MEDIA_KEYS) playingPoke.trySend(Unit)
+                        else if (key in MEDIA_KEYS) playingPoke.trySend(true)
                     }
                 } catch (e: CancellationException) {
                     throw e
@@ -2715,6 +2719,8 @@ class TellyscopeViewModel(
             var extras: Job? = null
             var seenAt = 0L
             var quickUntil = 0L
+            // The TV says when what it plays changes, where it can, so the card follows it at once.
+            launch { source.playingChanges(id).catch { }.collect { playingPoke.trySend(false) } }
             while (true) {
                 try {
                     val known = RemoteButtons.streamingApps(_state.value.device.apps, SharedLists.state.value.streaming).mapTo(HashSet()) { it.packageName }
@@ -2737,7 +2743,7 @@ class TellyscopeViewModel(
                 // A media key asks again once the app has had a moment to change its state, then keeps asking
                 // often for a while, so the next track's title shows as soon as the app has it.
                 val every = if (System.currentTimeMillis() < quickUntil) PLAYING_QUICK_MS else PLAYING_EVERY_MS
-                if (withTimeoutOrNull(every) { playingPoke.receive() } != null) {
+                if (withTimeoutOrNull(every) { playingPoke.receive() } == true) {
                     quickUntil = System.currentTimeMillis() + PLAYING_GAP_MS
                     delay(400)
                 }
