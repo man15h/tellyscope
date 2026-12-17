@@ -22,12 +22,9 @@ fails CI until this file has a section for its version.
 - **New:** Bangla support, machine-made; corrections welcome. [#507](../../pull/507)
 - **New:** Arabic support, translated by @Kin7000k. [#513](../../pull/513), [#516](../../pull/516)
 - **Improved:** Tellyscope is on Google Play for everyone. [#476](../../pull/476)
-- **Improved:** Alert card buttons match their card's colour. [#515](../../pull/515)
-- **Improved:** More screens follow Material 3 layouts. [#518](../../pull/518)
+- **Improved:** UI fixes and improvements. [#481](../../pull/481), [#498](../../pull/498), [#515](../../pull/515), [#518](../../pull/518)
 - **Fixed:** Finds and connects to a TV on the phone's hotspot. [#485](../../pull/485)
 - **Fixed:** A volume tap moves the TV's volume one step. [#492](../../pull/492)
-- **Fixed:** Make Home waits for TVs that switch slowly. [#481](../../pull/481)
-- **Fixed:** No empty band at the top of Add your TV. [#498](../../pull/498)
 - **Fixed:** Debloat finds the right lists for more TVs and projectors. [#504](../../pull/504), [#506](../../pull/506)
 
 ## 0.17.0 — 2026-11-25
