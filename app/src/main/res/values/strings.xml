@@ -1448,7 +1448,7 @@
 
     <!-- SettingsScreen -->
     <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">I just found Tellyscope, a free, open-source app that runs your Google TV, Android TV or Fire TV from your phone: debloat it and remove ads, cast to it, sideload apps, send files, swap the launcher or open a shell. Under 5 MB, no root, no PC, no tracking. %1$s</string>
+    <string name="settings_share_text">I just found this free app that clears the junk apps and ads off your TV from your phone, and you can also cast, sideload apps and send files with it. It works on Google TV, Android TV and Fire TV. %1$s</string>
     <string name="settings_title">Settings</string>
     <string name="settings_back_to_tv">Back to the TV\'s page</string>
     <string name="settings_check_updates">Check for updates</string>
