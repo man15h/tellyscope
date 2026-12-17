@@ -1301,7 +1301,7 @@
     <string name="access_show_more">Показать больше</string>
     <string name="access_back_to_tv">Назад к странице телевизора</string>
     <string name="access_checking">Проверка…</string>
-    <string name="settings_share_text">Попробуйте Tellyscope — приложение с открытым кодом, которое с телефона очищает Android TV: отключает лишнее, устанавливает приложения и передает файлы без root и без ПК. Бесплатно и без слежки. %1$s</string>
+    <string name="settings_share_text">Попробуйте Tellyscope — бесплатное приложение с открытым кодом, которое с телефона управляет Google TV, Android TV или Fire TV: убирает лишнее и рекламу, транслирует на телевизор, устанавливает приложения, передает файлы, меняет лаунчер и открывает Shell. Меньше 5 МБ, без root, без ПК и без слежки. %1$s</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_back_to_tv">Назад к странице телевизора</string>
     <string name="settings_check_updates">Проверять обновления</string>
@@ -1311,7 +1311,7 @@
     <string name="settings_key_haptics_text">Короткий отклик на каждую кнопку пульта.</string>
     <string name="settings_report">Сообщить о проблеме</string>
     <string name="settings_report_text">Открывает issue в репозитории Tellyscope на GitHub. Сначала вы увидите текст.</string>
-    <string name="settings_share_hint">Отправьте кому-нибудь ссылку на страницу Tellyscope на GitHub.</string>
+    <string name="settings_share_hint">Отправьте кому-нибудь ссылку на Tellyscope в Play Маркете.</string>
     <string name="settings_whats_new">Что нового</string>
     <string name="settings_whats_new_text">Что изменилось в этой версии и в предыдущих.</string>
     <string name="whats_new_back">Назад к настройкам</string>

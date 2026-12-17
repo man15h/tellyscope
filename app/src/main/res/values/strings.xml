@@ -1448,7 +1448,7 @@
 
     <!-- SettingsScreen -->
     <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">I just found Tellyscope, an open-source app that cleans up your Android TV from your phone: turn off the bloat, install apps and send files, with no root and no PC. Free, no tracking. %1$s</string>
+    <string name="settings_share_text">I just found Tellyscope, a free, open-source app that runs your Google TV, Android TV or Fire TV from your phone: debloat it and remove ads, cast to it, sideload apps, send files, swap the launcher or open a shell. Under 5 MB, no root, no PC, no tracking. %1$s</string>
     <string name="settings_title">Settings</string>
     <string name="settings_back_to_tv">Back to the TV\'s page</string>
     <string name="settings_check_updates">Check for updates</string>
@@ -1458,7 +1458,7 @@
     <string name="settings_key_haptics_text">A short tick for each key on the Remote.</string>
     <string name="settings_report">Report a problem</string>
     <string name="settings_report_text">Opens an issue on Tellyscope’s GitHub. You see the text first.</string>
-    <string name="settings_share_hint">Send someone the link to Tellyscope’s GitHub page.</string>
+    <string name="settings_share_hint">Send someone the Play Store link to Tellyscope.</string>
     <string name="settings_whats_new">What’s new</string>
     <string name="settings_whats_new_text">What changed in this version and the ones before it.</string>
     <string name="whats_new_back">Back to Settings</string>

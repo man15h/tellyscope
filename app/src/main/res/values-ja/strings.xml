@@ -1115,7 +1115,7 @@
     <string name="access_show_more">さらに表示</string>
     <string name="access_back_to_tv">テレビのページに戻る</string>
     <string name="access_checking">確認しています…</string>
-    <string name="settings_share_text">Tellyscope というオープンソースのアプリを見つけました。スマートフォンから Android TV をすっきり整理できます。不要なアプリを無効にしたり、アプリのインストールやファイルの送信をしたりでき、root も PC も不要です。無料で、トラッキングもありません。%1$s</string>
+    <string name="settings_share_text">Tellyscope という無料のオープンソースアプリを見つけました。スマートフォンから Google TV、Android TV、Fire TV を操作できます。不要なアプリの整理と広告の削除、キャスト、アプリのサイドロード、ファイルの送信、ランチャーの切り替え、シェルの起動までこなします。5 MB 未満で、root も PC も不要、トラッキングもありません。%1$s</string>
     <string name="settings_title">設定</string>
     <string name="settings_back_to_tv">テレビのページに戻る</string>
     <string name="settings_check_updates">アップデートを確認</string>
@@ -1125,7 +1125,7 @@
     <string name="settings_key_haptics_text">リモコンのキーごとに短く振動します。</string>
     <string name="settings_report">問題を報告</string>
     <string name="settings_report_text">Tellyscope の GitHub で issue を作成します。送信前に内容を確認できます。</string>
-    <string name="settings_share_hint">Tellyscope の GitHub ページへのリンクを送ります。</string>
+    <string name="settings_share_hint">Tellyscope の Play ストアのリンクを送ります。</string>
     <string name="settings_whats_new">新機能</string>
     <string name="settings_whats_new_text">このバージョンとそれ以前のバージョンの変更点です。</string>
     <string name="whats_new_back">設定に戻る</string>

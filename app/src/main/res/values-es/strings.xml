@@ -1234,7 +1234,7 @@
     <string name="access_show_more">Mostrar más</string>
     <string name="access_back_to_tv">Volver a la página de la TV</string>
     <string name="access_checking">Comprobando…</string>
-    <string name="settings_share_text">Acabo de descubrir Tellyscope, una app de código abierto que limpia tu Android TV desde el teléfono: desactiva el bloatware, instala apps y envía archivos, sin root y sin PC. Gratis y sin rastreo. %1$s</string>
+    <string name="settings_share_text">Acabo de descubrir Tellyscope, una app gratuita y de código abierto que maneja tu Google TV, Android TV o Fire TV desde el teléfono: quita el bloatware y los anuncios, envía contenido a la tele, instala apps por tu cuenta, envía archivos, cambia el launcher o abre una shell. Menos de 5 MB, sin root, sin PC y sin rastreo. %1$s</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_back_to_tv">Volver a la página de la TV</string>
     <string name="settings_check_updates">Buscar actualizaciones</string>
@@ -1244,7 +1244,7 @@
     <string name="settings_key_haptics_text">Una vibración corta por cada tecla del control remoto.</string>
     <string name="settings_report">Informar de un problema</string>
     <string name="settings_report_text">Abre una incidencia en el GitHub de Tellyscope. Primero ves el texto.</string>
-    <string name="settings_share_hint">Envía a alguien el enlace a la página de Tellyscope en GitHub.</string>
+    <string name="settings_share_hint">Envía a alguien el enlace de Tellyscope en Play Store.</string>
     <string name="settings_whats_new">Novedades</string>
     <string name="settings_whats_new_text">Qué cambió en esta versión y en las anteriores.</string>
     <string name="whats_new_back">Volver a Ajustes</string>

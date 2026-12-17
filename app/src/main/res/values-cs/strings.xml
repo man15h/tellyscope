@@ -1414,7 +1414,7 @@
     <string name="access_checking">Kontrola…</string>
 
     <!-- SettingsScreen -->
-    <string name="settings_share_text">Právě jsem objevil Tellyscope, open-source aplikaci, která z telefonu uklidí váš Android TV: vypněte zbytečnosti, instalujte aplikace a posílejte soubory, bez rootu a bez počítače. Zdarma, bez sledování. %1$s</string>
+    <string name="settings_share_text">Právě jsem objevil Tellyscope, bezplatnou open-source aplikaci, která z telefonu ovládá vaši Google TV, Android TV nebo Fire TV: vyčistí zbytečnosti a odstraní reklamy, odešle obsah na televizi, nainstaluje aplikace, pošle soubory, vymění launcher nebo otevře shell. Pod 5 MB, bez rootu, bez počítače, bez sledování. %1$s</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_back_to_tv">Zpět na stránku televize</string>
     <string name="settings_check_updates">Kontrolovat aktualizace</string>
@@ -1424,7 +1424,7 @@
     <string name="settings_key_haptics_text">Krátké zavibrování při každém stisku tlačítka na Ovladači.</string>
     <string name="settings_report">Nahlásit problém</string>
     <string name="settings_report_text">Otevře issue na GitHubu Tellyscope. Text nejprve uvidíte.</string>
-    <string name="settings_share_hint">Pošlete někomu odkaz na stránku Tellyscope na GitHubu.</string>
+    <string name="settings_share_hint">Pošlete někomu odkaz na Tellyscope v Obchodě Play.</string>
     <string name="settings_whats_new">Co je nového</string>
     <string name="settings_whats_new_text">Co se změnilo v této verzi a v předchozích.</string>
     <string name="whats_new_back">Zpět do Nastavení</string>
