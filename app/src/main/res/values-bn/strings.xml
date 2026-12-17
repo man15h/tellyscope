@@ -1196,9 +1196,8 @@
     <string name="remote_pause">পজ করুন</string>
     <string name="remote_paused">পজ করা হয়েছে</string>
     <string name="remote_nothing_playing">কিছু চলছে না</string>
-    <string name="remote_open_on">%1$s-এ খোলা</string>
-    <string name="remote_playing_on">%1$s-এ চলছে</string>
     <string name="remote_open_player">প্লেয়ার খুলুন</string>
+    <string name="remote_close_player">প্লেয়ার বন্ধ করুন</string>
     <string name="remote_search_in">%1$s-এ খুঁজুন</string>
     <string name="remote_volume_fixed">HDMI-তে ভলিউম বদলানো যায় না। টিভির রিমোট ব্যবহার করুন।</string>
     <string name="remote_dpad">ডি-প্যাড</string>

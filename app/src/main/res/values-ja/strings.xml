@@ -1065,9 +1065,8 @@
     <string name="remote_pause">一時停止</string>
     <string name="remote_paused">一時停止中</string>
     <string name="remote_nothing_playing">再生中のものはありません</string>
-    <string name="remote_open_on">%1$s で開いています</string>
-    <string name="remote_playing_on">%1$s で再生中</string>
     <string name="remote_open_player">プレーヤーを開く</string>
+    <string name="remote_close_player">プレーヤーを閉じる</string>
     <string name="remote_search_in">%1$s で検索</string>
     <string name="remote_volume_fixed">HDMI 接続では音量が固定されています。テレビのリモコンを使ってください。</string>
     <string name="remote_dpad">十字キー</string>
