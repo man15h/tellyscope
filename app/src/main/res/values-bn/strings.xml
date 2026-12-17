@@ -1122,6 +1122,9 @@
     <string name="device_offline_text">শেষ দেখা গেছে %1$s। টিভি আবার চালু হলে এটি নিজে থেকেই আবার কানেক্ট হবে।</string>
     <string name="device_a_while_ago">কিছুক্ষণ আগে</string>
     <string name="device_reconnect">আবার কানেক্ট করুন</string>
+    <string name="device_pair_title">আবার পেয়ার করুন</string>
+    <string name="device_pair_text">টিভি এই ফোনটি আবার পেয়ার করতে চায়।</string>
+    <string name="device_pair_code">টিভিতে দেখানো 6 অঙ্কের কোড টাইপ করুন।</string>
     <string name="device_nothing_here">এখানে এখনও কিছু নেই।</string>
     <string name="device_nothing_matches">\"%1$s\"-এর সাথে কিছু মেলেনি।</string>
     <string name="device_app_disabled">বন্ধ</string>

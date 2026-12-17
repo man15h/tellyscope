@@ -191,6 +191,9 @@ fun DeviceTabsScreen(
     val offWifi = offline && state.offWifi
     val awayIcon = if (offWifi) DeviceIcons.WifiOff else DeviceIcons.Tv
     val awayTitle = (if (offWifi) Copy.PHONE_OFF_WIFI else Copy.TV_OFFLINE).resolve()
+    // Pair's dialog; it closes once the TV no longer asks for the code, so a later ask doesn't reopen it unbidden.
+    var pairing by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(device.state) { if (device.state != DeviceState.NeedsPairing) pairing = false }
     val list = rememberLazyListState()
     val closeSearch = { searching = false; actions.query("") }
     BackHandler(enabled = searching, onBack = closeSearch)
@@ -346,7 +349,7 @@ fun DeviceTabsScreen(
                         } else if (device.state == DeviceState.NotAllowed) {
                             item { NotAllowedCard(actions.reconnect) }
                         } else if (device.state == DeviceState.NeedsPairing && !offWifi) {
-                            item(key = "pair") { PairCard(state.scan.rows[device.hit.ip] as? RowState.Code ?: RowState.Code(), actions.pairCode, actions.pair) }
+                            item(key = "pair") { PairCard(onPair = { pairing = true }) }
                         } else if (offline) {
                             item { OfflineCard(device, state.clock(), offWifi, if (offWifi) actions.openWifi else actions.reconnect) }
                         }
@@ -485,6 +488,7 @@ fun DeviceTabsScreen(
             ui.sideload?.let { SideloadDialog(it, actions) }
             ui.transfer?.let { TransferDialog(it, actions.cancelTransfer) }
             ui.player?.let { PlayerDialog(it, name(device), actions.player) }
+            if (pairing) PairDialog(state.scan.rows[device.hit.ip] as? RowState.Code ?: RowState.Code(), actions.pairCode, actions.pair, onDismiss = { pairing = false })
         }
         // Over everything, so the cookie and name can pass from the list into the bar.
         if (!searching) HeroMorphOverlay(device, morph) { collapse }

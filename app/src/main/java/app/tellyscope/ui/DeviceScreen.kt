@@ -25,7 +25,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -39,6 +38,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +49,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.pluralStringResource
@@ -358,26 +360,48 @@ internal fun OfflineCard(device: Device, now: Long, offWifi: Boolean, onReconnec
     }
 }
 
-/**
- * A saved TV that took back its pairing: the code goes in here, on the page, since Reconnect can't fix it.
- * The keypad opens only on a tap in the boxes, so a TV opened just to look doesn't throw one up.
- */
+/** A saved TV that took back its pairing: Reconnect can't fix that, so the Offline card's place holds Pair. */
 @Composable
-internal fun PairCard(row: RowState.Code, onCode: (String) -> Unit, onPair: () -> Unit) {
+internal fun PairCard(onPair: () -> Unit) {
     AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            CardTitle(Icons.Default.Lock, stringResource(R.string.copy_state_needs_pairing))
-            Column {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                CardTitle(Icons.Default.Info, stringResource(R.string.copy_state_needs_pairing))
                 Text(stringResource(R.string.device_pair_text), style = MaterialTheme.typography.bodyMedium)
-                // The menu names differ by brand and a saved TV doesn't say which it is; this path fits them all.
-                Text(marked(stringResource(R.string.guide_pair_other)), style = MaterialTheme.typography.bodyMedium)
             }
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                CodeBoxes(row.input, onChange = onCode, enabled = !row.busy, isError = row.error != null)
+            Spacer(Modifier.width(12.dp))
+            Button(
+                onClick = onPair,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary, contentColor = MaterialTheme.colorScheme.onTertiary),
+            ) { Text(stringResource(R.string.connect_pair)) }
+        }
+    }
+}
+
+/** Pair's dialog: it opens only to type the code, so the keypad comes up with it. */
+@Composable
+internal fun PairDialog(row: RowState.Code, onCode: (String) -> Unit, onPair: () -> Unit, onDismiss: () -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(focus) { focus.requestFocus() }
+    val missing = CODE_LENGTH - row.input.length
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.device_pair_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column {
+                    Text(stringResource(R.string.device_pair_code))
+                    // The menu names differ by brand and a saved TV doesn't say which it is; this path fits them all.
+                    Text(marked(stringResource(R.string.guide_pair_other)))
+                }
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    CodeBoxes(row.input, onChange = onCode, enabled = !row.busy, isError = row.error != null, modifier = Modifier.focusRequester(focus))
+                }
+                row.error?.let { Text(it.resolve(), color = MaterialTheme.colorScheme.error) }
             }
-            row.error?.let { Text(it.resolve(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium) }
-            val missing = CODE_LENGTH - row.input.length
-            Button(onClick = onPair, enabled = !row.busy && missing == 0, modifier = Modifier.align(Alignment.End)) {
+        },
+        confirmButton = {
+            Button(onClick = onPair, enabled = !row.busy && missing == 0) {
                 Text(
                     when {
                         row.busy -> stringResource(R.string.connect_pairing)
@@ -387,8 +411,9 @@ internal fun PairCard(row: RowState.Code, onCode: (String) -> Unit, onPair: () -
                     },
                 )
             }
-        }
-    }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.device_cancel)) } },
+    )
 }
 
 /** App names by memory use, largest first, for the health line. */

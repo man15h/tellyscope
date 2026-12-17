@@ -1181,7 +1181,9 @@
     <string name="device_offline_text">Был в сети %1$s. Подключение восстановится само, когда телевизор снова включится.</string>
     <string name="device_a_while_ago">некоторое время назад</string>
     <string name="device_reconnect">Переподключиться</string>
-    <string name="device_pair_text">Телевизор просит заново выполнить сопряжение с этим телефоном. Введите 6-значный код, показанный на телевизоре.</string>
+    <string name="device_pair_title">Повторное сопряжение</string>
+    <string name="device_pair_text">Телевизор просит заново выполнить сопряжение с этим телефоном.</string>
+    <string name="device_pair_code">Введите 6-значный код, показанный на телевизоре.</string>
     <string name="device_nothing_here">Здесь пока ничего нет.</string>
     <string name="device_nothing_matches">Ничего не найдено по запросу «%1$s».</string>
     <string name="device_app_disabled">Отключено</string>
