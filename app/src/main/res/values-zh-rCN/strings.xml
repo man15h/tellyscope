@@ -1115,7 +1115,7 @@
     <string name="access_show_more">显示更多</string>
     <string name="access_back_to_tv">返回电视页面</string>
     <string name="access_checking">正在检查…</string>
-    <string name="settings_share_text">我刚发现一个免费应用，用手机就能把电视上的垃圾应用和广告清掉，还能投屏、旁加载应用、发送文件。Google TV、Android TV 和 Fire TV 都能用。%1$s</string>
+    <string name="settings_share_text">我刚发现一个免费应用，用手机就能把电视上的垃圾应用和广告清掉，还能投屏和旁加载应用。Google TV、Android TV 和 Fire TV 都能用。%1$s</string>
     <string name="settings_title">设置</string>
     <string name="settings_back_to_tv">返回电视页面</string>
     <string name="settings_check_updates">检查更新</string>

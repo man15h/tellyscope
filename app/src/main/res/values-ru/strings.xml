@@ -1301,7 +1301,7 @@
     <string name="access_show_more">Показать больше</string>
     <string name="access_back_to_tv">Назад к странице телевизора</string>
     <string name="access_checking">Проверка…</string>
-    <string name="settings_share_text">Нашёл бесплатное приложение, которое с телефона убирает с телевизора лишние приложения и рекламу, а ещё с ним можно транслировать, ставить приложения и передавать файлы. Работает на Google TV, Android TV и Fire TV. %1$s</string>
+    <string name="settings_share_text">Нашёл бесплатное приложение, которое с телефона убирает с телевизора лишние приложения и рекламу, а ещё с ним можно транслировать и ставить приложения. Работает на Google TV, Android TV и Fire TV. %1$s</string>
     <string name="settings_title">Настройки</string>
     <string name="settings_back_to_tv">Назад к странице телевизора</string>
     <string name="settings_check_updates">Проверять обновления</string>
