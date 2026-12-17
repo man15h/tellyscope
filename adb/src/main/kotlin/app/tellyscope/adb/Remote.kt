@@ -312,6 +312,13 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         /** The most players [remembered] keeps, the main one included. */
         const val MAX_PLAYERS = 10
 
+        /**
+         * Players that ignore every key, from the remote or their media session, once another app has
+         * taken the sound, until their own Play button is pressed on the TV. One paused in the deck is
+         * only opened, so Play there brings it to front for that button: Spotify stays paused on the key.
+         */
+        val OPEN_ONLY = setOf("com.spotify.tv.android", "com.spotify.music")
+
         /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
         private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
 
