@@ -398,10 +398,10 @@ class RemoteTest {
         ))
         assertTrue(Remote(old).press(RemoteKey.NEXT))
         assertEquals("input keyevent 87", old.ran.last())
-        // Other keys never read the sessions; Play/Pause only asks which app is in front.
+        // Other keys never read the sessions; Play/Pause asks which app is in front and what plays.
         val plain = FakeShell()
         assertTrue(Remote(plain).press(RemoteKey.PLAY_PAUSE))
-        assertEquals(listOf(Commands.RESUMED, "input keyevent 85"), plain.ran)
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85"), plain.ran)
     }
 
     @Test fun aPausedSpotifyThatIgnoresPlayGetsOk() = runTest {
@@ -418,6 +418,29 @@ class RemoteTest {
         val playing = FakeShell(mapOf(Commands.RESUMED to ok(front), NowPlaying.COMMAND to ok(paused.replace("state=2", "state=3"))))
         assertTrue(Remote(playing).press(RemoteKey.PLAY_PAUSE))
         assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85"), playing.ran)
+    }
+
+    @Test fun aPausedSpotifyBehindTheHomeScreenComesToTheFrontForPlay() = runTest {
+        val home = "  mResumedActivity: ActivityRecord{1a2b u0 com.google.android.tvlauncher/.MainActivity t3}\n"
+        val paused = """
+            ownerPid=1234, ownerUid=10073, userId=0
+              package=com.spotify.tv.android
+              state=PlaybackState {state=2, position=6388, buffered position=0, speed=0.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+        """
+        val monkey = "monkey -p com.spotify.tv.android -c android.intent.category.LEANBACK_LAUNCHER --pct-syskeys 0 1 2>&1"
+        val sh = FakeShell(mapOf(Commands.RESUMED to ok(home), NowPlaying.COMMAND to ok(paused)))
+        assertTrue(Remote(sh).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, monkey, "input keyevent 85", NowPlaying.COMMAND, "input keyevent 23"), sh.ran)
+        // Another app playing in front keeps the key: Spotify isn't the Remote's player then.
+        val youtube = paused + """
+            ownerPid=2345, ownerUid=10080, userId=0
+              package=com.google.android.youtube.tv
+              state=PlaybackState {state=3, position=1000, buffered position=0, speed=1.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+              metadata: size=2, description=A video, A channel, null
+        """
+        val yt = FakeShell(mapOf(Commands.RESUMED to ok(home.replace("com.google.android.tvlauncher/.MainActivity", "com.google.android.youtube.tv/.MainActivity")), NowPlaying.COMMAND to ok(youtube)))
+        assertTrue(Remote(yt).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85"), yt.ran)
     }
 
     @Test fun searchOpensTheAppsSearchByNameWithTheWordsQuoted() = runTest {
