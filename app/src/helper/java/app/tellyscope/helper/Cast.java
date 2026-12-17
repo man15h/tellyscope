@@ -91,15 +91,19 @@ public final class Cast {
         if (w <= 0 || h <= 0) return;
         screenW = Math.max(w, h);
         screenH = Math.min(w, h);
+        boolean ready = false;
         try {
             show();
+            ready = true;
             System.out.println("ready");
             System.out.flush();
             for (File f : inputs()) watchBack(f);
             keepAwake();
             play(new DataInputStream(new BufferedInputStream(System.in, 1 << 16)));
-        } catch (IOException | RuntimeException ignored) {
-            // The phone stopped, the link went, or the stream broke: the same end for the viewer.
+        } catch (IOException | RuntimeException e) {
+            // The phone stopped, the link went, or the stream broke: the same end for the viewer. Before
+            // "ready" it couldn't draw, and why is what the phone keeps for a report.
+            if (!ready) System.err.println(e);
         } finally {
             stopped = true;
             stopDecoder();

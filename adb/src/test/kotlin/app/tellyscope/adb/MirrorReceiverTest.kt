@@ -95,19 +95,19 @@ class MirrorReceiverTest {
         val sh = FakeShell()
         // Answers 1 straight away, as a squatter that doesn't know the token would.
         repeat(10) { sh.socketAnswers += { _: ByteArray -> ByteArray(MirrorReceiver.NONCE + MirrorReceiver.PROOF) + byteArrayOf(1) } }
-        assertEquals(MirrorStart.NoAnswer, MirrorReceiver(sh, startTimeout = 500.milliseconds).start(apk, info, token))
+        assertEquals(MirrorStart.NoAnswer(), MirrorReceiver(sh, startTimeout = 500.milliseconds).start(apk, info, token))
         assertEquals(MirrorReceiver.MAGIC.length + MirrorReceiver.NONCE.toLong(), sh.socketInput.size)
     }
 
     @Test fun aProofRefusedUntilTheEndIsNoAnswer() = runBlocking {
         val sh = FakeShell()
         repeat(10) { sh.socketAnswers += receiver(verdict = 0) }
-        assertEquals(MirrorStart.NoAnswer, MirrorReceiver(sh, startTimeout = 500.milliseconds).start(apk, info, token))
+        assertEquals(MirrorStart.NoAnswer(), MirrorReceiver(sh, startTimeout = 500.milliseconds).start(apk, info, token))
     }
 
     @Test fun aReceiverThatNeverListensTimesOut() = runBlocking {
         val sh = FakeShell()
-        assertEquals(MirrorStart.NoAnswer, MirrorReceiver(sh, startTimeout = 500.milliseconds).start(apk, info, token))
+        assertEquals(MirrorStart.NoAnswer(), MirrorReceiver(sh, startTimeout = 500.milliseconds).start(apk, info, token))
     }
 
     @Test fun aRefusedInstallStopsBeforeStarting() = runBlocking {

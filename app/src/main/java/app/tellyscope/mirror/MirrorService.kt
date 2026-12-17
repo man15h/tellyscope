@@ -61,7 +61,8 @@ sealed interface MirrorState {
     data class Installing(val tv: String) : MirrorState
     /** Casting; the notification says when the phone's sound stays on the phone (Android 9, or no permission). */
     data class Live(val tv: String) : MirrorState
-    data class Ended(val tv: String, val why: MirrorEnd) : MirrorState
+    /** [said]: what the TV side printed instead of starting, for a report; empty otherwise. */
+    data class Ended(val tv: String, val why: MirrorEnd, val said: List<String> = emptyList()) : MirrorState
 }
 
 enum class MirrorEnd {
@@ -162,7 +163,7 @@ class MirrorService : Service() {
             val pipe = when (val s = start(session, tv)) {
                 is MirrorStart.Open -> s.pipe
                 is MirrorStart.NotInstalled -> return finish(tv, MirrorEnd.NOT_INSTALLED)
-                MirrorStart.NoAnswer -> return finish(tv, MirrorEnd.NO_ANSWER)
+                is MirrorStart.NoAnswer -> return finish(tv, MirrorEnd.NO_ANSWER, s.said)
                 MirrorStart.TooOld -> return finish(tv, MirrorEnd.TV_TOO_OLD)
             }
             pipe.use {
@@ -184,9 +185,9 @@ class MirrorService : Service() {
                 if (withSound) quietPhone()
                 _state.value = MirrorState.Live(tv)
                 notify(note(getString(if (withSound) R.string.mirror_note else R.string.mirror_note_silent, tv)))
-                // The receiver sends nothing after its first answer, so the end of its stream is the TV leaving.
+                // The end of its stream is the TV leaving; a line the TV's own libraries print isn't.
                 val tvLeft = scope.launch {
-                    runCatching { runInterruptible(Dispatchers.IO) { pipe.stdout.exhausted() } }
+                    runCatching { runInterruptible(Dispatchers.IO) { pipe.awaitEnd() } }
                     ended.complete(MirrorEnd.TV_LEFT)
                 }
                 val why = select {
@@ -263,8 +264,8 @@ class MirrorService : Service() {
         return types
     }
 
-    private fun finish(tv: String, why: MirrorEnd) {
-        _state.value = MirrorState.Ended(tv, why)
+    private fun finish(tv: String, why: MirrorEnd, said: List<String> = emptyList()) {
+        _state.value = MirrorState.Ended(tv, why, said)
         projection?.stop()
         projection = null
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)

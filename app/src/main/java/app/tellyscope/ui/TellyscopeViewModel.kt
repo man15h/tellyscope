@@ -662,10 +662,15 @@ class TellyscopeViewModel(
     private var dismissedRequest: String? = null
 
     init {
-        // A cast that ends on its own says why once, as a notice, and the Cast tile stays plain.
-        // The value already there when this starts is an old cast's, so it's skipped.
+        // A cast that ends on its own says why once, as a notice, and the Cast tile stays plain; what the
+        // TV printed instead of starting goes in the log, for a report. The value already there when this
+        // starts is an old cast's, so it's skipped.
         viewModelScope.launch {
-            MirrorService.state.drop(1).collect { s -> if (s is MirrorState.Ended) endText(s.why)?.let { _notice.value = UiText(it) } }
+            MirrorService.state.drop(1).collect { s ->
+                if (s !is MirrorState.Ended) return@collect
+                if (s.said.isNotEmpty()) log(UiText.Raw("Cast on ${s.tv}: ${s.said.joinToString(" | ")}"))
+                endText(s.why)?.let { _notice.value = UiText(it) }
+            }
         }
         viewModelScope.launch {
             // Remembered TVs open straight to their page (offline until they answer).
