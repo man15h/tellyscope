@@ -1409,7 +1409,7 @@
     <string name="access_checking">Conferindo…</string>
 
     <!-- SettingsScreen -->
-    <!-- Sent through the share sheet; %1$s is the project's web address -->
+    <!-- Sent through the share sheet; %1$s is the Play Store listing -->
     <string name="settings_share_text">Acabei de achar esse app grátis que tira os apps inúteis e os anúncios da TV pelo celular, e ainda dá para transmitir e instalar apps. Funciona em qualquer Google TV, Android TV ou Fire TV. %1$s</string>
     <string name="settings_title">Configurações</string>
     <string name="settings_back_to_tv">Voltar para a página da TV</string>

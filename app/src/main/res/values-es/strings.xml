@@ -1234,7 +1234,7 @@
     <string name="access_show_more">Mostrar más</string>
     <string name="access_back_to_tv">Volver a la página de la TV</string>
     <string name="access_checking">Comprobando…</string>
-    <string name="settings_share_text">Acabo de encontrar esta app gratis que quita las apps basura y los anuncios de la tele desde el móvil, y además puedes enviar contenido e instalar apps. Funciona en cualquier Google TV, Android TV o Fire TV. %1$s</string>
+    <string name="settings_share_text">Acabo de encontrar esta app gratis que quita las apps basura y los anuncios de la tele desde el teléfono, y además puedes enviar contenido e instalar apps. Funciona en cualquier Google TV, Android TV o Fire TV. %1$s</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_back_to_tv">Volver a la página de la TV</string>
     <string name="settings_check_updates">Buscar actualizaciones</string>
