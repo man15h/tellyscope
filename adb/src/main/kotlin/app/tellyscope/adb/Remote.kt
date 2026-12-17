@@ -102,11 +102,21 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
     /**
      * Play/Pause, and OK after it for a paused player in [PLAY_ON_SCREEN] the key didn't wake: back
      * in front, such a player opens on its own player screen with Play focused, so OK presses it.
+     * Paused behind an app with no player, the Remote's player ([main]), it comes to the front first,
+     * as when it's opened from the app row.
      */
     private suspend fun playPause(): Boolean {
-        val front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
-        if (front !in PLAY_ON_SCREEN) return send(RemoteKey.PLAY_PAUSE)
-        val paused = NowPlaying.all(session.shell(NowPlaying.COMMAND).output).firstOrNull { it.packageName == front }?.playing == false
+        var front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
+        val dump = session.shell(NowPlaying.COMMAND).output
+        if (front !in PLAY_ON_SCREEN) {
+            val card = main(NowPlaying.all(dump), front, front != null && front in NowPlaying.sessionApps(dump))
+            if (card == null || card.playing || card.packageName !in PLAY_ON_SCREEN) return send(RemoteKey.PLAY_PAUSE)
+            val r = session.shell("monkey -p ${card.packageName} -c android.intent.category.LEANBACK_LAUNCHER --pct-syskeys 0 1 2>&1")
+            if (r.exitCode != 0 || "No activities found" in r.output || "aborted" in r.output) return send(RemoteKey.PLAY_PAUSE)
+            delay(OPEN_WAIT_MS)
+            front = card.packageName
+        }
+        val paused = NowPlaying.all(dump).firstOrNull { it.packageName == front }?.playing == false
         if (!send(RemoteKey.PLAY_PAUSE)) return false
         if (!paused) return true
         delay(PLAY_WAIT_MS)
@@ -327,6 +337,8 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         private val SKIP_BY_KEY = setOf("com.spotify.tv.android", "com.spotify.music")
         /** How long a player gets to answer Play/Pause before OK goes in its place. */
         private const val PLAY_WAIT_MS = 1_200L
+        /** How long a [PLAY_ON_SCREEN] player brought to the front gets to open its player screen. */
+        private const val OPEN_WAIT_MS = 1_500L
 
         /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
         private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
