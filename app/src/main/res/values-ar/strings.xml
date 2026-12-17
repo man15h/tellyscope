@@ -1523,6 +1523,9 @@
     <string name="device_offline_text">شوهد آخر مرة %1$s. سيعيد الاتصال تلقائياً عند عودة التلفاز للعمل.</string>
     <string name="device_a_while_ago">منذ فترة</string>
     <string name="device_reconnect">إعادة الاتصال</string>
+    <string name="device_pair_title">إعادة الإقران</string>
+    <string name="device_pair_text">يريد التلفاز إقران هذا الهاتف مرة أخرى.</string>
+    <string name="device_pair_code">أدخل الرمز المكوّن من 6 أرقام الظاهر على التلفاز.</string>
     <string name="device_nothing_here">لا يوجد شيء هنا بعد.</string>
     <!-- %1$s is what the user searched for -->
     <string name="device_nothing_matches">لا يوجد ما يطابق «%1$s».</string>

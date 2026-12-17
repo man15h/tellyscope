@@ -1059,7 +1059,9 @@
     <string name="device_offline_text">आखिरी बार %1$s देखा गया। TV फिर से चालू होने पर यह अपने-आप कनेक्ट हो जाएगा।</string>
     <string name="device_a_while_ago">कुछ समय पहले</string>
     <string name="device_reconnect">फिर से कनेक्ट करें</string>
-    <string name="device_pair_text">TV इस फ़ोन को फिर से पेयर करना चाहता है। TV पर दिख रहा 6 अंकों का कोड टाइप करें।</string>
+    <string name="device_pair_title">फिर से पेयर करें</string>
+    <string name="device_pair_text">TV इस फ़ोन को फिर से पेयर करना चाहता है।</string>
+    <string name="device_pair_code">TV पर दिख रहा 6 अंकों का कोड टाइप करें।</string>
     <string name="device_nothing_here">अभी यहां कुछ नहीं है।</string>
     <string name="device_nothing_matches">\"%1$s\" से कुछ नहीं मिला।</string>
     <string name="device_app_disabled">बंद है</string>

@@ -1264,7 +1264,9 @@
     <string name="device_offline_text">Vista %1$s. Reconecta sozinha quando a TV voltar a ligar.</string>
     <string name="device_a_while_ago">há um tempo</string>
     <string name="device_reconnect">Reconectar</string>
-    <string name="device_pair_text">A TV quer parear este celular de novo. Digite o código de 6 dígitos que aparece na TV.</string>
+    <string name="device_pair_title">Parear de novo</string>
+    <string name="device_pair_text">A TV quer parear este celular de novo.</string>
+    <string name="device_pair_code">Digite o código de 6 dígitos que aparece na TV.</string>
     <string name="device_nothing_here">Nada aqui ainda.</string>
     <!-- %1$s is what the user searched for -->
     <string name="device_nothing_matches">Nada corresponde a \"%1$s\".</string>

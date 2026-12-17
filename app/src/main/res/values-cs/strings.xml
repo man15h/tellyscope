@@ -1276,7 +1276,9 @@
     <string name="device_offline_text">Naposledy viděno %1$s. Po zapnutí televize se připojí sám.</string>
     <string name="device_a_while_ago">před chvílí</string>
     <string name="device_reconnect">Připojit znovu</string>
-    <string name="device_pair_text">Televize chce tento telefon znovu spárovat. Zadejte 6místný kód, který zobrazí televize.</string>
+    <string name="device_pair_title">Znovu spárovat</string>
+    <string name="device_pair_text">Televize chce tento telefon znovu spárovat.</string>
+    <string name="device_pair_code">Zadejte 6místný kód, který zobrazí televize.</string>
     <string name="device_nothing_here">Zatím tu nic není.</string>
     <string name="device_nothing_matches">Nic neodpovídá „%1$s“.</string>
     <string name="device_app_disabled">Zakázáno</string>

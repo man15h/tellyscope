@@ -998,7 +998,9 @@
     <string name="device_offline_text">最終接続: %1$s。テレビの電源が入ると自動で再接続します。</string>
     <string name="device_a_while_ago">少し前</string>
     <string name="device_reconnect">再接続</string>
-    <string name="device_pair_text">テレビがこのスマートフォンとのペア設定をやり直そうとしています。テレビに表示される 6 桁のコードを入力してください。</string>
+    <string name="device_pair_title">ペア設定をやり直す</string>
+    <string name="device_pair_text">テレビがこのスマートフォンとのペア設定をやり直そうとしています。</string>
+    <string name="device_pair_code">テレビに表示される 6 桁のコードを入力してください。</string>
     <string name="device_nothing_here">まだ何もありません。</string>
     <string name="device_nothing_matches">「%1$s」に一致するものはありません。</string>
     <string name="device_app_disabled">無効</string>
