@@ -1183,7 +1183,7 @@
     <string name="access_show_more">Daha fazla göster</string>
     <string name="access_back_to_tv">TV sayfasına dön</string>
     <string name="access_checking">Kontrol ediliyor…</string>
-    <string name="settings_share_text">Telefondan TV\'deki gereksiz uygulamaları ve reklamları temizleyen ücretsiz bir uygulama buldum, üstelik yayın yapabiliyor ve uygulama yükleyebiliyorsun. Google TV, Android TV ve Fire TV\'de çalışıyor. %1$s</string>
+    <string name="settings_share_text">Telefondan TV\'deki gereksiz uygulamaları ve reklamları temizleyen ücretsiz bir uygulama buldum, üstelik yayın yapabiliyor ve uygulama yükleyebiliyorsun. Her Google TV, Android TV ya da Fire TV\'de çalışıyor. %1$s</string>
     <string name="settings_title">Ayarlar</string>
     <string name="settings_back_to_tv">TV sayfasına dön</string>
     <string name="settings_check_updates">Güncellemeleri kontrol et</string>
