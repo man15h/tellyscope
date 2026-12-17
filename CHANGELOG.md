@@ -15,20 +15,20 @@ fails CI until this file has a section for its version.
 
 ## 0.18.0 — 2026-12-15
 
-- **New:** The Remote shows what's playing on the TV as a strip that opens a full player in the cover's colour, with a search box and the app buttons a swipe away; it plays, pauses and skips Spotify, YouTube, YouTube Music and VLC, even behind another app. [#497](../../pull/497), [#505](../../pull/505), [#510](../../pull/510)
-- **New:** Cast your phone's screen and sound to the TV; the phone stays quiet while the TV plays. [#500](../../pull/500), [#509](../../pull/509)
-- **New:** In Files, an app file (.apk, .apkm, .apks, .xapk) offers Install on TV. [#499](../../pull/499)
+- **New:** The Remote shows what's playing, with a full player and search. [#497](../../pull/497), [#505](../../pull/505), [#510](../../pull/510)
+- **New:** Cast your phone's screen and sound to the TV. [#500](../../pull/500), [#509](../../pull/509)
+- **New:** Install app files (.apk, .apkm, .apks, .xapk) on the TV from Files. [#499](../../pull/499)
 - **New:** Czech support, translated by @MufCZ. [#493](../../pull/493)
 - **New:** Bangla support, machine-made; corrections welcome. [#507](../../pull/507)
 - **New:** Arabic support, translated by @Kin7000k. [#513](../../pull/513), [#516](../../pull/516)
-- **Improved:** Tellyscope is on Google Play for everyone, and the README links straight to it. [#476](../../pull/476)
-- **Improved:** Buttons on alert cards match the card's colour in light and dark themes. [#515](../../pull/515)
-- **Improved:** Buttons sit in the bottom bar on more screens, the Download directly dialog can be cancelled, and the controller's Stick / D-pad switch and the guide's next steps are easier to read. [#518](../../pull/518)
-- **Fixed:** The search finds a TV on the phone's own hotspot, and connecting to it no longer waits for Wi-Fi. [#485](../../pull/485)
-- **Fixed:** A volume tap on the Remote now moves the TV's volume one step; holding the key still moves it quickly. [#492](../../pull/492)
-- **Fixed:** Make Home no longer gives up on TVs that take a moment to switch. [#481](../../pull/481)
-- **Fixed:** Add your TV no longer shows an empty band at the top on first setup. [#498](../../pull/498)
-- **Fixed:** Debloat finds the right lists for TVs and projectors that report a full company name or a vague model, using the device name from the TV's About page too, and offers every list that fits when several do. [#504](../../pull/504), [#506](../../pull/506)
+- **Improved:** Tellyscope is on Google Play for everyone. [#476](../../pull/476)
+- **Improved:** Alert card buttons match their card's colour. [#515](../../pull/515)
+- **Improved:** More screens follow Material 3 layouts. [#518](../../pull/518)
+- **Fixed:** Finds and connects to a TV on the phone's hotspot. [#485](../../pull/485)
+- **Fixed:** A volume tap moves the TV's volume one step. [#492](../../pull/492)
+- **Fixed:** Make Home waits for TVs that switch slowly. [#481](../../pull/481)
+- **Fixed:** No empty band at the top of Add your TV. [#498](../../pull/498)
+- **Fixed:** Debloat finds the right lists for more TVs and projectors. [#504](../../pull/504), [#506](../../pull/506)
 
 ## 0.17.0 — 2026-11-25
 
