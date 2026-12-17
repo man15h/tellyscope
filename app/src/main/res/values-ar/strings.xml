@@ -1673,7 +1673,7 @@
 
     <!-- SettingsScreen -->
     <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">وجدت للتو تطبيقًا مجانيًا يزيل التطبيقات المزعجة والإعلانات من تلفازك عبر هاتفك، ويمكنك به أيضًا البث وتثبيت التطبيقات. يعمل على Google TV وAndroid TV وFire TV. %1$s</string>
+    <string name="settings_share_text">وجدت للتو تطبيقًا مجانيًا يزيل التطبيقات المزعجة والإعلانات من تلفازك عبر هاتفك، ويمكنك به أيضًا البث وتثبيت التطبيقات. يعمل على أي جهاز Google TV أو Android TV أو Fire TV. %1$s</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_back_to_tv">العودة إلى صفحة التلفاز</string>
     <string name="settings_check_updates">التحقق من التحديثات</string>
