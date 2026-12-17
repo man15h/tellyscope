@@ -2,6 +2,7 @@
 package app.tellyscope.adb
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import java.net.URLEncoder
 import kotlin.math.roundToInt
 
@@ -91,7 +92,26 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      */
     suspend fun press(key: RemoteKey): Boolean {
         skip(key)?.let { return it }
-        return keys?.press(key.code) ?: (session.shell("input keyevent ${key.code}").exitCode == 0)
+        if (key == RemoteKey.PLAY_PAUSE) return playPause()
+        return send(key)
+    }
+
+    private suspend fun send(key: RemoteKey): Boolean =
+        keys?.press(key.code) ?: (session.shell("input keyevent ${key.code}").exitCode == 0)
+
+    /**
+     * Play/Pause, and OK after it for a paused player in [PLAY_ON_SCREEN] the key didn't wake: back
+     * in front, such a player opens on its own player screen with Play focused, so OK presses it.
+     */
+    private suspend fun playPause(): Boolean {
+        val front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
+        if (front !in PLAY_ON_SCREEN) return send(RemoteKey.PLAY_PAUSE)
+        val paused = NowPlaying.all(session.shell(NowPlaying.COMMAND).output).firstOrNull { it.packageName == front }?.playing == false
+        if (!send(RemoteKey.PLAY_PAUSE)) return false
+        if (!paused) return true
+        delay(PLAY_WAIT_MS)
+        val after = NowPlaying.all(session.shell(NowPlaying.COMMAND).output).firstOrNull { it.packageName == front }
+        return if (after != null && !after.playing) send(RemoteKey.OK) else true
     }
 
     /**
@@ -290,6 +310,14 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
                 ?: front?.takeIf { frontPlays }?.let { NowPlaying(it, null, playing = false, idle = true) }
                 ?: players.firstOrNull { it.playing }
                 ?: players.firstOrNull { !it.idle }
+
+        /**
+         * Players that ignore every key, from the remote or their media session, once another app has
+         * taken the sound, until their own Play button is pressed on the TV: Spotify.
+         */
+        private val PLAY_ON_SCREEN = setOf("com.spotify.tv.android", "com.spotify.music")
+        /** How long a player gets to answer Play/Pause before OK goes in its place. */
+        private const val PLAY_WAIT_MS = 1_200L
 
         /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
         private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
