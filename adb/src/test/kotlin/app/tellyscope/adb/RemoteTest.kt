@@ -378,6 +378,15 @@ class RemoteTest {
         assertEquals("input keyevent 87", none.ran.last())
     }
 
+    @Test fun spotifySkipsByKeyThoughItsSessionTakesNext() = runTest {
+        // Its session takes Next and gets the media keys, but a skip sent there doesn't reach it.
+        val spotify = playing(actions = 3125242, button = "com.spotify.tv.android")
+            .replace("package=com.amazon.amazonvideo.livingroom", "package=com.spotify.tv.android")
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(spotify)))
+        assertTrue(Remote(sh).press(RemoteKey.NEXT))
+        assertEquals(listOf(NowPlaying.COMMAND, "input keyevent 87"), sh.ran)
+    }
+
     @Test fun aSkipStaysAKeyWithNoSessionOrNoMediaSessionCommand() = runTest {
         val none = FakeShell()
         assertTrue(Remote(none).press(RemoteKey.NEXT))

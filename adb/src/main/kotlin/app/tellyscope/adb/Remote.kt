@@ -119,7 +119,8 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      * players (Prime Video) ignore the key on screen and only skip this way; an app that doesn't say
      * so keeps the key, which Jellyfin's video player takes. Null when it goes as a key instead:
      * not a skip, the app doesn't take it, Android would hand it to another app
-     * ([NowPlaying.keysReachPlayer]), or no `cmd media_session` (Android 9 and older).
+     * ([NowPlaying.keysReachPlayer]), the app is in [SKIP_BY_KEY], or no `cmd media_session`
+     * (Android 9 and older).
      */
     private suspend fun skip(key: RemoteKey): Boolean? {
         val (flag, name) = when (key) {
@@ -129,6 +130,7 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         }
         val dump = session.shell(NowPlaying.COMMAND).output
         if (NowPlaying.actions(dump) and flag == 0L || !NowPlaying.keysReachPlayer(dump)) return null
+        if (NowPlaying.player(dump) in SKIP_BY_KEY) return null
         val r = session.shell("cmd media_session dispatch $name 2>&1")
         return if (r.exitCode == 0 && r.output.isBlank()) true else null
     }
@@ -318,6 +320,11 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
          * taken the sound, until their own Play button is pressed on the TV: Spotify.
          */
         private val PLAY_ON_SCREEN = setOf("com.spotify.tv.android", "com.spotify.music")
+        /**
+         * Players a skip through their media session doesn't reach: Spotify pauses on the same song
+         * and the app behind it comes to the front. The key skips, in front or not.
+         */
+        private val SKIP_BY_KEY = setOf("com.spotify.tv.android", "com.spotify.music")
         /** How long a player gets to answer Play/Pause before OK goes in its place. */
         private const val PLAY_WAIT_MS = 1_200L
 
