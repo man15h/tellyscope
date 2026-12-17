@@ -238,6 +238,12 @@ interface DeviceSource {
      */
     suspend fun nowPlaying(deviceId: String, known: Set<String>): NowPlaying? = null
 
+    /**
+     * One item each time what the TV plays changes, while collected, so the Remote's player reads
+     * [nowPlaying] then. Empty where the TV can't say (before Android 10, or its helper can't run).
+     */
+    fun playingChanges(deviceId: String): Flow<Unit> = emptyFlow()
+
     /** The cover art [packageName] shows for what it plays, as JPEG; null when it sends none. Throws when it's gone. */
     suspend fun playingArt(deviceId: String, packageName: String): ByteArray? = null
 

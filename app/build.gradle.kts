@@ -129,7 +129,7 @@ android {
     }
 }
 
-// The TV helpers (src/helper: Labels, the remote's Keys, the player's Art, and the Play build's Cast): plain Java against android.jar, dexed on
+// The TV helpers (src/helper: Labels, the remote's Keys, the player's Art and Watch, and the Play build's Cast): plain Java against android.jar, dexed on
 // their own and shipped as one asset. They run on the TV through app_process, so they must not touch
 // app code or libraries.
 val compileLabelHelper by tasks.registering(JavaCompile::class) {
