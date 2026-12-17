@@ -1414,7 +1414,7 @@
     <string name="access_checking">Kontrola…</string>
 
     <!-- SettingsScreen -->
-    <string name="settings_share_text">Zrovna jsem našel tuhle aplikaci zdarma, která z telefonu vyčistí televizi od zbytečných aplikací a reklam, a navíc s ní můžeš odesílat obsah a instalovat aplikace. Funguje na jakékoli Google TV, Android TV nebo Fire TV. %1$s</string>
+    <string name="settings_share_text">Koukej, tahle aplikace zdarma z telefonu vyčistí televizi od zbytečných aplikací a reklam, a navíc s ní můžeš odesílat obsah a instalovat aplikace. Funguje na jakékoli Google TV, Android TV nebo Fire TV. %1$s</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_back_to_tv">Zpět na stránku televize</string>
     <string name="settings_check_updates">Kontrolovat aktualizace</string>
