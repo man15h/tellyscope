@@ -326,7 +326,8 @@ class RemoteTest {
             NowPlaying.AUDIO_COMMAND to ok(jellyfin),
             "cmd package list packages --uid 10082" to ok("package:org.jellyfin.androidtv uid:10082\n"),
         ))
-        assertEquals(NowPlaying("org.jellyfin.androidtv", null, true), Remote(sh).nowPlaying(emptySet()))
+        // Nothing in front: its keys go to its session.
+        assertEquals(NowPlaying("org.jellyfin.androidtv", null, true, away = true), Remote(sh).nowPlaying(emptySet()))
         // A playing session wins, and the audio isn't read.
         val both = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), NowPlaying.AUDIO_COMMAND to ok(jellyfin)))
         assertEquals("com.amazon.amazonvideo.livingroom", Remote(both).nowPlaying(emptySet())?.packageName)
@@ -345,6 +346,7 @@ class RemoteTest {
         // The home screen isn't a player, so the one playing stays the main one.
         val home = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), Commands.RESUMED to ok(youTube.replace("youtube.tv", "tvlauncher"))))
         assertEquals("com.amazon.amazonvideo.livingroom", Remote(home).nowPlaying(setOf("com.google.android.youtube.tv"))?.packageName)
+        assertEquals(true, Remote(home).nowPlaying(setOf("com.google.android.youtube.tv"))?.away)
     }
 
     @Test fun anAppBehindAPausedOneComesAlong() = runTest {

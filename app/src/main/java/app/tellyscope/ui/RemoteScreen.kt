@@ -391,9 +391,11 @@ fun RemoteScreen(
     val behindBytes = behind?.let { b -> state.behindExtras[device.id]?.takeIf { it.packageName == b.packageName && it.title == b.title }?.art }
     val behindArt = remember(behindBytes) { behindBytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }
     val behindSearchable = behind?.let { b -> state.behindExtras[device.id]?.takeIf { it.packageName == b.packageName }?.searchable } == true
-    // Its keys go to it, not to the app in front.
+    // Its keys go to it, not to the app in front; so do the first card's when its app isn't in front.
     val behindPackage = behind?.packageName
     val pressBehind: suspend (RemoteKey) -> Boolean = { key -> if (behindPackage != null) actions.pressFor(behindPackage, key) else actions.press(key) }
+    val awayPackage = playing?.takeIf { it.away }?.packageName
+    val pressPlaying: suspend (RemoteKey) -> Boolean = { key -> if (awayPackage != null) actions.pressFor(awayPackage, key) else actions.press(key) }
     val opened = listOfNotNull(playing, behind).firstOrNull { it.packageName == player }
     // A player that leaves the card under it closes it, so it doesn't come back unasked with the next video.
     LaunchedEffect(opened == null) { if (opened == null) player = null }
@@ -544,7 +546,7 @@ fun RemoteScreen(
                             now.packageName,
                             players = listOfNotNull(
                                 { small: Float ->
-                                    PlayerCard(now, playingApp, art, live, actions.press, searchable, open = opened == now, onOpen = { player = now.packageName }, small = small)
+                                    PlayerCard(now, playingApp, art, live, pressPlaying, searchable, open = opened == now, onOpen = { player = now.packageName }, small = small)
                                 },
                                 behind?.let { b ->
                                     { small: Float ->
@@ -561,7 +563,7 @@ fun RemoteScreen(
                 val openBehind = opened != null && opened == behind
                 PlayerPanel(
                     opened, if (openBehind) behindApp else playingApp, if (openBehind) behindArt else art, live,
-                    if (openBehind) pressBehind else actions.press,
+                    if (openBehind) pressBehind else pressPlaying,
                     search = opened?.packageName?.takeIf { if (openBehind) behindSearchable else searchable }
                         ?.let { pkg -> { words: String -> actions.search(pkg, words) } },
                     typing = typing, insets = insets, onDismiss = { player = null },
