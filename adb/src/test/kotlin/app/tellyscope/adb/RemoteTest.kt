@@ -379,10 +379,26 @@ class RemoteTest {
         ))
         assertTrue(Remote(old).press(RemoteKey.NEXT))
         assertEquals("input keyevent 87", old.ran.last())
-        // Other keys never read the sessions.
+        // Other keys never read the sessions; Play/Pause only asks which app is in front.
         val plain = FakeShell()
         assertTrue(Remote(plain).press(RemoteKey.PLAY_PAUSE))
-        assertEquals(listOf("input keyevent 85"), plain.ran)
+        assertEquals(listOf(Commands.RESUMED, "input keyevent 85"), plain.ran)
+    }
+
+    @Test fun aPausedSpotifyThatIgnoresPlayGetsOk() = runTest {
+        val front = "  mResumedActivity: ActivityRecord{1a2b u0 com.spotify.tv.android/com.spotify.app.androidtv.MainActivity t12}\n"
+        val paused = """
+            ownerPid=1234, ownerUid=10073, userId=0
+              package=com.spotify.tv.android
+              state=PlaybackState {state=2, position=6388, buffered position=0, speed=0.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+        """
+        val sh = FakeShell(mapOf(Commands.RESUMED to ok(front), NowPlaying.COMMAND to ok(paused)))
+        assertTrue(Remote(sh).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85", NowPlaying.COMMAND, "input keyevent 23"), sh.ran)
+        // Playing, Pause goes as the key alone.
+        val playing = FakeShell(mapOf(Commands.RESUMED to ok(front), NowPlaying.COMMAND to ok(paused.replace("state=2", "state=3"))))
+        assertTrue(Remote(playing).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85"), playing.ran)
     }
 
     @Test fun searchOpensTheAppsSearchByNameWithTheWordsQuoted() = runTest {
