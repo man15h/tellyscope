@@ -438,8 +438,6 @@ data class UiState(
      * things, even with nothing to play, else the one playing. A TV with no player has no entry.
      */
     val nowPlaying: Map<String, NowPlaying> = emptyMap(),
-    /** For each TV in [nowPlaying], the other apps playing or paused, most recent first. */
-    val olderPlayers: Map<String, List<NowPlaying>> = emptyMap(),
     /** For each TV in [nowPlaying], the player's cover art and search, read once per title and app. */
     val playerExtras: Map<String, PlayerExtras> = emptyMap(),
     /** What the Remote shows in the D-pad's place. Per phone, not per TV. */
@@ -514,8 +512,6 @@ private const val ALERT_CLOSING_MS = 1_000L
 private const val PLAYING_EVERY_MS = 3_000L
 /** How long the player card stays through reads with nothing playing: Next and Previous leave the app with no playing session for a few seconds. */
 private const val PLAYING_GAP_MS = 8_000L
-/** How long [TellyscopeViewModel.pressOn] waits for an older player to come to front before its key. */
-private const val SWITCH_MS = 1_200L
 /** Reads of one title's art while the app sends none, one per [PLAYING_EVERY_MS]: an app can set the title before its art. */
 private const val ART_READS = 3
 
@@ -2623,34 +2619,6 @@ class TellyscopeViewModel(
      */
     suspend fun press(key: RemoteKey): Boolean = send(key, held = false)
 
-    /**
-     * [press] for one of the Remote's older players, [packageName]: the TV opens it first, so the
-     * key goes to it, and it becomes the main player on the next read. A paused player in
-     * [Remote.OPEN_ONLY] is only opened, as it would ignore the key.
-     */
-    suspend fun pressOn(packageName: String, key: RemoteKey): Boolean {
-        val id = _state.value.selectedId ?: return false
-        if (_state.value.nowPlaying[id]?.packageName != packageName) {
-            val opened = try {
-                source.launch(id, packageName)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                _notice.value = Copy.REMOTE_LOST
-                return false
-            }
-            if (!opened) {
-                _notice.value = Copy.cantOpen(_state.value.device.apps.firstOrNull { it.packageName == packageName }?.label ?: packageName)
-                return false
-            }
-            val paused = _state.value.olderPlayers[id]?.firstOrNull { it.packageName == packageName }?.playing != true
-            if (packageName in Remote.OPEN_ONLY && paused) return true
-            // A moment for the app to come to front and take keys.
-            delay(SWITCH_MS)
-        }
-        return press(key)
-    }
-
     /** [press] again for a key still held down; a held volume key moves further than a tap. */
     suspend fun repeat(key: RemoteKey): Boolean = send(key, held = true)
 
@@ -2734,12 +2702,9 @@ class TellyscopeViewModel(
     fun watchPlaying(open: Boolean) {
         playingWanted = open
         // Dropped on the way out, so the next Remote doesn't open on a card that has since gone stale.
-        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap(), olderPlayers = emptyMap(), playerExtras = emptyMap()) }; return }
+        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap(), playerExtras = emptyMap()) }; return }
         if (!paused) readPlaying()
     }
-
-    /** Each TV's deck as last read, by id, so [Remote.remembered] keeps a player that drops its session. For as long as the app runs. */
-    private val seen = HashMap<String, List<NowPlaying>>()
 
     private fun readPlaying() {
         playingJob?.cancel()
@@ -2750,18 +2715,11 @@ class TellyscopeViewModel(
             while (true) {
                 try {
                     val known = RemoteButtons.streamingApps(_state.value.device.apps, SharedLists.state.value.streaming).mapTo(HashSet()) { it.packageName }
-                    val deck = Remote.remembered(source.players(id, known), seen[id].orEmpty())
-                    if (deck.isNotEmpty()) seen[id] = deck
-                    val now = deck.firstOrNull()
+                    val now = source.nowPlaying(id, known)
                     if (now != null) seenAt = System.currentTimeMillis()
                     // An empty read keeps the card for a while, so skipping a track doesn't hide it.
                     if (now != null || System.currentTimeMillis() - seenAt >= PLAYING_GAP_MS) {
-                        _state.update {
-                            it.copy(
-                                nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id,
-                                olderPlayers = if (now != null) it.olderPlayers + (id to deck.drop(1)) else it.olderPlayers - id,
-                            )
-                        }
+                        _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
                     }
                     // In their own job: the art's push and VM start take seconds, and Play/Pause doesn't wait on them.
                     if (now != null && extras?.isActive != true) extras = launch { readExtras(id, now) }

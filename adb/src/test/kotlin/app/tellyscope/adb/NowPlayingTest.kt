@@ -82,6 +82,15 @@ class NowPlayingTest {
         assertEquals(setOf("com.spotify.tv.android", "com.google.android.youtube.tv", "com.netflix.ninja", "com.amazon.amazonvideo.livingroom"), NowPlaying.sessionApps(d))
     }
 
+    @Test fun youTubesHomeScreenPreviewIsNothingToPlay() {
+        // As the preview reads on a projector: playing, no title, and Pause ignored.
+        val preview = dump(session("com.google.android.youtube.tv", "3", "metadata: size=4, description=null, null, null", actions = 334))
+        assertEquals(listOf(NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true)), NowPlaying.all(preview))
+        // Another app's session with no title still plays.
+        val prime = dump(session("com.amazon.amazonvideo.livingroom", "3", "metadata: size=4, description=null, null, null"))
+        assertEquals(listOf(NowPlaying("com.amazon.amazonvideo.livingroom", null, true)), NowPlaying.all(prime))
+    }
+
     @Test fun stoppedOrNoSessionsIsNothing() {
         assertEquals(emptyList(), NowPlaying.all(dump(session("com.netflix.ninja", "1", "metadata: size=5, description=Show, null, null"))))
         assertEquals(emptyList(), NowPlaying.all(dump()))
