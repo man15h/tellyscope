@@ -1251,9 +1251,8 @@
     <string name="remote_pause">Пауза</string>
     <string name="remote_paused">На паузе</string>
     <string name="remote_nothing_playing">Ничего не воспроизводится</string>
-    <string name="remote_open_on">Открыто на %1$s</string>
-    <string name="remote_playing_on">Воспроизводится на %1$s</string>
     <string name="remote_open_player">Открыть плеер</string>
+    <string name="remote_close_player">Закрыть плеер</string>
     <string name="remote_search_in">Поиск в приложении %1$s</string>
     <string name="remote_volume_fixed">По HDMI громкость фиксирована. Используйте пульт телевизора.</string>
     <string name="remote_dpad">Крестовина</string>

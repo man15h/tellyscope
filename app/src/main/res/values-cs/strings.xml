@@ -1360,9 +1360,8 @@
     <string name="remote_pause">Pozastavit</string>
     <string name="remote_paused">Pozastaveno</string>
     <string name="remote_nothing_playing">Nic se nepřehrává</string>
-    <string name="remote_open_on">Otevřeno na %1$s</string>
-    <string name="remote_playing_on">Přehrává se na %1$s</string>
     <string name="remote_open_player">Otevřít přehrávač</string>
+    <string name="remote_close_player">Zavřít přehrávač</string>
     <string name="remote_search_in">Hledat v aplikaci %1$s</string>
     <string name="remote_volume_fixed">Hlasitost je přes HDMI pevná. Použijte ovladač televize.</string>
     <string name="remote_dpad">Směrový ovladač</string>
