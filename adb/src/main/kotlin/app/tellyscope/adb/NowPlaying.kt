@@ -46,6 +46,16 @@ data class NowPlaying(
         fun actions(dump: String): Long = pick(dump)?.second?.let { ACTIONS.find(it)?.groupValues?.get(1)?.toLongOrNull() } ?: 0L
 
         /**
+         * False when Android would send a media key to another app than the one [actions] reads: its
+         * media button app can stay one that stopped, such as YouTube after Spotify took over, and
+         * a key sent there wakes it. True when the dump doesn't say.
+         */
+        fun keysReachPlayer(dump: String): Boolean {
+            val button = BUTTON.find(dump) ?: return true
+            return button.groupValues[1] == pick(dump)?.first?.packageName
+        }
+
+        /**
          * Every app playing or paused, one each, most recent first as the TV lists its sessions, for
          * [Remote.nowPlaying] to pick from.
          */
@@ -97,6 +107,8 @@ data class NowPlaying(
         /** Apps whose session with no title is a home-screen preview, not something put on to play. */
         private val PREVIEWS = setOf("com.google.android.youtube.tv")
 
+        /** `Media button session is com.spotify.tv.android/tag (userId=0)`, or `is null`. */
+        private val BUTTON = Regex("""Media button session is ([A-Za-z0-9_.]+)""")
         /** Each session starts with its owner; the stack's header comes before the first. */
         private val SESSION = Regex("""(?m)^\s*ownerPid=""")
         private val PACKAGE = Regex("""(?m)^\s*package=([A-Za-z0-9_.]+)""")
