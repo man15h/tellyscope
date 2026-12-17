@@ -1354,15 +1354,24 @@ class ScreenshotTest {
     }
     @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
     @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
-    // YouTube in front with nothing to play takes Search.
+    // YouTube in front with nothing to play takes Search; Spotify, playing behind it, is the second card.
     private fun idleState() = remoteState().let {
-        val idle = NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true)
+        val idle = NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true, behind = NowPlaying("com.spotify.tv.android", "Blinding Lights", playing = true))
         it.copy(
             nowPlaying = mapOf(it.selectedId!! to idle),
             playerExtras = mapOf(it.selectedId!! to PlayerExtras(idle.packageName, null, null, searchable = true)),
         )
     }
     @Test fun remote_idle() = shot("12_remote_idle", screen = true) { RemoteScreen(idleState(), RemoteActions()) }
+
+    @Test fun theAppPlayingBehindAnIdleOneIsASwipeAway() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(idleState(), RemoteActions()) } }
+        compose.onNodeWithText("Nothing playing", substring = true).assertExists()
+        compose.onNodeWithText("Blinding Lights").assertDoesNotExist()
+        compose.onNodeWithText("Nothing playing", substring = true).performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Blinding Lights").assertExists()
+    }
     @Test fun remote_paused() = shot("12_remote_paused", screen = true) { RemoteScreen(playingState(playing = false), RemoteActions()) }
     @Test fun remote_player() = shot("12_remote_player", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
         RemoteScreen(playingState(), RemoteActions())

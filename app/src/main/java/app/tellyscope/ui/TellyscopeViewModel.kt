@@ -441,6 +441,8 @@ data class UiState(
     val nowPlaying: Map<String, NowPlaying> = emptyMap(),
     /** For each TV in [nowPlaying], the player's cover art and search, read once per title and app. */
     val playerExtras: Map<String, PlayerExtras> = emptyMap(),
+    /** The same for the app playing behind an idle one ([NowPlaying.behind]): its cover art, for its card. */
+    val behindExtras: Map<String, PlayerExtras> = emptyMap(),
     /** What the Remote shows in the D-pad's place. Per phone, not per TV. */
     val pad: RemotePad = RemotePad.DPAD,
     /** Per TV, whether it allows a virtual mouse and gamepad, once asked: Pointer and the controller's stick need it. */
@@ -2625,6 +2627,24 @@ class TellyscopeViewModel(
      */
     suspend fun press(key: RemoteKey): Boolean = send(key, held = false)
 
+    /**
+     * Play/Pause, Next or Previous for [packageName]'s card when it plays behind the app in front, which
+     * would take the key: straight to its player where the TV lets the helper, else [press] the key.
+     */
+    suspend fun pressFor(packageName: String, key: RemoteKey): Boolean {
+        val id = _state.value.selectedId ?: return false
+        val sent = try {
+            source.control(id, packageName, key)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+        if (!sent) return press(key)
+        playingPoke.trySend(true)
+        return true
+    }
+
     /** [press] again for a key still held down; a held volume key moves further than a tap. */
     suspend fun repeat(key: RemoteKey): Boolean = send(key, held = true)
 
@@ -2708,7 +2728,7 @@ class TellyscopeViewModel(
     fun watchPlaying(open: Boolean) {
         playingWanted = open
         // Dropped on the way out, so the next Remote doesn't open on a card that has since gone stale.
-        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap(), playerExtras = emptyMap()) }; return }
+        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap(), playerExtras = emptyMap(), behindExtras = emptyMap()) }; return }
         if (!paused) readPlaying()
     }
 
@@ -2717,6 +2737,7 @@ class TellyscopeViewModel(
         val id = _state.value.selectedId ?: return
         playingJob = viewModelScope.launch {
             var extras: Job? = null
+            var behindExtras: Job? = null
             var seenAt = 0L
             var quickUntil = 0L
             // The TV says when what it plays changes, where it can, so the card follows it at once.
@@ -2735,6 +2756,8 @@ class TellyscopeViewModel(
                     }
                     // In their own job: the art's push and VM start take seconds, and Play/Pause doesn't wait on them.
                     if (now != null && !gap && extras?.isActive != true) extras = launch { readExtras(id, now) }
+                    val behind = now?.behind
+                    if (behind != null && behindExtras?.isActive != true) behindExtras = launch { readExtras(id, behind, behind = true) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -2755,9 +2778,10 @@ class TellyscopeViewModel(
      * The art and search for [now], when the player doesn't have them yet: the art again for each new
      * title, up to [ART_READS] times while it has none, and the search once per app. It runs beside
      * the poll, so a slow read only delays the art; a failed one is tried again on the next poll.
+     * [behind]: for the app playing behind an idle one, kept in [UiState.behindExtras].
      */
-    private suspend fun readExtras(id: String, now: NowPlaying) {
-        val had = _state.value.playerExtras[id]
+    private suspend fun readExtras(id: String, now: NowPlaying, behind: Boolean = false) {
+        val had = (if (behind) _state.value.behindExtras else _state.value.playerExtras)[id]
         val same = had?.takeIf { it.packageName == now.packageName && it.title == now.title }
         if (same != null && (same.art != null || same.artReads >= ART_READS)) return
         try {
@@ -2765,7 +2789,8 @@ class TellyscopeViewModel(
             // An app with nothing to play has no art, and its first title reads it afresh.
             val art = if (now.idle) null else source.playingArt(id, now.packageName)
             val reads = (same?.artReads ?: 0) + if (now.idle) 0 else 1
-            _state.update { it.copy(playerExtras = it.playerExtras + (id to PlayerExtras(now.packageName, now.title, art, searchable, reads))) }
+            val extras = PlayerExtras(now.packageName, now.title, art, searchable, reads)
+            _state.update { if (behind) it.copy(behindExtras = it.behindExtras + (id to extras)) else it.copy(playerExtras = it.playerExtras + (id to extras)) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

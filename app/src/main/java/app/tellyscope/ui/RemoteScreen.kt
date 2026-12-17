@@ -222,6 +222,8 @@ import app.tellyscope.data.resolve
 data class RemoteActions(
     /** Suspends until the TV answers, so a held key never queues up presses. False when it didn't take the key. */
     val press: suspend (RemoteKey) -> Boolean = { true },
+    /** A media key for the card of the app playing behind the one in front, which would take a plain [press]. */
+    val pressFor: suspend (String, RemoteKey) -> Boolean = { _, key -> press(key) },
     /** [press] for the repeats of a key held down. */
     val repeat: suspend (RemoteKey) -> Boolean = press,
     /** Returns why the text can't be typed, or null once it's sent. */
@@ -382,7 +384,15 @@ fun RemoteScreen(
     val artBytes = extras?.takeIf { it.title == playing?.title }?.art
     val art = remember(artBytes) { artBytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }
     val searchable = extras?.searchable == true
-    val opened = playing?.takeIf { it.packageName == player }
+    // The app playing or paused behind an idle one in front, as a second card.
+    val behind = playing?.behind
+    val behindApp = behind?.let { b -> state.device.apps.firstOrNull { it.packageName == b.packageName } }
+    val behindBytes = behind?.let { b -> state.behindExtras[device.id]?.takeIf { it.packageName == b.packageName && it.title == b.title }?.art }
+    val behindArt = remember(behindBytes) { behindBytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }
+    // Its keys go to it, not to the app in front.
+    val behindPackage = behind?.packageName
+    val pressBehind: suspend (RemoteKey) -> Boolean = { key -> if (behindPackage != null) actions.pressFor(behindPackage, key) else actions.press(key) }
+    val opened = listOfNotNull(playing, behind).firstOrNull { it.packageName == player }
     // A player that leaves the card under it closes it, so it doesn't come back unasked with the next video.
     LaunchedEffect(opened == null) { if (opened == null) player = null }
     if (picking) OpenAppSheet(name(device), streamingApps, services, onOpen = { picking = false; actions.launch(Docked(it.packageName, it.label)) }, onDismiss = { picking = false })
@@ -530,18 +540,27 @@ fun RemoteScreen(
                         }
                         else PlayerDeck(
                             now.packageName,
-                            player = { small ->
-                                PlayerCard(now, playingApp, art, live, actions.press, searchable, open = opened != null, onOpen = { player = now.packageName }, small = small)
-                            },
+                            players = listOfNotNull(
+                                { small: Float ->
+                                    PlayerCard(now, playingApp, art, live, actions.press, searchable, open = opened == now, onOpen = { player = now.packageName }, small = small)
+                                },
+                                behind?.let { b ->
+                                    { small: Float ->
+                                        PlayerCard(b, behindApp, behindArt, live, pressBehind, searchable = false, open = opened == b, onOpen = { player = b.packageName }, small = small)
+                                    }
+                                },
+                            ),
                             apps = buttons,
                         )
                     }
                 }
             }
             CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
+                val openBehind = opened != null && opened == behind
                 PlayerPanel(
-                    opened, playingApp, art, live, actions.press,
-                    search = actions.search.takeIf { searchable }, typing = typing, insets = insets, onDismiss = { player = null },
+                    opened, if (openBehind) behindApp else playingApp, if (openBehind) behindArt else art, live,
+                    if (openBehind) pressBehind else actions.press,
+                    search = actions.search.takeIf { searchable && !openBehind }, typing = typing, insets = insets, onDismiss = { player = null },
                 )
             }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(insets))
@@ -1421,21 +1440,24 @@ private val PLAYER_SMALL = 48.dp
 private val DOTS_HEIGHT = 14.dp
 
 /**
- * The bottom row while the TV has a player: the [player] card showing, and the app row a swipe to the
- * right, as it is when nothing plays. The dots under them say which shows and that there's more.
- * While a swipe moves the row, the card shrinks toward the round button of an app pill, and grows
- * back on the way in, following the finger. A swipe only browses. When the card turns to another
- * [app], one opened from the app row, the card comes back into view.
+ * The bottom row while the TV has a player: the [players] cards, the first showing (a second is the app
+ * playing behind an idle one), and the app row a swipe to the right, as it is when nothing plays. The
+ * dots under them say which shows and that there's more. While a swipe moves the row, the last card
+ * shrinks toward the round button of an app pill, and grows back on the way in, following the finger.
+ * A swipe only browses. When the card turns to another [app], one opened from the app row, the first
+ * card comes back into view.
  */
 @Composable
-private fun PlayerDeck(app: String, player: @Composable (Float) -> Unit, apps: @Composable () -> Unit) {
-    val pager = rememberPagerState { 2 }
+private fun PlayerDeck(app: String, players: List<@Composable (Float) -> Unit>, apps: @Composable () -> Unit) {
+    val pager = rememberPagerState { players.size + 1 }
     LaunchedEffect(app) { if (pager.currentPage != 0) pager.animateScrollToPage(0) }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         HorizontalPager(pager, pageSpacing = PAGE_GAP, modifier = Modifier.fillMaxWidth()) { page ->
             Box(Modifier.fillMaxWidth().height(PLAYER_HEIGHT), contentAlignment = Alignment.Center) {
-                // How far the card is from showing: 0 in front, 1 a page off to the left.
-                if (page == 0) player(abs(pager.getOffsetDistanceInPages(0)).coerceAtMost(1f)) else apps()
+                // How far the last card is toward the apps: 0 in front, 1 a page off to the left. A swipe
+                // between two cards keeps both whole.
+                val toApps = if (page == players.lastIndex) (-pager.getOffsetDistanceInPages(page)).coerceIn(0f, 1f) else 0f
+                if (page < players.size) players[page](toApps) else apps()
             }
         }
         Dots(pager.pageCount, pager.currentPage)
@@ -1468,10 +1490,12 @@ private fun Dot(on: Boolean, size: Dp = 6.dp) {
 }
 
 /**
- * What the TV is playing, as a strip on the Remote's own grey, the way Android draws its media
- * strip: the cover [art] in a circle, or the app's icon when the app sends none, the title over the
- * app, and Previous, Play/Pause and Next. Play/Pause is the one thing in the app's colour, round while
- * it plays and squarer while paused, so the shape says which it is before the icon does. An app in
+ * What the TV is playing, as a strip the way Android draws its media strip: the cover [art] in a
+ * circle, or the app's icon when the app sends none, the title over the app, and Previous, Play/Pause
+ * and Next. With a cover the strip takes a muted tone from it ([coverTone]), white on it, as Spotify's
+ * own player does, and Play/Pause is a white circle. With none it sits on the Remote's own grey, and
+ * Play/Pause is the one thing in the app's colour. Play/Pause is round while it plays and squarer
+ * while paused, so the shape says which it is before the icon does. An app in
  * front with nothing to play has Search in their place, when it's [searchable]. A tap anywhere else
  * opens [PlayerPanel], which the strip grows into while it's [open].
  *
@@ -1492,6 +1516,7 @@ private fun PlayerCard(
     small: Float = 0f,
 ) {
     val tint = playerTint(app, art)
+    val tone = coverTone(art)
     val name = app?.label ?: now.packageName
     val paused = stringResource(if (now.idle) R.string.remote_nothing_playing else R.string.remote_paused)
     val openLabel = stringResource(R.string.remote_open_player)
@@ -1504,7 +1529,7 @@ private fun PlayerCard(
             // Not clickable(): that would merge the keys into the strip for TalkBack. The keys take their own
             // taps, so a tap here is one that missed them.
             Surface(
-                shape = RoundedCornerShape(height / 2), color = c.surfaceContainerHighest, contentColor = c.onSurface,
+                shape = RoundedCornerShape(height / 2), color = tone ?: c.surfaceContainerHighest, contentColor = if (tone != null) Color.White else c.onSurface,
                 modifier = Modifier.shared(PLAYER_SURFACE, visibility, bounds = true)
                     .width(lerp(full, PLAYER_SMALL, small)).height(height)
                     .semantics { role = Role.Button; onClick(openLabel) { onOpen(); true } }
@@ -1525,9 +1550,10 @@ private fun PlayerCard(
                             modifier = Modifier.shared(PLAYER_TITLE, visibility, bounds = true),
                         )
                         val line = listOfNotNull(name.takeIf { now.title != null }, paused.takeIf { !now.playing }).joinToString(" · ")
+                        val faint = if (tone != null) ON_COVER_FAINT else c.onSurfaceVariant
                         if (line.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (now.playing) { PlayingBars(c.onSurfaceVariant); Spacer(Modifier.width(6.dp)) }
-                            Text(line, style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (now.playing) { PlayingBars(faint); Spacer(Modifier.width(6.dp)) }
+                            Text(line, style = MaterialTheme.typography.bodySmall, color = faint, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                     Spacer(Modifier.width(8.dp))
@@ -1541,7 +1567,7 @@ private fun PlayerCard(
                         }
                     }
                     // The strip is where a swipe to the apps starts, so these wait for the lift.
-                    else PlayerKeys(now, enabled, press, tint, visibility, key = 48.dp, play = 48.dp, gap = 0.dp, onLift = true)
+                    else PlayerKeys(now, enabled, press, tint, visibility, key = 48.dp, play = 48.dp, gap = 0.dp, onCover = tone != null, onLift = true)
                 }
                 else Box(contentAlignment = Alignment.Center) {
                     if (app != null) AppIcon(app, Modifier.size(28.dp).alpha(small * 2 - 1))
@@ -1550,7 +1576,11 @@ private fun PlayerCard(
         }
     }
 }
-/** Previous, Play/Pause and Next, in the strip or the open player, all three the same size; Previous is dimmed for an app that says it doesn't take it. */
+/**
+ * Previous, Play/Pause and Next, in the strip or the open player, all three the same size; Previous is
+ * dimmed for an app that says it doesn't take it. [onCover]: on a cover's tone, Previous and Next sit on
+ * a faint white circle and Play/Pause is white.
+ */
 /** Previous, Play/Pause and Next, in the strip or the open player; Previous is dimmed for an app that says it doesn't take it. */
 @Composable
 private fun PlayerKeys(
@@ -1562,18 +1592,23 @@ private fun PlayerKeys(
     key: Dp,
     play: Dp,
     gap: Dp,
+    onCover: Boolean = false,
     onLift: Boolean = false,
 ) {
+    val skip = if (onCover) Color.White.copy(alpha = 0.15f) else Color.Transparent
     Row(horizontalArrangement = Arrangement.spacedBy(gap), verticalAlignment = Alignment.CenterVertically) {
         KeySurface(
-            RemoteKey.PREVIOUS, stringResource(R.string.remote_previous), enabled && now.previous, press, CircleShape, Color.Transparent,
+            RemoteKey.PREVIOUS, stringResource(R.string.remote_previous), enabled && now.previous, press, CircleShape, skip,
             Modifier.shared(PLAYER_PREVIOUS, visibility).size(key).alpha(if (now.previous) 1f else 0.38f), onLift = onLift,
         ) {
             Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipPrevious, null, Modifier.size(key * 0.6f)) }
         }
-        PlayPauseKey(now.playing, enabled, press, tint, play, onLift = onLift, modifier = Modifier.shared(PLAYER_PLAY, visibility))
+        PlayPauseKey(
+            now.playing, enabled, press, if (onCover) Color.White else tint, play, ink = if (onCover) Color.Black else Color.White,
+            onLift = onLift, modifier = Modifier.shared(PLAYER_PLAY, visibility),
+        )
         KeySurface(
-            RemoteKey.NEXT, stringResource(R.string.remote_next), enabled, press, CircleShape, Color.Transparent,
+            RemoteKey.NEXT, stringResource(R.string.remote_next), enabled, press, CircleShape, skip,
             Modifier.shared(PLAYER_NEXT, visibility).size(key), onLift = onLift,
         ) {
             Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipNext, null, Modifier.size(key * 0.6f)) }
@@ -1623,10 +1658,12 @@ private fun BoxScope.PlayerPanel(
         val visibility = this
         val p = shown ?: return@AnimatedVisibility
         val tint = playerTint(app, art)
+        val tone = coverTone(art)
         val name = app?.label ?: p.packageName
         val c = MaterialTheme.colorScheme
+        val faint = if (tone != null) ON_COVER_FAINT else c.onSurfaceVariant
         Surface(
-            shape = MaterialTheme.shapes.extraLarge, color = c.surfaceContainerHigh, contentColor = c.onSurface,
+            shape = MaterialTheme.shapes.extraLarge, color = tone ?: c.surfaceContainerHigh, contentColor = if (tone != null) Color.White else c.onSurface,
             modifier = Modifier.shared(PLAYER_SURFACE, visibility, bounds = true)
                 .fillMaxWidth().then(if (typing) Modifier else Modifier.fillMaxHeight())
                 .onSizeChanged { height = it.height }
@@ -1641,7 +1678,8 @@ private fun BoxScope.PlayerPanel(
                     },
                 ),
         ) {
-            Box {
+            // On a cover's tone it fades darker toward the bottom, as Spotify's own player does.
+            Box(if (tone != null) Modifier.background(Brush.verticalGradient(listOf(tone, lerp(tone, Color.Black, 0.5f)))) else Modifier) {
                 Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     // The cover takes what the rest leaves, square within it.
                     if (!typing) Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 32.dp), contentAlignment = Alignment.Center) {
@@ -1663,12 +1701,12 @@ private fun BoxScope.PlayerPanel(
                     // The strip has room for the app only; here the artist comes first.
                     val line = listOfNotNull(p.artist, name.takeIf { p.title != null }, stringResource(R.string.remote_nothing_playing).takeIf { p.idle }, stringResource(R.string.remote_paused).takeIf { !p.playing && !p.idle }).joinToString(" · ")
                     if (line.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-                        if (p.playing) { PlayingBars(c.onSurfaceVariant); Spacer(Modifier.width(6.dp)) }
-                        Text(line, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        if (p.playing) { PlayingBars(faint); Spacer(Modifier.width(6.dp)) }
+                        Text(line, style = MaterialTheme.typography.bodyMedium, color = faint, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     if (!p.idle) {
                         Spacer(Modifier.height(12.dp))
-                        PlayerKeys(p, enabled, press, tint, visibility, key = 64.dp, play = 64.dp, gap = 24.dp)
+                        PlayerKeys(p, enabled, press, tint, visibility, key = 64.dp, play = 64.dp, gap = 24.dp, onCover = tone != null)
                     }
                     if (search != null) {
                         Spacer(Modifier.height(12.dp))
@@ -1676,7 +1714,7 @@ private fun BoxScope.PlayerPanel(
                     }
                 }
                 IconButton(onDismiss, Modifier.align(Alignment.TopEnd).padding(4.dp).animateEnterExit(enter = fadeIn(tween(delayMillis = 150)), exit = fadeOut(tween(100)))) {
-                    Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.remote_close_player), tint = c.onSurfaceVariant)
+                    Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.remote_close_player), tint = faint)
                 }
             }
         }
@@ -1766,16 +1804,16 @@ private fun PlayerSearch(app: String, enabled: Boolean, search: (String) -> UiTe
     )
 }
 
-/** Play/Pause in the player's colour, white on it: round while it plays, squarer while paused. */
+/** Play/Pause in [tint], its icon in [ink]: round while it plays, squarer while paused. */
 @Composable
-private fun PlayPauseKey(playing: Boolean, enabled: Boolean, press: suspend (RemoteKey) -> Boolean, tint: Color, size: Dp, onLift: Boolean = false, modifier: Modifier = Modifier) {
+private fun PlayPauseKey(playing: Boolean, enabled: Boolean, press: suspend (RemoteKey) -> Boolean, tint: Color, size: Dp, ink: Color = Color.White, onLift: Boolean = false, modifier: Modifier = Modifier) {
     // A share of its size, so it keeps its shape while the player resizes it.
     val corner by animateFloatAsState(if (playing) 50f else 30f, label = "playShape")
     KeySurface(
         RemoteKey.PLAY_PAUSE, stringResource(if (playing) R.string.remote_pause else R.string.remote_play), enabled, press,
         RoundedCornerShape(percent = corner.roundToInt()), tint, modifier.size(size), onLift = onLift,
     ) {
-        Icon(if (playing) RemoteIcons.Pause else Icons.Default.PlayArrow, null, Modifier.size(size / 2), tint = Color.White)
+        Icon(if (playing) RemoteIcons.Pause else Icons.Default.PlayArrow, null, Modifier.size(size / 2), tint = ink)
     }
 }
 
@@ -1793,6 +1831,15 @@ private fun playerTint(app: AppInfo?, art: Bitmap?): Color = remember(app?.icon,
 }
 
 private val PLAYER_FALLBACK = Color(0xFF3D4A5C)
+
+/** The strip's and the player's colour under a cover: its strongest colour, else its average, darkened so white reads on it. Null with no cover. */
+@Composable
+private fun coverTone(art: Bitmap?): Color? = remember(art) {
+    art?.let { lerp(vividColor(it) ?: Color(Bitmap.createScaledBitmap(it, 1, 1, true).getPixel(0, 0)), Color.Black, 0.45f) }
+}
+
+/** Second lines and the close arrow on a cover's tone. */
+private val ON_COVER_FAINT = Color.White.copy(alpha = 0.8f)
 
 /** The average of the icon's saturated pixels, weighted by how saturated they are; null for a grey icon. */
 private fun vividColor(icon: Bitmap): Color? {

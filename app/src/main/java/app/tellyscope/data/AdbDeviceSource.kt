@@ -142,6 +142,8 @@ class AdbDeviceSource(
     private val uhidAllowed = ConcurrentHashMap<String, Pair<AdbSession, Boolean>>()
     /** The remote's key helper on each TV, while the remote is open. */
     private val keyHelpers = ConcurrentHashMap<String, KeyHelper>()
+    /** The Remote's [SessionWatch] per TV while its changes are collected, for [control]. */
+    private val watches = ConcurrentHashMap<String, SessionWatch>()
     private val helperDex by lazy { appContext.assets.open("label-helper.jar").use { it.readBytes() } }
     private val appNames = AppNames(File(appContext.filesDir, "app-names"))
     private val lastStates = LastStateBook(File(appContext.filesDir, "last-state")) { it.text() }
@@ -1236,8 +1238,18 @@ class AdbDeviceSource(
     override suspend fun nowPlaying(deviceId: String, known: Set<String>) = Remote(session(deviceId)).nowPlaying(known)
 
     override fun playingChanges(deviceId: String): Flow<Unit> = flow {
-        if ((sdk(deviceId) ?: 0) >= SessionWatch.MIN_SDK) emitAll(SessionWatch(session(deviceId), helperDex).changes())
+        if ((sdk(deviceId) ?: 0) < SessionWatch.MIN_SDK) return@flow
+        val watch = SessionWatch(session(deviceId), helperDex)
+        watches[deviceId] = watch
+        try {
+            emitAll(watch.changes())
+        } finally {
+            watches.remove(deviceId, watch)
+        }
     }
+
+    override suspend fun control(deviceId: String, packageName: String, key: RemoteKey) =
+        watches[deviceId]?.control(packageName, key) ?: false
 
     override suspend fun playingArt(deviceId: String, packageName: String) =
         if ((sdk(deviceId) ?: 0) < ArtHelper.MIN_SDK) null else ArtHelper(session(deviceId), helperDex).read(packageName)

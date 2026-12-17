@@ -244,6 +244,13 @@ interface DeviceSource {
      */
     fun playingChanges(deviceId: String): Flow<Unit> = emptyFlow()
 
+    /**
+     * Play/Pause, Next or Previous straight to [packageName]'s player, for one playing behind the app in
+     * front, which would take the key. Only while [playingChanges] is collected; false where it can't,
+     * so the caller [press]es the key. Throws when it's gone.
+     */
+    suspend fun control(deviceId: String, packageName: String, key: RemoteKey): Boolean = false
+
     /** The cover art [packageName] shows for what it plays, as JPEG; null when it sends none. Throws when it's gone. */
     suspend fun playingArt(deviceId: String, packageName: String): ByteArray? = null
 
