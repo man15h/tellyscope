@@ -277,6 +277,7 @@
     <string name="copy_install_refused_broken">このファイルは正常なアプリではありません。破損しているか、ダウンロードが途中で止まった可能性があります。もう一度入手してください。</string>
     <string name="copy_install_refused_unknown">テレビに %1$s をインストールできませんでした。</string>
     <string name="copy_not_an_app">そのファイルは Android アプリではありません。.apk、分割された複数の .apk ファイル、または .apks か .xapk バンドルを選んでください。</string>
+    <string name="copy_not_an_app_file">%1$s は Android アプリではないか、壊れています。</string>
     <string name="copy_sideload_lost">途中でテレビとの接続が切れました。テレビの電源が入っていて接続されていることを確認して、もう一度お試しください。</string>
     <string name="copy_sent">%1$s を %2$s に送信しました</string>
     <string name="copy_sent_renamed">%3$s がすでにあるため、%2$s という名前で %1$s に送信しました</string>
@@ -284,6 +285,7 @@
     <string name="copy_send_failed">%1$s を送信できませんでした。テレビが接続されていて、空き容量があることを確認してください。</string>
     <string name="copy_send_failed_off_wifi">%1$s を送信できませんでした。このスマホは Wi-Fi につながっていません。</string>
     <string name="copy_save_failed">%1$s を保存できませんでした。テレビが接続されていて、スマートフォンに空き容量があることを確認してください。</string>
+    <string name="copy_get_failed">%1$s をテレビから取得できませんでした。テレビが接続されていて、スマートフォンに空き容量があることを確認してください。</string>
     <string name="copy_deleted">%1$s をテレビから削除しました</string>
     <string name="copy_cancelled_send">キャンセルしました。テレビには何も残っていません。</string>
     <string name="copy_cancelled_save">キャンセルしました。何も保存されていません。</string>
@@ -351,6 +353,7 @@
     <string name="copy_player_cant_open">テレビで %1$s を開けませんでした</string>
     <string name="copy_player_nothing_opens">テレビには %1$s を開けるアプリがありません</string>
     <string name="copy_cant_open">テレビで %1$s を開けませんでした。無効になっている場合は、アプリ画面で有効にしてください。</string>
+    <string name="copy_search_refused">%1$s の検索を開けませんでした。</string>
     <string name="copy_left_dock_one">%1$s がアンインストールされたため、そのボタンをリモコンから削除しました。</string>
     <plurals name="copy_left_dock">
         <item quantity="other">%1$d 個のアプリがアンインストールされたため、そのボタンをリモコンから削除しました。</item>
@@ -726,7 +729,6 @@
     <string name="tabs_tweaks">調整</string>
     <string name="tabs_remote">リモコン</string>
     <string name="tabs_install_app">アプリをインストール</string>
-    <string name="tabs_upload_files">ファイルをアップロード</string>
     <string name="tabs_last_visit">前回の表示</string>
     <string name="tabs_files_offline">ファイルを表示するには、テレビに接続してください。</string>
     <string name="tabs_folder_empty">%1$s にはまだ何もありません</string>
@@ -996,6 +998,9 @@
     <string name="device_offline_text">最終接続: %1$s。テレビの電源が入ると自動で再接続します。</string>
     <string name="device_a_while_ago">少し前</string>
     <string name="device_reconnect">再接続</string>
+    <string name="device_pair_title">ペア設定をやり直す</string>
+    <string name="device_pair_text">テレビがこのスマートフォンとのペア設定をやり直そうとしています。</string>
+    <string name="device_pair_code">テレビに表示される 6 桁のコードを入力してください。</string>
     <string name="device_nothing_here">まだ何もありません。</string>
     <string name="device_nothing_matches">「%1$s」に一致するものはありません。</string>
     <string name="device_app_disabled">無効</string>
@@ -1057,6 +1062,15 @@
     <string name="remote_mute">ミュート / ミュート解除</string>
     <string name="remote_volume_up">音量を上げる</string>
     <string name="remote_volume_down">音量を下げる</string>
+    <string name="remote_previous">前へ</string>
+    <string name="remote_next">次へ</string>
+    <string name="remote_play">再生</string>
+    <string name="remote_pause">一時停止</string>
+    <string name="remote_paused">一時停止中</string>
+    <string name="remote_nothing_playing">再生中のものはありません</string>
+    <string name="remote_open_player">プレーヤーを開く</string>
+    <string name="remote_close_player">プレーヤーを閉じる</string>
+    <string name="remote_search_in">%1$s で検索</string>
     <string name="remote_volume_fixed">HDMI 接続では音量が固定されています。テレビのリモコンを使ってください。</string>
     <string name="remote_dpad">十字キー</string>
     <string name="remote_touchpad">タッチパッド</string>
@@ -1187,8 +1201,8 @@
     <string name="transfers_disabling">無効にしています…</string>
     <string name="transfers_debloat">整理</string>
     <string name="transfers_send_file">ファイルを送信</string>
-    <string name="transfers_to_folder">送信先: %1$s</string>
-    <string name="transfers_tap_to_save">ファイルをタップすると、テレビで開く、保存する、削除することができます。</string>
+    <string name="transfers_tap_to_save">ファイルをタップすると、テレビで開く、インストールする、保存する、削除することができます。</string>
+    <string name="transfers_install_on_tv">テレビにインストール</string>
     <string name="transfers_save">スマートフォンに保存</string>
     <string name="transfers_delete">テレビから削除</string>
     <string name="transfers_delete_title">%1$s をテレビから削除しますか？</string>
@@ -1204,6 +1218,7 @@
         <item quantity="other">%1$d 個のファイル</item>
     </plurals>
     <string name="transfers_sending_percent">テレビに送信中・%1$d%%</string>
+    <string name="transfers_getting">テレビから取得中</string>
     <string name="transfers_installing">テレビにインストールしています…</string>
     <string name="transfers_tv_said">テレビからの応答: %1$s</string>
     <string name="transfers_open_on_tv">テレビで開く</string>
@@ -1289,4 +1304,17 @@
     <string name="welcome_step_1">テレビでデバッグをオンにします。次の画面で、ブランドごとの手順を確認できます。</string>
     <string name="welcome_step_2">Tellyscope が Wi-Fi 上のテレビを見つけます。</string>
     <string name="welcome_step_3">テレビに表示されたコードを入力するか、確認画面で「許可」を選びます。</string>
+    <string name="mirror_channel">ミラーリング</string>
+    <string name="mirror_note">%1$s にミラーリング中</string>
+    <string name="mirror_note_silent">%1$s にミラーリング中(音声なし)</string>
+    <string name="mirror_starting">%1$s で開始しています…</string>
+    <string name="mirror_end_tv_left">キャストが停止しました：テレビがミラーリングを閉じました</string>
+    <string name="mirror_end_capture">キャストが停止しました：Android が画面の録画を停止しました</string>
+    <string name="mirror_end_offline">キャストが停止しました：テレビに接続できませんでした</string>
+    <string name="mirror_end_link">キャストが停止しました：テレビとの接続が切れました</string>
+    <string name="mirror_end_not_installed">キャストが停止しました：テレビが受信アプリをインストールしませんでした</string>
+    <string name="mirror_end_no_answer">キャストが停止しました：受信アプリがテレビで起動しませんでした</string>
+    <string name="mirror_end_too_old">キャストが停止しました：このテレビには Android 10 以降が必要です</string>
+    <string name="transfers_cast">キャスト</string>
+    <string name="transfers_stop_casting">キャストを停止</string>
 </resources>

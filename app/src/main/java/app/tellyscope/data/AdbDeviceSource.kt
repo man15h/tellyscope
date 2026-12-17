@@ -31,6 +31,8 @@ import app.tellyscope.adb.DeviceLink
 import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
 import app.tellyscope.adb.KeyHelper
+import app.tellyscope.adb.ArtHelper
+import app.tellyscope.adb.SessionWatch
 import app.tellyscope.adb.LabelHelper
 import app.tellyscope.adb.LanScanner
 import app.tellyscope.adb.NetworkStats
@@ -63,6 +65,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -133,12 +136,14 @@ class AdbDeviceSource(
     private val labels = ConcurrentHashMap<String, String>()
     /** Per TV, the session [fireHome] read on and the launcher it found. */
     private val fireHomes = ConcurrentHashMap<String, Pair<AdbSession, String?>>()
-    /** Per TV, the session [volumeKeys] read on and the keys per tap it worked out. */
+    /** Per TV, the session [volumeKeys] read on and the keys per held volume repeat it worked out. */
     private val volumeSteps = ConcurrentHashMap<String, Pair<AdbSession, Int>>()
     /** Per TV, the session [uhid] asked on and whether the TV allows a virtual mouse or gamepad. */
     private val uhidAllowed = ConcurrentHashMap<String, Pair<AdbSession, Boolean>>()
     /** The remote's key helper on each TV, while the remote is open. */
     private val keyHelpers = ConcurrentHashMap<String, KeyHelper>()
+    /** The Remote's [SessionWatch] per TV while its changes are collected, for [control]. */
+    private val watches = ConcurrentHashMap<String, SessionWatch>()
     private val helperDex by lazy { appContext.assets.open("label-helper.jar").use { it.readBytes() } }
     private val appNames = AppNames(File(appContext.filesDir, "app-names"))
     private val lastStates = LastStateBook(File(appContext.filesDir, "last-state")) { it.text() }
@@ -1081,18 +1086,21 @@ class AdbDeviceSource(
     }
 
     override suspend fun suggestions(deviceId: String, apps: suspend () -> List<AppInfo>): Suggestions = try {
-        val r = resolve(deviceId)
+        var read: List<AppInfo>? = null
+        val tvApps: suspend () -> List<AppInfo> = { read ?: apps().also { read = it } }
+        val r = resolve(deviceId, tvApps)
         when {
             r.index == null -> Suggestions.Unavailable()
             r.match == ListMatch.None -> Suggestions.NoList(r.index.commit, r.index.devices)
             r.list == null -> Suggestions.Unavailable(r.index.devices)
             else -> {
-                val tvApps = apps()
+                val installed = tvApps()
                 val hidden = lists.hidden(key(deviceId))
                 Suggestions.Ready(
-                    r.index.commit, r.list, r.sdk, suggest(r.list, tvApps, r.sdk, hidden), r.index.devices,
-                    byMaker = r.match is ListMatch.Maker,
-                    hidden = notSuggested(r.list, tvApps, hidden),
+                    r.index.commit, r.list, r.sdk, suggest(r.list, installed, r.sdk, hidden), r.index.devices,
+                    // Until the suggestions screen: lists to choose from show merged, nothing ticked, as a maker's did.
+                    byMaker = r.match is ListMatch.Suggest,
+                    hidden = notSuggested(r.list, installed, hidden),
                 )
             }
         }
@@ -1145,35 +1153,53 @@ class AdbDeviceSource(
 
     private class Resolved(val index: ListIndex?, val match: ListMatch?, val list: DeviceList?, val sdk: Int?)
 
-    /** This TV's list (picked, else matched, else its maker's), with its keep entries recorded for [apps] and [act]. */
-    private suspend fun resolve(deviceId: String): Resolved {
+    /**
+     * This TV's list (picked, else matched, else the lists to choose from, merged), with its keep entries recorded for
+     * [apps] and [act]. A list found by the TV's values alone counts only when [appCheck] finds enough of it on the TV
+     * ([tvApps]); otherwise it is one to choose. Lists to choose from go best [appCheck] first.
+     */
+    private suspend fun resolve(deviceId: String, tvApps: suspend () -> List<AppInfo>): Resolved {
         val index = lists.index() ?: return Resolved(null, null, null, null)
+        // One line per getprop, then what only [byValues] compares, and last the device name from Settings → About: the
+        // owner can change it, so it is never a rule key, and however many lines it prints, nothing before it shifts.
         val out = session(deviceId).shell(
-            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk").joinToString("; ") { "getprop $it" },
+            (MATCH_KEYS.map { "ro.product.$it" } + "ro.build.version.sdk" + VALUE_PROPS.values).joinToString("; ") { "getprop $it" } +
+                "; settings get global device_name",
         ).output.lines().map { it.trim().ifEmpty { null } }
-        val props = MATCH_KEYS.withIndex().associate { (i, k) -> k to out.getOrNull(i) }
+        val sdk = MATCH_KEYS.size
+        val name = sdk + 1 + VALUE_PROPS.size
+        val props = MATCH_KEYS.withIndex().associate { (i, k) -> k to out.getOrNull(i) } +
+            VALUE_PROPS.keys.withIndex().associate { (i, k) -> k to out.getOrNull(sdk + 1 + i) }
         val key = key(deviceId)
-        val match = lists.find(index, key, props)
-        val list = when (match) {
-            is ListMatch.Model -> lists.list(match.entry)
-            // Fetched together, as a maker can have dozens. A list that fails its checksum is left out; the rest still count.
-            is ListMatch.Maker -> coroutineScope { match.entries.map { async { lists.list(it) } }.awaitAll() }
-                .filterNotNull().ifEmpty { null }?.let { merge(match.maker, it) }
-            ListMatch.None -> null
+        val found = lists.find(index, key, props, out.getOrNull(name)?.takeIf { it != "null" })
+        var list = (found as? ListMatch.Model)?.let { lists.list(it.entry) }
+        val match = if (found is ListMatch.Model && found.byValues && list != null && (appCheck(list, tvApps()) ?: 1.0) < APP_CHECK_AGREES) {
+            ListMatch.Suggest(listMakers(index.devices).getValue(found.entry.id), listOf(found.entry), near = false)
+        } else found
+        if (match is ListMatch.Suggest) {
+            // Fetched together, as there can be dozens. A list that fails its checksum is left out; the rest still count.
+            val fetched = coroutineScope { match.entries.map { async { lists.list(it) } }.awaitAll() }.filterNotNull()
+            val installed = tvApps()
+            list = fetched.sortedByDescending { appCheck(it, installed) ?: 0.0 }.ifEmpty { null }?.let { merge(match.maker, it) }
         }
         keep[key] = list?.keep.orEmpty()
-        return Resolved(index, match, list, out.getOrNull(MATCH_KEYS.size)?.toIntOrNull())
+        return Resolved(index, match, list, out.getOrNull(sdk)?.toIntOrNull())
     }
 
-    override suspend fun press(deviceId: String, key: RemoteKey) = busy(deviceId) {
+    override suspend fun press(deviceId: String, key: RemoteKey) = send(deviceId, key, held = false)
+
+    override suspend fun repeat(deviceId: String, key: RemoteKey) = send(deviceId, key, held = true)
+
+    /** A volume tap moves one step; a held volume key moves [volumeKeys] each repeat. */
+    private suspend fun send(deviceId: String, key: RemoteKey, held: Boolean) = busy(deviceId) {
         if (key == RemoteKey.HOME) remote(deviceId).home(fireHome(deviceId))
-        else if (key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN) remote(deviceId).volume(key, volumeKeys(deviceId))
+        else if (key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN) remote(deviceId).volume(key, if (held) volumeKeys(deviceId) else 1)
         else remote(deviceId).press(key)
     }
 
     /**
-     * Keys per volume tap, so a tap moves about 1/[Remote.VOLUME_STEPS] of the range on any TV. Read
-     * once per session; a reconnect reads it again.
+     * Keys per held volume repeat, so a hold moves about 1/[Remote.VOLUME_STEPS] of the range each
+     * repeat on any TV. Read once per session; a reconnect reads it again.
      */
     private suspend fun volumeKeys(deviceId: String): Int {
         val session = session(deviceId)
@@ -1208,6 +1234,30 @@ class AdbDeviceSource(
     }
 
     override suspend fun volumeFixed(deviceId: String) = Remote(session(deviceId)).volumeFixed()
+
+    override suspend fun nowPlaying(deviceId: String, known: Set<String>) = Remote(session(deviceId)).nowPlaying(known)
+
+    override fun playingChanges(deviceId: String): Flow<Unit> = flow {
+        if ((sdk(deviceId) ?: 0) < SessionWatch.MIN_SDK) return@flow
+        val watch = SessionWatch(session(deviceId), helperDex)
+        watches[deviceId] = watch
+        try {
+            emitAll(watch.changes())
+        } finally {
+            watches.remove(deviceId, watch)
+        }
+    }
+
+    override suspend fun control(deviceId: String, packageName: String, key: RemoteKey) =
+        watches[deviceId]?.control(packageName, key) ?: false
+
+    override suspend fun playingArt(deviceId: String, packageName: String) =
+        if ((sdk(deviceId) ?: 0) < ArtHelper.MIN_SDK) null else ArtHelper(session(deviceId), helperDex).read(packageName)
+
+    override suspend fun searchable(deviceId: String, packageName: String) = Remote(session(deviceId)).searchable(packageName)
+
+    override suspend fun search(deviceId: String, packageName: String, query: String) =
+        busy(deviceId) { Remote(session(deviceId)).search(packageName, query) }
 
     override suspend fun type(deviceId: String, text: String) = busy(deviceId) { remote(deviceId).type(text) }
 

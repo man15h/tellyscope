@@ -64,7 +64,7 @@ class KeepConnectedService : Service() {
 
     companion object {
         private const val CHANNEL = "keep_connected"
-        private const val ID = 1
+        private const val ID = 2
         private const val STOP = "app.tellyscope.STOP_KEEP_CONNECTED"
 
         /** Runs the service, or stops it. Called while the app is on screen, which is when Android lets a foreground service start. */

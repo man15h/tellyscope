@@ -4,7 +4,6 @@ package app.tellyscope.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
@@ -28,10 +26,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -60,7 +55,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import app.tellyscope.adb.ApkBundle
 import app.tellyscope.adb.InstallKind
+import app.tellyscope.adb.Progress
 import app.tellyscope.adb.TvFile
 import app.tellyscope.adb.TvFolder
 import app.tellyscope.ui.theme.SmallNumber
@@ -79,10 +76,10 @@ internal val Sticky = DialogProperties(dismissOnBackPress = false, dismissOnClic
 /**
  * The three things people come to a TV's page for, as big tiles under the system widget.
  * Debloat is filled, with a count, while it has something to do; after that it looks like its
- * neighbours and [onDebloat] leads somewhere quieter.
+ * neighbours and [onDebloat] leads somewhere quieter. Cast turns red while the phone is on the TV.
  */
 @Composable
-fun ActionTiles(actions: DeviceActions, count: Int, todo: Boolean, disabling: Boolean, onDebloat: () -> Unit, loading: Boolean = false) {
+internal fun ActionTiles(actions: DeviceActions, count: Int, todo: Boolean, disabling: Boolean, onDebloat: () -> Unit, cast: Cast, loading: Boolean = false) {
     // A label that wraps makes its tile taller, and the others match it.
     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Tile(Icons.Default.Add, stringResource(R.string.transfers_install_app), actions.pickApp, Modifier.weight(1f).fillMaxHeight())
@@ -91,19 +88,10 @@ fun ActionTiles(actions: DeviceActions, count: Int, todo: Boolean, disabling: Bo
             Broom, if (disabling) stringResource(R.string.transfers_disabling) else stringResource(R.string.transfers_debloat), onDebloat, Modifier.weight(1f).fillMaxHeight(),
             enabled = !disabling && !loading, primary = todo, badge = count.takeIf { todo && it > 0 },
         )
-        // Where the file lands is the user's choice, every time, not whatever folder was last shown.
-        var choosing by remember { mutableStateOf(false) }
-        Box(Modifier.weight(1f).fillMaxHeight()) {
-            Tile(Icons.AutoMirrored.Filled.Send, stringResource(R.string.transfers_send_file), { choosing = true }, Modifier.fillMaxSize())
-            DropdownMenu(choosing, onDismissRequest = { choosing = false }) {
-                TvFolder.entries.forEach { f ->
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.transfers_to_folder, Copy.folder(f).resolve())) },
-                        onClick = { choosing = false; actions.pickFile(f) },
-                    )
-                }
-            }
-        }
+        Tile(
+            MirrorIcons.Cast, stringResource(if (cast.casting) R.string.transfers_stop_casting else R.string.transfers_cast), cast.onClick,
+            Modifier.weight(1f).fillMaxHeight(), danger = cast.casting,
+        )
     }
 }
 
@@ -115,6 +103,7 @@ private fun Tile(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     primary: Boolean = false,
+    danger: Boolean = false,
     badge: Int? = null,
 ) {
     val c = MaterialTheme.colorScheme
@@ -126,11 +115,13 @@ private fun Tile(
         // Material's disabled colours, so a greyed-out Debloat doesn't still read as the main button.
         color = when {
             !enabled -> c.onSurface.copy(alpha = 0.12f)
+            danger -> c.error
             primary -> c.primary
             else -> c.secondaryContainer
         },
         contentColor = when {
             !enabled -> c.onSurface.copy(alpha = 0.38f)
+            danger -> c.onError
             primary -> c.onPrimary
             else -> c.onSecondaryContainer
         },
@@ -162,7 +153,7 @@ internal val Broom = ImageVector.Builder("Broom", 24.dp, 24.dp, 24f, 24f)
 
 /**
  * Body of the Files tab, under its folder tabs: the folder's files, each one tap from the phone. Every file
- * opens a sheet with Save and Delete on TV; a video, a song or a picture also gets Open on TV.
+ * opens a sheet with Save and Delete on TV; a video, a song or a picture also gets Open on TV, an app Install on TV.
  */
 @Composable
 fun FilesBlock(files: FilesUi, now: Long, actions: DeviceActions) {
@@ -187,6 +178,7 @@ fun FilesBlock(files: FilesUi, now: Long, actions: DeviceActions) {
         FileSheet(
             f,
             onOpen = if (media(f.name) != null) ({ picked = null; actions.player.open(f) }) else null,
+            onInstall = if (ApkBundle.isAppName(f.name)) ({ picked = null; actions.installFile(f) }) else null,
             onSave = { picked = null; actions.saveFile(f) },
             onDelete = { picked = null; deleting = f },
             onClose = { picked = null },
@@ -210,10 +202,13 @@ private fun FileRow(f: TvFile, now: Long, onTap: () -> Unit) {
     }
 }
 
-/** A file's name and size, then Open on TV ([onOpen] null: nothing on the TV opens it), Save and Delete on TV. */
+/**
+ * A file's name and size, then Open on TV ([onOpen] null: nothing on the TV opens it) or Install on TV ([onInstall]
+ * null: not an app), Save and Delete on TV.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun FileSheet(f: TvFile, onOpen: (() -> Unit)?, onSave: () -> Unit, onDelete: () -> Unit, onClose: () -> Unit) {
+private fun FileSheet(f: TvFile, onOpen: (() -> Unit)?, onInstall: (() -> Unit)?, onSave: () -> Unit, onDelete: () -> Unit, onClose: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onClose, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 16.dp)) {
             Column(Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
@@ -221,6 +216,8 @@ private fun FileSheet(f: TvFile, onOpen: (() -> Unit)?, onSave: () -> Unit, onDe
                 Text(Copy.bytes(f.size).resolve(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             onOpen?.let { SheetItem(LauncherIcons.Cast, R.string.copy_open_on_tv, it) }
+            // Install app's own icon.
+            onInstall?.let { SheetItem(Icons.Default.Add, R.string.transfers_install_on_tv, it) }
             SheetItem(LauncherIcons.Download, R.string.transfers_save, onSave)
             // Red, as it can't be taken back: the TV keeps no trash.
             SheetItem(Icons.Default.Delete, R.string.transfers_delete, onDelete, tint = MaterialTheme.colorScheme.error)
@@ -239,21 +236,17 @@ private fun SheetItem(icon: ImageVector, label: Int, onClick: () -> Unit, tint: 
     )
 }
 
-/** Delete on TV's confirm: Cancel as a text button, Delete filled in the error colour. */
+/** Delete on TV's confirm: a file deleted on the TV can't come back, so it's the red confirm with the trash icon. */
 @Composable
 private fun DeleteDialog(f: TvFile, folder: TvFolder, onDelete: () -> Unit, onCancel: () -> Unit) {
-    val c = MaterialTheme.colorScheme
-    AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text(stringResource(R.string.transfers_delete_title, f.name)) },
-        text = { Text(stringResource(R.string.transfers_delete_text, Copy.folder(folder).resolve()), style = MaterialTheme.typography.bodyMedium) },
-        confirmButton = {
-            Button(onClick = onDelete, colors = ButtonDefaults.buttonColors(containerColor = c.error, contentColor = c.onError)) {
-                Text(stringResource(R.string.transfers_delete_button))
-            }
-        },
-        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.transfers_cancel)) } },
-    )
+    DestructiveDialog(
+        icon = Icons.Default.Delete,
+        title = stringResource(R.string.transfers_delete_title, f.name),
+        confirm = stringResource(R.string.transfers_delete_button),
+        dismiss = stringResource(R.string.transfers_cancel),
+        onConfirm = onDelete,
+        onDismiss = onCancel,
+    ) { Text(stringResource(R.string.transfers_delete_text, Copy.folder(folder).resolve()), style = MaterialTheme.typography.bodyMedium) }
 }
 
 /** Laid out like a failed install: what didn't happen, then the TV's own words. */
@@ -298,6 +291,7 @@ fun SideloadDialog(s: SideloadUi, actions: DeviceActions) {
         title = {
             Text(
                 when (s.step) {
+                    SideloadUi.Step.Copying -> stringResource(R.string.transfers_getting)
                     SideloadUi.Step.Reading -> stringResource(R.string.transfers_reading)
                     SideloadUi.Step.Failed -> app?.let { stringResource(R.string.transfers_install_failed, it.label) } ?: stringResource(R.string.transfers_cant_install)
                     SideloadUi.Step.Installed -> Copy.installed(kind ?: InstallKind.NEW, app?.label.orEmpty()).resolve()
@@ -325,6 +319,11 @@ fun SideloadDialog(s: SideloadUi, actions: DeviceActions) {
                     }
                 }
                 when (s.step) {
+                    // Laid out like Save to your phone: the name stays out of the headline.
+                    SideloadUi.Step.Copying -> {
+                        Text(s.name.orEmpty(), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
+                        CopyProgress(s.progress)
+                    }
                     SideloadUi.Step.Ready -> if (kind != null) {
                         Text(Copy.installKind(kind, s.installed?.versionName, app?.info?.versionName).resolve(), style = MaterialTheme.typography.bodyMedium)
                         if (kind == InstallKind.DOWNGRADE) {
@@ -373,7 +372,7 @@ fun SideloadDialog(s: SideloadUi, actions: DeviceActions) {
         },
         dismissButton = {
             when (s.step) {
-                SideloadUi.Step.Reading, SideloadUi.Step.Ready -> TextButton(onClick = actions.closeSideload) { Text(stringResource(R.string.transfers_cancel)) }
+                SideloadUi.Step.Copying, SideloadUi.Step.Reading, SideloadUi.Step.Ready -> TextButton(onClick = actions.closeSideload) { Text(stringResource(R.string.transfers_cancel)) }
                 SideloadUi.Step.Installed -> TextButton(onClick = actions.closeSideload) { Text(stringResource(R.string.transfers_done)) }
                 SideloadUi.Step.Failed -> TextButton(onClick = { actions.reportInstall(s) }) { Text(stringResource(R.string.transfers_report)) }
                 else -> Unit
@@ -393,17 +392,24 @@ fun TransferDialog(t: TransferUi, onCancel: () -> Unit) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(t.name, style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
-                val f = t.progress?.fraction
-                if (f != null) LinearWavyProgressIndicator(progress = { f }, Modifier.fillMaxWidth())
-                else LinearWavyProgressIndicator(Modifier.fillMaxWidth())
-                Text(
-                    t.progress?.let { p -> p.total?.let { stringResource(R.string.transfers_progress, Copy.bytes(p.done).resolve(), Copy.bytes(it).resolve()) } ?: Copy.bytes(p.done).resolve() } ?: stringResource(R.string.transfers_starting),
-                    style = SmallNumber,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                CopyProgress(t.progress)
             }
         },
         confirmButton = {},
         dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.transfers_cancel)) } },
+    )
+}
+
+/** A copy's bar, then its bytes so far: "18.4 MB of 42.8 MB". */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CopyProgress(progress: Progress?) {
+    val f = progress?.fraction
+    if (f != null) LinearWavyProgressIndicator(progress = { f }, Modifier.fillMaxWidth())
+    else LinearWavyProgressIndicator(Modifier.fillMaxWidth())
+    Text(
+        progress?.let { p -> p.total?.let { stringResource(R.string.transfers_progress, Copy.bytes(p.done).resolve(), Copy.bytes(it).resolve()) } ?: Copy.bytes(p.done).resolve() } ?: stringResource(R.string.transfers_starting),
+        style = SmallNumber,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

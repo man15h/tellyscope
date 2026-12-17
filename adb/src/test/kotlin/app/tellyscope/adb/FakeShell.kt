@@ -4,6 +4,7 @@ package app.tellyscope.adb
 import okio.Buffer
 import okio.Sink
 import okio.Source
+import okio.Timeout
 import okio.buffer
 import okio.source
 import java.io.File
@@ -58,6 +59,35 @@ class FakeShell(
             override val stdin = execInput
             override val stdout = out
             override fun close() { execClosed = true }
+        }
+    }
+
+    /**
+     * What the next [connect]s answer, one per call: given what was written to the stream before its first
+     * read, all it sends back. Null (or none left) means nothing listens.
+     */
+    val socketAnswers = ArrayDeque<((ByteArray) -> ByteArray)?>()
+    val connects = mutableListOf<String>()
+    /** Everything written to the last [connect]ed stream. */
+    var socketInput = Buffer()
+    var socketClosed = false
+
+    override suspend fun connect(service: String): AdbPipe {
+        failWith?.let { throw it }
+        connects += service
+        val answer = socketAnswers.removeFirstOrNull() ?: throw IOException("nothing listens")
+        val written = Buffer().also { socketInput = it }
+        val out = object : Source {
+            private var sent: Buffer? = null
+            override fun read(sink: Buffer, byteCount: Long): Long =
+                (sent ?: Buffer().write(answer(written.snapshot().toByteArray())).also { sent = it }).read(sink, byteCount)
+            override fun timeout() = Timeout.NONE
+            override fun close() {}
+        }
+        return object : AdbPipe {
+            override val stdin = written
+            override val stdout = out.buffer()
+            override fun close() { socketClosed = true }
         }
     }
 

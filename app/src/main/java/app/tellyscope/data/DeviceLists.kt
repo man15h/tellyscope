@@ -34,6 +34,20 @@ data class ListEntry(
     val sdk: Int?,
     val file: String,
     val sha256: String,
+    val reports: Reports = Reports(),
+)
+
+/**
+ * What a list says its TV reports about itself (`reports` in the index), read from the list's header,
+ * so free text: compared, never trusted alone. [codes] are values the list doesn't say the property of.
+ * Empty on an index without it.
+ */
+data class Reports(
+    val model: List<String> = emptyList(),
+    val device: List<String> = emptyList(),
+    val product: List<String> = emptyList(),
+    val codes: List<String> = emptyList(),
+    val names: List<String> = emptyList(),
 )
 
 /**
@@ -55,10 +69,16 @@ fun listMakers(devices: List<ListEntry>): Map<String, String> {
 /** Lowercase letters and digits only, so "MiTV-AXFR0" and "mitv axfr0" compare equal. */
 fun squash(s: String) = s.lowercase().filter { it.isLetterOrDigit() }
 
-/** How a TV's list was found: one list for its model, every list from its maker, or none. */
+/** How a TV's list was found: one list, lists of its maker to choose from, or none. */
 sealed interface ListMatch {
-    data class Model(val entry: ListEntry) : ListMatch
-    data class Maker(val maker: String, val entries: List<ListEntry>) : ListMatch
+    /** Picked by hand or by a hand rule, or [byValues]: the one list the TV's values agree with, which [appCheck] still has to back. */
+    data class Model(val entry: ListEntry, val byValues: Boolean = false) : ListMatch
+
+    /**
+     * Lists of the TV's [maker] for the user to choose from, nothing ticked: several agree with its values,
+     * or ([near]) none does and only their names are close, like "MoGo 2" for a MoGo 2 Pro.
+     */
+    data class Suggest(val maker: String, val entries: List<ListEntry>, val near: Boolean) : ListMatch
     data object None : ListMatch
 }
 
@@ -68,25 +88,141 @@ private fun wordsFit(model: String, words: List<String>): Boolean = words.indice
     words.drop(i).any { w -> run += squash(w); run == model }
 }
 
-/** The TV's maker names: `ro.product.manufacturer`, then `ro.product.brand`, which can differ. */
-private fun tvMakers(props: Map<String, String?>) = listOf("manufacturer", "brand").mapNotNull { squash(props[it].orEmpty()).ifEmpty { null } }.distinct()
+/**
+ * The list makers ([makers], squashed) the TV names: one `ro.product.brand` or `ro.product.manufacturer` equals,
+ * then one found in either as whole words, so "Chengdu XGIMI Tech Co., Ltd." is XGIMI's and "Acerbis" is not Acer's.
+ * The brand comes first: a Toshiba made by Hisense reports Hisense as manufacturer, and is Toshiba's.
+ * A field holding several makers names none, and a maker under 3 letters ("TV", "Vu") counts only when equal.
+ */
+private fun tvMakers(makers: Map<String, String>, props: Map<String, String?>): List<String> {
+    val known = makers.values.map(::squash).filter { it.isNotEmpty() }.toSet()
+    val fields = listOf("brand", "manufacturer").map { props[it].orEmpty() }
+    val equal = fields.map(::squash).filter { it in known }
+    val within = fields.mapNotNull { f -> known.filter { it.length >= 3 && wordsFit(it, f.split(NOT_WORD)) }.singleOrNull() }
+    return (equal + within).distinct()
+}
+
+/** The maker a Fire TV reports, squashed, whoever built it. */
+private const val FIRE_TV_MAKER = "amazon"
+
+private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
+
+/** Words a TV's or list's name adds around the model: "XGIMI MoGo 2 projector" is MoGo 2. */
+private val TYPE_WORDS = setOf("projector", "tv", "smart", "android", "google", "box", "streaming", "stick", "player")
+
+/** [name]'s words without its [maker] and, with [type], without [TYPE_WORDS]. */
+private fun modelWords(name: String, maker: String, type: Boolean = true): List<String> =
+    name.split(NOT_WORD).filter { squash(it).let { w -> w.isNotEmpty() && w != squash(maker) && !(type && w in TYPE_WORDS) } }
+
+/** [name] squashed without its [maker] and [TYPE_WORDS]: what two names of one model have in common. */
+private fun core(name: String, maker: String): String = squash(modelWords(name, maker).joinToString(""))
 
 /**
- * The one list whose name (by words) or id (by `-` parts) holds the TV's model as whole words.
- * Null when none or several do, or when that list's maker isn't the TV's: a wrong list is worse
- * than the maker's lists, which start unticked.
+ * Values that agree: equal once squashed and at least [floor] characters, so "TV" or "R1" alone agrees with
+ * nothing; a code equal to the list's own `device` or `product` may be two ("R4").
  */
-fun byModel(devices: List<ListEntry>, props: Map<String, String?>): ListEntry? {
-    val model = squash(props["model"].orEmpty()).takeIf { it.length >= 3 } ?: return null
-    val fit = devices.filter { wordsFit(model, it.name.split(' ')) || wordsFit(model, it.id.split('-')) }.singleOrNull() ?: return null
-    return fit.takeIf { squash(listMakers(devices).getValue(it.id)) in tvMakers(props) }
+private fun agrees(tv: String?, values: List<String>, floor: Int = 3): Boolean =
+    squash(tv.orEmpty()).let { v -> v.length >= floor && values.any { squash(it) == v } }
+
+/** A code the TV reports and the list names too, with none equal: the list is another TV's. */
+private fun differs(tv: String?, values: List<String>): Boolean =
+    !tv.isNullOrBlank() && values.isNotEmpty() && values.none { squash(it) == squash(tv) }
+
+/** True when the list's index entry says nothing its TV reports: an index from before `reports`, or a header without values. */
+private fun Reports.none() = model.isEmpty() && device.isEmpty() && product.isEmpty() && codes.isEmpty() && names.isEmpty()
+
+/** [s], squashed, is whole words of [entry]'s name or `-` parts of its id, as lists without [Reports] are found. */
+private fun namedAfter(s: String?, entry: ListEntry): Boolean =
+    squash(s.orEmpty()).let { m -> m.length >= 3 && (wordsFit(m, entry.name.split(' ')) || wordsFit(m, entry.id.split('-'))) }
+
+/**
+ * The TV's fields that agree with [entry]'s [Reports]: its model with the list's models, codes, other
+ * names or own name; its device and product with the list's codes; its device [name] with the list's
+ * names. With [ruleOut], empty when the TV's device or product code differs from the list's. A list
+ * without [Reports] agrees on a model or device name that is whole words of its name or id.
+ */
+private fun agreement(entry: ListEntry, maker: String, props: Map<String, String?>, name: String?, ruleOut: Boolean = true): Set<String> {
+    val r = entry.reports
+    if (r.none()) return buildSet {
+        if (namedAfter(props["model"], entry)) add("model")
+        if (name != null && namedAfter(name, entry)) add("name")
+    }
+    if (ruleOut && (differs(props["device"], r.device) || differs(props["product"], r.product))) return emptySet()
+    val names = (r.names + entry.name).map { core(it, maker) }
+    return buildSet {
+        if (agrees(props["model"], r.model + r.codes) || core(props["model"].orEmpty(), maker).let { it.length >= 3 && it in names }) add("model")
+        if (agrees(props["device"], r.device, floor = 2) || agrees(props["device"], r.codes)) add("device")
+        if (agrees(props["product"], r.product, floor = 2) || agrees(props["product"], r.codes)) add("product")
+        if (name != null && core(name, maker).let { it.length >= 3 && it in names }) add("name")
+    }
 }
 
-/** Every list from the TV's maker, by [listMakers]: its manufacturer's, else its brand's. */
-fun byMaker(devices: List<ListEntry>, props: Map<String, String?>): List<ListEntry> {
-    val makers = listMakers(devices)
-    return tvMakers(props).firstNotNullOfOrNull { m -> devices.filter { squash(makers.getValue(it.id)) == m }.ifEmpty { null } }.orEmpty()
+/**
+ * True when [entry] gives a value for [field] of [agreement], so a TV value it doesn't agree with counts against it.
+ * Every list has a name; a list without [Reports] gives its name as its model too.
+ */
+private fun gives(entry: ListEntry, field: String): Boolean = with(entry.reports) {
+    when (field) {
+        "name" -> true
+        "model" -> none() || model.isNotEmpty()
+        "device" -> device.isNotEmpty()
+        "product" -> product.isNotEmpty()
+        else -> false
+    }
 }
+
+/**
+ * The TV's list by what it reports, among its maker's lists, or every maker's for "Amazon": a device or product code that
+ * differs rules a list out, and a list loses to one that agrees on a value it [gives] otherwise. One list left:
+ * the TV's, where a list alone on a value other lists hold too ("Smart TV Pro") needs a second one.
+ * Several left: they are the suggestions. None agrees: lists whose names are close are, where the TV's model or device [name] is whole
+ * words of the list's name or the other way round. Nothing close, or no maker: [ListMatch.None].
+ */
+fun byValues(devices: List<ListEntry>, props: Map<String, String?>, name: String? = null): ListMatch {
+    val makers = listMakers(devices)
+    val tv = tvMakers(makers, props).firstOrNull() ?: return ListMatch.None
+    val maker = devices.firstOrNull { squash(makers.getValue(it.id)) == tv }?.let { makers.getValue(it.id) } ?: return ListMatch.None
+    // A Fire TV another maker builds reports "Amazon" as its manufacturer (issue #290), so it may be any maker's list.
+    val own = if (tv == FIRE_TV_MAKER) devices else devices.filter { squash(makers.getValue(it.id)) == tv }
+    fun agreementOf(e: ListEntry, ruleOut: Boolean = true) = agreement(e, makers.getValue(e.id), props, name, ruleOut)
+    val agreed = own.associateWith { agreementOf(it) }.filterValues { it.isNotEmpty() }
+    if (agreed.isNotEmpty()) {
+        val all = agreed.keys.toList()
+        // A list loses to one that agrees on a value it gives otherwise, never on a value it doesn't give.
+        fun beats(a: ListEntry, b: ListEntry) = agreed.getValue(a).any { it !in agreed.getValue(b) && gives(b, it) }
+        val left = all.filter { b -> all.none { a -> a != b && beats(a, b) } }.ifEmpty { all }
+        if (left.size > 1) return ListMatch.Suggest(maker, left, near = false)
+        val one = left.single()
+        if (all.size > 1) return ListMatch.Model(one, byValues = true)
+        // Alone: sure on a second value, or on one no other list holds (ruled out or not).
+        val mine = agreed.getValue(one)
+        val sharing = own.filter { it != one && (agreementOf(it, ruleOut = false) intersect mine).isNotEmpty() }
+        val sure = mine.size >= 2 || sharing.isEmpty()
+        return if (sure) ListMatch.Model(one, byValues = true) else ListMatch.Suggest(maker, left, near = false)
+    }
+    // Close names, either way round: "MoGo" in "XGIMI MoGo 2 projector", or "MoGo 2" in a TV named "MoGo 2 Pro".
+    val tvNames = listOfNotNull(props["model"], name).map { modelWords(it, maker, type = false) }
+    fun within(a: List<String>, b: List<String>) = squash(a.joinToString("")).let { it.length >= 3 && wordsFit(it, b) }
+    val near = own.filter { e ->
+        (e.reports.names + e.name).any { n -> tvNames.any { t -> within(t, n.split(NOT_WORD)) || within(modelWords(n, maker), t) } }
+    }
+    return if (near.isEmpty()) ListMatch.None else ListMatch.Suggest(maker, near, near = true)
+}
+
+/**
+ * The share of [list]'s own entries (not optional) this TV has installed, on or off; null for a list
+ * without any. A list from another firmware names apps this TV never had, so it scores low. This is an idea
+ * to measure: lists that share a firmware score alike, and a TV that had apps uninstalled scores lower.
+ */
+fun appCheck(list: DeviceList, apps: List<AppInfo>): Double? {
+    val listed = list.groups.flatMap { it.packages }.filter { !it.optional }.map { it.pkg }.toSet()
+    if (listed.isEmpty()) return null
+    val installed = apps.mapTo(HashSet()) { it.packageName }
+    return listed.count { it in installed }.toDouble() / listed.size
+}
+
+/** How much of a list [appCheck] must find installed for the list to count as this TV's. A first guess, to be measured on real TVs. */
+const val APP_CHECK_AGREES = 0.75
 
 /**
  * A maker's lists as one: groups of the same title merged, each app once, and every list's keep
@@ -192,6 +328,9 @@ private const val SCHEMA = 1
 /** The props a match rule may name, read from `ro.product.*`; brand also finds the maker's lists. */
 val MATCH_KEYS = listOf("manufacturer", "model", "device", "brand")
 
+/** What else [byValues] compares, by key in its props, and the TV's property for each: never rule keys. */
+val VALUE_PROPS = mapOf("product" to "ro.product.name")
+
 /** A rule matches when every key in it equals one of its values, ignoring case. An empty rule never does. */
 fun matches(rule: Map<String, List<String>>?, props: Map<String, String?>): Boolean =
     !rule.isNullOrEmpty() && rule.all { (key, values) ->
@@ -217,6 +356,7 @@ fun parseIndex(text: String): ListIndex? = try {
                 sdk = d.optIntOrNull("sdk"),
                 file = d.getString("file"),
                 sha256 = d.getString("sha256"),
+                reports = d.optJSONObject("reports")?.let(::parseReports) ?: Reports(),
             ).takeIf { LIST_ID.matches(it.id) && it.name.isNotEmpty() && FILE.matches(it.file) && SHA256.matches(it.sha256) }
         }.orEmpty(),
         lists = o.files("lists", LIST_FILE),
@@ -226,6 +366,18 @@ fun parseIndex(text: String): ListIndex? = try {
 } catch (_: org.json.JSONException) {
     null
 }
+
+/** An entry's `reports`, each value cut to [NAME_MAX] and each key to [REPORT_VALUES_MAX] values; a key that can't be read is empty. */
+private fun parseReports(o: JSONObject): Reports {
+    fun texts(k: String) = o.optJSONArray(k)?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? String } }.orEmpty()
+        .map { plainText(it, NAME_MAX) }.filter { it.isNotEmpty() }.take(REPORT_VALUES_MAX)
+    return Reports(
+        model = texts("model"), device = texts("device"), product = texts("product"), codes = texts("codes"),
+        names = texts("names"),
+    )
+}
+
+private const val REPORT_VALUES_MAX = 16
 
 /** The `{name: {file, sha256}}` map under [key], without entries whose file isn't [pattern] or whose checksum can't be one. */
 private fun JSONObject.files(key: String, pattern: Regex): Map<String, ListFile> {
@@ -478,16 +630,12 @@ class DeviceLists(
 
     /**
      * The list for a TV: the one picked by hand for [key], else the first whose rule matches
-     * [props], else the one named after its model. Without one, every list from its maker.
+     * [props], else [byValues]: the one its values agree with, else lists to choose from, else none.
      */
-    fun find(index: ListIndex, key: String, props: Map<String, String?>): ListMatch {
-        val one = picked(key)?.let { id -> index.devices.firstOrNull { it.id == id } }
-            ?: index.devices.firstOrNull { matches(it.match, props) }
-            ?: byModel(index.devices, props)
-        if (one != null) return ListMatch.Model(one)
-        val maker = byMaker(index.devices, props)
-        return if (maker.isEmpty()) ListMatch.None else ListMatch.Maker(listMakers(index.devices).getValue(maker.first().id), maker)
-    }
+    fun find(index: ListIndex, key: String, props: Map<String, String?>, name: String? = null): ListMatch =
+        (picked(key)?.let { id -> index.devices.firstOrNull { it.id == id } } ?: index.devices.firstOrNull { matches(it.match, props) })
+            ?.let { ListMatch.Model(it) }
+            ?: byValues(index.devices, props, name)
 
     @Synchronized
     fun picked(key: String): String? = readPicks()[key]

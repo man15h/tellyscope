@@ -7,6 +7,7 @@ import app.tellyscope.adb.ApkInfo
 import app.tellyscope.adb.ConnectionRequest
 import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.InstallResult
 import app.tellyscope.adb.InstalledVersion
 import app.tellyscope.adb.Peripheral
@@ -219,6 +220,9 @@ interface DeviceSource {
     /** One remote key. False when the TV answered with an error; throws when it's gone. */
     suspend fun press(deviceId: String, key: RemoteKey): Boolean
 
+    /** [press] again for a key the user is still holding down. */
+    suspend fun repeat(deviceId: String, key: RemoteKey): Boolean = press(deviceId, key)
+
     /** The remote screen closed: stop anything [press] left running on the TVs. */
     fun closeRemote() {}
 
@@ -227,6 +231,34 @@ interface DeviceSource {
      * Remote's volume keys do nothing (see [app.tellyscope.adb.Remote.musicFixed]). Throws when it's gone.
      */
     suspend fun volumeFixed(deviceId: String): Boolean = false
+
+    /**
+     * What the Remote's player card shows: the app in front when it's one of [known] or plays things,
+     * else the app playing or paused. Null when there's none. Throws when it's gone.
+     */
+    suspend fun nowPlaying(deviceId: String, known: Set<String>): NowPlaying? = null
+
+    /**
+     * One item each time what the TV plays changes, while collected, so the Remote's player reads
+     * [nowPlaying] then. Empty where the TV can't say (before Android 10, or its helper can't run).
+     */
+    fun playingChanges(deviceId: String): Flow<Unit> = emptyFlow()
+
+    /**
+     * Play/Pause, Next or Previous straight to [packageName]'s player, for one playing behind the app in
+     * front, which would take the key. Only while [playingChanges] is collected; false where it can't,
+     * so the caller [press]es the key. Throws when it's gone.
+     */
+    suspend fun control(deviceId: String, packageName: String, key: RemoteKey): Boolean = false
+
+    /** The cover art [packageName] shows for what it plays, as JPEG; null when it sends none. Throws when it's gone. */
+    suspend fun playingArt(deviceId: String, packageName: String): ByteArray? = null
+
+    /** Whether [packageName] opens on its search with words passed in, for the player's search box. Throws when it's gone. */
+    suspend fun searchable(deviceId: String, packageName: String): Boolean = false
+
+    /** Opens [packageName] on its search for [query]; false when it didn't open. Throws when it's gone. */
+    suspend fun search(deviceId: String, packageName: String, query: String): Boolean = false
 
     /**
      * The TV lets Tellyscope add a virtual mouse or gamepad (`/dev/uhid`, Android 10 and later on
