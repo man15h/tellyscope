@@ -2625,7 +2625,8 @@ class TellyscopeViewModel(
 
     /**
      * [press] for one of the Remote's older players, [packageName]: the TV opens it first, so the
-     * key goes to it, and it becomes the main player on the next read.
+     * key goes to it, and it becomes the main player on the next read. A paused player in
+     * [Remote.OPEN_ONLY] is only opened, as it would ignore the key.
      */
     suspend fun pressOn(packageName: String, key: RemoteKey): Boolean {
         val id = _state.value.selectedId ?: return false
@@ -2642,6 +2643,8 @@ class TellyscopeViewModel(
                 _notice.value = Copy.cantOpen(_state.value.device.apps.firstOrNull { it.packageName == packageName }?.label ?: packageName)
                 return false
             }
+            val paused = _state.value.olderPlayers[id]?.firstOrNull { it.packageName == packageName }?.playing != true
+            if (packageName in Remote.OPEN_ONLY && paused) return true
             // A moment for the app to come to front and take keys.
             delay(SWITCH_MS)
         }
