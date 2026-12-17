@@ -479,7 +479,7 @@ internal fun AppRow(
                 Text(app.packageName, style = SmallNumber, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (proposed == null) {
                     // Uninstall has no undo, so it alone is red; Disable can be turned back on and stays tonal.
-                    val red = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.error)
+                    val red = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
                     // At most three: Open and Stop, then one remove button. Uninstall for an app the user
                     // installed, Disable for one the TV came with; Turn on takes Open's place while it's off.
                     // Buttons that don't fit on one line, in a long translation or at large text, wrap to the next.

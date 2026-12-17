@@ -26,7 +26,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -237,21 +236,17 @@ private fun SheetItem(icon: ImageVector, label: Int, onClick: () -> Unit, tint: 
     )
 }
 
-/** Delete on TV's confirm: Cancel as a text button, Delete filled in the error colour. */
+/** Delete on TV's confirm: a file deleted on the TV can't come back, so it's the red confirm with the trash icon. */
 @Composable
 private fun DeleteDialog(f: TvFile, folder: TvFolder, onDelete: () -> Unit, onCancel: () -> Unit) {
-    val c = MaterialTheme.colorScheme
-    AlertDialog(
-        onDismissRequest = onCancel,
-        title = { Text(stringResource(R.string.transfers_delete_title, f.name)) },
-        text = { Text(stringResource(R.string.transfers_delete_text, Copy.folder(folder).resolve()), style = MaterialTheme.typography.bodyMedium) },
-        confirmButton = {
-            Button(onClick = onDelete, colors = ButtonDefaults.buttonColors(containerColor = c.error, contentColor = c.onError)) {
-                Text(stringResource(R.string.transfers_delete_button))
-            }
-        },
-        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.transfers_cancel)) } },
-    )
+    DestructiveDialog(
+        icon = Icons.Default.Delete,
+        title = stringResource(R.string.transfers_delete_title, f.name),
+        confirm = stringResource(R.string.transfers_delete_button),
+        dismiss = stringResource(R.string.transfers_cancel),
+        onConfirm = onDelete,
+        onDismiss = onCancel,
+    ) { Text(stringResource(R.string.transfers_delete_text, Copy.folder(folder).resolve()), style = MaterialTheme.typography.bodyMedium) }
 }
 
 /** Laid out like a failed install: what didn't happen, then the TV's own words. */
