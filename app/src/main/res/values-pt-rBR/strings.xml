@@ -1410,7 +1410,7 @@
 
     <!-- SettingsScreen -->
     <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">Acabei de descobrir o Tellyscope, um app grátis e de código aberto que controla sua Google TV, Android TV ou Fire TV pelo celular: tire os apps que não usa e remova anúncios, transmita para a TV, instale apps por fora da loja, envie arquivos, troque o launcher ou abra um shell. Menos de 5 MB, sem root, sem PC, sem rastreamento. %1$s</string>
+    <string name="settings_share_text">Acabei de achar esse app grátis que tira os apps inúteis e os anúncios da TV pelo celular, e ainda dá para transmitir, instalar apps e mandar arquivos. Funciona na Google TV, Android TV e Fire TV. %1$s</string>
     <string name="settings_title">Configurações</string>
     <string name="settings_back_to_tv">Voltar para a página da TV</string>
     <string name="settings_check_updates">Procurar atualizações</string>

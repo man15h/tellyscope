@@ -1673,7 +1673,7 @@
 
     <!-- SettingsScreen -->
     <!-- Sent through the share sheet; %1$s is the project's web address -->
-    <string name="settings_share_text">اكتشفت للتو Tellyscope، تطبيق مجاني مفتوح المصدر يدير Google TV أو Android TV أو Fire TV من هاتفك: أزِل التطبيقات غير المرغوبة والإعلانات، وابثّ إلى التلفاز، وثبّت التطبيقات يدويًا، وأرسل الملفات، وبدّل المشغّل، أو افتح Shell. أقل من 5 ميغابايت، دون روت ودون حاسوب، وبلا تتبع. %1$s</string>
+    <string name="settings_share_text">وجدت للتو تطبيقًا مجانيًا يزيل التطبيقات المزعجة والإعلانات من تلفازك عبر هاتفك، ويمكنك به أيضًا البث وتثبيت التطبيقات وإرسال الملفات. يعمل على Google TV وAndroid TV وFire TV. %1$s</string>
     <string name="settings_title">الإعدادات</string>
     <string name="settings_back_to_tv">العودة إلى صفحة التلفاز</string>
     <string name="settings_check_updates">التحقق من التحديثات</string>

@@ -1414,7 +1414,7 @@
     <string name="access_checking">Kontrola…</string>
 
     <!-- SettingsScreen -->
-    <string name="settings_share_text">Právě jsem objevil Tellyscope, bezplatnou open-source aplikaci, která z telefonu ovládá vaši Google TV, Android TV nebo Fire TV: vyčistí zbytečnosti a odstraní reklamy, odešle obsah na televizi, nainstaluje aplikace, pošle soubory, vymění launcher nebo otevře shell. Pod 5 MB, bez rootu, bez počítače, bez sledování. %1$s</string>
+    <string name="settings_share_text">Zrovna jsem našel tuhle aplikaci zdarma, která z telefonu vyčistí televizi od zbytečných aplikací a reklam, a navíc s ní můžeš odesílat obsah, instalovat aplikace a posílat soubory. Funguje na Google TV, Android TV i Fire TV. %1$s</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_back_to_tv">Zpět na stránku televize</string>
     <string name="settings_check_updates">Kontrolovat aktualizace</string>

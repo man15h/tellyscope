@@ -1177,7 +1177,7 @@
     <string name="access_show_more">ज़्यादा दिखाएं</string>
     <string name="access_back_to_tv">TV के पेज पर वापस जाएं</string>
     <string name="access_checking">जांच हो रही है…</string>
-    <string name="settings_share_text">मुझे अभी Tellyscope मिला, एक मुफ़्त, ओपन-सोर्स ऐप जो फ़ोन से ही आपका Google TV, Android TV या Fire TV चलाता है: फ़ालतू ऐप हटाएँ और विज्ञापन बंद करें, TV पर कास्ट करें, ऐप साइडलोड करें, फ़ाइलें भेजें, लॉन्चर बदलें या Shell खोलें। 5 MB से कम, बिना रूट, बिना PC, कोई ट्रैकिंग नहीं। %1$s</string>
+    <string name="settings_share_text">मुझे अभी एक मुफ़्त ऐप मिला जो फ़ोन से ही TV के फ़ालतू ऐप और विज्ञापन हटा देता है, और इससे कास्ट करना, ऐप साइडलोड करना और फ़ाइलें भेजना भी हो जाता है। ये Google TV, Android TV और Fire TV पर चलता है। %1$s</string>
     <string name="settings_title">सेटिंग्स</string>
     <string name="settings_back_to_tv">TV के पेज पर वापस जाएं</string>
     <string name="settings_check_updates">अपडेट देखें</string>

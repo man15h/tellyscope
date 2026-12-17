@@ -1115,7 +1115,7 @@
     <string name="access_show_more">さらに表示</string>
     <string name="access_back_to_tv">テレビのページに戻る</string>
     <string name="access_checking">確認しています…</string>
-    <string name="settings_share_text">Tellyscope という無料のオープンソースアプリを見つけました。スマートフォンから Google TV、Android TV、Fire TV を操作できます。不要なアプリの整理と広告の削除、キャスト、アプリのサイドロード、ファイルの送信、ランチャーの切り替え、シェルの起動までこなします。5 MB 未満で、root も PC も不要、トラッキングもありません。%1$s</string>
+    <string name="settings_share_text">スマホからテレビの不要なアプリや広告を片付けてくれる無料アプリを見つけたよ。キャストやアプリのサイドロード、ファイル送信もできる。Google TV、Android TV、Fire TV で使えるよ。%1$s</string>
     <string name="settings_title">設定</string>
     <string name="settings_back_to_tv">テレビのページに戻る</string>
     <string name="settings_check_updates">アップデートを確認</string>
