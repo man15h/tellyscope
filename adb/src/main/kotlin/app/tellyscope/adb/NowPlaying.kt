@@ -4,8 +4,8 @@ package app.tellyscope.adb
 /**
  * What the TV is playing, from its media sessions or its audio: the app ([packageName]), a [title] when the app
  * gives one, its [artist] when it names one, and whether it's [playing] or paused. [idle]: the app is in front with nothing to play,
- * for its Search. [previous] is false when the app says it doesn't take Previous. [behind]: on an idle app, the
- * app playing or paused behind it, which the Remote shows as a second card. Nothing else is
+ * for its Search. [previous] is false when the app says it doesn't take Previous. [behind]: on an idle or paused
+ * app, the app playing or paused behind it, which the Remote shows as a second card. Nothing else is
  * read here: no length, and the cover art comes from [ArtHelper].
  */
 data class NowPlaying(

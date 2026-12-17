@@ -175,9 +175,11 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         val front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
         val player = front != null && (front in known || front in NowPlaying.sessionApps(dump))
         val card = main(sessions, front, player) ?: return null
-        if (!card.idle) return card
+        if (card.playing) return card
         val others = sessions.filter { !it.idle && it.packageName != card.packageName }
-        return card.copy(behind = others.firstOrNull { it.playing } ?: others.firstOrNull())
+        // Paused too, it stays: pausing it from its own card mustn't take the card away.
+        val behind = others.firstOrNull { it.playing } ?: others.firstOrNull()
+        return if (behind == null) card else card.copy(behind = behind)
     }
 
     /**
@@ -353,9 +355,14 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         private const val VIEW = "android.intent.action.VIEW"
         /**
          * Apps with no search activity that open on their results from a link, the words appended
-         * URL-encoded. YouTube on Android TV takes no search request, but its results link opens it there.
+         * URL-encoded. YouTube on Android TV takes no search request, but its results link opens it there;
+         * Spotify opens on its search from its own link.
          */
-        private val SEARCH_LINKS = mapOf("com.google.android.youtube.tv" to "https://www.youtube.com/results?search_query=")
+        private val SEARCH_LINKS = mapOf(
+            "com.google.android.youtube.tv" to "https://www.youtube.com/results?search_query=",
+            "com.spotify.tv.android" to "spotify:search:",
+            "com.spotify.music" to "spotify:search:",
+        )
 
         /** Fire TV's Settings, from Amazon's launcher: Fire OS 6 and later, then Fire OS 5. */
         val FIRE_SETTINGS = listOf("com.amazon.tv.launcher/.ui.MainSettingsActivity", "com.amazon.tv.launcher/.ui.SettingsActivity")

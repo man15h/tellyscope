@@ -441,7 +441,7 @@ data class UiState(
     val nowPlaying: Map<String, NowPlaying> = emptyMap(),
     /** For each TV in [nowPlaying], the player's cover art and search, read once per title and app. */
     val playerExtras: Map<String, PlayerExtras> = emptyMap(),
-    /** The same for the app playing behind an idle one ([NowPlaying.behind]): its cover art, for its card. */
+    /** The same for the app playing behind the one in front ([NowPlaying.behind]): its cover art, for its card. */
     val behindExtras: Map<String, PlayerExtras> = emptyMap(),
     /** What the Remote shows in the D-pad's place. Per phone, not per TV. */
     val pad: RemotePad = RemotePad.DPAD,
@@ -2778,7 +2778,7 @@ class TellyscopeViewModel(
      * The art and search for [now], when the player doesn't have them yet: the art again for each new
      * title, up to [ART_READS] times while it has none, and the search once per app. It runs beside
      * the poll, so a slow read only delays the art; a failed one is tried again on the next poll.
-     * [behind]: for the app playing behind an idle one, kept in [UiState.behindExtras].
+     * [behind]: for the app playing behind the one in front, kept in [UiState.behindExtras].
      */
     private suspend fun readExtras(id: String, now: NowPlaying, behind: Boolean = false) {
         val had = (if (behind) _state.value.behindExtras else _state.value.playerExtras)[id]
@@ -3016,11 +3016,10 @@ class TellyscopeViewModel(
         return null
     }
 
-    /** Opens the app the TV plays on its search for [query]. Returns why it can't, or null once it's on its way. */
-    fun search(query: String): UiText? {
+    /** Opens [pkg], a player on the TV, on its search for [query]. Returns why it can't, or null once it's on its way. */
+    fun search(pkg: String, query: String): UiText? {
         if (!Remote.sendable(query)) return Copy.cantType(query)
         val id = _state.value.selectedId ?: return null
-        val pkg = _state.value.nowPlaying[id]?.packageName ?: return null
         val label = _state.value.device.apps.firstOrNull { it.packageName == pkg }?.label ?: pkg
         viewModelScope.launch {
             _notice.value = try {
