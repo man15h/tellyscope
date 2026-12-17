@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -217,8 +216,6 @@ import app.tellyscope.data.resolve
 data class RemoteActions(
     /** Suspends until the TV answers, so a held key never queues up presses. False when it didn't take the key. */
     val press: suspend (RemoteKey) -> Boolean = { true },
-    /** [press] for one of the players on the Remote's deck, by its app: an older one comes to front first. */
-    val pressOn: suspend (String, RemoteKey) -> Boolean = { _, key -> press(key) },
     /** [press] for the repeats of a key held down. */
     val repeat: suspend (RemoteKey) -> Boolean = press,
     /** Returns why the text can't be typed, or null once it's sent. */
@@ -371,18 +368,16 @@ fun RemoteScreen(
         onDispose { actions.watchPlaying(false) }
     }
     val playing = if (live) state.nowPlaying[device.id] else null
-    val older = if (playing != null) state.olderPlayers[device.id].orEmpty() else emptyList()
-    fun appOf(now: NowPlaying) = state.device.apps.firstOrNull { it.packageName == now.packageName }
-    // The app whose player is open, by package, so it stays open as the deck reorders under it.
+    // The app whose player is open, by package, so it closes when another app takes the card.
     var player by rememberSaveable { mutableStateOf<String?>(null) }
-    val playingApp = playing?.let(::appOf)
+    val playingApp = playing?.let { now -> state.device.apps.firstOrNull { it.packageName == now.packageName } }
     val extras = playing?.let { now -> state.playerExtras[device.id]?.takeIf { it.packageName == now.packageName } }
     // Art read for the title before stays off the next one until its own is in.
     val artBytes = extras?.takeIf { it.title == playing?.title }?.art
     val art = remember(artBytes) { artBytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) } }
     val searchable = extras?.searchable == true
-    val opened = (listOfNotNull(playing) + older).firstOrNull { it.packageName == player }
-    // A player that leaves the deck under its open sheet closes it, so it doesn't come back unasked with the next video.
+    val opened = playing?.takeIf { it.packageName == player }
+    // A player that leaves the card under it closes it, so it doesn't come back unasked with the next video.
     LaunchedEffect(opened == null) { if (opened == null) player = null }
     if (picking) OpenAppSheet(name(device), streamingApps, services, onOpen = { picking = false; actions.launch(Docked(it.packageName, it.label)) }, onDismiss = { picking = false })
 
@@ -523,13 +518,8 @@ fun RemoteScreen(
                             Spacer(Modifier.height(DOTS_HEIGHT))
                         }
                         else PlayerDeck(
-                            players = older.asReversed() + now,
-                            player = { p, small, side ->
-                                val main = p.packageName == now.packageName
-                                PlayerCard(
-                                    p, appOf(p), art.takeIf { main }, live, press = { actions.pressOn(p.packageName, it) },
-                                    searchable = main && searchable, onOpen = { player = p.packageName }, small = small, side = side,
-                                )
+                            player = { small ->
+                                PlayerCard(now, playingApp, art, live, actions.press, searchable, onOpen = { player = now.packageName }, small = small)
                             },
                             apps = buttons,
                         )
@@ -537,11 +527,9 @@ fun RemoteScreen(
                 }
             }
             CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
-                // The art and search are read for the main player only; an older one gets them once it's in front.
-                val main = opened?.packageName == playing?.packageName
                 PlayerPanel(
-                    opened, opened?.let(::appOf), art.takeIf { main }, live, press = { k -> opened?.let { actions.pressOn(it.packageName, k) } ?: false },
-                    search = actions.search.takeIf { main && searchable }, typing = typing, onDismiss = { player = null },
+                    opened, playingApp, art, live, actions.press,
+                    search = actions.search.takeIf { searchable }, typing = typing, onDismiss = { player = null },
                 )
             }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
@@ -1415,59 +1403,42 @@ private fun ServiceRow(
 private val PEEK = 24.dp
 private val PEEK_GAP = 8.dp
 private val PLAYER_HEIGHT = 72.dp
-/** A player behind the main one: a round button the height of the app pills, its edge peeking in. */
+/** The player card as a swipe takes it away: a round button the height of the app pills. */
 private val PLAYER_SMALL = 48.dp
 
 /** The page dots under the strip, gap included. */
 private val DOTS_HEIGHT = 14.dp
 
 /**
- * The bottom row while the TV has a player, laid out like Android's recents: [players] oldest
- * first, the main one last and showing, so older ones are a swipe to the left and the app row a
- * swipe to the right, exactly as it is when nothing plays. An older player waits as a round button
- * with its app's icon; its edge and the app row's peek in, and dots under them say where the row is. While
- * a swipe moves the row, the player coming in grows into the strip and the one going out shrinks
- * back to its button, following the finger. A swipe only browses; a key on a strip switches the TV to it.
+ * The bottom row while the TV has a player: the [player] card showing, and the app row a swipe to the
+ * right, its edge peeking in, exactly as it is when nothing plays. Dots under them say which shows.
+ * While a swipe moves the row, the card shrinks toward the round button of an app pill, and grows
+ * back on the way in, following the finger. A swipe only browses.
  */
 @Composable
-private fun PlayerDeck(players: List<NowPlaying>, player: @Composable (NowPlaying, Float, Alignment.Horizontal) -> Unit, apps: @Composable () -> Unit) {
+private fun PlayerDeck(player: @Composable (Float) -> Unit, apps: @Composable () -> Unit) {
     val scope = rememberCoroutineScope()
-    val main = players.lastIndex
-    val pager = rememberPagerState(initialPage = main) { players.size + 1 }
-    // A player that joins or leaves moves the pages under the one showing: back to the main player,
-    // or to the app row if that's where the row was.
-    var atApps by remember { mutableStateOf(false) }
-    LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.collect { atApps = it == pager.pageCount - 1 } }
-    LaunchedEffect(players.last().packageName, players.size) { pager.scrollToPage(if (atApps) players.size else main) }
-    // The strip keeps the app row's width: an older player only peeks in from the left, and with none
-    // there's nothing there, so the strip starts at the edge.
-    val left = if (players.size > 1) PEEK else 0.dp
+    val pager = rememberPagerState { 2 }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth()) {
             HorizontalPager(
                 pager,
-                contentPadding = PaddingValues(start = if (left > 0.dp) left + PEEK_GAP else 0.dp, end = PEEK + PEEK_GAP),
+                contentPadding = PaddingValues(end = PEEK + PEEK_GAP),
                 pageSpacing = PEEK_GAP,
                 modifier = Modifier.fillMaxWidth(),
             ) { page ->
-                // How far this page is from showing: 0 in front, 1 a page or more to the side. A page off to
-                // the left keeps its right edge by the strip, and one to the right its left edge.
-                val away = pager.getOffsetDistanceInPages(page)
-                val side = if (away < 0) Alignment.End else Alignment.Start
                 Box(Modifier.fillMaxWidth().height(PLAYER_HEIGHT), contentAlignment = Alignment.Center) {
-                    if (page < players.size) player(players[page], abs(away).coerceAtMost(1f), side) else apps()
+                    // How far the card is from showing: 0 in front, 1 a page off to the left.
+                    if (page == 0) player(abs(pager.getOffsetDistanceInPages(0)).coerceAtMost(1f)) else apps()
                 }
             }
-            // The edges are a hint, not a button: a tap there turns the page instead of
+            // The app row's edge is a hint, not a button: a tap there turns the page instead of
             // pressing whatever happens to sit under it.
-            @Composable
-            fun Edge(alignment: Alignment, width: Dp, to: Int) = Box(
-                Modifier.align(alignment).width(width).height(PLAYER_HEIGHT).pointerInput(to) {
-                    detectTapGestures { scope.launch { pager.animateScrollToPage(to) } }
+            if (pager.currentPage == 0) Box(
+                Modifier.align(Alignment.CenterEnd).width(PEEK).height(PLAYER_HEIGHT).pointerInput(Unit) {
+                    detectTapGestures { scope.launch { pager.animateScrollToPage(1) } }
                 },
             )
-            if (pager.currentPage > 0) Edge(Alignment.CenterStart, PEEK, pager.currentPage - 1)
-            if (pager.currentPage < pager.pageCount - 1) Edge(Alignment.CenterEnd, PEEK, pager.currentPage + 1)
         }
         Dots(pager.pageCount, pager.currentPage)
     }
@@ -1505,8 +1476,8 @@ private fun Dot(on: Boolean, size: Dp = 6.dp) {
  * is before the icon does. An app in front with nothing to play has Search in its place, when it's
  * [searchable]. A tap anywhere else opens [PlayerPanel].
  *
- * [small] runs from 0, the full strip, to 1, the round button an older player waits as. In between
- * the strip narrows toward [side], the edge nearest the page in front, and its contents give way
+ * [small] runs from 0, the full strip, to 1, a round button the size of an app pill. In between
+ * the strip narrows toward its right edge, the one by the app row, and its contents give way
  * to the app's icon.
  */
 @Composable
@@ -1519,7 +1490,6 @@ private fun PlayerCard(
     searchable: Boolean,
     onOpen: () -> Unit,
     small: Float = 0f,
-    side: Alignment.Horizontal = Alignment.Start,
 ) {
     val tint = playerTint(app, art)
     val name = app?.label ?: now.packageName
@@ -1533,14 +1503,14 @@ private fun PlayerCard(
         // taps, so a tap here is one that missed it.
         Surface(
             shape = RoundedCornerShape(height / 2), color = c.surfaceContainerHighest, contentColor = c.onSurface,
-            modifier = Modifier.align(if (side == Alignment.End) Alignment.CenterEnd else Alignment.CenterStart)
+            modifier = Modifier.align(Alignment.CenterEnd)
                 .width(lerp(full, PLAYER_SMALL, small)).height(height)
                 .semantics { role = Role.Button; onClick(open) { onOpen(); true } }
                 .pointerInput(onOpen) { detectTapGestures { onOpen() } },
         ) {
-            // The strip keeps its full width as it narrows, cut at the edge away from [side], so nothing in it squeezes.
+            // The strip keeps its full width as it narrows, cut at the left, so nothing in it squeezes.
             if (small < 0.5f) Row(
-                Modifier.wrapContentWidth(side, unbounded = true).width(full).alpha(1f - small * 2).padding(start = 12.dp, end = 12.dp),
+                Modifier.wrapContentWidth(Alignment.End, unbounded = true).width(full).alpha(1f - small * 2).padding(start = 12.dp, end = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (art != null) Cover(art, Modifier.size(48.dp).clip(MaterialTheme.shapes.small))

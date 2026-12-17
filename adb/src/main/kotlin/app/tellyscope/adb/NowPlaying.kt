@@ -45,8 +45,8 @@ data class NowPlaying(
         fun actions(dump: String): Long = pick(dump)?.second?.let { ACTIONS.find(it)?.groupValues?.get(1)?.toLongOrNull() } ?: 0L
 
         /**
-         * Every app playing or paused, one each, most recent first as the TV lists its sessions: the
-         * players behind the one in front, for the Remote's deck.
+         * Every app playing or paused, one each, most recent first as the TV lists its sessions, for
+         * [Remote.nowPlaying] to pick from.
          */
         fun all(dump: String): List<NowPlaying> =
             SESSION.split(dump).drop(1).mapNotNull(::session).distinctBy { it.packageName }
@@ -70,9 +70,13 @@ data class NowPlaying(
                 in PLAYING -> true
                 else -> return null
             }
+            val title = title(block)
+            // YouTube's home screen plays a preview through a session with no title, which says it plays
+            // and ignores Pause: the app counts as open with nothing to play.
+            if (title == null && pkg in PREVIEWS) return NowPlaying(pkg, null, playing = false, idle = true)
             // An app that lists no actions hasn't said, so Previous stays.
             val actions = ACTIONS.find(block)?.groupValues?.get(1)?.toLongOrNull() ?: 0L
-            return NowPlaying(pkg, title(block), playing, previous = actions == 0L || actions and SKIP_TO_PREVIOUS != 0L)
+            return NowPlaying(pkg, title, playing, previous = actions == 0L || actions and SKIP_TO_PREVIOUS != 0L)
         }
 
         /**
@@ -85,6 +89,9 @@ data class NowPlaying(
             val parts = m.groupValues[2].trimEnd().split(", ")
             return parts.dropLast(2).ifEmpty { parts.take(1) }.joinToString(", ").takeUnless { it.isBlank() || it == "null" }
         }
+
+        /** Apps whose session with no title is a home-screen preview, not something put on to play. */
+        private val PREVIEWS = setOf("com.google.android.youtube.tv")
 
         /** Each session starts with its owner; the stack's header comes before the first. */
         private val SESSION = Regex("""(?m)^\s*ownerPid=""")

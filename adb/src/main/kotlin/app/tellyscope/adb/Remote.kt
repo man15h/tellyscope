@@ -126,12 +126,11 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
     }
 
     /**
-     * The Remote's players, the main one first ([deck]): every app playing or paused, from its media
-     * session, or from its audio for an app whose session says nothing, and the app in front with
-     * nothing to play when it's one of [known] or has a session. Empty when nothing plays and no
-     * player is in front.
+     * The Remote's player ([main]): the app in front when it's one of [known] or has a session, with
+     * nothing to play if it has nothing, else the app playing or paused, from its media session, or
+     * from its audio for an app whose session says nothing. Null when nothing plays and no player is in front.
      */
-    suspend fun players(known: Set<String>): List<NowPlaying> {
+    suspend fun nowPlaying(known: Set<String>): NowPlaying? {
         val dump = session.shell(NowPlaying.COMMAND).output
         val sessions = NowPlaying.all(dump).toMutableList()
         if (sessions.none { it.playing }) audio()?.takeIf { a -> sessions.none { it.packageName == a.packageName } }?.let {
@@ -139,7 +138,7 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         }
         val front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
         val player = front != null && (front in known || front in NowPlaying.sessionApps(dump))
-        return deck(sessions, front, player)
+        return main(sessions, front, player)
     }
 
     /**
@@ -282,42 +281,15 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         const val MAX_TEXT = 200
 
         /**
-         * [players] in the Remote's order, the main one first: the app in front ([front]) when it's a
-         * player, with nothing to play if it has nothing ([frontPlays] says it's a player), else
-         * the one playing, else the most recent. The rest keep the TV's order, most recent first.
+         * The one of [players] the Remote shows: the app in front ([front]) when it's a player, with
+         * nothing to play if it has nothing ([frontPlays] says it's a player), else the one playing,
+         * else the most recent paused. An app with nothing to play only shows while it's in front.
          */
-        fun deck(players: List<NowPlaying>, front: String?, frontPlays: Boolean): List<NowPlaying> {
-            val main = players.firstOrNull { it.packageName == front }
+        fun main(players: List<NowPlaying>, front: String?, frontPlays: Boolean): NowPlaying? =
+            players.firstOrNull { it.packageName == front }
                 ?: front?.takeIf { frontPlays }?.let { NowPlaying(it, null, playing = false, idle = true) }
                 ?: players.firstOrNull { it.playing }
-                ?: players.firstOrNull()
-                ?: return emptyList()
-            return listOf(main) + players.filter { it.packageName != main.packageName }
-        }
-
-        /**
-         * [deck] with the players [seen] on earlier reads that have since left it, as Android's
-         * recents keep an app: YouTube drops its media session once another app is in front. One kept
-         * that way shows as it last did, paused. The main one stays first; the rest keep the order
-         * they were last seen in, and a player new to the deck goes nearest. At most [MAX_PLAYERS].
-         */
-        fun remembered(deck: List<NowPlaying>, seen: List<NowPlaying>): List<NowPlaying> {
-            val main = deck.firstOrNull() ?: return emptyList()
-            val live = deck.drop(1).associateBy { it.packageName }
-            val fresh = deck.drop(1).filter { p -> seen.none { it.packageName == p.packageName } }
-            val kept = seen.filter { it.packageName != main.packageName }.map { live[it.packageName] ?: it.copy(playing = false) }
-            return (listOf(main) + fresh + kept).take(MAX_PLAYERS)
-        }
-
-        /** The most players [remembered] keeps, the main one included. */
-        const val MAX_PLAYERS = 10
-
-        /**
-         * Players that ignore every key, from the remote or their media session, once another app has
-         * taken the sound, until their own Play button is pressed on the TV. One paused in the deck is
-         * only opened, so Play there brings it to front for that button: Spotify stays paused on the key.
-         */
-        val OPEN_ONLY = setOf("com.spotify.tv.android", "com.spotify.music")
+                ?: players.firstOrNull { !it.idle }
 
         /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
         private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
