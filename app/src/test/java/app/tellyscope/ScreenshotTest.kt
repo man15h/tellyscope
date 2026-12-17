@@ -1383,12 +1383,12 @@ class ScreenshotTest {
         compose.onNodeWithText("Lofi Girl – beats to relax").assertExists()
         compose.onNodeWithContentDescription("Play").assertExists()
         compose.onNodeWithContentDescription("Pause").assertDoesNotExist()
-        // Previous and Next live in the player, one tap on the strip away.
-        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
+        // The strip carries Previous and Next too, as Android's media strip does.
+        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
+        compose.onNodeWithContentDescription("Close the player").assertDoesNotExist()
         compose.onNodeWithText("Lofi Girl – beats to relax").performClick()
         compose.waitForIdle()
-        compose.onNodeWithText("Playing on", substring = true).assertExists()
-        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
+        compose.onNodeWithContentDescription("Close the player").assertExists()
     }
 
     @Test fun thePlayerSearchesOnlyAnAppThatTakesIt() {

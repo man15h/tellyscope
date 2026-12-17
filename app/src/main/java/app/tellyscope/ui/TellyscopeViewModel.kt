@@ -510,7 +510,9 @@ private const val ALERT_CLOSING_MS = 1_000L
 
 /** How often the open Remote asks the TV what it's playing. */
 private const val PLAYING_EVERY_MS = 3_000L
-/** How long the player card stays through reads with nothing playing: Next and Previous leave the app with no playing session for a few seconds. */
+/** How often it asks for [PLAYING_GAP_MS] after a media key. */
+private const val PLAYING_QUICK_MS = 600L
+/** How long the player card keeps its track through reads with nothing playing: Next and Previous leave the app with nothing for a few seconds. */
 private const val PLAYING_GAP_MS = 8_000L
 /** Reads of one title's art while the app sends none, one per [PLAYING_EVERY_MS]: an app can set the title before its art. */
 private const val ART_READS = 3
@@ -2712,24 +2714,33 @@ class TellyscopeViewModel(
         playingJob = viewModelScope.launch {
             var extras: Job? = null
             var seenAt = 0L
+            var quickUntil = 0L
             while (true) {
                 try {
                     val known = RemoteButtons.streamingApps(_state.value.device.apps, SharedLists.state.value.streaming).mapTo(HashSet()) { it.packageName }
                     val now = source.nowPlaying(id, known)
-                    if (now != null) seenAt = System.currentTimeMillis()
-                    // An empty read keeps the card for a while, so skipping a track doesn't hide it.
-                    if (now != null || System.currentTimeMillis() - seenAt >= PLAYING_GAP_MS) {
+                    // Skipping a track, the app has no session for a moment, or, in front, reads as open with
+                    // nothing to play (YouTube): either keeps the last track on the card for a while.
+                    val last = _state.value.nowPlaying[id]
+                    val gap = now == null || now.idle && last != null && !last.idle && last.packageName == now.packageName
+                    if (!gap) seenAt = System.currentTimeMillis()
+                    if (!gap || System.currentTimeMillis() - seenAt >= PLAYING_GAP_MS) {
                         _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
                     }
                     // In their own job: the art's push and VM start take seconds, and Play/Pause doesn't wait on them.
-                    if (now != null && extras?.isActive != true) extras = launch { readExtras(id, now) }
+                    if (now != null && !gap && extras?.isActive != true) extras = launch { readExtras(id, now) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
                     // A failed read keeps the last answer, as checkVolume does, so one hiccup doesn't hide the strip.
                 }
-                // A media key asks again once the app has had a moment to change its state.
-                if (withTimeoutOrNull(PLAYING_EVERY_MS) { playingPoke.receive() } != null) delay(400)
+                // A media key asks again once the app has had a moment to change its state, then keeps asking
+                // often for a while, so the next track's title shows as soon as the app has it.
+                val every = if (System.currentTimeMillis() < quickUntil) PLAYING_QUICK_MS else PLAYING_EVERY_MS
+                if (withTimeoutOrNull(every) { playingPoke.receive() } != null) {
+                    quickUntil = System.currentTimeMillis() + PLAYING_GAP_MS
+                    delay(400)
+                }
             }
         }
     }

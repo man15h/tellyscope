@@ -74,6 +74,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -208,6 +209,7 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.graphics.graphicsLayer
@@ -385,10 +387,14 @@ fun RemoteScreen(
     LaunchedEffect(opened == null) { if (opened == null) player = null }
     if (picking) OpenAppSheet(name(device), streamingApps, services, onOpen = { picking = false; actions.launch(Docked(it.packageName, it.label)) }, onDismiss = { picking = false })
 
+    // The handle and the sheet's insets sit inside the content, so the open player's dimming reaches every edge.
     ModalBottomSheet(
         onDismissRequest = actions.back,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        dragHandle = null,
+        contentWindowInsets = { WindowInsets(0) },
     ) { PlayerTransitions {
+        val insets = BottomSheetDefaults.modalWindowInsets
         // The sheet is its own window, so the text box's focus lives here, not in the screen's.
         val focus = LocalFocusManager.current
         // A tap on empty space puts the keyboard away once the finger lifts. Keys and buttons consume
@@ -413,9 +419,10 @@ fun RemoteScreen(
                 },
         ) {
             Column(
-                Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                Modifier.fillMaxSize().windowInsetsPadding(insets).padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                BottomSheetDefaults.DragHandle()
                 RemoteHeader(state, device, restart, screenOff, onRestartTap = { hidden = null }) {
                     // The mode button, left out while TalkBack keeps the D-pad. Its tip comes first, then Screen off's.
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -534,10 +541,10 @@ fun RemoteScreen(
             CompositionLocalProvider(LocalKeyHaptics provides state.keyHaptics) {
                 PlayerPanel(
                     opened, playingApp, art, live, actions.press,
-                    search = actions.search.takeIf { searchable }, typing = typing, onDismiss = { player = null },
+                    search = actions.search.takeIf { searchable }, typing = typing, insets = insets, onDismiss = { player = null },
                 )
             }
-            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+            SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(insets))
         }
     } }
 }
@@ -1534,7 +1541,7 @@ private fun PlayerCard(
                         }
                     }
                     // The strip is where a swipe to the apps starts, so these wait for the lift.
-                    else PlayerKeys(now, enabled, press, tint, visibility, key = 40.dp, play = 48.dp, gap = 0.dp, onLift = true)
+                    else PlayerKeys(now, enabled, press, tint, visibility, key = 48.dp, play = 48.dp, gap = 0.dp, onLift = true)
                 }
                 else Box(contentAlignment = Alignment.Center) {
                     if (app != null) AppIcon(app, Modifier.size(28.dp).alpha(small * 2 - 1))
@@ -1543,7 +1550,7 @@ private fun PlayerCard(
         }
     }
 }
-
+/** Previous, Play/Pause and Next, in the strip or the open player, all three the same size; Previous is dimmed for an app that says it doesn't take it. */
 /** Previous, Play/Pause and Next, in the strip or the open player; Previous is dimmed for an app that says it doesn't take it. */
 @Composable
 private fun PlayerKeys(
@@ -1562,14 +1569,14 @@ private fun PlayerKeys(
             RemoteKey.PREVIOUS, stringResource(R.string.remote_previous), enabled && now.previous, press, CircleShape, Color.Transparent,
             Modifier.shared(PLAYER_PREVIOUS, visibility).size(key).alpha(if (now.previous) 1f else 0.38f), onLift = onLift,
         ) {
-            Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipPrevious, null, Modifier.size(key / 2)) }
+            Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipPrevious, null, Modifier.size(key * 0.6f)) }
         }
         PlayPauseKey(now.playing, enabled, press, tint, play, onLift = onLift, modifier = Modifier.shared(PLAYER_PLAY, visibility))
         KeySurface(
             RemoteKey.NEXT, stringResource(R.string.remote_next), enabled, press, CircleShape, Color.Transparent,
             Modifier.shared(PLAYER_NEXT, visibility).size(key), onLift = onLift,
         ) {
-            Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipNext, null, Modifier.size(key / 2)) }
+            Box(contentAlignment = Alignment.Center) { Icon(RemoteIcons.SkipNext, null, Modifier.size(key * 0.6f)) }
         }
     }
 }
@@ -1592,6 +1599,7 @@ private fun BoxScope.PlayerPanel(
     press: suspend (RemoteKey) -> Boolean,
     search: ((String) -> UiText?)?,
     typing: Boolean,
+    insets: WindowInsets,
     onDismiss: () -> Unit,
 ) {
     // The last player opened, so the panel still has something to show while it shrinks away.
@@ -1608,7 +1616,7 @@ private fun BoxScope.PlayerPanel(
     AnimatedVisibility(
         open,
         // With the keyboard up it sits on the keyboard, only as tall as what it holds: the cover gives way.
-        Modifier.align(Alignment.BottomCenter).imePadding().then(if (typing) Modifier else Modifier.fillMaxHeight(0.5f))
+        Modifier.align(Alignment.BottomCenter).windowInsetsPadding(insets).imePadding().then(if (typing) Modifier else Modifier.fillMaxHeight(0.5f))
             .padding(horizontal = 16.dp).padding(bottom = 16.dp),
         enter = fadeIn(), exit = fadeOut(),
     ) {
@@ -1660,7 +1668,7 @@ private fun BoxScope.PlayerPanel(
                     }
                     if (!p.idle) {
                         Spacer(Modifier.height(12.dp))
-                        PlayerKeys(p, enabled, press, tint, visibility, key = 56.dp, play = 64.dp, gap = 24.dp)
+                        PlayerKeys(p, enabled, press, tint, visibility, key = 64.dp, play = 64.dp, gap = 24.dp)
                     }
                     if (search != null) {
                         Spacer(Modifier.height(12.dp))
