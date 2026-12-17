@@ -52,8 +52,11 @@ data class NowPlaying(
          */
         fun keysReachPlayer(dump: String): Boolean {
             val button = BUTTON.find(dump) ?: return true
-            return button.groupValues[1] == pick(dump)?.first?.packageName
+            return button.groupValues[1] == player(dump)
         }
+
+        /** The app whose session [actions] reads, or null when nothing plays. */
+        fun player(dump: String): String? = pick(dump)?.first?.packageName
 
         /**
          * Every app playing or paused, one each, most recent first as the TV lists its sessions, for
