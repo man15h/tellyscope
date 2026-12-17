@@ -1248,7 +1248,7 @@
     <string name="access_back_to_tv">টিভির পেজে ফিরে যান</string>
     <string name="access_checking">যাচাই করা হচ্ছে…</string>
 
-    <string name="settings_share_text">এইমাত্র একটা ফ্রি অ্যাপ পেলাম, ফোন থেকেই টিভির বাজে অ্যাপ আর বিজ্ঞাপন সরিয়ে দেয়, আবার কাস্ট করা, অ্যাপ সাইডলোড করা আর ফাইল পাঠানোও যায়। Google TV, Android TV আর Fire TV-তে চলে। %1$s</string>
+    <string name="settings_share_text">এইমাত্র একটা ফ্রি অ্যাপ পেলাম, ফোন থেকেই টিভির বাজে অ্যাপ আর বিজ্ঞাপন সরিয়ে দেয়, আবার কাস্ট করা আর অ্যাপ সাইডলোড করাও যায়। Google TV, Android TV আর Fire TV-তে চলে। %1$s</string>
     <string name="settings_title">সেটিংস</string>
     <string name="settings_back_to_tv">টিভির পেজে ফিরে যান</string>
     <string name="settings_check_updates">আপডেট আছে কি না দেখুন</string>
