@@ -1415,7 +1415,7 @@ private fun ServiceRow(
 private val PEEK = 24.dp
 private val PEEK_GAP = 8.dp
 private val PLAYER_HEIGHT = 72.dp
-/** A player behind the main one: a round button the height of the app pills, shown whole. */
+/** A player behind the main one: a round button the height of the app pills, its edge peeking in. */
 private val PLAYER_SMALL = 48.dp
 
 /** The page dots under the strip, gap included. */
@@ -1425,7 +1425,7 @@ private val DOTS_HEIGHT = 14.dp
  * The bottom row while the TV has a player, laid out like Android's recents: [players] oldest
  * first, the main one last and showing, so older ones are a swipe to the left and the app row a
  * swipe to the right, exactly as it is when nothing plays. An older player waits as a round button
- * with its app's icon; the app row's edge peeks in, and dots under them say where the row is. While
+ * with its app's icon; its edge and the app row's peek in, and dots under them say where the row is. While
  * a swipe moves the row, the player coming in grows into the strip and the one going out shrinks
  * back to its button, following the finger. A swipe only browses; a key on a strip switches the TV to it.
  */
@@ -1439,8 +1439,9 @@ private fun PlayerDeck(players: List<NowPlaying>, player: @Composable (NowPlayin
     var atApps by remember { mutableStateOf(false) }
     LaunchedEffect(pager) { snapshotFlow { pager.settledPage }.collect { atApps = it == pager.pageCount - 1 } }
     LaunchedEffect(players.last().packageName, players.size) { pager.scrollToPage(if (atApps) players.size else main) }
-    // The button to the left shows whole; with no older player there's nothing there, so the strip starts at the edge.
-    val left = if (players.size > 1) PLAYER_SMALL else 0.dp
+    // The strip keeps the app row's width: an older player only peeks in from the left, and with none
+    // there's nothing there, so the strip starts at the edge.
+    val left = if (players.size > 1) PEEK else 0.dp
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth()) {
             HorizontalPager(
@@ -1465,7 +1466,7 @@ private fun PlayerDeck(players: List<NowPlaying>, player: @Composable (NowPlayin
                     detectTapGestures { scope.launch { pager.animateScrollToPage(to) } }
                 },
             )
-            if (pager.currentPage > 0) Edge(Alignment.CenterStart, maxOf(left, PEEK), pager.currentPage - 1)
+            if (pager.currentPage > 0) Edge(Alignment.CenterStart, PEEK, pager.currentPage - 1)
             if (pager.currentPage < pager.pageCount - 1) Edge(Alignment.CenterEnd, PEEK, pager.currentPage + 1)
         }
         Dots(pager.pageCount, pager.currentPage)
