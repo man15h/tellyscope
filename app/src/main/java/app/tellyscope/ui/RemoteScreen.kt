@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -1483,10 +1484,12 @@ private fun Dots(count: Int, current: Int) {
 
 private const val MAX_DOTS = 5
 
+/** A page's dot; the lit one stretches into a pill, so the page showing stands out by its shape too. */
 @Composable
 private fun Dot(on: Boolean, size: Dp = 6.dp) {
     val c = MaterialTheme.colorScheme
-    Box(Modifier.size(size).clip(CircleShape).background(if (on) c.primary else c.outlineVariant))
+    val width by animateDpAsState(if (on) size * 3 else size, label = "dot")
+    Box(Modifier.width(width).height(size).clip(CircleShape).background(if (on) c.primary else c.outlineVariant))
 }
 
 /**
