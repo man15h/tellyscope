@@ -3,7 +3,7 @@ package app.tellyscope.adb
 
 /**
  * What the TV is playing, from its media sessions or its audio: the app ([packageName]), a [title] when the app
- * gives one, and whether it's [playing] or paused. [idle]: the app is in front with nothing to play,
+ * gives one, its [artist] when it names one, and whether it's [playing] or paused. [idle]: the app is in front with nothing to play,
  * for its Search. [previous] is false when the app says it doesn't take Previous. Nothing else is
  * read here: no length, and the cover art comes from [ArtHelper].
  */
@@ -13,6 +13,7 @@ data class NowPlaying(
     val playing: Boolean,
     val idle: Boolean = false,
     val previous: Boolean = true,
+    val artist: String? = null,
 ) {
     companion object {
         /** `dumpsys media_session`, which the shell user may read on every Android TV and Fire TV. */
@@ -70,24 +71,27 @@ data class NowPlaying(
                 in PLAYING -> true
                 else -> return null
             }
-            val title = title(block)
+            val (title, artist) = description(block)
             // YouTube's home screen plays a preview through a session with no title, which says it plays
             // and ignores Pause: the app counts as open with nothing to play.
             if (title == null && pkg in PREVIEWS) return NowPlaying(pkg, null, playing = false, idle = true)
             // An app that lists no actions hasn't said, so Previous stays.
             val actions = ACTIONS.find(block)?.groupValues?.get(1)?.toLongOrNull() ?: 0L
-            return NowPlaying(pkg, title, playing, previous = actions == 0L || actions and SKIP_TO_PREVIOUS != 0L)
+            return NowPlaying(pkg, title, playing, previous = actions == 0L || actions and SKIP_TO_PREVIOUS != 0L, artist = artist)
         }
 
         /**
-         * The title from `description=`, which is the title, subtitle and description joined by
-         * `", "`. A title can hold a comma itself, so everything before the last two parts is the title.
+         * The title and artist from `description=`, which is the title, subtitle and description joined by
+         * `", "`. A title can hold a comma itself, so everything before the last two parts is the title,
+         * and the subtitle, the artist or channel, is the one before last.
          */
-        private fun title(block: String): String? {
-            val m = METADATA.find(block) ?: return null
-            if (m.groupValues[1].toIntOrNull() == 0) return null
+        private fun description(block: String): Pair<String?, String?> {
+            val m = METADATA.find(block) ?: return null to null
+            if (m.groupValues[1].toIntOrNull() == 0) return null to null
             val parts = m.groupValues[2].trimEnd().split(", ")
-            return parts.dropLast(2).ifEmpty { parts.take(1) }.joinToString(", ").takeUnless { it.isBlank() || it == "null" }
+            fun String.named() = takeUnless { it.isBlank() || it == "null" }
+            val title = parts.dropLast(2).ifEmpty { parts.take(1) }.joinToString(", ").named()
+            return title to parts.takeIf { it.size >= 3 }?.let { it[it.size - 2].named() }
         }
 
         /** Apps whose session with no title is a home-screen preview, not something put on to play. */
