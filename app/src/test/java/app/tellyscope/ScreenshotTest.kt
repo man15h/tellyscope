@@ -186,14 +186,14 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+/** The README gallery's phone: a Pixel 2 XL, 411 x 823 dp. */
+private const val PIXEL_2_XL = "w411dp-h823dp-xxhdpi"
+
 /**
  * Renders each screen on fixed fake data. `./gradlew :app:recordRoborazziDebug`
  * writes PNGs to app/build/outputs/roborazzi; `verifyRoborazziDebug` diffs them.
  * Dynamic color is off so the branded fallback scheme is what gets reviewed.
  */
-/** The README gallery's phone: a Pixel 2 XL, 1440 x 2880 px at 560 dpi. */
-private const val PIXEL_2_XL = "w411dp-h823dp-xxhdpi"
-
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
