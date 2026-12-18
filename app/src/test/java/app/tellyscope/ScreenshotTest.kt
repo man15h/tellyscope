@@ -191,6 +191,9 @@ import org.robolectric.annotation.GraphicsMode
  * writes PNGs to app/build/outputs/roborazzi; `verifyRoborazziDebug` diffs them.
  * Dynamic color is off so the branded fallback scheme is what gets reviewed.
  */
+/** The README gallery's phone: a Pixel 2 XL, 1440 x 2880 px at 560 dpi. */
+private const val PIXEL_2_XL = "w411dp-h823dp-xxhdpi"
+
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
@@ -1851,6 +1854,7 @@ class ScreenshotTest {
         )
     }
 
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_debloat() {
         shot("20_readme_debloat") { DebloatScreen(readmeLists(), {}, { _, _ -> }, {}) }
         compose.onNodeWithText("Disable 4 apps").assertIsEnabled()
@@ -1900,6 +1904,7 @@ class ScreenshotTest {
     }
 
     // The Tweaks tab opens on the Home screen card: Google TV's own launcher is Home, nothing added yet.
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_tweaks() {
         val tweaks = TvTweaks(dnsHost = TvSettings.ADGUARD, animationScale = null)
         shot("29_readme_tweaks") { DeviceTabsScreen(deviceState { copy(tweaks = tweaks, apps = listOf(stockHome, playStore) + apps) }, DeviceActions(), startTab = TvTab.Tweaks) }
@@ -1926,6 +1931,7 @@ class ScreenshotTest {
     }
 
     // Make Home on Projectivy: the confirm says the TV's own launcher is the only one turned off.
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_home() {
         shot("30_readme_home", screen = true) { DeviceTabsScreen(homeState(home = false, pending = "com.spocky.projengmenu" to Action.Home), DeviceActions(), startTab = TvTab.Tweaks) }
         compose.onNodeWithText(Copy.makeHomeTitle("Projectivy Launcher").text()).assertExists()
@@ -1937,6 +1943,7 @@ class ScreenshotTest {
         copy(snapshot = recent.last(), recent = recent)
     }
     private fun advancedTab(label: String) = { compose.onAllNodes(hasText(label) and hasClickAction()).onFirst().performClick(); Unit }
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_thisTv() = shot("31_readme_this_tv") { AdvancedScreen(readmeAdvanced(), back = {}) }
 
     // The game controller, sideways over the whole screen, on a TV that took the virtual gamepad.
@@ -1967,6 +1974,7 @@ class ScreenshotTest {
     }
 
     // Shell after three read-only commands.
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_shell() {
         val xgimiApps = runBlocking { fake.apps(xgimi.ip) }.map { it.packageName }.filter { it.startsWith("com.xgimi.") }.sorted()
         val replies = linkedMapOf(
@@ -2056,10 +2064,45 @@ class ScreenshotTest {
         compose.onNodeWithText(Copy.KEEP_WARNING.text(), substring = true).assertExists()
     }
 
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_send() = shot("25_readme_send", screen = true) {
         val t = TransferUi("family-trip-2025.mp4", toTv = true, folder = TvFolder.MOVIES, progress = Progress(486_000_000, 812_000_000))
         DeviceTabsScreen(deviceState { copy(transfer = t) }, DeviceActions())
     }
+
+    // The rest of the gallery at the Pixel 2 XL's size: the TV page with Cast, the Remote playing
+    // and its player, an app file in Files, the TV page in Arabic, and Who has access.
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_tvPage() = shot("40_readme_tv_page") { DeviceTabsScreen(deviceState(), DeviceActions()) }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_playing() = shot("41_readme_playing", screen = true) { RemoteScreen(playingState(art = sampleCover), RemoteActions()) }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_player() = shot("42_readme_player", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(art = sampleCover), RemoteActions())
+    }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_installFile() {
+        val files = listOf(
+            TvFile(smartTube, 42_800_000, now - 2 * 3_600_000L),
+            TvFile("subtitles.srt", 61_000, now - 40 * 60_000L),
+            TvFile("holiday-2025.mp4", 812_000_000, now - 3 * 86_400_000L),
+        )
+        // The sheet slides up only on a running clock, as in readme_mediaSheet.
+        val tap = { compose.onNodeWithText(smartTube).performClick(); compose.mainClock.autoAdvance = true; compose.waitForIdle() }
+        shot("43_readme_install_file", screen = true, before = tap) {
+            DeviceTabsScreen(deviceState { copy(files = FilesUi(TvFolder.DOWNLOAD, files)) }, DeviceActions(), startTab = TvTab.Files)
+        }
+        compose.onNodeWithText("Install on TV").assertExists()
+    }
+
+    @Config(qualifiers = "ar-$PIXEL_2_XL")
+    @Test fun readme_arabic() = shot("44_readme_arabic") { DeviceTabsScreen(deviceState(), DeviceActions()) }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_access() = accessScreen("45_readme_access", false, null)
 
     // Connected devices and the access warning (0.9): the cards on their own, then the TV page with
     // both, then Who has access and each step of Remove all other access.
