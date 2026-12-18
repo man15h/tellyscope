@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tellyscope: free your TV from tracking and bloat</title>
-<meta name="description" content="Free your TV from tracking and bloat. An open source app for your Android TV. Side load apps your TV&#39;s store doesn&#39;t carry, send files from your phone, and see which apps use data and where they connect.">
+<title>Tellyscope: Ultimate TV Companion</title>
+<meta name="description" content="A free, open source Android app for your Android TV, Google TV or Fire TV. Debloat it and block ads, cast to it, use your phone as the remote, send files, sideload apps and see what every app is doing.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="logo/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
@@ -10,8 +10,8 @@
 <!-- Link previews (Reddit, WhatsApp, Slack, X…). Crawlers ignore relative image paths, so the URLs are absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tellyscope">
-<meta property="og:title" content="Tellyscope: free your TV from tracking and bloat">
-<meta property="og:description" content="An open source app for your Android TV. Side load apps, send files from your phone, and see which apps use data and where they connect. No root, no tracking.">
+<meta property="og:title" content="Tellyscope: Ultimate TV Companion">
+<meta property="og:description" content="A free, open source Android app for your Android TV, Google TV or Fire TV. Debloat it and block ads, cast to it, use your phone as the remote, send files, sideload apps and see what every app is doing.">
 <meta property="og:url" content="https://man15h.github.io/tellyscope/">
 <meta property="og:image" content="https://man15h.github.io/tellyscope/site/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -19,8 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tellyscope: free your TV from tracking and bloat. Two phone screens show a TV's status page and its Debloat list.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tellyscope: free your TV from tracking and bloat">
-<meta name="twitter:description" content="An open source app for your Android TV. Side load apps, send files from your phone, and see which apps use data and where they connect. No root, no tracking.">
+<meta name="twitter:title" content="Tellyscope: Ultimate TV Companion">
+<meta name="twitter:description" content="A free, open source Android app for your Android TV, Google TV or Fire TV. Debloat it and block ads, cast to it, use your phone as the remote, send files, sideload apps and see what every app is doing.">
 <meta name="twitter:image" content="https://man15h.github.io/tellyscope/site/og-image.png">
 <meta name="twitter:image:alt" content="Tellyscope: free your TV from tracking and bloat. Two phone screens show a TV's status page and its Debloat list.">
 <link rel="preload" href="site/google-sans-flex-text.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,15 +53,14 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 :root[data-theme="dark"] .sun, :root:not([data-theme="dark"]) .moon { display: none; }
 .hero { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 48px; min-height: calc(100vh - 84px); padding: 24px 0 48px; }
 .eyebrow { font-size: 22px; font-weight: 560; color: var(--pri); }
-h1 { margin: 12px 0 0; font-family: "GSF Display", "GSF Text", system-ui, sans-serif; font-size: 72px; line-height: 1.1; font-weight: 640; letter-spacing: -.025em; }
+h1 { margin: 12px 0 0; text-wrap: balance; font-family: "GSF Display", "GSF Text", system-ui, sans-serif; font-size: 72px; line-height: 1.1; font-weight: 640; letter-spacing: -.025em; }
 .lead { margin: 24px 0 0; font-size: 22px; line-height: 1.35; font-weight: 420; color: var(--sub); max-width: 26em; }
 .cta { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 999px; font-size: 18px; font-weight: 560; text-decoration: none; }
 .btn.pri { background: var(--pri); color: var(--onpri); }
 .btn.ton { background: var(--tint); color: var(--pri); }
-.cta .br { flex-basis: 100%; height: 0; }
 .btn.sm { height: 44px; padding: 0 18px; font-size: 15px; }
-.alt { margin-top: 14px; font-size: 15px; color: var(--sub); } .alt a { color: var(--pri); font-weight: 560; }
+.alt { margin-top: 20px; font-size: 16px; color: var(--sub); } .alt a { color: var(--pri); font-weight: 560; text-decoration: none; white-space: nowrap; } .alt a:hover { text-decoration: underline; }
 .note { margin-top: 10px; font-size: 15px; color: var(--sub); } .note span { white-space: nowrap; }
 /* The demo is our own thumbnail until tapped; only then does the YouTube player (no-cookie) load. */
 .video { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: var(--tint); box-shadow: var(--shadow); }
@@ -96,11 +95,11 @@ h1 { margin: 12px 0 0; font-family: "GSF Display", "GSF Text", system-ui, sans-s
 <main class="hero">
 <div>
 <div class="eyebrow">Meet Tellyscope.</div>
-<h1>Free your TV from tracking and bloat.</h1>
-<p class="lead">An open source app for your Android TV. Side load apps your TV's store doesn't carry, send files from your phone, and see which apps use data and where they connect.</p>
-<div class="cta"><a class="btn pri" id="apk" href="https://github.com/man15h/tellyscope/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg><span>Download APK</span></a><i class="br"></i><a class="btn ton" href="obtainium://add/https://github.com/man15h/tellyscope"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 2a7 7 0 0 1 6.9 6H15a3 3 0 0 0-6 0H5.1A7 7 0 0 1 12 5zm0 14a7 7 0 0 1-6.9-6H9a3 3 0 0 0 6 0h3.9A7 7 0 0 1 12 19z"/></svg>Obtainium</a><a class="btn ton" href="https://rookieenough.github.io/Orion-Data/redirect.html?id=tellyscope&amp;icon=https%3A%2F%2Fraw.githubusercontent.com%2Fman15h%2Ftellyscope%2Fmain%2Fdocs%2Flogo%2Ficon.svg"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 3 12 10.5H3z"/><rect x="13" y="13" width="8" height="8" rx="2"/><circle cx="7.5" cy="17" r="4"/></svg>Orion Store</a></div>
-<div class="alt">From GitHub Releases. Don't have Obtainium? <a href="https://github.com/ImranR98/Obtainium/releases/latest">Get it here</a>.</div>
-<div class="note"><span>Free and open source</span> · <span>Under 5 MB</span> · <span>No root</span> · <span>No tracking</span></div>
+<h1>Ultimate TV Companion</h1>
+<p class="lead">A free, open source Android app for your Android TV, Google TV or Fire TV. Debloat it and block ads, cast to it, use your phone as the remote, send files, sideload apps and see what every app is doing.</p>
+<div class="cta"><a class="btn pri" href="https://play.google.com/store/apps/details?id=app.tellyscope"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 2.6 13.4 12l-8.9 9.4c-.3-.2-.5-.6-.5-1V3.6c0-.4.2-.8.5-1zm10.1 8.1 2.4-2.6L6.6 2.2zm0 2.6L6.6 21.8l10.4-5.9zm3.6-4.5L15.6 12l2.6 3.2 2.6-1.5c.9-.5.9-1.9 0-2.4z"/></svg><span>Get it on Google Play</span></a></div>
+<div class="alt">Or get the APK: <a id="apk" href="https://github.com/man15h/tellyscope/releases/latest"><span>Download APK</span></a> · <a href="obtainium://add/https://github.com/man15h/tellyscope">Obtainium</a> · <a href="https://rookieenough.github.io/Orion-Data/redirect.html?id=tellyscope&amp;icon=https%3A%2F%2Fraw.githubusercontent.com%2Fman15h%2Ftellyscope%2Fmain%2Fdocs%2Flogo%2Ficon.svg">Orion Store</a></div>
+<div class="note"><span>Under 5 MB</span> · <span>No root</span> · <span>No tracking</span></div>
 </div>
 <a class="video" id="demo" href="https://youtu.be/N_PeDw5GiCc" aria-label="Play the demo video"><img src="site/demo-thumb.webp" alt="" width="1280" height="720" fetchpriority="high"></a>
 </main>
@@ -116,7 +115,7 @@ btn.onclick = () => {
 };
 paint();
 
-// The button works as a link to the latest release without JS; with it, it points straight at the release's APK.
+// Without JS the APK link opens the latest release; with it, it points straight at the release's APK.
 fetch('https://api.github.com/repos/man15h/tellyscope/releases/latest')
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(rel => {
