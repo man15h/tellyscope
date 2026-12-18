@@ -6,7 +6,7 @@ Debloat your Android TV, install apps, and browse and transfer files on it, all 
   <img src="https://img.shields.io/badge/size-under%205%20MB-00696B" alt="Under 5 MB">
   <img src="https://img.shields.io/badge/tracking-none-00696B" alt="No tracking">
   <img src="https://img.shields.io/badge/root-not%20needed-00696B" alt="No root">
-  <img src="https://img.shields.io/badge/languages-8-00696B" alt="8 languages">
+  <img src="https://img.shields.io/badge/languages-11-00696B" alt="11 languages">
   <img src="https://img.shields.io/badge/license-GPL--3.0-00696B" alt="GPL-3.0">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/man15h/tellyscope?color=00696B&label=release" alt="Latest release"></a>
 </p>
