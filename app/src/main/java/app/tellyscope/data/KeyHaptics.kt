@@ -7,7 +7,8 @@ import java.util.Properties
 
 /**
  * The Remote's own settings, kept in [file]: whether a key press vibrates (on until the user turns
- * it off), whether the Screen off and mode tips have been shown, and which [RemotePad] takes the D-pad's place.
+ * it off), whether the Screen off and mode tips have been shown, which [RemotePad] takes the D-pad's place,
+ * and whether the TVs stay connected in the background.
  */
 /** What sits in the D-pad's place on the Remote; [key] is how it's kept, none for the D-pad. */
 enum class RemotePad(val key: String?) {
@@ -40,6 +41,12 @@ class KeyHaptics(private val file: File) {
     var pad: RemotePad
         get() = RemotePad.entries.firstOrNull { it.key != null && it.key == props().getProperty("pad") } ?: RemotePad.DPAD
         set(pad) = store { if (pad.key != null) setProperty("pad", pad.key) else remove("pad") }
+
+    /** The TVs stay connected after the user leaves the app, held by a foreground service ([KeepConnectedService]). Off until the user turns it on. */
+    @get:Synchronized @set:Synchronized
+    var keepConnected: Boolean
+        get() = props().getProperty("keepConnected") == "true"
+        set(on) = store { if (on) setProperty("keepConnected", "true") else remove("keepConnected") }
 
     private fun store(change: Properties.() -> Unit) {
         val p = props().apply(change)

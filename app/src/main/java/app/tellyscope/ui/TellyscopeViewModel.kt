@@ -426,6 +426,8 @@ data class UiState(
     val newer: List<Changelog.Release>? = emptyList(),
     /** A Remote key press vibrates. */
     val keyHaptics: Boolean = true,
+    /** The TVs stay connected after leaving the app (a notification shows while it's on). */
+    val keepConnected: Boolean = false,
     /** The TVs whose picture the Remote turned off. */
     val screenOff: Set<String> = emptySet(),
     /** The Remote's Screen off button explains itself, the first time only. */
@@ -691,7 +693,7 @@ class TellyscopeViewModel(
             viewModelScope.launch(Dispatchers.IO) { _state.update { it.copy(checkUpdates = u.enabled, alphaBuild = u.alpha) } }
         }
         keyHaptics?.let { k ->
-            viewModelScope.launch(Dispatchers.IO) { _state.update { it.copy(keyHaptics = k.on, screenOffTip = !k.screenOffTipSeen, modeTip = !k.modeTipSeen, pad = k.pad) } }
+            viewModelScope.launch(Dispatchers.IO) { _state.update { it.copy(keyHaptics = k.on, keepConnected = k.keepConnected, screenOffTip = !k.screenOffTipSeen, modeTip = !k.modeTipSeen, pad = k.pad) } }
         }
         gates?.let { g ->
             viewModelScope.launch(Dispatchers.IO) { _state.update { it.copy(debloatGate = DEBLOAT_GATE !in g.folded()) } }
@@ -756,6 +758,8 @@ class TellyscopeViewModel(
         if (!paused) return
         paused = false
         source.pause(false)
+        // The notification's Turn off changes it while the app is away.
+        keyHaptics?.let { k -> viewModelScope.launch(Dispatchers.IO) { _state.update { it.copy(keepConnected = k.keepConnected) } } }
         startTick()
         if (scanOnResume) rescan()
         if (playingWanted) readPlaying()
@@ -2551,6 +2555,12 @@ class TellyscopeViewModel(
     fun setKeyHaptics(on: Boolean) {
         _state.update { it.copy(keyHaptics = on) }
         viewModelScope.launch(Dispatchers.IO) { keyHaptics?.on = on }
+    }
+
+    /** Keep the TVs connected after the app is left; MainActivity runs or stops the service that holds them. */
+    fun setKeepConnected(on: Boolean) {
+        _state.update { it.copy(keepConnected = on) }
+        viewModelScope.launch(Dispatchers.IO) { keyHaptics?.keepConnected = on }
     }
 
     /** What the Remote shows in the D-pad's place, kept for this phone. */

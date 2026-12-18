@@ -44,7 +44,6 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import app.tellyscope.adb.AppFacts
 import app.tellyscope.adb.Connector
 import app.tellyscope.adb.StatsProfile
-import app.tellyscope.data.AdbDeviceSource
 import app.tellyscope.data.AndroidPhoneStorage
 import app.tellyscope.data.Device
 import app.tellyscope.data.DeviceState
@@ -53,6 +52,7 @@ import app.tellyscope.data.FoldBook
 import app.tellyscope.data.SeenBook
 import app.tellyscope.data.UiText
 import app.tellyscope.data.KeyHaptics
+import app.tellyscope.data.KeptSource
 import app.tellyscope.ui.AccessActions
 import app.tellyscope.ui.AccessScreen
 import app.tellyscope.ui.AdvancedScreen
@@ -124,7 +124,7 @@ class MainActivity : ComponentActivity() {
                             factory = viewModelFactory {
                                 initializer {
                                     TellyscopeViewModel(
-                                        scenario?.let(::FakeDeviceSource) ?: AdbDeviceSource(applicationContext),
+                                        scenario?.let(::FakeDeviceSource) ?: KeptSource.get(applicationContext, KeyHaptics(File(filesDir, "remote.properties")).keepConnected),
                                         AndroidPhoneStorage(applicationContext),
                                         // The Play build has none: Play updates it (Store.kt, per flavor).
                                         updates = if (scenario != null) null else updates(applicationContext, installedVersion()),
@@ -224,6 +224,15 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
             onRelease = { vm.updateLater(); runCatching { browser.openUri(u.url) } },
             onCancel = vm::updateLater,
         )
+    }
+
+    // The service that holds the connections runs while the setting is on; started here, with the app on screen.
+    val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(state.keepConnected) {
+        KeepConnectedService.set(context, state.keepConnected)
+        if (state.keepConnected && Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, "android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED
+        ) notifications.launch("android.permission.POST_NOTIFICATIONS")
     }
 
     // On every return to the app, not just a cold start; the check itself enforces the interval.
@@ -344,6 +353,8 @@ fun TellyscopeApp(vm: TellyscopeViewModel) {
             onCheckUpdates = vm::setCheckUpdates,
             keyHaptics = state.keyHaptics,
             onKeyHaptics = vm::setKeyHaptics,
+            keepConnected = state.keepConnected,
+            onKeepConnected = vm::setKeepConnected,
             onReport = { vm.openReport(ReportKind.Problem) },
             onWhatsNew = { whatsNew = true },
             back = { settings = false },

@@ -1191,6 +1191,12 @@
     <string name="settings_check_updates_release">Her 30 dakikada bir GitHub\'a daha yeni bir Tellyscope çıkıp çıkmadığını sorar. Hiçbir şey indirilmez.</string>
     <string name="settings_key_haptics">Tuşa basınca titreşim</string>
     <string name="settings_key_haptics_text">Kumanda\'daki her tuş için kısa bir titreşim.</string>
+    <string name="settings_keep_connected">Arka planda bağlı kal</string>
+    <string name="settings_keep_connected_text">Uygulamadan çıktıktan sonra da TV\'lerin bağlı kalır. Açıkken bir bildirim gösterilir.</string>
+    <string name="keep_title">Tellyscope TV\'lerinizi bağlı tutuyor</string>
+    <string name="keep_text">Uygulamayı açmak için dokunun.</string>
+    <string name="keep_turn_off">Kapat</string>
+    <string name="keep_channel">Bağlantı</string>
     <string name="settings_report">Sorun bildir</string>
     <string name="settings_report_text">Tellyscope\'un GitHub sayfasında bir sorun kaydı açar. Metni önce siz görürsünüz.</string>
     <string name="settings_share_hint">Birine Tellyscope\'un Play Store bağlantısını gönderin.</string>

@@ -1185,6 +1185,12 @@
     <string name="settings_check_updates_release">हर 30 मिनट में GitHub से पूछें कि Tellyscope का नया वर्शन आया है या नहीं। कुछ भी डाउनलोड नहीं होता।</string>
     <string name="settings_key_haptics">बटन दबाने पर वाइब्रेट करें</string>
     <string name="settings_key_haptics_text">रिमोट के हर बटन पर हल्का-सा वाइब्रेशन।</string>
+    <string name="settings_keep_connected">बैकग्राउंड में कनेक्टेड रहें</string>
+    <string name="settings_keep_connected_text">ऐप से बाहर निकलने के बाद भी आपके टीवी कनेक्टेड रहते हैं। चालू रहने पर एक नोटिफ़िकेशन दिखता है।</string>
+    <string name="keep_title">Tellyscope आपके टीवी को कनेक्टेड रखे हुए है</string>
+    <string name="keep_text">ऐप खोलने के लिए टैप करें।</string>
+    <string name="keep_turn_off">बंद करें</string>
+    <string name="keep_channel">कनेक्शन बनाए रखें</string>
     <string name="settings_report">समस्या की शिकायत करें</string>
     <string name="settings_report_text">Tellyscope के GitHub पर एक issue खुलता है। भेजने से पहले आप टेक्स्ट देख सकते हैं।</string>
     <string name="settings_share_hint">किसी को Tellyscope का Play Store लिंक भेजें।</string>
