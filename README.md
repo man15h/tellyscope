@@ -38,14 +38,14 @@ Play keeps this build updated, so it has no in-app update check, and it doesn't 
   </tr>
   <tr>
     <td><img src="docs/screenshots/install-file.png" alt="An app file tapped in the TV's Download folder: its sheet offers Install on TV, Save to your phone and, in red, Delete on TV"></td>
-    <td><img src="docs/screenshots/arabic.png" alt="The TV's page in Arabic, laid out right to left"></td>
     <td><img src="docs/screenshots/tweaks.png" alt="Tweaks: the Home screen card with Google TV Home as Current and Change home screen, then ad-blocking Private DNS on, faster animations and clear caches"></td>
+    <td><img src="docs/screenshots/choose-launcher.png" alt="Choose a home screen: Projectivy Launcher picked, with a screenshot of its home screen, then FLauncher, and Get it from Play Store"></td>
     <td><img src="docs/screenshots/home.png" alt="Make Projectivy Launcher the home screen: the confirm says Google TV Home, the TV's built-in launcher, is the only one ever turned off"></td>
   </tr>
   <tr>
     <td align="center"><sub>Install apps, from your phone or the TV</sub></td>
-    <td align="center"><sub>In 11 languages</sub></td>
     <td align="center"><sub>Block ads, tweak the TV, add a launcher</sub></td>
+    <td align="center"><sub>See a launcher before you pick it</sub></td>
     <td align="center"><sub>Change the home screen</sub></td>
   </tr>
   <tr>

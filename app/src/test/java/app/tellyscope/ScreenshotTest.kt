@@ -128,6 +128,9 @@ import app.tellyscope.ui.GameController
 import app.tellyscope.ui.RestoreDialog
 import app.tellyscope.ui.PermissionScreen
 import app.tellyscope.ui.PlayerActions
+import app.tellyscope.ui.LauncherActions
+import app.tellyscope.ui.LauncherFlow
+import app.tellyscope.ui.LauncherScreen
 import app.tellyscope.ui.PlayerDialog
 import app.tellyscope.ui.PlayerFlow
 import app.tellyscope.ui.PlayerStore
@@ -2098,8 +2101,20 @@ class ScreenshotTest {
         compose.onNodeWithText("Install on TV").assertExists()
     }
 
-    @Config(qualifiers = "ar-$PIXEL_2_XL")
-    @Test fun readme_arabic() = shot("44_readme_arabic") { DeviceTabsScreen(deviceState(), DeviceActions()) }
+    // The picker with the launchers' real icons and screenshots, served from the repo's data/ as the app fetches them.
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_chooseLauncher() {
+        val data = DeviceLists(Files.createTempDirectory("data").toFile(), DATA_BASE) { url -> File("../data", url.removePrefix(DATA_BASE)).readBytes() }
+        runBlocking { SharedLists.load(data, DeviceLists(Files.createTempDirectory("lists").toFile()) { throw IOException("offline") }, fresh = true) }
+        try {
+            val s = deviceState()
+            val apps = listOf(playStore, stockHome) + s.device.apps.filterNot { it.packageName == "com.spocky.projengmenu" }
+            val settle = { compose.mainClock.autoAdvance = true; Thread.sleep(1_500); compose.waitForIdle() }
+            shot("47_readme_choose_launcher", screen = true, before = settle) { LauncherScreen(s.devices.first(), LauncherFlow(), apps, LauncherActions()) }
+        } finally {
+            SharedLists.reseed()
+        }
+    }
 
     @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_access() = accessScreen("45_readme_access", false, null)
