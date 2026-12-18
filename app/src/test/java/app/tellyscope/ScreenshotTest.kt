@@ -1659,11 +1659,12 @@ class ScreenshotTest {
         compose.onNodeWithText("TCL 55C735").assertExists()
         compose.onNodeWithText("No list for this TV or its maker yet").assertExists()
         compose.onNodeWithText("Not this TV?").assertExists()
-        // Protected and already-off apps aren't offered.
+        // Protected and already-off apps aren't offered, nor built-in ones without a home screen icon.
         compose.onNodeWithText("System UI").assertDoesNotExist()
         compose.onNodeWithText("TV Recommendations").assertDoesNotExist()
+        compose.onNodeWithText("XGIMI Assistant").assertDoesNotExist()
         compose.onNodeWithText("Disable 0 apps").assertIsNotEnabled()
-        compose.onNodeWithText("XGIMI Assistant").performClick()
+        compose.onNodeWithText("YouTube").performClick()
         compose.mainClock.advanceTimeBy(1_000)
         compose.onNodeWithText("Disable 1 app").performClick()
         compose.mainClock.advanceTimeBy(1_000)
@@ -1671,7 +1672,7 @@ class ScreenshotTest {
         compose.onNodeWithText("Disable 1 app?").assertExists()
         compose.onNodeWithText("Yes, disable them").performClick()
         compose.mainClock.advanceTimeBy(1_000)
-        assertEquals(listOf("com.xgimi.assistant"), disabled)
+        assertEquals(listOf("com.google.android.youtube.tv"), disabled)
     }
 
     private val notThisTv = { compose.onNodeWithText("Not this TV?").performClick(); Unit }

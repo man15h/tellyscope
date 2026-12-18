@@ -95,6 +95,7 @@ import app.tellyscope.data.ResetApp
 import app.tellyscope.data.Suggested
 import app.tellyscope.data.SuggestedGroup
 import app.tellyscope.data.Suggestions
+import app.tellyscope.data.byHand
 import app.tellyscope.data.deviceKind
 import app.tellyscope.data.listKind
 import app.tellyscope.data.listMakers
@@ -175,14 +176,13 @@ fun DebloatScreen(
     var confirming by remember { mutableStateOf(false) }
     var unfolded by rememberSaveable { mutableStateOf(false) }
     val showing = ready?.takeIf { chosen == null || it.list.id == chosen }
-    // With no list, every app that's on and not protected, by name.
+    // With no list, the TV's apps it's safe to offer by hand.
     val groups = when {
         showing != null -> showing.groups
         lists is Suggestions.NoList -> listOf(
             SuggestedGroup(
                 stringResource(R.string.lists_apps_on_tv),
-                tvApps.filter { it.enabled && it.protectedReason == null && !it.builtInLauncher }.sortedBy { it.label.lowercase() }
-                    .map { Suggested(it.packageName, it.label, note = null, optional = false, ticked = false, warn = it.warn) },
+                byHand(tvApps).map { Suggested(it.packageName, it.label, note = null, optional = false, ticked = false, warn = it.warn) },
             ),
         )
         else -> null

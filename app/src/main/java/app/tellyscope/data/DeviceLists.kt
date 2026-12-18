@@ -438,6 +438,15 @@ fun notSuggested(list: DeviceList, apps: List<AppInfo>, hidden: Set<String>): Li
     }
 }
 
+/**
+ * Debloat's apps to pick by hand when no list fits the TV, by name: on, not protected, never one of
+ * its own launchers, and of the apps it came with only those that open from its home screen. One
+ * that doesn't may be a service the TV needs to boot, and with no list nothing says which.
+ */
+fun byHand(apps: List<AppInfo>): List<AppInfo> =
+    apps.filter { it.enabled && it.protectedReason == null && !it.builtInLauncher && (it.removable || it.launchable && it.tvHome) }
+        .sortedBy { it.label.lowercase() }
+
 /** [pkg] when this TV has it, on, and Tellyscope may offer to turn it off. */
 private fun offered(list: DeviceList, installed: Map<String, AppInfo>, pkg: String): AppInfo? =
     installed[pkg]?.takeIf { it.enabled && it.protectedReason == null && !it.builtInLauncher && pkg !in list.keep }
