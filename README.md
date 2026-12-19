@@ -6,7 +6,7 @@ Debloat your Android TV, install apps, and browse and transfer files on it, all 
   <img src="https://img.shields.io/badge/size-under%205%20MB-00696B" alt="Under 5 MB">
   <img src="https://img.shields.io/badge/tracking-none-00696B" alt="No tracking">
   <img src="https://img.shields.io/badge/root-not%20needed-00696B" alt="No root">
-  <img src="https://img.shields.io/badge/languages-8-00696B" alt="8 languages">
+  <img src="https://img.shields.io/badge/languages-11-00696B" alt="11 languages">
   <img src="https://img.shields.io/badge/license-GPL--3.0-00696B" alt="GPL-3.0">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/man15h/tellyscope?color=00696B&label=release" alt="Latest release"></a>
 </p>
@@ -25,39 +25,39 @@ Play keeps this build updated, so it has no in-app update check, and it doesn't 
 
 <table>
   <tr>
-    <td width="25%"><img src="docs/screenshots/tv-page.png" alt="A TV's page: the TV at a glance, its vitals, and the Install, Debloat and Send buttons"></td>
-    <td width="25%"><img src="docs/screenshots/remote.png" alt="The Remote: a button in the top bar for picking a touchpad, pointer or game controller instead, Screen off and Restart under the menu beside it, a D-pad, icon keys for Back, Home, Menu, mute and volume, a keyboard key for typing on the TV, and along the bottom three streaming buttons, YouTube, Netflix and Jellyfin, then a key to open any app"></td>
+    <td width="25%"><img src="docs/screenshots/tv-page.png" alt="A TV's page: the TV at a glance, its vitals, and the Install app, Debloat and Cast buttons"></td>
     <td width="25%"><img src="docs/screenshots/debloat.png" alt="Debloat: the TV's model on top, then the apps it will turn off, each with its package name"></td>
-    <td width="25%"><img src="docs/screenshots/install.png" alt="Updating Netflix on the TV from split APKs on the phone: the dialog says it updates the TV's copy from 11.2.0 to 11.3.0 and its settings stay"></td>
+    <td width="25%"><img src="docs/screenshots/now-playing.png" alt="The Remote with a YouTube video playing: a D-pad, icon keys for Back, Home, Menu, mute and volume, and along the bottom the video's cover, title, and previous, pause and next"></td>
+    <td width="25%"><img src="docs/screenshots/player.png" alt="The player opened from the Remote: the video's cover art, its title and app, previous, pause and next, and Search YouTube"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Your TV at a glance</sub></td>
-    <td align="center"><sub>Control the TV from your phone</sub></td>
+    <td align="center"><sub>Your TV at a glance, and Cast</sub></td>
     <td align="center"><sub>See every app before it's turned off</sub></td>
-    <td align="center"><sub>Install apps</sub></td>
+    <td align="center"><sub>Control the TV from your phone</sub></td>
+    <td align="center"><sub>See what's playing</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/send.png" alt="Sending a video from the phone to the TV's Movies folder"></td>
+    <td><img src="docs/screenshots/install-file.png" alt="An app file tapped in the TV's Download folder: its sheet offers Install on TV, Save to your phone and, in red, Delete on TV"></td>
     <td><img src="docs/screenshots/tweaks.png" alt="Tweaks: the Home screen card with Google TV Home as Current and Change home screen, then ad-blocking Private DNS on, faster animations and clear caches"></td>
+    <td><img src="docs/screenshots/choose-launcher.png" alt="Choose a home screen: Projectivy Launcher picked, with a screenshot of its home screen, then FLauncher, and Get it from Play Store"></td>
     <td><img src="docs/screenshots/home.png" alt="Make Projectivy Launcher the home screen: the confirm says Google TV Home, the TV's built-in launcher, is the only one ever turned off"></td>
-    <td><img src="docs/screenshots/this-tv.png" alt="Advanced monitor, This TV: CPU, memory and storage rings, the network's last minute, and the TV's facts"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Send files to the TV</sub></td>
+    <td align="center"><sub>Install apps, from your phone or the TV</sub></td>
     <td align="center"><sub>Block ads, tweak the TV, add a launcher</sub></td>
+    <td align="center"><sub>See a launcher before you pick it</sub></td>
     <td align="center"><sub>Change the home screen</sub></td>
-    <td align="center"><sub>The TV in detail</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/who-has-access.png" alt="Who has access: this phone and another computer connected now, the second with It's mine, then the four computers the TV allows, each with its key's fingerprint and when it was last seen"></td>
-    <td><img src="docs/screenshots/controller.png" alt="The game controller, with the phone shown upright and the controller sideways on it: a D-pad at the top, Home, Select and Start in the middle, X, Y, A and B at the bottom, and Stick or D-pad along the side"></td>
-    <td><img src="docs/screenshots/open-or-save.png" alt="A video tapped in the TV's Movies folder: its sheet offers Open on TV, Save to your phone and, in red, Delete on TV"></td>
+    <td><img src="docs/screenshots/advanced-monitor.png" alt="Advanced monitor, This TV: CPU, memory and storage rings, the network's last minute, and the TV's facts"></td>
+    <td><img src="docs/screenshots/send.png" alt="Sending a video from the phone to the TV's Movies folder"></td>
+    <td><img src="docs/screenshots/who-has-access.png" alt="Who has access: this phone and another computer connected now, the second with It's mine, then the computers the TV allows, each with its key's fingerprint and when it was last seen"></td>
     <td><img src="docs/screenshots/shell.png" alt="Shell: a terminal on the TV after getprop and pm list packages"></td>
   </tr>
   <tr>
+    <td align="center"><sub>The TV in detail</sub></td>
+    <td align="center"><sub>Send files to the TV</sub></td>
     <td align="center"><sub>See who can reach your TV</sub></td>
-    <td align="center"><sub>Play games with your phone</sub></td>
-    <td align="center"><sub>Open, save or delete the TV's files</sub></td>
     <td align="center"><sub>A shell on the TV</sub></td>
   </tr>
 </table>
