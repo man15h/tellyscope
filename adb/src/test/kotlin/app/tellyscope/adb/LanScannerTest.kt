@@ -31,6 +31,17 @@ class LanScannerTest {
         assertTrue(hosts.all { it.startsWith("192.168.1.") } && "192.168.1.20" !in hosts)
     }
 
+    @Test fun sweepsTheNamesJavaGivesWindowsInterfaces() {
+        for (name in listOf("ethernet_32770", "wireless_32768")) {
+            val hosts = LanScanner.lanHosts(listOf(
+                Triple("ppp_32768", v4("172.20.0.2"), 24), // VPN
+                Triple(name, v4("192.168.1.20"), 24),
+            ))
+            assertEquals(253, hosts.size, name)
+            assertTrue(hosts.all { it.startsWith("192.168.1.") }, name)
+        }
+    }
+
     @Test fun cellularOrVpnAloneSweepsNothing() {
         assertEquals(emptyList(), LanScanner.lanHosts(listOf(
             Triple("rmnet_data0", v4("100.64.12.7"), 24),
