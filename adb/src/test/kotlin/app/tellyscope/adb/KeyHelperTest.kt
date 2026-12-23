@@ -99,6 +99,14 @@ class KeyHelperTest {
         assertEquals(1, sh.execs.size)
     }
 
+    @Test fun gamepadLineCarriesTheRightStickAndTriggersOnlyInUse() = runBlocking {
+        val sh = FakeShell().apply { execOutput = "ready\n1\n1\n" }
+        val keys = KeyHelper(sh, dex)
+        assertEquals(true, keys.gamepad(GamepadReport(x = 5, rx = -127, ry = 30, lt = 255)))
+        assertEquals(true, keys.gamepad(GamepadReport(x = 5)))
+        assertEquals("g0 8 5 0 -127 30 255 0\ng0 8 5 0\n", sh.execInput.readUtf8())
+    }
+
     @Test fun closeEndsTheHelper() = runBlocking {
         val sh = FakeShell().apply { execOutput = "ready\n1\n" }
         val keys = KeyHelper(sh, dex)
