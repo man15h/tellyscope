@@ -141,6 +141,51 @@ Tellyscope downloads two sets of public lists from GitHub, so they can change wi
 
 You need a phone on Android 8.0 or newer, on the same Wi-Fi as the TV. Pairing a wireless-debugging TV with its code needs Android 10 or newer on the phone, or Android 12 or newer with the Google Play build.
 
+## Windows app (experimental)
+
+`desktop/` is Tellyscope for a PC, built with Compose Desktop on the same `:adb` library and the phone app's wording. It has the TV's Overview, Apps, Files and Tweaks tabs, the Remote (mouse and PC keyboard), the game controller, the ⋮ menu's screens and the Add your TV guide. A controller connected to the PC (XInput, Xbox-style) drives the TV's virtual gamepad.
+
+With the JDK and Android SDK from [Building](#building), run it from the repository:
+
+```powershell
+./run-windows.ps1
+```
+
+Or build its installers (`.msi` and `.exe`, per user, no administrator needed):
+
+```powershell
+./package-windows.ps1
+```
+
+They land in `desktop/build/compose/binaries/main`. This needs a JDK 25 or newer that has `jpackage` (Android Studio's bundled one does not), and the first run downloads WiX Toolset 3.11. The installers are not code signed, so Windows SmartScreen asks before running them.
+
+The app follows Windows's language; Settings can pick any of the phone app's. Lines only the PC app has are in English or Spanish.
+
+### Not in the Windows app yet
+
+- [ ] Debloat lists (and their settings)
+- [ ] Cast
+- [ ] Several saved TVs, and switching between them
+- [ ] Per-app network use in Advanced monitor, and the full terminal (Shell runs one command at a time)
+- [ ] The preview of the text in Report a problem
+- [ ] Signed installers and a release download
+- [ ] Lines only the PC app has, in the phone app's other languages
+
+### Testing still to do
+
+Tried so far on one TV only: an Android TV with Android 11 and network debugging on port 5555.
+
+- [ ] Fire TV
+- [ ] XGIMI
+- [ ] Google TV, Xiaomi and NVIDIA Shield
+- [ ] Pairing with a code (Wireless debugging)
+- [x] A physical controller on the PC (tried with one controller)
+- [ ] The installers on a second PC
+- [ ] Running Reset TV, Remove all other access and History's Undo from the PC
+- [ ] The phone app's game controller after the change to the on-TV helper (right stick and triggers added)
+
+The guide's steps for each brand are the phone app's; on the PC none but Android TV has a device behind it.
+
 ## Setting up your TV
 
 1. On the TV, open **About** in Settings and press OK on **Build** (Fire TV: your device's name) 7 times.
@@ -159,7 +204,7 @@ Made a video or written a post about Tellyscope? [Open an issue](../../issues/ne
 
 ## Building
 
-Modules: `:app` (the phone app, Kotlin and Jetpack Compose), `:adb` (pure Kotlin ADB library on [Kadb](https://github.com/flyfishxu/Kadb)), `:receiver` (the TV side of Cast in the GitHub build, a small Java app bundled in `:app`), `app/src/helper` (the on-TV helpers: labels, the Remote's keys, and Cast in the Play build) and `:cli` (a desktop smoke test, not shipped). You need JDK 25 and the Android SDK with platform 37.
+Modules: `:app` (the phone app, Kotlin and Jetpack Compose), `:adb` (pure Kotlin ADB library on [Kadb](https://github.com/flyfishxu/Kadb)), `:receiver` (the TV side of Cast in the GitHub build, a small Java app bundled in `:app`), `app/src/helper` (the on-TV helpers: labels, the Remote's keys, and Cast in the Play build), `:desktop` (the experimental [Windows app](#windows-app-experimental)) and `:cli` (a desktop smoke test, not shipped). You need JDK 25 and the Android SDK with platform 37.
 
 ```sh
 ./gradlew build          # assemble, unit tests and lint

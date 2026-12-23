@@ -166,6 +166,13 @@ val dexLabelHelper by tasks.registering(DexLabelHelper::class) {
     outputDir = layout.buildDirectory.dir("generated/labelHelper/assets")
 }
 
+/** The same helper jar for the Windows app (:desktop), which bundles it as a resource. */
+val labelHelper by configurations.creating {
+    isCanBeConsumed = true
+    isCanBeResolved = false
+}
+artifacts { add("labelHelper", dexLabelHelper.flatMap { it.outputDir }) }
+
 /** The repo's CHANGELOG.md, shipped as an asset so What's new matches the installed version, offline. */
 abstract class BundleChangelog : DefaultTask() {
     @get:InputFile abstract val changelog: RegularFileProperty

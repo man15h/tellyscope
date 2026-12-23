@@ -13,11 +13,15 @@ kadb = "2.1.5"
 kadb-mdns = "2.1.4"
 coroutines = "1.11.0"
 conscrypt = "2.5.2"
+compose-desktop = "1.13.0"
 roborazzi = "1.77.0"
 robolectric = "4.17"
 junit = "4.13.2"
 
 [libraries]
+compose-desktop-icons = { module = "org.jetbrains.compose.material:material-icons-core", version = "1.7.3" }
+compose-desktop-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-desktop" }
+kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "core-splashscreen" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
@@ -44,6 +48,7 @@ conscrypt-openjdk-uber = { module = "org.conscrypt:conscrypt-openjdk-uber", vers
 junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]
+compose-desktop = { id = "org.jetbrains.compose", version.ref = "compose-desktop" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
