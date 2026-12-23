@@ -48,8 +48,18 @@ enum class GamepadButton(val bit: Int, val code: Int) {
 /**
  * The virtual gamepad's state: [buttons] held as [GamepadButton.bit]s, the D-pad [hat] (0 to 7
  * clockwise from up, [HAT_CENTRE] when none is held) and the stick, [x] and [y] from -127 to 127.
+ * A real controller also has a right stick ([rx], [ry]) and two triggers, [lt] and [rt] from 0 to 255.
  */
-data class GamepadReport(val buttons: Int = 0, val hat: Int = HAT_CENTRE, val x: Int = 0, val y: Int = 0) {
+data class GamepadReport(
+    val buttons: Int = 0,
+    val hat: Int = HAT_CENTRE,
+    val x: Int = 0,
+    val y: Int = 0,
+    val rx: Int = 0,
+    val ry: Int = 0,
+    val lt: Int = 0,
+    val rt: Int = 0,
+) {
     companion object {
         const val HAT_CENTRE = 8
 
