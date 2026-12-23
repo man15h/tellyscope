@@ -22,4 +22,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "tellyscope"
-include(":app", ":adb", ":cli", ":receiver")
+include(":app", ":adb", ":cli", ":receiver", ":desktop")

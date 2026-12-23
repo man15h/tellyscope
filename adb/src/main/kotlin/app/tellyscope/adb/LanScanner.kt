@@ -174,7 +174,7 @@ class LanScanner(
         // Cellular (Qualcomm, MediaTek, Unisoc), 464xlat, VPN and tunnels.
         private val NOT_HOTSPOT = Regex("^(rmnet|rev_rmnet|ccmni|seth|sipa|v4-|clat|tun|ppp|wg|ipsec|gre|sit|ip6|dummy)")
 
-        // eth0, wlan0, and predictable names: enp3s0, wlp2s0, macOS en0.
-        private val LAN_INTERFACE = Regex("eth\\d+|(en|wl)\\w+")
+        // eth0, wlan0, and predictable names: enp3s0, wlp2s0, macOS en0. Java on Windows: ethernet_32770, wireless_32768.
+        private val LAN_INTERFACE = Regex("eth\\d+|(en|wl)\\w+|(ethernet|wireless)_\\d+")
     }
 }

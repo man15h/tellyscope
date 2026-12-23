@@ -35,8 +35,9 @@ import java.util.Map;
  * {@code u} answers whether the TV lets the shell make virtual devices ({@link Uhid}); {@code hm} adds
  * the virtual mouse, {@code hg} the gamepad, and {@code h-} takes both away. {@code m} and four
  * numbers (move X and Y, buttons held, wheel) moves the mouse; {@code g} and four (buttons held, hat,
- * stick X and Y) sets the gamepad; each answers {@code 0} without its device. Where there is no
- * gamepad, {@code b1} or {@code b0} and a key code presses or lets go of a gamepad button, injected.
+ * stick X and Y, then optionally right stick X and Y and the two triggers) sets the gamepad; each
+ * answers {@code 0} without its device. Where there is no gamepad, {@code b1} or {@code b0} and a key
+ * code presses or lets go of a gamepad button, injected.
  */
 public final class Keys {
     /** InputManager's INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH: answers once the focused app is done with it. */
@@ -148,9 +149,13 @@ public final class Keys {
                 if (gamepad == null) return false;
                 int buttons = Integer.parseInt(n[0]);
                 int hat = Integer.parseInt(n[1]);
+                // Right stick and triggers, at rest when the line stops at the left stick.
+                boolean more = n.length >= 8;
                 gamepad.send(new byte[] {
                     (byte) buttons, (byte) (buttons >> 8),
                     (byte) clamp(Integer.parseInt(n[2])), (byte) clamp(Integer.parseInt(n[3])),
+                    (byte) (more ? clamp(Integer.parseInt(n[4])) : 0), (byte) (more ? clamp(Integer.parseInt(n[5])) : 0),
+                    (byte) (more ? trigger(Integer.parseInt(n[6])) : 0), (byte) (more ? trigger(Integer.parseInt(n[7])) : 0),
                     (byte) (hat >= 0 && hat <= 7 ? hat : 8),
                 });
                 return true;
@@ -166,6 +171,10 @@ public final class Keys {
                 return (Boolean) inject.invoke(manager, e, WAIT_FOR_FINISH);
             }
         }
+    }
+
+    private static int trigger(int v) {
+        return Math.max(0, Math.min(255, v));
     }
 
     private static int clamp(int v) {
