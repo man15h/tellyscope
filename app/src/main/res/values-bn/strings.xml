@@ -1187,8 +1187,6 @@
     <string name="kind_projector">প্রজেক্টর</string>
     <string name="kind_stick">স্ট্রিমিং ডিভাইস</string>
 
-    <string name="header_add_device_icon">নতুন</string>
-    <string name="header_add_device_label">ডিভাইস</string>
 
     <string name="remote_mute">মিউট বা আনমিউট করুন</string>
     <string name="remote_volume_up">ভলিউম বাড়ান</string>
@@ -1461,4 +1459,12 @@
     <string name="transfers_cast">কাস্ট</string>
     <string name="transfers_stop_casting">কাস্ট করা থামান</string>
 
+    <string name="copy_remote_sleep">স্লিপ</string>
+    <string name="copy_remote_power_off">টিভি বন্ধ করুন</string>
+    <string name="copy_power_off_title">টিভি বন্ধ করবেন?</string>
+    <string name="copy_power_off_text">টিভি পুরোপুরি বন্ধ হয়ে যাবে। নেটওয়ার্ক দিয়ে আবার চালু করা যাবে না: টিভির নিজের রিমোট বা পাওয়ার বাটন ব্যবহার করুন।</string>
+    <string name="copy_power_refused">টিভি রাজি হয়নি। টিভির নিজের রিমোট বা পাওয়ার বাটন ব্যবহার করুন।</string>
+    <string name="hero_add">যোগ করুন</string>
+    <string name="hero_info">তথ্য</string>
+    <string name="hero_more">আরও</string>
 </resources>

@@ -1603,8 +1603,6 @@
     <string name="kind_stick">جهاز بث</string>
 
     <!-- TvHeader.kt: the last TV chip. A screen reader reads the icon then the label: "Add a" + "Device". -->
-    <string name="header_add_device_icon">إضافة</string>
-    <string name="header_add_device_label">جهاز</string>
 
     <!-- screens_b -->
 
@@ -1938,4 +1936,12 @@
     <!-- Overview's Cast tile -->
     <string name="transfers_cast">بث</string>
     <string name="transfers_stop_casting">إيقاف البث</string>
+    <string name="copy_remote_sleep">سكون</string>
+    <string name="copy_remote_power_off">إيقاف تشغيل التلفاز</string>
+    <string name="copy_power_off_title">إيقاف تشغيل التلفاز؟</string>
+    <string name="copy_power_off_text">سينطفئ التلفاز بالكامل. لا يمكن تشغيله مجدداً عبر الشبكة: استخدم جهاز التحكم الخاص به أو زر الطاقة.</string>
+    <string name="copy_power_refused">رفض التلفاز. استخدم جهاز التحكم الخاص به أو زر الطاقة.</string>
+    <string name="hero_add">إضافة</string>
+    <string name="hero_info">معلومات</string>
+    <string name="hero_more">المزيد</string>
 </resources>

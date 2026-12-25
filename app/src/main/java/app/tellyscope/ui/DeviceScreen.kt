@@ -72,10 +72,13 @@ import app.tellyscope.data.RestoreSummary
 import app.tellyscope.data.Snapshot
 import app.tellyscope.data.resolve
 import app.tellyscope.ui.theme.SmallNumber
+import androidx.compose.material.icons.filled.Refresh
 
 data class DeviceActions(
     val select: (String) -> Unit = {},
     val addDevice: () -> Unit = {},
+    /** Opens the selected TV's Shell directly. */
+    val shell: () -> Unit = {},
     val settings: () -> Unit = {},
     val query: (String) -> Unit = {},
     val propose: (String, Action) -> Unit = { _, _ -> },
@@ -342,20 +345,23 @@ private fun CardTitle(icon: androidx.compose.ui.graphics.vector.ImageVector, tex
 internal fun OfflineCard(device: Device, now: Long, offWifi: Boolean, onReconnect: () -> Unit) {
     // Material 3 has no warning role; tertiary is the standard stand-in, kept apart from error.
     AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                CardTitle(Icons.Default.Info, if (offWifi) Copy.PHONE_OFF_WIFI.resolve() else stringResource(R.string.device_offline))
-                Text(
-                    if (offWifi) Copy.OFF_WIFI_LINE.resolve()
-                    else stringResource(R.string.device_offline_text, device.lastSeen?.let { Copy.ago(it, now).resolve() } ?: stringResource(R.string.device_a_while_ago)),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            Spacer(Modifier.width(12.dp))
+        // The text keeps the full width; Reconnect goes under it.
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            CardTitle(Icons.Default.Info, if (offWifi) Copy.PHONE_OFF_WIFI.resolve() else stringResource(R.string.device_offline))
+            Text(
+                if (offWifi) Copy.OFF_WIFI_LINE.resolve()
+                else stringResource(R.string.device_offline_text, device.lastSeen?.let { Copy.ago(it, now).resolve() } ?: stringResource(R.string.device_a_while_ago)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(Modifier.height(8.dp))
             Button(
                 onClick = onReconnect,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary, contentColor = MaterialTheme.colorScheme.onTertiary),
-            ) { Text(stringResource(R.string.device_reconnect)) }
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = null, Modifier.size(ButtonDefaults.IconSize))
+                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                Text(stringResource(R.string.device_reconnect))
+            }
         }
     }
 }
@@ -364,12 +370,11 @@ internal fun OfflineCard(device: Device, now: Long, offWifi: Boolean, onReconnec
 @Composable
 internal fun PairCard(onPair: () -> Unit) {
     AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                CardTitle(Icons.Default.Info, stringResource(R.string.copy_state_needs_pairing))
-                Text(stringResource(R.string.device_pair_text), style = MaterialTheme.typography.bodyMedium)
-            }
-            Spacer(Modifier.width(12.dp))
+        // Laid out as the Offline card: the text keeps the full width, Pair goes under it.
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            CardTitle(Icons.Default.Info, stringResource(R.string.copy_state_needs_pairing))
+            Text(stringResource(R.string.device_pair_text), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(8.dp))
             Button(
                 onClick = onPair,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary, contentColor = MaterialTheme.colorScheme.onTertiary),
