@@ -346,6 +346,7 @@
     <string name="copy_install_refused_broken">Tento soubor není funkční aplikace. Může být poškozený nebo stažený jen zčásti; zkuste ho získat znovu.</string>
     <string name="copy_install_refused_unknown">Televize aplikaci %1$s nenainstalovala.</string>
     <string name="copy_not_an_app">Tento soubor není aplikace pro Android. Vyberte soubor .apk, několik dělených souborů .apk nebo balíček .apks či .xapk.</string>
+    <string name="copy_not_an_app_file">Soubor %1$s není aplikace pro Android, nebo je poškozený.</string>
     <string name="copy_sideload_lost">Spojení s televizí se uprostřed přerušilo. Zkontrolujte, že je zapnutá a připojená, a zkuste to znovu.</string>
 
     <!-- Files; %2$s is a TV folder (copy_folder_*) -->
@@ -355,6 +356,7 @@
     <string name="copy_send_failed">Soubor %1$s se nepodařilo odeslat. Zkontrolujte, že je televize stále připojená a má volné místo.</string>
     <string name="copy_send_failed_off_wifi">Soubor %1$s se nepodařilo odeslat. Telefon není připojen k Wi-Fi.</string>
     <string name="copy_save_failed">Soubor %1$s se nepodařilo uložit. Zkontrolujte, že je televize stále připojená a telefon má volné místo.</string>
+    <string name="copy_get_failed">Soubor %1$s se nepodařilo stáhnout z televize. Zkontrolujte, že je televize stále připojená a telefon má volné místo.</string>
     <string name="copy_deleted">%1$s smazáno z televize</string>
     <string name="copy_cancelled_send">Zrušeno. V televizi nezůstalo nic.</string>
     <string name="copy_cancelled_save">Zrušeno. Nic se neuložilo.</string>
@@ -435,6 +437,7 @@
     <string name="copy_player_cant_open">%1$s se v televizi nepodařilo otevřít</string>
     <string name="copy_player_nothing_opens">Nic v televizi nedokáže otevřít %1$s</string>
     <string name="copy_cant_open">Televize nedokázala otevřít %1$s. Pokud je zakázaná, povolte ji v Aplikacích.</string>
+    <string name="copy_search_refused">Aplikace %1$s neotevřela vyhledávání.</string>
     <string name="copy_left_dock_one">%1$s byla odinstalována, proto její tlačítko z Ovladače zmizelo.</string>
     <plurals name="copy_left_dock">
         <item quantity="one">%1$d aplikace byla odinstalována, proto její tlačítko z Ovladače zmizelo.</item>
@@ -956,7 +959,6 @@
     <string name="tabs_tweaks">Úpravy</string>
     <string name="tabs_remote">Ovladač</string>
     <string name="tabs_install_app">Nainstalovat aplikaci</string>
-    <string name="tabs_upload_files">Nahrát soubory</string>
     <string name="tabs_last_visit">poslední návštěvě</string>
     <string name="tabs_files_offline">Připojte se k televizi, abyste viděli její soubory.</string>
     <string name="tabs_folder_empty">Ve složce %1$s zatím nic není</string>
@@ -1279,6 +1281,9 @@
     <string name="device_offline_text">Naposledy viděno %1$s. Po zapnutí televize se připojí sám.</string>
     <string name="device_a_while_ago">před chvílí</string>
     <string name="device_reconnect">Připojit znovu</string>
+    <string name="device_pair_title">Znovu spárovat</string>
+    <string name="device_pair_text">Televize chce tento telefon znovu spárovat.</string>
+    <string name="device_pair_code">Zadejte 6místný kód, který zobrazí televize.</string>
     <string name="device_nothing_here">Zatím tu nic není.</string>
     <string name="device_nothing_matches">Nic neodpovídá „%1$s“.</string>
     <string name="device_app_disabled">Zakázáno</string>
@@ -1358,6 +1363,15 @@
     <string name="remote_mute">Ztlumit nebo zapnout zvuk</string>
     <string name="remote_volume_up">Zvýšit hlasitost</string>
     <string name="remote_volume_down">Snížit hlasitost</string>
+    <string name="remote_previous">Předchozí</string>
+    <string name="remote_next">Další</string>
+    <string name="remote_play">Přehrát</string>
+    <string name="remote_pause">Pozastavit</string>
+    <string name="remote_paused">Pozastaveno</string>
+    <string name="remote_nothing_playing">Nic se nepřehrává</string>
+    <string name="remote_open_player">Otevřít přehrávač</string>
+    <string name="remote_close_player">Zavřít přehrávač</string>
+    <string name="remote_search_in">Hledat v aplikaci %1$s</string>
     <string name="remote_volume_fixed">Hlasitost je přes HDMI pevná. Použijte ovladač televize.</string>
     <string name="remote_dpad">Směrový ovladač</string>
     <string name="remote_touchpad">Touchpad</string>
@@ -1406,7 +1420,7 @@
     <string name="access_checking">Kontrola…</string>
 
     <!-- SettingsScreen -->
-    <string name="settings_share_text">Právě jsem objevil Tellyscope, open-source aplikaci, která z telefonu uklidí váš Android TV: vypněte zbytečnosti, instalujte aplikace a posílejte soubory, bez rootu a bez počítače. Zdarma, bez sledování. %1$s</string>
+    <string name="settings_share_text">Koukej, tahle aplikace zdarma z telefonu vyčistí televizi od zbytečných aplikací a reklam, a navíc s ní můžeš odesílat obsah a instalovat aplikace. Funguje na jakékoli Google TV, Android TV nebo Fire TV. %1$s</string>
     <string name="settings_title">Nastavení</string>
     <string name="settings_back_to_tv">Zpět na stránku televize</string>
     <string name="settings_check_updates">Kontrolovat aktualizace</string>
@@ -1416,7 +1430,7 @@
     <string name="settings_key_haptics_text">Krátké zavibrování při každém stisku tlačítka na Ovladači.</string>
     <string name="settings_report">Nahlásit problém</string>
     <string name="settings_report_text">Otevře issue na GitHubu Tellyscope. Text nejprve uvidíte.</string>
-    <string name="settings_share_hint">Pošlete někomu odkaz na stránku Tellyscope na GitHubu.</string>
+    <string name="settings_share_hint">Pošlete někomu odkaz na Tellyscope v Obchodě Play.</string>
     <string name="settings_whats_new">Co je nového</string>
     <string name="settings_whats_new_text">Co se změnilo v této verzi a v předchozích.</string>
     <string name="whats_new_back">Zpět do Nastavení</string>
@@ -1493,8 +1507,8 @@
     <string name="transfers_disabling">Zakazování…</string>
     <string name="transfers_debloat">Úklid</string>
     <string name="transfers_send_file">Odeslat soubor</string>
-    <string name="transfers_to_folder">Do %1$s</string>
-    <string name="transfers_tap_to_save">Klepnutím na soubor ho otevřete v televizi, uložíte nebo smažete.</string>
+    <string name="transfers_tap_to_save">Klepnutím na soubor ho otevřete v televizi, nainstalujete, uložíte nebo smažete.</string>
+    <string name="transfers_install_on_tv">Nainstalovat v televizi</string>
     <string name="transfers_save">Uložit do telefonu</string>
     <string name="transfers_delete">Smazat v televizi</string>
     <string name="transfers_delete_title">Smazat %1$s z televize?</string>
@@ -1513,6 +1527,7 @@
         <item quantity="other">%1$d částí</item>
     </plurals>
     <string name="transfers_sending_percent">Odesílání do televize · %1$d %%</string>
+    <string name="transfers_getting">Stahování z televize</string>
     <string name="transfers_installing">Instalace v televizi…</string>
     <string name="transfers_tv_said">Televize uvedla: %1$s</string>
     <string name="transfers_open_on_tv">Otevřít v televizi</string>
@@ -1623,4 +1638,17 @@
     <string name="welcome_step_1">Zapněte v televizi ladění. Další obrazovka ukáže, jak na to u vaší značky.</string>
     <string name="welcome_step_2">Tellyscope najde televizi ve vaší Wi-Fi.</string>
     <string name="welcome_step_3">Zadejte kód, který televize zobrazí, nebo vyberte Povolit, až se zeptá.</string>
+    <string name="mirror_channel">Zrcadlení</string>
+    <string name="mirror_note">Zrcadlení na %1$s</string>
+    <string name="mirror_note_silent">Zrcadlení na %1$s, bez zvuku</string>
+    <string name="mirror_starting">Spouštění na %1$s…</string>
+    <string name="mirror_end_tv_left">Odesílání skončilo: televize zrcadlení zavřela</string>
+    <string name="mirror_end_capture">Odesílání skončilo: Android zastavil záznam obrazovky</string>
+    <string name="mirror_end_offline">Odesílání skončilo: televize nebyla dostupná</string>
+    <string name="mirror_end_link">Odesílání skončilo: spojení s televizí spadlo</string>
+    <string name="mirror_end_not_installed">Odesílání skončilo: televize nenainstalovala přijímač</string>
+    <string name="mirror_end_no_answer">Odesílání skončilo: přijímač se na televizi nespustil</string>
+    <string name="mirror_end_too_old">Odesílání skončilo: tato televize potřebuje Android 10 nebo novější</string>
+    <string name="transfers_cast">Odeslat</string>
+    <string name="transfers_stop_casting">Zastavit odesílání</string>
 </resources>

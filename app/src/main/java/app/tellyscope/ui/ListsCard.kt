@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -536,6 +537,11 @@ private fun MatchCard(kind: DeviceKind, name: String, detail: String, match: Mat
         Match.Loose -> c.tertiaryContainer
         Match.None -> c.surfaceContainerHigh
     }
+    val fg = when (match) {
+        Match.Exact -> c.onSecondaryContainer
+        Match.Loose -> c.onTertiaryContainer
+        Match.None -> c.primary
+    }
     AppCard(Modifier.fillMaxWidth(), color = bg) {
         Row(Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(DeviceIcons.of(kind), contentDescription = kind.word())
@@ -544,7 +550,7 @@ private fun MatchCard(kind: DeviceKind, name: String, detail: String, match: Mat
                 Text(name, style = MaterialTheme.typography.titleMedium)
                 Text(detail, style = MaterialTheme.typography.bodySmall)
             }
-            TextButton(onClick = onNotThis) { Text(stringResource(R.string.lists_not_this_tv)) }
+            TextButton(onClick = onNotThis, colors = ButtonDefaults.textButtonColors(contentColor = fg)) { Text(stringResource(R.string.lists_not_this_tv)) }
         }
     }
 }

@@ -23,7 +23,7 @@ code { font-size: .9em; overflow-wrap: anywhere; }
 </head><body><main>
 <a class="home" href="./">&larr; Tellyscope</a>
 <h1>Privacy policy</h1>
-<p class="sub">Last updated 18 November 2026. Applies to the Tellyscope app for Android, from Google Play and from GitHub.</p>
+<p class="sub">Last updated 15 December 2026. Applies to the Tellyscope app for Android, from Google Play and from GitHub.</p>
 
 <p><strong>Tellyscope collects no data.</strong> It has no account, no analytics, no ads and no crash reporting. Nothing about you, your phone or your TV is sent to the Tellyscope developers.</p>
 
@@ -60,6 +60,8 @@ code { font-size: .9em; overflow-wrap: anywhere; }
 <ul>
   <li><strong>Internet</strong> and <strong>network state</strong>: to reach your TV and the GitHub files above.</li>
   <li><strong>Local network access</strong>: to find TVs on your Wi-Fi. Tellyscope asks for it before its first scan.</li>
+  <li><strong>Screen capture</strong>, <strong>foreground service</strong> and <strong>notifications</strong>: to mirror your phone's screen to your TV when you ask, with a notification and its Stop for as long as it runs. Android asks you each time. The picture goes only to your TV, over the same ADB connection, and is not recorded or kept.</li>
+  <li><strong>Record audio</strong>: to send the sound your phone's apps play to the TV while mirroring (Android 10 and later). Android puts this under the microphone permission, but Tellyscope uses only playback capture, which can't hear the microphone. Without it, mirroring has no sound.</li>
 </ul>
 
 <h2>Children</h2>

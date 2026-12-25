@@ -52,6 +52,17 @@ class RemoteRepeatTest {
         assertEquals(1 + 500 / REPEAT_EVERY_MS.toInt(), presses)
     }
 
+    @Test fun aHeldKeyRepeatsThroughRepeat() = runTest {
+        val sent = mutableListOf<String>()
+        val clock = { testScheduler.currentTime }
+        repeatWhileHeld(
+            RemoteKey.VOLUME_UP, held = { clock() < 400 + 100 }, nowMs = clock,
+            repeat = { sent += "repeat"; true },
+        ) { sent += "press"; true }
+        // The tap goes as a press, so it moves one step; only the repeats after it move further.
+        assertEquals(listOf("press") + List(100 / REPEAT_EVERY_MS.toInt()) { "repeat" }, sent)
+    }
+
     @Test fun okNeverRepeats() = runTest {
         var presses = 0
         repeatWhileHeld(RemoteKey.OK, held = { true }) { presses++; true }

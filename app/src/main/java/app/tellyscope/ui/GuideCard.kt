@@ -192,7 +192,7 @@ fun GuideSteps(brand: TvBrand, step: Int, found: Int, onStep: (Int) -> Unit, fin
                         Text(
                             title,
                             style = MaterialTheme.typography.titleMedium,
-                            color = if (i > step) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
+                            color = if (i > step) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                         )
                         when {
                             i == step && last -> findTvs()
@@ -228,7 +228,7 @@ private fun StepDot(n: Int, done: Boolean, current: Boolean) {
         contentAlignment = Alignment.Center,
     ) {
         if (done) Icon(Icons.Default.Check, contentDescription = stringResource(R.string.guide_done), Modifier.size(18.dp), tint = c.onPrimary)
-        else Text("$n", style = MaterialTheme.typography.labelLarge, color = if (current) c.onPrimary else c.outline)
+        else Text("$n", style = MaterialTheme.typography.labelLarge, color = if (current) c.onPrimary else c.onSurfaceVariant)
     }
 }
 

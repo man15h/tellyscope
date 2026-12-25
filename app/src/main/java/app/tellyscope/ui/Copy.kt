@@ -563,6 +563,7 @@ object Copy {
     }
 
     val NOT_AN_APP = UiText(R.string.copy_not_an_app)
+    fun notAnAppFile(name: String) = UiText(R.string.copy_not_an_app_file, name)
     val SIDELOAD_LOST = UiText(R.string.copy_sideload_lost)
 
     // Files
@@ -574,6 +575,7 @@ object Copy {
     fun sendFailed(name: String) = UiText(R.string.copy_send_failed, name)
     fun sendFailedOffWifi(name: String) = UiText(R.string.copy_send_failed_off_wifi, name)
     fun saveFailed(name: String) = UiText(R.string.copy_save_failed, name)
+    fun getFailed(name: String) = UiText(R.string.copy_get_failed, name)
     fun deleted(name: String) = UiText(R.string.copy_deleted, name)
 
     val CANCELLED_SEND = UiText(R.string.copy_cancelled_send)
@@ -649,6 +651,9 @@ object Copy {
     /** A Fire TV's store is the Appstore. */
     fun notOnTv(name: String, fire: Boolean = false) = UiText(if (fire) R.string.copy_not_on_tv_fire else R.string.copy_not_on_tv, name)
     fun cantOpen(label: String) = UiText(R.string.copy_cant_open, label)
+
+    /** The player's search: the app the TV plays didn't open on its search. */
+    fun searchRefused(label: String) = UiText(R.string.copy_search_refused, label)
 
     /** Open on TV in the Files tab: how it went, and the prompt that offers [app.tellyscope.data.PLAYER] when nothing plays the file. */
     fun openedFile(file: String) = UiText(R.string.copy_player_opened, file)

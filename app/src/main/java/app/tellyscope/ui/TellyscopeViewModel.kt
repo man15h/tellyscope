@@ -18,6 +18,7 @@ import app.tellyscope.adb.Peripheral
 import app.tellyscope.adb.Progress
 import app.tellyscope.adb.GamepadReport
 import app.tellyscope.adb.HidDevice
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.Remote
 import app.tellyscope.adb.RemoteKey
 import app.tellyscope.adb.Report
@@ -88,6 +89,8 @@ import app.tellyscope.data.isFireOs
 import app.tellyscope.data.media
 import app.tellyscope.data.summary
 import app.tellyscope.data.why
+import app.tellyscope.mirror.MirrorService
+import app.tellyscope.mirror.MirrorState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -98,6 +101,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -310,8 +315,11 @@ data class SideloadUi(
     val error: UiText? = null,
     /** The TV's own words for a refusal, shown small under the explanation. */
     val detail: String? = null,
+    /** The TV file being copied over, for [Step.Copying]'s title. */
+    val name: String? = null,
 ) {
-    enum class Step { Reading, Ready, Installing, Installed, Failed }
+    /** [Copying] only for Install on TV in the Files tab: the phone reads the app from its own copy. */
+    enum class Step { Copying, Reading, Ready, Installing, Installed, Failed }
 
     val kind: InstallKind? get() = app?.let { installKind(it.info, installed) }
 }
@@ -383,6 +391,13 @@ sealed interface SourceCheck {
     data class Refused(val why: UiText) : SourceCheck
 }
 
+/**
+ * What the Remote's player shows beside [NowPlaying], read on the TV: [art], the cover art as JPEG,
+ * belongs to [title] as [packageName] played it, and [searchable] says the app takes a search with words.
+ * [artReads] counts the reads for this title, since an app can set the title before its art is in.
+ */
+class PlayerExtras(val packageName: String, val title: String?, val art: ByteArray?, val searchable: Boolean, val artReads: Int = 1)
+
 data class UiState(
     val scan: ScanUi = ScanUi(),
     val devices: List<Device> = emptyList(),
@@ -419,6 +434,15 @@ data class UiState(
     val modeTip: Boolean = false,
     /** The TVs whose volume is fixed over HDMI: the Remote grays out mute and volume, with the reason. */
     val volumeFixed: Set<String> = emptySet(),
+    /**
+     * Each TV's main player, by id, read while its Remote is open: the app in front when it plays
+     * things, even with nothing to play, else the one playing. A TV with no player has no entry.
+     */
+    val nowPlaying: Map<String, NowPlaying> = emptyMap(),
+    /** For each TV in [nowPlaying], the player's cover art and search, read once per title and app. */
+    val playerExtras: Map<String, PlayerExtras> = emptyMap(),
+    /** The same for the app playing behind the one in front ([NowPlaying.behind]): its cover art, for its card. */
+    val behindExtras: Map<String, PlayerExtras> = emptyMap(),
     /** What the Remote shows in the D-pad's place. Per phone, not per TV. */
     val pad: RemotePad = RemotePad.DPAD,
     /** Per TV, whether it allows a virtual mouse and gamepad, once asked: Pointer and the controller's stick need it. */
@@ -486,6 +510,22 @@ const val ANSWERING = "request"
 
 /** How long Fire OS takes to hand focus from its closed alert to the prompt under it. */
 private const val ALERT_CLOSING_MS = 1_000L
+
+/** Reads of the TV's app list on open before the Apps tab gives up, [APPS_RETRY_MS] apart. */
+private const val APPS_READS = 3
+private const val APPS_RETRY_MS = 2_000L
+
+/** How often the open Remote asks the TV what it's playing. */
+private const val PLAYING_EVERY_MS = 3_000L
+/** How often it asks for [PLAYING_GAP_MS] after a media key. */
+private const val PLAYING_QUICK_MS = 600L
+/** How long the player card keeps its track through reads with nothing playing: Next and Previous leave the app with nothing for a few seconds. */
+private const val PLAYING_GAP_MS = 8_000L
+/** Reads of one title's art while the app sends none, one per [PLAYING_EVERY_MS]: an app can set the title before its art. */
+private const val ART_READS = 3
+
+/** Keys that change what the TV plays, so the player card reads it again. */
+private val MEDIA_KEYS = setOf(RemoteKey.PLAY_PAUSE, RemoteKey.PREVIOUS, RemoteKey.NEXT)
 
 /** How often Install a home screen asks the TV whether the launcher is in yet. */
 const val STORE_POLL_MS = 3_000L
@@ -569,6 +609,15 @@ class TellyscopeViewModel(
      * so a burst of taps can't keep a slow TV changing volume after the thumb stops.
      */
     private val volumeWaiting = AtomicBoolean(false)
+    /** The Remote's read of what the TV plays; see [watchPlaying]. */
+    private var playingJob: Job? = null
+    /** The Remote is open and wants that read, so [resume] starts it again after [pause] stopped it. */
+    private var playingWanted = false
+    /**
+     * [watchPlaying] reads again without waiting out its interval: true for a media key that went through,
+     * which the app takes a moment to act on; false for a change the TV reported, already made.
+     */
+    private val playingPoke = Channel<Boolean>(Channel.CONFLATED)
     /**
      * Per TV, the letters the Remote typed that are still in the TV's text box, as far as the phone
      * knows. Backspace deletes only these: on an empty box Delete acts as Back, and YouTube closes.
@@ -613,6 +662,16 @@ class TellyscopeViewModel(
     private var dismissedRequest: String? = null
 
     init {
+        // A cast that ends on its own says why once, as a notice, and the Cast tile stays plain; what the
+        // TV printed instead of starting goes in the log, for a report. The value already there when this
+        // starts is an old cast's, so it's skipped.
+        viewModelScope.launch {
+            MirrorService.state.drop(1).collect { s ->
+                if (s !is MirrorState.Ended) return@collect
+                if (s.said.isNotEmpty()) log(UiText.Raw("Cast: ${s.said.joinToString(" | ")}"))
+                endText(s.why)?.let { _notice.value = UiText(it) }
+            }
+        }
         viewModelScope.launch {
             // Remembered TVs open straight to their page (offline until they answer).
             val known = source.known()
@@ -688,6 +747,7 @@ class TellyscopeViewModel(
         scanOnResume = scanJob?.isActive == true
         scanJob?.cancel()
         stopWatching()
+        playingJob?.cancel()
         source.pause(true)
     }
 
@@ -698,6 +758,7 @@ class TellyscopeViewModel(
         source.pause(false)
         startTick()
         if (scanOnResume) rescan()
+        if (playingWanted) readPlaying()
         checkJob = viewModelScope.launch {
             // Its connection sat idle: the TV on screen keeps its last values, checking, until it answers
             // a fresh read. Read before that, it would fail and show offline and Try again for a moment.
@@ -854,7 +915,8 @@ class TellyscopeViewModel(
         _state.update { s ->
             s.copy(
                 devices = s.devices.filterNot { it.id == device.id } + device,
-                scan = s.scan.copy(hits = s.scan.hits.filterNot { it.ip == device.hit.ip }),
+                // Its code row goes too, so a later ask to pair again starts from empty boxes.
+                scan = s.scan.copy(hits = s.scan.hits.filterNot { it.ip == device.hit.ip }, rows = s.scan.rows - device.hit.ip),
             )
         }
         // A TV that comes online mid-copy joins the list; switching pages would hide the copy's dialog and its Cancel.
@@ -950,6 +1012,20 @@ class TellyscopeViewModel(
         watch(device)
     }
 
+    /** [DeviceSource.apps], up to [APPS_READS] times [APPS_RETRY_MS] apart; the last failure is thrown. */
+    private suspend fun readApps(id: String): List<AppInfo> {
+        repeat(APPS_READS - 1) {
+            try {
+                return source.apps(id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                delay(APPS_RETRY_MS)
+            }
+        }
+        return source.apps(id)
+    }
+
     /** History and what Restore everything may turn on, read together so the count never lags the list. */
     private suspend fun historyOf(id: String) = source.history(id) to source.restorable(id)
 
@@ -985,8 +1061,9 @@ class TellyscopeViewModel(
             // A TV that drops mid-read throws; the live flow ends and the offline card takes over.
             try {
                 // Read first: update {} may run its block again, and must never call the TV.
+                // A read the network cuts short is tried again: a TV that stays online keeps its Apps tab empty otherwise.
                 val read = try {
-                    source.apps(id)
+                    readApps(id)
                 } catch (e: Exception) {
                     apps.completeExceptionally(e)
                     updateDevice(id) { it.copy(appsLoading = false) }
@@ -1558,25 +1635,54 @@ class TellyscopeViewModel(
         if (uris.isEmpty()) return
         setSideload(SideloadUi())
         sideloadJob = viewModelScope.launch {
-            // The phone's file and the TV fail apart: nothing has been sent yet, so neither is "lost partway".
-            val app = try {
-                storage.readApp(uris)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: NotAnApp) {
-                return@launch updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = Copy.NOT_AN_APP)) }
-            } catch (_: Exception) {
-                return@launch updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = Copy.CANT_READ)) }
-            }
-            val ui = try {
-                SideloadUi(SideloadUi.Step.Ready, app, source.installed(id, app.info.packageName))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                SideloadUi(SideloadUi.Step.Failed, error = Copy.UNREACHABLE)
-            }
-            updateDevice(id) { it.copy(sideload = ui) }
+            read(id, notAnApp = Copy.NOT_AN_APP, cantRead = Copy.CANT_READ) { storage.readApp(uris) }
         }
+    }
+
+    /**
+     * Install on TV in an app file's sheet: copies the file to the phone, then goes on as [pickedApp] does. The phone
+     * can't read an app on the TV, and a bundle has to be unpacked before its parts go back.
+     */
+    fun installFile(file: TvFile) {
+        val id = _state.value.selectedId ?: return
+        val storage = storage ?: return
+        val folder = _state.value.device.files.folder
+        setSideload(SideloadUi(SideloadUi.Step.Copying, name = file.name, progress = Progress(0, file.size)))
+        sideloadJob = viewModelScope.launch {
+            try {
+                storage.appCopy(file.name).use { sink ->
+                    source.pull(id, folder, file, sink) { p -> updateSideload { it.copy(progress = p) } }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                return@launch updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = Copy.getFailed(file.name))) }
+            }
+            updateSideload { it.copy(step = SideloadUi.Step.Reading, progress = null) }
+            read(id, notAnApp = Copy.notAnAppFile(file.name), cantRead = Copy.getFailed(file.name)) { storage.readAppCopy(file.name) }
+        }
+    }
+
+    /** Reads the app with [readApp], then asks the TV what it has: Ready, or Failed with what went wrong. */
+    private suspend fun read(id: String, notAnApp: UiText, cantRead: UiText, readApp: suspend () -> PickedApp) {
+        // The phone's file and the TV fail apart: nothing has been sent yet, so neither is "lost partway".
+        val app = try {
+            readApp()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: NotAnApp) {
+            return updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = notAnApp)) }
+        } catch (_: Exception) {
+            return updateDevice(id) { it.copy(sideload = SideloadUi(SideloadUi.Step.Failed, error = cantRead)) }
+        }
+        val ui = try {
+            SideloadUi(SideloadUi.Step.Ready, app, source.installed(id, app.info.packageName))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            SideloadUi(SideloadUi.Step.Failed, error = Copy.UNREACHABLE)
+        }
+        updateDevice(id) { it.copy(sideload = ui) }
     }
 
     fun allowDowngrade(allow: Boolean) = updateSideload { it.copy(allowDowngrade = allow) }
@@ -2544,7 +2650,30 @@ class TellyscopeViewModel(
      * Sends one key and waits for the TV to take it; false when it didn't. The remote screen holds
      * a D-pad key by calling this in a loop, which stops at the first false, so a lost TV shows once.
      */
-    suspend fun press(key: RemoteKey): Boolean {
+    suspend fun press(key: RemoteKey): Boolean = send(key, held = false)
+
+    /**
+     * Play/Pause, Next or Previous for [packageName]'s card when it plays behind the app in front, which
+     * would take the key: straight to its player where the TV lets the helper, else [press] the key.
+     */
+    suspend fun pressFor(packageName: String, key: RemoteKey): Boolean {
+        val id = _state.value.selectedId ?: return false
+        val sent = try {
+            source.control(id, packageName, key)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+        if (!sent) return press(key)
+        playingPoke.trySend(true)
+        return true
+    }
+
+    /** [press] again for a key still held down; a held volume key moves further than a tap. */
+    suspend fun repeat(key: RemoteKey): Boolean = send(key, held = true)
+
+    private suspend fun send(key: RemoteKey, held: Boolean): Boolean {
         val id = _state.value.selectedId ?: return false
         val volume = key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN
         if (volume && !volumeWaiting.compareAndSet(false, true)) return true
@@ -2561,11 +2690,14 @@ class TellyscopeViewModel(
                         // Nothing typed from here to delete: the key does nothing, and a hold stops.
                         val left = typed[id] ?: 0
                         if (left == 0) return@withLock false
-                        return@withLock source.press(id, key)
+                        return@withLock (if (held) source.repeat(id, key) else source.press(id, key))
                             .also { if (it) typed[id] = left - 1 else _notice.value = Copy.KEY_REFUSED }
                     }
                     typed.remove(id)
-                    source.press(id, key).also { if (!it) _notice.value = Copy.KEY_REFUSED }
+                    (if (held) source.repeat(id, key) else source.press(id, key)).also {
+                        if (!it) _notice.value = Copy.KEY_REFUSED
+                        else if (key in MEDIA_KEYS) playingPoke.trySend(true)
+                    }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -2611,6 +2743,83 @@ class TellyscopeViewModel(
                 return@launch
             }
             _state.update { it.copy(volumeFixed = if (fixed) it.volumeFixed + id else it.volumeFixed - id) }
+        }
+    }
+
+    /**
+     * While [open], reads what the selected TV plays into [UiState.nowPlaying] every [PLAYING_EVERY_MS],
+     * and soon after a media key, so the Remote's player card follows it. False stops reading and forgets it.
+     */
+    fun watchPlaying(open: Boolean) {
+        playingWanted = open
+        // Dropped on the way out, so the next Remote doesn't open on a card that has since gone stale.
+        if (!open) { playingJob?.cancel(); playingJob = null; _state.update { it.copy(nowPlaying = emptyMap(), playerExtras = emptyMap(), behindExtras = emptyMap()) }; return }
+        if (!paused) readPlaying()
+    }
+
+    private fun readPlaying() {
+        playingJob?.cancel()
+        val id = _state.value.selectedId ?: return
+        playingJob = viewModelScope.launch {
+            var extras: Job? = null
+            var behindExtras: Job? = null
+            var seenAt = 0L
+            var quickUntil = 0L
+            // The TV says when what it plays changes, where it can, so the card follows it at once.
+            launch { source.playingChanges(id).catch { }.collect { playingPoke.trySend(false) } }
+            while (true) {
+                try {
+                    val known = RemoteButtons.streamingApps(_state.value.device.apps, SharedLists.state.value.streaming).mapTo(HashSet()) { it.packageName }
+                    val now = source.nowPlaying(id, known)
+                    // Skipping a track, the app has no session for a moment, or, in front, reads as open with
+                    // nothing to play (YouTube): either keeps the last track on the card for a while.
+                    val last = _state.value.nowPlaying[id]
+                    val gap = now == null || now.idle && last != null && !last.idle && last.packageName == now.packageName
+                    if (!gap) seenAt = System.currentTimeMillis()
+                    if (!gap || System.currentTimeMillis() - seenAt >= PLAYING_GAP_MS) {
+                        _state.update { it.copy(nowPlaying = if (now != null) it.nowPlaying + (id to now) else it.nowPlaying - id) }
+                    }
+                    // In their own job: the art's push and VM start take seconds, and Play/Pause doesn't wait on them.
+                    if (now != null && !gap && extras?.isActive != true) extras = launch { readExtras(id, now) }
+                    val behind = now?.behind
+                    if (behind != null && behindExtras?.isActive != true) behindExtras = launch { readExtras(id, behind, behind = true) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // A failed read keeps the last answer, as checkVolume does, so one hiccup doesn't hide the strip.
+                }
+                // A media key asks again once the app has had a moment to change its state, then keeps asking
+                // often for a while, so the next track's title shows as soon as the app has it.
+                val every = if (System.currentTimeMillis() < quickUntil) PLAYING_QUICK_MS else PLAYING_EVERY_MS
+                if (withTimeoutOrNull(every) { playingPoke.receive() } == true) {
+                    quickUntil = System.currentTimeMillis() + PLAYING_GAP_MS
+                    delay(400)
+                }
+            }
+        }
+    }
+
+    /**
+     * The art and search for [now], when the player doesn't have them yet: the art again for each new
+     * title, up to [ART_READS] times while it has none, and the search once per app. It runs beside
+     * the poll, so a slow read only delays the art; a failed one is tried again on the next poll.
+     * [behind]: for the app playing behind the one in front, kept in [UiState.behindExtras].
+     */
+    private suspend fun readExtras(id: String, now: NowPlaying, behind: Boolean = false) {
+        val had = (if (behind) _state.value.behindExtras else _state.value.playerExtras)[id]
+        val same = had?.takeIf { it.packageName == now.packageName && it.title == now.title }
+        if (same != null && (same.art != null || same.artReads >= ART_READS)) return
+        try {
+            val searchable = if (had?.packageName == now.packageName) had.searchable else source.searchable(id, now.packageName)
+            // An app with nothing to play has no art, and its first title reads it afresh.
+            val art = if (now.idle) null else source.playingArt(id, now.packageName)
+            val reads = (same?.artReads ?: 0) + if (now.idle) 0 else 1
+            val extras = PlayerExtras(now.packageName, now.title, art, searchable, reads)
+            _state.update { if (behind) it.copy(behindExtras = it.behindExtras + (id to extras)) else it.copy(playerExtras = it.playerExtras + (id to extras)) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // The player keeps what it had; the next poll asks again.
         }
     }
 
@@ -2827,6 +3036,23 @@ class TellyscopeViewModel(
                 } catch (_: Exception) {
                     Copy.REMOTE_LOST
                 }
+            }
+        }
+        return null
+    }
+
+    /** Opens [pkg], a player on the TV, on its search for [query]. Returns why it can't, or null once it's on its way. */
+    fun search(pkg: String, query: String): UiText? {
+        if (!Remote.sendable(query)) return Copy.cantType(query)
+        val id = _state.value.selectedId ?: return null
+        val label = _state.value.device.apps.firstOrNull { it.packageName == pkg }?.label ?: pkg
+        viewModelScope.launch {
+            _notice.value = try {
+                if (source.search(id, pkg, query)) null else Copy.searchRefused(label)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                Copy.REMOTE_LOST
             }
         }
         return null

@@ -29,6 +29,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
@@ -50,6 +52,7 @@ import app.tellyscope.adb.AppFacts
 import app.tellyscope.adb.ConnectionRequest
 import app.tellyscope.adb.InstallRefusal
 import app.tellyscope.adb.InstalledVersion
+import app.tellyscope.adb.NowPlaying
 import app.tellyscope.adb.Progress
 import app.tellyscope.adb.Reports
 import app.tellyscope.adb.TvFile
@@ -125,11 +128,15 @@ import app.tellyscope.ui.GameController
 import app.tellyscope.ui.RestoreDialog
 import app.tellyscope.ui.PermissionScreen
 import app.tellyscope.ui.PlayerActions
+import app.tellyscope.ui.LauncherActions
+import app.tellyscope.ui.LauncherFlow
+import app.tellyscope.ui.LauncherScreen
 import app.tellyscope.ui.PlayerDialog
 import app.tellyscope.ui.PlayerFlow
 import app.tellyscope.ui.PlayerStore
 import app.tellyscope.ui.WelcomeScreen
 import app.tellyscope.ui.RebootDialog
+import app.tellyscope.ui.PlayerExtras
 import app.tellyscope.ui.RemoteActions
 import app.tellyscope.ui.RemoteScreen
 import app.tellyscope.ui.Restart
@@ -149,6 +156,7 @@ import app.tellyscope.ui.WhatsNewScreen
 import app.tellyscope.data.Changelog
 import app.tellyscope.data.Update
 import app.tellyscope.ui.UpdateDialog
+import app.tellyscope.ui.PLAY_LISTING
 import app.tellyscope.ui.SHARE_TEXT
 import app.tellyscope.data.RELEASES
 import androidx.compose.ui.platform.UriHandler
@@ -181,6 +189,9 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import androidx.compose.ui.test.hasTestTag
+
+/** The README gallery's phone: a Pixel 2 XL, 411 x 823 dp. */
+private const val PIXEL_2_XL = "w411dp-h823dp-xxhdpi"
 
 /**
  * Renders each screen on fixed fake data. `./gradlew :app:recordRoborazziDebug`
@@ -702,7 +713,7 @@ class ScreenshotTest {
         assertEquals(Intent.ACTION_SEND, send.action)
         assertEquals("text/plain", send.type)
         assertEquals(SHARE_TEXT.text(), send.getStringExtra(Intent.EXTRA_TEXT))
-        assertTrue(SHARE_TEXT.text().endsWith(RELEASES.removeSuffix("/releases")))
+        assertTrue(SHARE_TEXT.text().endsWith(PLAY_LISTING))
     }
 
     @Test fun tabs_menuResetOpensReset() = assertEquals(listOf("reset"), pickFromMenu(Copy.RESET_TV.text()))
@@ -990,7 +1001,7 @@ class ScreenshotTest {
         compose.onNodeWithContentDescription("More options").assertExists() // Advanced is in there now
         compose.onNodeWithText("Running · ", substring = true).assertDoesNotExist()
         // The three main actions sit under the system widget, Debloat among them.
-        for (t in listOf("Install app", "Debloat", "Send file")) compose.onNodeWithText(t).assertIsEnabled()
+        for (t in listOf("Install app", "Debloat", "Cast")) compose.onNodeWithText(t).assertIsEnabled()
         for (t in listOf("Internal storage", "Network", "Check for updates")) compose.onNodeWithText(t).assertExists()
         // The list's card stands on its own, with no heading over it.
         compose.onNodeWithText("Suggested for this TV").assertDoesNotExist()
@@ -1264,6 +1275,20 @@ class ScreenshotTest {
 
     @Test fun sideload_installed() = sideload("14_sideload_installed", SideloadUi(SideloadUi.Step.Installed, kodi, null))
 
+    // Install on TV from Files: an app file's sheet, then the copy to the phone before Install app's own steps.
+    private val smartTube = "SmartTube_v28.75_APKMirror.apkm"
+
+    @Test fun files_installSheet() = shot("11_files_install_sheet", screen = true, before = { compose.onNodeWithText(smartTube).performClick(); Unit }) {
+        val files = listOf(TvFile("holiday-2025.mp4", 812_000_000, now - 3 * 86_400_000L), TvFile(smartTube, 42_800_000, now - 2 * 3_600_000L))
+        Surface { Column(Modifier.padding(16.dp)) { FilesBlock(FilesUi(TvFolder.DOWNLOAD, files), now, DeviceActions()) } }
+    }
+
+    private val getting = SideloadUi(SideloadUi.Step.Copying, name = smartTube, progress = Progress(18_400_000, 42_800_000))
+
+    @Test fun sideload_getting() = sideload("11_sideload_getting", getting)
+
+    @Test fun sideload_getting_dark() = sideload("11_sideload_getting", getting, dark = true)
+
     @Test fun transfer() = shot("15_transfer", screen = true) {
         val t = TransferUi("holiday-2025.mp4", toTv = false, folder = TvFolder.DOWNLOAD, progress = Progress(301_000_000, 812_000_000))
         DeviceTabsScreen(deviceState { copy(transfer = t) }, DeviceActions())
@@ -1317,6 +1342,90 @@ class ScreenshotTest {
         // Play/Pause went: the D-pad's centre pauses a video.
         compose.onNodeWithContentDescription("Play or pause").assertDoesNotExist()
         compose.onNodeWithText("OK").assertDoesNotExist()
+    }
+
+    // Now playing: the player card takes the bottom row, and the app row is a swipe away. YouTube takes a search.
+    private fun playingState(playing: Boolean = true, searchable: Boolean = true, art: ByteArray? = null) = remoteState().let {
+        val now = NowPlaying("com.google.android.youtube.tv", "Lofi Girl – beats to relax", playing)
+        it.copy(
+            nowPlaying = mapOf(it.selectedId!! to now),
+            playerExtras = mapOf(it.selectedId!! to PlayerExtras(now.packageName, now.title, art, searchable = searchable)),
+        )
+    }
+
+    /** A stand-in for the JPEG the art helper reads off the TV: a dusk sky over hills, no real artwork in the repo. */
+    private val sampleCover: ByteArray by lazy {
+        val b = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888)
+        Canvas(b).apply {
+            drawPaint(Paint().apply { shader = android.graphics.LinearGradient(0f, 0f, 0f, 360f, 0xFF3D2C6B.toInt(), 0xFFE0835A.toInt(), android.graphics.Shader.TileMode.CLAMP) })
+            drawCircle(440f, 230f, 56f, Paint().apply { color = 0xFFFFD27A.toInt(); isAntiAlias = true })
+            drawOval(-120f, 250f, 420f, 520f, Paint().apply { color = 0xFF2A1F45.toInt(); isAntiAlias = true })
+            drawOval(260f, 270f, 800f, 540f, Paint().apply { color = 0xFF1C1533.toInt(); isAntiAlias = true })
+        }
+        ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 85, it) }.toByteArray()
+    }
+    @Test fun remote_playing() = shot("12_remote_playing", screen = true) { RemoteScreen(playingState(), RemoteActions()) }
+    @Test fun remote_playing_dark() = shot("12_remote_playing", dark = true, screen = true) { RemoteScreen(playingState(), RemoteActions()) }
+    // YouTube in front with nothing to play takes Search; Spotify, playing behind it, is the second card.
+    private fun idleState() = remoteState().let {
+        val idle = NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true, behind = NowPlaying("com.spotify.tv.android", "Blinding Lights", playing = true))
+        it.copy(
+            nowPlaying = mapOf(it.selectedId!! to idle),
+            playerExtras = mapOf(it.selectedId!! to PlayerExtras(idle.packageName, null, null, searchable = true)),
+        )
+    }
+    @Test fun remote_idle() = shot("12_remote_idle", screen = true) { RemoteScreen(idleState(), RemoteActions()) }
+
+    @Test fun theAppPlayingBehindAnIdleOneIsASwipeAway() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(idleState(), RemoteActions()) } }
+        compose.onNodeWithText("Nothing playing", substring = true).assertExists()
+        compose.onNodeWithText("Blinding Lights").assertDoesNotExist()
+        compose.onNodeWithText("Nothing playing", substring = true).performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Blinding Lights").assertExists()
+    }
+    @Test fun remote_paused() = shot("12_remote_paused", screen = true) { RemoteScreen(playingState(playing = false), RemoteActions()) }
+    @Test fun remote_player() = shot("12_remote_player", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+    @Test fun remote_player_dark() = shot("12_remote_player", dark = true, screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+    // The video's own cover, in the strip's corner and the player's frame, and the colour taken from it.
+    @Test fun remote_player_art() = shot("12_remote_player_art", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(art = sampleCover), RemoteActions())
+    }
+    @Test fun remote_playingApps() = shot("12_remote_playing_apps", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performTouchInput { swipeLeft() }; Unit }) {
+        RemoteScreen(playingState(), RemoteActions())
+    }
+
+    @Test fun thePlayerStripShowsTheTitleAndOpensThePlayer() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(playingState(playing = false), RemoteActions()) } }
+        compose.onNodeWithText("Lofi Girl – beats to relax").assertExists()
+        compose.onNodeWithContentDescription("Play").assertExists()
+        compose.onNodeWithContentDescription("Pause").assertDoesNotExist()
+        // The strip carries Previous and Next too, as Android's media strip does.
+        listOf("Previous", "Next").forEach { compose.onNodeWithContentDescription(it).assertExists() }
+        compose.onNodeWithContentDescription("Close the player").assertDoesNotExist()
+        compose.onNodeWithText("Lofi Girl – beats to relax").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Close the player").assertExists()
+    }
+
+    @Test fun thePlayerSearchesOnlyAnAppThatTakesIt() {
+        var searchable by mutableStateOf(true)
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(playingState(searchable = searchable), RemoteActions()) } }
+        compose.onNodeWithText("Lofi Girl – beats to relax").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Search YouTube").assertExists()
+        searchable = false
+        compose.waitForIdle()
+        compose.onNodeWithText("Search YouTube").assertDoesNotExist()
+    }
+
+    @Test fun nothingPlayingHasNoPlayerCard() {
+        compose.setContent { TellyscopeTheme(dynamic = false) { RemoteScreen(remoteState(), RemoteActions()) } }
+        listOf("Previous", "Play", "Pause", "Next").forEach { compose.onNodeWithContentDescription(it).assertDoesNotExist() }
     }
 
     // Screen off (0.9): the header says how to wake it, so nothing below moves; the ⋮ menu turns it back on.
@@ -1753,6 +1862,7 @@ class ScreenshotTest {
         )
     }
 
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_debloat() {
         shot("20_readme_debloat") { DebloatScreen(readmeLists(), {}, { _, _ -> }, {}) }
         compose.onNodeWithText("Disable 4 apps").assertIsEnabled()
@@ -1802,6 +1912,7 @@ class ScreenshotTest {
     }
 
     // The Tweaks tab opens on the Home screen card: Google TV's own launcher is Home, nothing added yet.
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_tweaks() {
         val tweaks = TvTweaks(dnsHost = TvSettings.ADGUARD, animationScale = null)
         shot("29_readme_tweaks") { DeviceTabsScreen(deviceState { copy(tweaks = tweaks, apps = listOf(stockHome, playStore) + apps) }, DeviceActions(), startTab = TvTab.Tweaks) }
@@ -1828,6 +1939,7 @@ class ScreenshotTest {
     }
 
     // Make Home on Projectivy: the confirm says the TV's own launcher is the only one turned off.
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_home() {
         shot("30_readme_home", screen = true) { DeviceTabsScreen(homeState(home = false, pending = "com.spocky.projengmenu" to Action.Home), DeviceActions(), startTab = TvTab.Tweaks) }
         compose.onNodeWithText(Copy.makeHomeTitle("Projectivy Launcher").text()).assertExists()
@@ -1839,6 +1951,7 @@ class ScreenshotTest {
         copy(snapshot = recent.last(), recent = recent)
     }
     private fun advancedTab(label: String) = { compose.onAllNodes(hasText(label) and hasClickAction()).onFirst().performClick(); Unit }
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_thisTv() = shot("31_readme_this_tv") { AdvancedScreen(readmeAdvanced(), back = {}) }
 
     // The game controller, sideways over the whole screen, on a TV that took the virtual gamepad.
@@ -1869,6 +1982,7 @@ class ScreenshotTest {
     }
 
     // Shell after three read-only commands.
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_shell() {
         val xgimiApps = runBlocking { fake.apps(xgimi.ip) }.map { it.packageName }.filter { it.startsWith("com.xgimi.") }.sorted()
         val replies = linkedMapOf(
@@ -1959,10 +2073,57 @@ class ScreenshotTest {
         compose.onNodeWithText(Copy.KEEP_WARNING.text(), substring = true).assertExists()
     }
 
+    @Config(qualifiers = PIXEL_2_XL)
     @Test fun readme_send() = shot("25_readme_send", screen = true) {
         val t = TransferUi("family-trip-2025.mp4", toTv = true, folder = TvFolder.MOVIES, progress = Progress(486_000_000, 812_000_000))
         DeviceTabsScreen(deviceState { copy(transfer = t) }, DeviceActions())
     }
+
+    // The rest of the gallery at the Pixel 2 XL's size: the TV page with Cast, the Remote playing
+    // and its player, an app file in Files, the TV page in Arabic, and Who has access.
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_tvPage() = shot("40_readme_tv_page") { DeviceTabsScreen(deviceState(), DeviceActions()) }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_playing() = shot("41_readme_playing", screen = true) { RemoteScreen(playingState(art = sampleCover), RemoteActions()) }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_player() = shot("42_readme_player", screen = true, before = { compose.onNodeWithText("Lofi Girl – beats to relax").performClick(); Unit }) {
+        RemoteScreen(playingState(art = sampleCover), RemoteActions())
+    }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_installFile() {
+        val files = listOf(
+            TvFile(smartTube, 42_800_000, now - 2 * 3_600_000L),
+            TvFile("subtitles.srt", 61_000, now - 40 * 60_000L),
+            TvFile("holiday-2025.mp4", 812_000_000, now - 3 * 86_400_000L),
+        )
+        // The sheet slides up only on a running clock, as in readme_mediaSheet.
+        val tap = { compose.onNodeWithText(smartTube).performClick(); compose.mainClock.autoAdvance = true; compose.waitForIdle() }
+        shot("43_readme_install_file", screen = true, before = tap) {
+            DeviceTabsScreen(deviceState { copy(files = FilesUi(TvFolder.DOWNLOAD, files)) }, DeviceActions(), startTab = TvTab.Files)
+        }
+        compose.onNodeWithText("Install on TV").assertExists()
+    }
+
+    // The picker with the launchers' real icons and screenshots, served from the repo's data/ as the app fetches them.
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_chooseLauncher() {
+        val data = DeviceLists(Files.createTempDirectory("data").toFile(), DATA_BASE) { url -> File("../data", url.removePrefix(DATA_BASE)).readBytes() }
+        runBlocking { SharedLists.load(data, DeviceLists(Files.createTempDirectory("lists").toFile()) { throw IOException("offline") }, fresh = true) }
+        try {
+            val s = deviceState()
+            val apps = listOf(playStore, stockHome) + s.device.apps.filterNot { it.packageName == "com.spocky.projengmenu" }
+            val settle = { compose.mainClock.autoAdvance = true; Thread.sleep(1_500); compose.waitForIdle() }
+            shot("47_readme_choose_launcher", screen = true, before = settle) { LauncherScreen(s.devices.first(), LauncherFlow(), apps, LauncherActions()) }
+        } finally {
+            SharedLists.reseed()
+        }
+    }
+
+    @Config(qualifiers = PIXEL_2_XL)
+    @Test fun readme_access() = accessScreen("45_readme_access", false, null)
 
     // Connected devices and the access warning (0.9): the cards on their own, then the TV page with
     // both, then Who has access and each step of Remove all other access.

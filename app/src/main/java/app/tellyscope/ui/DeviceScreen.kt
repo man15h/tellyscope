@@ -38,6 +38,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,8 +49,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -96,6 +100,9 @@ data class DeviceActions(
     val debloatGateOff: () -> Unit = {},
     val undo: (HistoryEntry) -> Unit = {},
     val reconnect: () -> Unit = {},
+    /** A saved TV that asks to pair again: its code as typed, then Pair. */
+    val pairCode: (String) -> Unit = {},
+    val pair: () -> Unit = {},
     /** Opens the system Wi-Fi panel: Reconnect does this while the phone is off Wi-Fi. */
     val openWifi: () -> Unit = {},
     val forget: (String) -> Unit = {},
@@ -114,6 +121,8 @@ data class DeviceActions(
     val pickFile: (TvFolder) -> Unit = {},
     /** Asks where to save [TvFile] on the phone, then copies it. */
     val saveFile: (TvFile) -> Unit = {},
+    /** Install on TV in an app file's sheet: copies it to the phone, then the install dialog takes over. */
+    val installFile: (TvFile) -> Unit = {},
     /** Delete on TV, once its confirm says yes. */
     val deleteFile: (TvFile) -> Unit = {},
     val closeDeleteFailed: () -> Unit = {},
@@ -311,7 +320,10 @@ internal fun NotAllowedCard(onConnect: () -> Unit) {
                 stringResource(R.string.device_not_allowed_text),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            FilledTonalButton(onClick = onConnect) { Text(stringResource(R.string.device_connect_again)) }
+            Button(
+                onClick = onConnect,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
+            ) { Text(stringResource(R.string.device_connect_again)) }
             Text(
                 stringResource(R.string.device_not_allowed_hint),
                 style = MaterialTheme.typography.bodySmall,
@@ -342,13 +354,71 @@ internal fun OfflineCard(device: Device, now: Long, offWifi: Boolean, onReconnec
                 style = MaterialTheme.typography.bodyMedium,
             )
             Spacer(Modifier.height(8.dp))
-            FilledTonalButton(onClick = onReconnect) {
+            Button(
+                onClick = onReconnect,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary, contentColor = MaterialTheme.colorScheme.onTertiary),
+            ) {
                 Icon(Icons.Default.Refresh, contentDescription = null, Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.device_reconnect))
             }
         }
     }
+}
+
+/** A saved TV that took back its pairing: Reconnect can't fix that, so the Offline card's place holds Pair. */
+@Composable
+internal fun PairCard(onPair: () -> Unit) {
+    AppCard(color = MaterialTheme.colorScheme.tertiaryContainer) {
+        // Laid out as the Offline card: the text keeps the full width, Pair goes under it.
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            CardTitle(Icons.Default.Info, stringResource(R.string.copy_state_needs_pairing))
+            Text(stringResource(R.string.device_pair_text), style = MaterialTheme.typography.bodyMedium)
+            Spacer(Modifier.height(8.dp))
+            Button(
+                onClick = onPair,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary, contentColor = MaterialTheme.colorScheme.onTertiary),
+            ) { Text(stringResource(R.string.connect_pair)) }
+        }
+    }
+}
+
+/** Pair's dialog: it opens only to type the code, so the keypad comes up with it. */
+@Composable
+internal fun PairDialog(row: RowState.Code, onCode: (String) -> Unit, onPair: () -> Unit, onDismiss: () -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(focus) { focus.requestFocus() }
+    val missing = CODE_LENGTH - row.input.length
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.device_pair_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column {
+                    Text(stringResource(R.string.device_pair_code))
+                    // The menu names differ by brand and a saved TV doesn't say which it is; this path fits them all.
+                    Text(marked(stringResource(R.string.guide_pair_other)))
+                }
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    CodeBoxes(row.input, onChange = onCode, enabled = !row.busy, isError = row.error != null, modifier = Modifier.focusRequester(focus))
+                }
+                row.error?.let { Text(it.resolve(), color = MaterialTheme.colorScheme.error) }
+            }
+        },
+        confirmButton = {
+            Button(onClick = onPair, enabled = !row.busy && missing == 0) {
+                Text(
+                    when {
+                        row.busy -> stringResource(R.string.connect_pairing)
+                        missing > 0 -> pluralStringResource(R.plurals.connect_more_digits, missing, missing)
+                        row.error == Copy.UNREACHABLE -> stringResource(R.string.connect_try_again)
+                        else -> stringResource(R.string.connect_pair)
+                    },
+                )
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.device_cancel)) } },
+    )
 }
 
 /** App names by memory use, largest first, for the health line. */
@@ -477,7 +547,7 @@ internal fun AppRow(
                 Text(app.packageName, style = SmallNumber, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (proposed == null) {
                     // Uninstall has no undo, so it alone is red; Disable can be turned back on and stays tonal.
-                    val red = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.error)
+                    val red = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
                     // At most three: Open and Stop, then one remove button. Uninstall for an app the user
                     // installed, Disable for one the TV came with; Turn on takes Open's place while it's off.
                     // Buttons that don't fit on one line, in a long translation or at large text, wrap to the next.

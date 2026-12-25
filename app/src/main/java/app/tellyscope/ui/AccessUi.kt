@@ -40,6 +40,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -208,10 +209,19 @@ fun AccessWarning(access: TvAccess, actions: AccessActions, onWho: () -> Unit, s
                 }
             }
             FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp, start = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                FilledTonalButton(onClick = { others.singleOrNull()?.let { actions.markMine(it.address) } ?: onWho() }) {
+                // The card's own error roles, so the buttons read as part of the warning in light and dark.
+                OutlinedButton(
+                    onClick = { others.singleOrNull()?.let { actions.markMine(it.address) } ?: onWho() },
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = c.onErrorContainer),
+                    border = BorderStroke(1.dp, c.onErrorContainer),
+                ) {
                     Text(Copy.ITS_MINE.resolve())
                 }
-                FilledTonalButton(onClick = actions.askRemove, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                Button(
+                    onClick = actions.askRemove,
+                    colors = ButtonDefaults.buttonColors(containerColor = c.error, contentColor = c.onError),
+                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                ) {
                     Icon(AccessIcons.LockReset, contentDescription = null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(Copy.REMOVE_ACCESS.resolve())
@@ -303,37 +313,53 @@ fun AccessScreen(state: UiState, actions: AccessActions, snackbar: SnackbarHostS
                 },
             )
         },
+        bottomBar = {
+            when (removal?.step) {
+                // Android can't take one key away, so the note on why every computer goes sits right above the button.
+                null, Removal.Step.Confirm -> ActionBar(note = Copy.ACCESS_FOOT_ALL.resolve()) {
+                    FilledTonalButton(
+                        onClick = actions.askRemove,
+                        enabled = device.state == DeviceState.Online,
+                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer),
+                        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+                    ) {
+                        Icon(AccessIcons.LockReset, contentDescription = null, Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                        Text(Copy.REMOVE_ACCESS.resolve())
+                    }
+                }
+                Removal.Step.Done -> ActionBar { Button(onClick = { actions.close(); actions.back() }) { Text(Copy.backTo(name(device)).resolve()) } }
+                // Only a restart ends an open connection, so it leads; Who has access steps down to a link.
+                Removal.Step.StillConnected -> if (removal.open) ActionBar {
+                    TextButton(onClick = actions.checkAgain) { Text(Copy.CHECK_AGAIN.resolve()) }
+                    Button(onClick = actions.restart) { Text(Copy.RESTART_TV.resolve()) }
+                } else ActionBar {
+                    TextButton(onClick = actions.close) { Text(Copy.WHO_HAS_ACCESS.resolve()) }
+                    Button(onClick = actions.retry) { Text(Copy.TRY_AGAIN.resolve()) }
+                }
+                Removal.Step.Unconfirmed -> ActionBar { Button(onClick = actions.close) { Text(Copy.DONE.resolve()) } }
+                else -> {}
+            }
+        },
     ) { pad ->
         val body = Modifier.fillMaxSize().padding(pad)
         when (removal?.step) {
-            null, Removal.Step.Confirm -> AccessList(ui.access, state.clock(), device.state == DeviceState.Online, actions, body)
+            null, Removal.Step.Confirm -> AccessList(ui.access, state.clock(), actions, body)
             Removal.Step.Revoking -> Waiting(Copy.REVOKING.resolve(), body)
             Removal.Step.Checking -> Waiting(Copy.CHECKING.resolve(), body)
             Removal.Step.Manual -> ManualGuide(actions, body)
             Removal.Step.Allow -> AllowPhone(removal, actions, body)
-            Removal.Step.Done -> Outcome(
-                body, Verdict.Done, Copy.DONE_TITLE.resolve(), Copy.DONE_TEXT.resolve(),
-                trust = true,
-            ) { Button(onClick = { actions.close(); actions.back() }) { Text(Copy.backTo(name(device)).resolve()) } }
+            Removal.Step.Done -> Outcome(body, Verdict.Done, Copy.DONE_TITLE.resolve(), Copy.DONE_TEXT.resolve(), trust = true)
             Removal.Step.StillConnected -> if (removal.open) {
-                // Only a restart ends an open connection, so it leads; Who has access steps down to a link.
                 Outcome(
                     body, Verdict.Still, Copy.STILL_TITLE.resolve(), Copy.stillOpenText((removal.still ?: Copy.UNNAMED_COMPUTER).resolve(), name(device)).resolve(),
                     link = { TextButton(onClick = actions.close) { Text(Copy.WHO_HAS_ACCESS.resolve()) } },
-                ) {
-                    TextButton(onClick = actions.checkAgain) { Text(Copy.CHECK_AGAIN.resolve()) }
-                    Button(onClick = actions.restart) { Text(Copy.RESTART_TV.resolve()) }
-                }
+                )
             } else {
-                Outcome(body, Verdict.Still, Copy.STILL_TITLE.resolve(), Copy.stillText((removal.still ?: Copy.UNNAMED_COMPUTER).resolve(), name(device)).resolve()) {
-                    TextButton(onClick = actions.close) { Text(Copy.WHO_HAS_ACCESS.resolve()) }
-                    Button(onClick = actions.retry) { Text(Copy.TRY_AGAIN.resolve()) }
-                }
+                Outcome(body, Verdict.Still, Copy.STILL_TITLE.resolve(), Copy.stillText((removal.still ?: Copy.UNNAMED_COMPUTER).resolve(), name(device)).resolve())
             }
             Removal.Step.Restarting -> Waiting(Copy.RESTARTING_TO_CHECK.resolve(), body)
-            Removal.Step.Unconfirmed -> Outcome(body, Verdict.Unknown, Copy.UNCONFIRMED_TITLE.resolve(), Copy.UNCONFIRMED_TEXT.resolve()) {
-                Button(onClick = actions.close) { Text(Copy.DONE.resolve()) }
-            }
+            Removal.Step.Unconfirmed -> Outcome(body, Verdict.Unknown, Copy.UNCONFIRMED_TITLE.resolve(), Copy.UNCONFIRMED_TEXT.resolve())
         }
     }
     if (removal?.step == Removal.Step.Confirm) ConfirmRemoval(actions)
@@ -363,7 +389,7 @@ private fun ConfirmRemoval(actions: AccessActions) {
 
 /** C3: who is connected now and which computers are allowed, never tied together. */
 @Composable
-private fun AccessList(access: TvAccess?, now: Long, online: Boolean, actions: AccessActions, modifier: Modifier) {
+private fun AccessList(access: TvAccess?, now: Long, actions: AccessActions, modifier: Modifier) {
     val c = MaterialTheme.colorScheme
     LazyColumn(modifier, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 32.dp)) {
         item { Text(Copy.ACCESS_INTRO.resolve(), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant) }
@@ -379,23 +405,7 @@ private fun AccessList(access: TvAccess?, now: Long, online: Boolean, actions: A
             emptyList<AccessKey>() -> item { Muted(Copy.NOBODY_ALLOWED.resolve()) }
             else -> segmented(list) { AllowedRow(it, now, actions) }
         }
-        item {
-            Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(Copy.ACCESS_FOOT_LINK.resolve(), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
-                Text(Copy.ACCESS_FOOT_ALL.resolve(), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant)
-                FilledTonalButton(
-                    onClick = actions.askRemove,
-                    enabled = online,
-                    colors = ButtonDefaults.filledTonalButtonColors(contentColor = c.error),
-                    contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                    modifier = Modifier.padding(top = 8.dp),
-                ) {
-                    Icon(AccessIcons.LockReset, contentDescription = null, Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(Copy.REMOVE_ACCESS.resolve())
-                }
-            }
-        }
+        item { Text(Copy.ACCESS_FOOT_LINK.resolve(), Modifier.padding(top = 16.dp), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant) }
     }
 }
 
@@ -613,7 +623,6 @@ private fun Outcome(
     text: String,
     trust: Boolean = false,
     link: (@Composable () -> Unit)? = null,
-    buttons: @Composable () -> Unit,
 ) {
     val c = MaterialTheme.colorScheme
     val tone = when (kind) {
@@ -637,7 +646,6 @@ private fun Outcome(
                 }
             }
         }
-        ButtonRow(Modifier.padding(top = 24.dp)) { buttons() }
-        if (link != null) Box(Modifier.padding(top = 8.dp)) { link() }
+        if (link != null) Box(Modifier.padding(top = 24.dp)) { link() }
     }
 }

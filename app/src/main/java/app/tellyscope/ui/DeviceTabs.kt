@@ -177,6 +177,8 @@ fun DeviceTabsScreen(
     val device = state.selected ?: return
     val ui = state.device
     val fire = fireInstall(device, ui.apps)
+    // Up here, not in the list: the permission and consent answers arrive after Overview may have scrolled it away.
+    val cast = rememberCast(device, name(device))
     var tab by rememberSaveable { mutableStateOf(startTab) }
     LaunchedEffect(tab) { onTab(tab) }
     var searching by rememberSaveable { mutableStateOf(false) }
@@ -193,6 +195,9 @@ fun DeviceTabsScreen(
     val offWifi = offline && state.offWifi
     val awayIcon = if (offWifi) DeviceIcons.WifiOff else DeviceIcons.Tv
     val awayTitle = (if (offWifi) Copy.PHONE_OFF_WIFI else Copy.TV_OFFLINE).resolve()
+    // Pair's dialog; it closes once the TV no longer asks for the code, so a later ask doesn't reopen it unbidden.
+    var pairing by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(device.state) { if (device.state != DeviceState.NeedsPairing) pairing = false }
     val list = rememberLazyListState()
     val closeSearch = { searching = false; actions.query("") }
     BackHandler(enabled = searching, onBack = closeSearch)
@@ -266,7 +271,7 @@ fun DeviceTabsScreen(
             floatingActionButton = {
                 if (!offline) when (tab) {
                     TvTab.Apps -> FloatingActionButton(onClick = actions.pickApp) { Icon(Icons.Default.Add, stringResource(R.string.tabs_install_app)) }
-                    TvTab.Files -> FloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }) { Icon(TileIcons.Upload, stringResource(R.string.tabs_upload_files)) }
+                    TvTab.Files -> FloatingActionButton(onClick = { actions.pickFile(ui.files.folder) }) { Icon(TileIcons.Upload, stringResource(R.string.transfers_send_file)) }
                     else -> {}
                 }
             },
@@ -351,6 +356,8 @@ fun DeviceTabsScreen(
                             item { RestartingCard(restart, state.clock()) }
                         } else if (device.state == DeviceState.NotAllowed) {
                             item { NotAllowedCard(actions.reconnect) }
+                        } else if (device.state == DeviceState.NeedsPairing && !offWifi) {
+                            item(key = "pair") { PairCard(onPair = { pairing = true }) }
                         } else if (offline) {
                             item { OfflineCard(device, state.clock(), offWifi, if (offWifi) actions.openWifi else actions.reconnect) }
                         }
@@ -390,6 +397,7 @@ fun DeviceTabsScreen(
                                         state.debloatGate && ui.lists is Suggestions.Ready -> ({ gate = true })
                                         else -> ({ tab = TvTab.Apps })
                                     },
+                                    cast = cast,
                                     loading = ui.lists == null,
                                 )
                             }
@@ -488,6 +496,7 @@ fun DeviceTabsScreen(
             ui.sideload?.let { SideloadDialog(it, actions) }
             ui.transfer?.let { TransferDialog(it, actions.cancelTransfer) }
             ui.player?.let { PlayerDialog(it, name(device), actions.player) }
+            if (pairing) PairDialog(state.scan.rows[device.hit.ip] as? RowState.Code ?: RowState.Code(), actions.pairCode, actions.pair, onDismiss = { pairing = false })
         }
         // Over everything, so the cookie and name can pass from the list into the bar.
         if (!searching) HeroMorphOverlay(device, morph) { collapse }

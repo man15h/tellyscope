@@ -291,16 +291,16 @@ private fun TvPrompt(key: String?) {
     }
 }
 
-private const val CODE_LENGTH = 6
+internal const val CODE_LENGTH = 6
 
 /** One box per digit, on the number keypad. A single hidden field underneath, so paste and delete just work. */
 @Composable
-private fun CodeBoxes(code: String, onChange: (String) -> Unit, enabled: Boolean, isError: Boolean) {
+internal fun CodeBoxes(code: String, onChange: (String) -> Unit, enabled: Boolean, isError: Boolean, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.connect_code_description)
     BasicTextField(
         value = code,
         onValueChange = onChange,
-        modifier = Modifier.semantics { contentDescription = label },
+        modifier = modifier.semantics { contentDescription = label },
         enabled = enabled,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),

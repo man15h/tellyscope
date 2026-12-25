@@ -350,4 +350,216 @@ class RemoteTest {
         assertEquals(UpdateScreen.FIRE_NONE, Remote(sh).openUpdates(fireOs = true))
         assertEquals(2 + Remote.FIRE_SETTINGS.size, sh.ran.size)
     }
+
+    @Test fun aPlayerWithASilentSessionIsFoundByItsAudio() = runTest {
+        val jellyfin = "  AudioPlaybackConfiguration piid:623 type:android.media.AudioTrack u/pid:10082/27478 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MOVIE"
+        val sh = FakeShell(mapOf(
+            NowPlaying.AUDIO_COMMAND to ok(jellyfin),
+            "cmd package list packages --uid 10082" to ok("package:org.jellyfin.androidtv uid:10082\n"),
+        ))
+        // Nothing in front: its keys go to its session.
+        assertEquals(NowPlaying("org.jellyfin.androidtv", null, true, away = true), Remote(sh).nowPlaying(emptySet()))
+        // A playing session wins, and the audio isn't read.
+        val both = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), NowPlaying.AUDIO_COMMAND to ok(jellyfin)))
+        assertEquals("com.amazon.amazonvideo.livingroom", Remote(both).nowPlaying(emptySet())?.packageName)
+        assertEquals(listOf(NowPlaying.COMMAND, Commands.RESUMED), both.ran)
+        // Nothing playing anywhere.
+        assertEquals(null, Remote(FakeShell()).nowPlaying(emptySet()))
+    }
+
+    @Test fun thePlayerInFrontShowsEvenWithNothingToPlay() = runTest {
+        val youTube = "  mResumedActivity: ActivityRecord{1a2b u0 com.google.android.youtube.tv/.MainActivity t12}\n"
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), Commands.RESUMED to ok(youTube)))
+        // Prime, still playing behind it, comes along as the second card.
+        val behind = Remote(sh).nowPlaying(setOf("com.google.android.youtube.tv"))?.behind
+        assertEquals(NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true, behind = behind), Remote(sh).nowPlaying(setOf("com.google.android.youtube.tv")))
+        assertEquals("com.amazon.amazonvideo.livingroom", behind?.packageName)
+        // The home screen isn't a player, so the one playing stays the main one.
+        val home = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 0)), Commands.RESUMED to ok(youTube.replace("youtube.tv", "tvlauncher"))))
+        assertEquals("com.amazon.amazonvideo.livingroom", Remote(home).nowPlaying(setOf("com.google.android.youtube.tv"))?.packageName)
+        assertEquals(true, Remote(home).nowPlaying(setOf("com.google.android.youtube.tv"))?.away)
+    }
+
+    @Test fun anAppBehindAPausedOneComesAlong() = runTest {
+        val youTube = "  mResumedActivity: ActivityRecord{1a2b u0 com.google.android.youtube.tv/.MainActivity t12}\n"
+        val paused = """
+            ownerPid=2345, ownerUid=10080, userId=0
+              package=com.google.android.youtube.tv
+              state=PlaybackState {state=2, position=1000, buffered position=0, speed=0.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+              metadata: size=2, description=A video, A channel, null
+        """
+        val vlc = """
+            ownerPid=3456, ownerUid=10090, userId=0
+              package=org.videolan.vlc
+              state=PlaybackState {state=3, position=1000, buffered position=0, speed=1.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+              metadata: size=3, description=A song, An artist, An album
+        """
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(paused + vlc), Commands.RESUMED to ok(youTube)))
+        val card = Remote(sh).nowPlaying(setOf("com.google.android.youtube.tv"))
+        assertEquals("com.google.android.youtube.tv", card?.packageName)
+        assertEquals("org.videolan.vlc", card?.behind?.packageName)
+        // Paused from its own card, it keeps the card.
+        val both = FakeShell(mapOf(NowPlaying.COMMAND to ok(paused + vlc.replace("state=3", "state=2")), Commands.RESUMED to ok(youTube)))
+        assertEquals("org.videolan.vlc", Remote(both).nowPlaying(setOf("com.google.android.youtube.tv"))?.behind?.packageName)
+        // Behind one playing, none.
+        val playing = FakeShell(mapOf(NowPlaying.COMMAND to ok(paused.replace("state=2", "state=3") + vlc), Commands.RESUMED to ok(youTube)))
+        assertEquals(null, Remote(playing).nowPlaying(setOf("com.google.android.youtube.tv"))?.behind)
+    }
+
+    @Test fun theCardShowsTheAppInFrontElseTheOnePlaying() {
+        val spotify = NowPlaying("com.spotify.tv.android", "Song", false)
+        val prime = NowPlaying("com.amazon.amazonvideo.livingroom", null, true)
+        val vlc = NowPlaying("org.videolan.vlc", null, false)
+        val all = listOf(spotify, prime, vlc)
+        assertEquals(vlc, Remote.main(all, "org.videolan.vlc", frontPlays = true))
+        assertEquals(prime, Remote.main(all, "com.android.settings", frontPlays = false))
+        assertEquals(spotify, Remote.main(listOf(spotify, vlc), null, frontPlays = false))
+        assertEquals(null, Remote.main(emptyList(), "com.android.settings", frontPlays = false))
+        // YouTube's home-screen preview only shows while YouTube is in front.
+        val preview = NowPlaying("com.google.android.youtube.tv", null, playing = false, idle = true)
+        assertEquals(spotify, Remote.main(listOf(preview, spotify), "com.android.tv.launcher", frontPlays = false))
+        assertEquals(null, Remote.main(listOf(preview), "com.android.tv.launcher", frontPlays = false))
+    }
+
+    @Test fun nextGoesToTheSessionWhenTheAppTakesIt() = runTest {
+        // Prime Video: Next (32) but not Previous (16).
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455))))
+        assertTrue(Remote(sh).press(RemoteKey.NEXT))
+        assertEquals("cmd media_session dispatch next 2>&1", sh.ran.last())
+        assertTrue(Remote(sh).press(RemoteKey.PREVIOUS))
+        assertEquals("input keyevent 88", sh.ran.last())
+    }
+
+    @Test fun aSkipStaysAKeyWhenAndroidWouldWakeAnotherApp() = runTest {
+        // YouTube stopped, but Android still holds it as the app for media keys: Next would open it.
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455, button = "com.google.android.youtube.tv"))))
+        assertTrue(Remote(sh).press(RemoteKey.NEXT))
+        assertEquals("input keyevent 87", sh.ran.last())
+        val none = FakeShell(mapOf(NowPlaying.COMMAND to ok(playing(actions = 1049455, button = "null"))))
+        assertTrue(Remote(none).press(RemoteKey.NEXT))
+        assertEquals("input keyevent 87", none.ran.last())
+    }
+
+    @Test fun spotifySkipsByKeyThoughItsSessionTakesNext() = runTest {
+        // Its session takes Next and gets the media keys, but a skip sent there doesn't reach it.
+        val spotify = playing(actions = 3125242, button = "com.spotify.tv.android")
+            .replace("package=com.amazon.amazonvideo.livingroom", "package=com.spotify.tv.android")
+        val sh = FakeShell(mapOf(NowPlaying.COMMAND to ok(spotify)))
+        assertTrue(Remote(sh).press(RemoteKey.NEXT))
+        assertEquals(listOf(NowPlaying.COMMAND, "input keyevent 87"), sh.ran)
+    }
+
+    @Test fun aSkipStaysAKeyWithNoSessionOrNoMediaSessionCommand() = runTest {
+        val none = FakeShell()
+        assertTrue(Remote(none).press(RemoteKey.NEXT))
+        assertEquals(listOf(NowPlaying.COMMAND, "input keyevent 87"), none.ran)
+        // Android 9 and older: no `cmd media_session`.
+        val old = FakeShell(mapOf(
+            NowPlaying.COMMAND to ok(playing(actions = 566)),
+            "cmd media_session" to ShellResult("cmd: Can't find service: media_session", 20),
+        ))
+        assertTrue(Remote(old).press(RemoteKey.NEXT))
+        assertEquals("input keyevent 87", old.ran.last())
+        // Other keys never read the sessions; Play/Pause asks which app is in front and what plays.
+        val plain = FakeShell()
+        assertTrue(Remote(plain).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85"), plain.ran)
+    }
+
+    @Test fun aPausedSpotifyThatIgnoresPlayGetsOk() = runTest {
+        val front = "  mResumedActivity: ActivityRecord{1a2b u0 com.spotify.tv.android/com.spotify.app.androidtv.MainActivity t12}\n"
+        val paused = """
+            ownerPid=1234, ownerUid=10073, userId=0
+              package=com.spotify.tv.android
+              state=PlaybackState {state=2, position=6388, buffered position=0, speed=0.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+        """
+        val sh = FakeShell(mapOf(Commands.RESUMED to ok(front), NowPlaying.COMMAND to ok(paused)))
+        assertTrue(Remote(sh).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85", NowPlaying.COMMAND, "input keyevent 23"), sh.ran)
+        // Playing, Pause goes as the key alone.
+        val playing = FakeShell(mapOf(Commands.RESUMED to ok(front), NowPlaying.COMMAND to ok(paused.replace("state=2", "state=3"))))
+        assertTrue(Remote(playing).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85"), playing.ran)
+    }
+
+    @Test fun aPausedSpotifyBehindTheHomeScreenComesToTheFrontForPlay() = runTest {
+        val home = "  mResumedActivity: ActivityRecord{1a2b u0 com.google.android.tvlauncher/.MainActivity t3}\n"
+        val paused = """
+            ownerPid=1234, ownerUid=10073, userId=0
+              package=com.spotify.tv.android
+              state=PlaybackState {state=2, position=6388, buffered position=0, speed=0.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+        """
+        val monkey = "monkey -p com.spotify.tv.android -c android.intent.category.LEANBACK_LAUNCHER --pct-syskeys 0 1 2>&1"
+        val sh = FakeShell(mapOf(Commands.RESUMED to ok(home), NowPlaying.COMMAND to ok(paused)))
+        assertTrue(Remote(sh).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, monkey, "input keyevent 85", NowPlaying.COMMAND, "input keyevent 23"), sh.ran)
+        // Another app playing in front keeps the key: Spotify isn't the Remote's player then.
+        val youtube = paused + """
+            ownerPid=2345, ownerUid=10080, userId=0
+              package=com.google.android.youtube.tv
+              state=PlaybackState {state=3, position=1000, buffered position=0, speed=1.0, updated=5000, actions=3125244, custom actions=[], active item id=0, error=null}
+              metadata: size=2, description=A video, A channel, null
+        """
+        val yt = FakeShell(mapOf(Commands.RESUMED to ok(home.replace("com.google.android.tvlauncher/.MainActivity", "com.google.android.youtube.tv/.MainActivity")), NowPlaying.COMMAND to ok(youtube)))
+        assertTrue(Remote(yt).press(RemoteKey.PLAY_PAUSE))
+        assertEquals(listOf(Commands.RESUMED, NowPlaying.COMMAND, "input keyevent 85"), yt.ran)
+    }
+
+    @Test fun searchOpensTheAppsSearchByNameWithTheWordsQuoted() = runTest {
+        val sh = FakeShell(mapOf("cmd package query-activities" to ok("$VLC_SEARCH\n")))
+        assertTrue(Remote(sh).search("org.videolan.vlc", "it's lofi"))
+        assertEquals("am start -n '$VLC_SEARCH' -a android.intent.action.SEARCH --es query 'it'\\''s lofi' 2>&1", sh.ran.last())
+    }
+
+    @Test fun youTubeSearchesByItsResultsLink() = runTest {
+        val sh = FakeShell()
+        // YouTube on Android TV has no search activity; its link opens the results instead.
+        assertTrue(Remote(sh).searchable("com.google.android.youtube.tv"))
+        assertTrue(Remote(sh).search("com.google.android.youtube.tv", "it's lofi & more"))
+        assertEquals(
+            listOf("am start -a android.intent.action.VIEW -d 'https://www.youtube.com/results?search_query=it%27s%20lofi%20%26%20more' -p com.google.android.youtube.tv 2>&1"),
+            sh.ran,
+        )
+    }
+
+    @Test fun spotifySearchesByItsOwnLink() = runTest {
+        val sh = FakeShell()
+        assertTrue(Remote(sh).searchable("com.spotify.tv.android"))
+        assertTrue(Remote(sh).search("com.spotify.tv.android", "blinding lights"))
+        assertEquals(listOf("am start -a android.intent.action.VIEW -d 'spotify:search:blinding%20lights' -p com.spotify.tv.android 2>&1"), sh.ran)
+    }
+
+    @Test fun anAppThatCantResolveTheSearchSaysNo() = runTest {
+        val sh = FakeShell(mapOf("cmd package query-activities" to ok("No activities found\n")))
+        assertFalse(Remote(sh).search("com.netflix.ninja", "dark"))
+        assertTrue(sh.ran.none { it.startsWith("am start") })
+        val refused = FakeShell(mapOf(
+            "cmd package query-activities" to ok("com.netflix.ninja/.Search\n"),
+            "am start" to ShellResult("Error: Activity not started, unable to resolve Intent", 0),
+        ))
+        assertFalse(Remote(refused).search("com.netflix.ninja", "dark"))
+    }
+
+    @Test fun searchableAsksTheAppNotTheKey() = runTest {
+        val yes = FakeShell(mapOf("cmd package query-activities" to ok("$VLC_SEARCH\n")))
+        assertTrue(Remote(yes).searchable("org.videolan.vlc"))
+        // No DEFAULT category: an app can leave it out, and [Remote.search] starts the activity by name.
+        assertTrue(yes.ran.single().contains("-a android.intent.action.SEARCH -p org.videolan.vlc"))
+        assertFalse(Remote(FakeShell(mapOf("cmd package query-activities" to ok("No activities found\n")))).searchable("com.netflix.ninja"))
+        // Not a package name: nothing runs.
+        val odd = FakeShell()
+        assertFalse(Remote(odd).searchable("x; reboot"))
+        assertTrue(odd.ran.isEmpty())
+    }
+
+    private fun playing(actions: Long, button: String = "com.amazon.amazonvideo.livingroom") = """
+          Media button session is $button/session (userId=0)
+        ownerPid=1234, ownerUid=10021, userId=0
+          package=com.amazon.amazonvideo.livingroom
+          state=PlaybackState {state=3, position=0, buffered position=0, speed=1.0, updated=5000, actions=$actions, custom actions=[], active item id=-1, error=null}
+    """
+
+    private companion object {
+        const val VLC_SEARCH = "org.videolan.vlc/.StartActivity"
+    }
 }

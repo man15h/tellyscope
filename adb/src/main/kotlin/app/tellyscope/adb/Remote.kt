@@ -2,6 +2,8 @@
 package app.tellyscope.adb
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
+import java.net.URLEncoder
 import kotlin.math.roundToInt
 
 /**
@@ -18,6 +20,8 @@ enum class RemoteKey(val code: Int, val repeats: Boolean = false) {
     HOME(3),
     MENU(82),
     PLAY_PAUSE(85),
+    PREVIOUS(88),
+    NEXT(87),
     VOLUME_UP(24, repeats = true),
     VOLUME_DOWN(25, repeats = true),
     MUTE(164),
@@ -89,8 +93,60 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
      * False when the TV answered with an error. Throws if the link is gone. Goes through [keys]
      * while its helper runs, and `input keyevent` when it can't.
      */
-    suspend fun press(key: RemoteKey): Boolean =
+    suspend fun press(key: RemoteKey): Boolean {
+        skip(key)?.let { return it }
+        if (key == RemoteKey.PLAY_PAUSE) return playPause()
+        return send(key)
+    }
+
+    private suspend fun send(key: RemoteKey): Boolean =
         keys?.press(key.code) ?: (session.shell("input keyevent ${key.code}").exitCode == 0)
+
+    /**
+     * Play/Pause, and OK after it for a paused player in [PLAY_ON_SCREEN] the key didn't wake: back
+     * in front, such a player opens on its own player screen with Play focused, so OK presses it.
+     * Paused behind an app with no player, the Remote's player ([main]), it comes to the front first,
+     * as when it's opened from the app row.
+     */
+    private suspend fun playPause(): Boolean {
+        var front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
+        val dump = session.shell(NowPlaying.COMMAND).output
+        if (front !in PLAY_ON_SCREEN) {
+            val card = main(NowPlaying.all(dump), front, front != null && front in NowPlaying.sessionApps(dump))
+            if (card == null || card.playing || card.packageName !in PLAY_ON_SCREEN) return send(RemoteKey.PLAY_PAUSE)
+            val r = session.shell("monkey -p ${card.packageName} -c android.intent.category.LEANBACK_LAUNCHER --pct-syskeys 0 1 2>&1")
+            if (r.exitCode != 0 || "No activities found" in r.output || "aborted" in r.output) return send(RemoteKey.PLAY_PAUSE)
+            delay(OPEN_WAIT_MS)
+            front = card.packageName
+        }
+        val paused = NowPlaying.all(dump).firstOrNull { it.packageName == front }?.playing == false
+        if (!send(RemoteKey.PLAY_PAUSE)) return false
+        if (!paused) return true
+        delay(PLAY_WAIT_MS)
+        val after = NowPlaying.all(session.shell(NowPlaying.COMMAND).output).firstOrNull { it.packageName == front }
+        return if (after != null && !after.playing) send(RemoteKey.OK) else true
+    }
+
+    /**
+     * Next or Previous sent to the media session of what plays, when its app says it takes it. Some
+     * players (Prime Video) ignore the key on screen and only skip this way; an app that doesn't say
+     * so keeps the key, which Jellyfin's video player takes. Null when it goes as a key instead:
+     * not a skip, the app doesn't take it, Android would hand it to another app
+     * ([NowPlaying.keysReachPlayer]), the app is in [SKIP_BY_KEY], or no `cmd media_session`
+     * (Android 9 and older).
+     */
+    private suspend fun skip(key: RemoteKey): Boolean? {
+        val (flag, name) = when (key) {
+            RemoteKey.NEXT -> NowPlaying.SKIP_TO_NEXT to "next"
+            RemoteKey.PREVIOUS -> NowPlaying.SKIP_TO_PREVIOUS to "previous"
+            else -> return null
+        }
+        val dump = session.shell(NowPlaying.COMMAND).output
+        if (NowPlaying.actions(dump) and flag == 0L || !NowPlaying.keysReachPlayer(dump)) return null
+        if (NowPlaying.player(dump) in SKIP_BY_KEY) return null
+        val r = session.shell("cmd media_session dispatch $name 2>&1")
+        return if (r.exitCode == 0 && r.output.isBlank()) true else null
+    }
 
     /** [press] [times] over, stopping at the first key the TV didn't take. */
     suspend fun press(key: RemoteKey, times: Int): Boolean = (1..times).all { press(key) }
@@ -104,6 +160,68 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
         require(key == RemoteKey.VOLUME_UP || key == RemoteKey.VOLUME_DOWN)
         if (keys?.volume(if (key == RemoteKey.VOLUME_UP) steps else -steps) == true) return true
         return press(key, steps)
+    }
+
+    /**
+     * The Remote's player ([main]): the app in front when it's one of [known] or has a session, with
+     * nothing to play if it has nothing, else the app playing or paused, from its media session, or
+     * from its audio for an app whose session says nothing. Null when nothing plays and no player is in front.
+     * An app in front with nothing to play, or paused, carries the app playing behind it, else the one most
+     * recently paused, as [NowPlaying.behind], so its card stays when it's paused from there.
+     */
+    suspend fun nowPlaying(known: Set<String>): NowPlaying? {
+        val dump = session.shell(NowPlaying.COMMAND).output
+        val sessions = NowPlaying.all(dump).toMutableList()
+        if (sessions.none { it.playing }) audio()?.takeIf { a -> sessions.none { it.packageName == a.packageName } }?.let {
+            if (it.playing) sessions.add(0, it) else sessions.add(it)
+        }
+        val front = Parsers.resumedPackage(session.shell(Commands.RESUMED).output)
+        val player = front != null && (front in known || front in NowPlaying.sessionApps(dump))
+        val card = main(sessions, front, player)?.let { if (it.packageName == front) it else it.copy(away = true) } ?: return null
+        if (card.playing) return card
+        val others = sessions.filter { !it.idle && it.packageName != card.packageName }
+        // Paused too, it stays: pausing it from its own card mustn't take the card away.
+        val behind = others.firstOrNull { it.playing } ?: others.firstOrNull()
+        return if (behind == null) card else card.copy(behind = behind)
+    }
+
+    /**
+     * The app playing media audio, with no title, for a player whose media session says nothing
+     * ([NowPlaying.audio]). Null when none plays or the uid names no single app.
+     */
+    private suspend fun audio(): NowPlaying? {
+        val (uid, playing) = NowPlaying.audio(session.shell(NowPlaying.AUDIO_COMMAND).output) ?: return null
+        val pkg = session.shell("cmd package list packages --uid $uid 2>/dev/null").output.lineSequence()
+            .mapNotNull { PACKAGE_LINE.find(it)?.groupValues?.get(1) }.singleOrNull() ?: return null
+        return NowPlaying(pkg, null, playing)
+    }
+
+    /**
+     * Whether [packageName] takes Android's search request, so [search] can open it on its results.
+     * Not every app answers the Search key, and this asks the app itself rather than the key. False
+     * where `cmd package` can't say (Android 6 and older).
+     */
+    suspend fun searchable(packageName: String): Boolean = packageName in SEARCH_LINKS || searchActivity(packageName) != null
+
+    /** Opens [packageName] on its search for [query], already checked with [sendable]. False when it didn't open. */
+    suspend fun search(packageName: String, query: String): Boolean {
+        require(Actions.PACKAGE.matches(packageName) && sendable(query))
+        SEARCH_LINKS[packageName]?.let { link ->
+            val url = link + URLEncoder.encode(query, "UTF-8").replace("+", "%20")
+            return start("-a $VIEW -d ${shellQuote(url)} -p $packageName")
+        }
+        val activity = searchActivity(packageName) ?: return false
+        return start("-n ${shellQuote(activity)} -a $SEARCH --es query ${shellQuote(query)}")
+    }
+
+    /**
+     * The activity of [packageName] that takes the search request; null for none. [search] starts it
+     * by name: a plain `am start -a` only finds one in the DEFAULT category, which an app can leave out.
+     */
+    private suspend fun searchActivity(packageName: String): String? {
+        if (!Actions.PACKAGE.matches(packageName)) return null
+        val out = session.shell("cmd package query-activities --brief -a $SEARCH -p $packageName 2>/dev/null").output
+        return out.lineSequence().map { it.trim() }.firstOrNull { it.startsWith("$packageName/") && COMPONENT.matches(it) }
     }
 
     /** The top of the TV's media volume, from `dumpsys audio`; null when it doesn't say. */
@@ -229,10 +347,53 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
     companion object {
         const val MAX_TEXT = 200
 
+        /**
+         * The one of [players] the Remote shows: the app in front ([front]) when it's a player, with
+         * nothing to play if it has nothing ([frontPlays] says it's a player), else the one playing,
+         * else the most recent paused. An app with nothing to play only shows while it's in front.
+         */
+        fun main(players: List<NowPlaying>, front: String?, frontPlays: Boolean): NowPlaying? =
+            players.firstOrNull { it.packageName == front }
+                ?: front?.takeIf { frontPlays }?.let { NowPlaying(it, null, playing = false, idle = true) }
+                ?: players.firstOrNull { it.playing }
+                ?: players.firstOrNull { !it.idle }
+
+        /**
+         * Players that ignore every key, from the remote or their media session, once another app has
+         * taken the sound, until their own Play button is pressed on the TV: Spotify.
+         */
+        private val PLAY_ON_SCREEN = setOf("com.spotify.tv.android", "com.spotify.music")
+        /**
+         * Players a skip through their media session doesn't reach: Spotify pauses on the same song
+         * and the app behind it comes to the front. The key skips, in front or not.
+         */
+        private val SKIP_BY_KEY = setOf("com.spotify.tv.android", "com.spotify.music")
+        /** How long a player gets to answer Play/Pause before OK goes in its place. */
+        private const val PLAY_WAIT_MS = 1_200L
+        /** How long a [PLAY_ON_SCREEN] player brought to the front gets to open its player screen. */
+        private const val OPEN_WAIT_MS = 1_500L
+
+        /** `package:org.jellyfin.androidtv uid:10082`, from `cmd package list packages --uid`. */
+        private val PACKAGE_LINE = Regex("""^package:([A-Za-z0-9_.]+)\b""")
+
+        /** Android's search request; the words go in its `query` extra. */
+        private const val SEARCH = "android.intent.action.SEARCH"
+        private const val VIEW = "android.intent.action.VIEW"
+        /**
+         * Apps with no search activity that open on their results from a link, the words appended
+         * URL-encoded. YouTube on Android TV takes no search request, but its results link opens it there;
+         * Spotify opens on its search from its own link.
+         */
+        private val SEARCH_LINKS = mapOf(
+            "com.google.android.youtube.tv" to "https://www.youtube.com/results?search_query=",
+            "com.spotify.tv.android" to "spotify:search:",
+            "com.spotify.music" to "spotify:search:",
+        )
+
         /** Fire TV's Settings, from Amazon's launcher: Fire OS 6 and later, then Fire OS 5. */
         val FIRE_SETTINGS = listOf("com.amazon.tv.launcher/.ui.MainSettingsActivity", "com.amazon.tv.launcher/.ui.SettingsActivity")
 
-        /** A volume tap moves about this share of the range, whatever the TV's own step count. */
+        /** A held volume key moves about this share of the range each repeat, whatever the TV's own step count. */
         const val VOLUME_STEPS = 15
 
         /** `Max: 15` in the STREAM_MUSIC block of `dumpsys audio`. */
@@ -261,7 +422,7 @@ class Remote(private val session: AdbSession, private val keys: KeyHelper? = nul
             }
         }
 
-        /** Volume keys per tap: 1 on a 15-step TV, 3 on 50, 7 on 100. Never under 1. */
+        /** Volume keys per held repeat: 1 on a 15-step TV, 3 on 50, 7 on 100. Never under 1. */
         fun volumeKeys(max: Int?): Int = ((max ?: VOLUME_STEPS) / VOLUME_STEPS.toDouble()).roundToInt().coerceAtLeast(1)
 
         /** `pkg/.Activity` or `pkg/pkg.Activity`; a nested class has a `$`, which the single quotes keep. */

@@ -79,11 +79,25 @@ class AppsLoadingTest {
         assertFalse(vm.state.value.device.appsLoading)
     }
 
-    @Test fun aFailedReadEndsTheLoading() = with(test) {
+    @Test fun aFailedReadEndsTheLoadingAfterItsRetries() = with(test) {
         open(SlowApps().apply { reply = { throw IllegalStateException("the TV dropped") } })
         assertTrue(vm.state.value.device.appsLoading)
+        // Three reads of three seconds, two seconds apart.
         advanceTimeBy(3_100)
+        assertTrue(vm.state.value.device.appsLoading)
+        advanceTimeBy(10_000)
         assertFalse(vm.state.value.device.appsLoading)
+    }
+
+    @Test fun aReadTheNetworkCutIsTriedAgain() = with(test) {
+        var reads = 0
+        val source = SlowApps()
+        val apps = source.reply
+        source.reply = { if (reads++ == 0) throw IllegalStateException("the network dropped") else apps() }
+        open(source)
+        advanceTimeBy(8_100)
+        assertFalse(vm.state.value.device.appsLoading)
+        assertEquals(listOf("com.example"), vm.state.value.device.apps.map { it.packageName })
     }
 
     @Test fun anOfflineTvIsNotLoading() = with(test) {

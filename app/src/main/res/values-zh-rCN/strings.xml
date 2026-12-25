@@ -277,6 +277,7 @@
     <string name="copy_install_refused_broken">此文件不是可用的应用，可能已损坏或未下载完整。请重新获取。</string>
     <string name="copy_install_refused_unknown">电视未安装 %1$s。</string>
     <string name="copy_not_an_app">该文件不是 Android 应用。请选择一个 .apk、多个拆分 .apk 文件，或一个 .apks 或 .xapk 包。</string>
+    <string name="copy_not_an_app_file">%1$s 不是 Android 应用，或已损坏。</string>
     <string name="copy_sideload_lost">中途与电视断开连接。请确认电视仍开机并已连接，然后重试。</string>
     <string name="copy_sent">已将 %1$s 发送到 %2$s</string>
     <string name="copy_sent_renamed">由于 %3$s 已存在，已以 %2$s 为名发送到 %1$s</string>
@@ -284,6 +285,7 @@
     <string name="copy_send_failed">无法发送 %1$s。请检查电视是否仍连接并有足够空间。</string>
     <string name="copy_send_failed_off_wifi">无法发送 %1$s。这部手机没有连接 Wi-Fi。</string>
     <string name="copy_save_failed">无法保存 %1$s。请检查电视是否仍连接，以及手机是否有足够空间。</string>
+    <string name="copy_get_failed">无法从电视获取 %1$s。请检查电视是否仍连接，以及手机是否有足够空间。</string>
     <string name="copy_deleted">已从电视删除 %1$s</string>
     <string name="copy_cancelled_send">已取消。电视上没有留下任何内容。</string>
     <string name="copy_cancelled_save">已取消。没有保存任何内容。</string>
@@ -356,6 +358,7 @@
     <string name="copy_player_cant_open">无法在电视上打开 %1$s</string>
     <string name="copy_player_nothing_opens">电视上没有应用能打开 %1$s</string>
     <string name="copy_cant_open">电视无法打开 %1$s。如果它已停用，请在“应用”中启用。</string>
+    <string name="copy_search_refused">%1$s 未能打开搜索。</string>
     <string name="copy_left_dock_one">%1$s 已被卸载，因此其按钮已从遥控器中移除。</string>
     <plurals name="copy_left_dock">
         <item quantity="other">%1$d 个应用已被卸载，因此其按钮已从遥控器中移除。</item>
@@ -731,7 +734,6 @@
     <string name="tabs_tweaks">调整</string>
     <string name="tabs_remote">遥控器</string>
     <string name="tabs_install_app">安装应用</string>
-    <string name="tabs_upload_files">上传文件</string>
     <string name="tabs_last_visit">上次访问时</string>
     <string name="tabs_files_offline">连接到电视即可查看其文件。</string>
     <string name="tabs_folder_empty">%1$s 中还没有内容</string>
@@ -1001,6 +1003,9 @@
     <string name="device_offline_text">上次出现：%1$s。电视重新开机后会自动重新连接。</string>
     <string name="device_a_while_ago">不久前</string>
     <string name="device_reconnect">重新连接</string>
+    <string name="device_pair_title">重新配对</string>
+    <string name="device_pair_text">电视需要与此手机重新配对。</string>
+    <string name="device_pair_code">请输入电视上显示的 6 位代码。</string>
     <string name="device_nothing_here">这里还没有内容。</string>
     <string name="device_nothing_matches">没有与“%1$s”匹配的内容。</string>
     <string name="device_app_disabled">已停用</string>
@@ -1063,6 +1068,15 @@
     <string name="remote_mute">静音或取消静音</string>
     <string name="remote_volume_up">音量加</string>
     <string name="remote_volume_down">音量减</string>
+    <string name="remote_previous">上一个</string>
+    <string name="remote_next">下一个</string>
+    <string name="remote_play">播放</string>
+    <string name="remote_pause">暂停</string>
+    <string name="remote_paused">已暂停</string>
+    <string name="remote_nothing_playing">没有正在播放的内容</string>
+    <string name="remote_open_player">打开播放器</string>
+    <string name="remote_close_player">关闭播放器</string>
+    <string name="remote_search_in">在 %1$s 中搜索</string>
     <string name="remote_volume_fixed">通过 HDMI 时音量是固定的。请使用电视的遥控器。</string>
     <string name="remote_dpad">方向键</string>
     <string name="remote_touchpad">触控板</string>
@@ -1107,7 +1121,7 @@
     <string name="access_show_more">显示更多</string>
     <string name="access_back_to_tv">返回电视页面</string>
     <string name="access_checking">正在检查…</string>
-    <string name="settings_share_text">我刚发现了 Tellyscope，一款开源应用，可以用手机清理你的 Android TV：停用冗余应用、安装应用、发送文件，无需 root，也无需电脑。免费，无跟踪。%1$s</string>
+    <string name="settings_share_text">我刚发现一个免费应用，用手机就能把电视上的垃圾应用和广告清掉，还能投屏和旁加载应用。任何 Google TV、Android TV 或 Fire TV 都能用。%1$s</string>
     <string name="settings_title">设置</string>
     <string name="settings_back_to_tv">返回电视页面</string>
     <string name="settings_check_updates">检查更新</string>
@@ -1117,7 +1131,7 @@
     <string name="settings_key_haptics_text">按遥控器上的每个键时短暂振动一下。</string>
     <string name="settings_report">报告问题</string>
     <string name="settings_report_text">在 Tellyscope 的 GitHub 上创建 issue。发送前你会先看到内容。</string>
-    <string name="settings_share_hint">把 Tellyscope 的 GitHub 页面链接发给别人。</string>
+    <string name="settings_share_hint">把 Tellyscope 的 Play 商店链接发给别人。</string>
     <string name="settings_whats_new">新功能</string>
     <string name="settings_whats_new_text">这个版本和之前版本的变化。</string>
     <string name="whats_new_back">返回设置</string>
@@ -1187,8 +1201,8 @@
     <string name="transfers_disabling">正在停用…</string>
     <string name="transfers_debloat">精简</string>
     <string name="transfers_send_file">发送文件</string>
-    <string name="transfers_to_folder">发送到 %1$s</string>
-    <string name="transfers_tap_to_save">点按文件即可在电视上打开、保存或删除。</string>
+    <string name="transfers_tap_to_save">点按文件即可在电视上打开、安装、保存或删除。</string>
+    <string name="transfers_install_on_tv">安装到电视</string>
     <string name="transfers_save">保存到手机</string>
     <string name="transfers_delete">从电视删除</string>
     <string name="transfers_delete_title">要从电视删除 %1$s 吗？</string>
@@ -1204,6 +1218,7 @@
         <item quantity="other">%1$d 个部分</item>
     </plurals>
     <string name="transfers_sending_percent">正在发送到电视 · %1$d%%</string>
+    <string name="transfers_getting">正在从电视获取</string>
     <string name="transfers_installing">正在安装到电视…</string>
     <string name="transfers_tv_said">电视提示：%1$s</string>
     <string name="transfers_open_on_tv">在电视上打开</string>
@@ -1289,4 +1304,17 @@
     <string name="welcome_step_1">在电视上开启调试。下一个界面会显示适用于你的品牌的操作方法。</string>
     <string name="welcome_step_2">Tellyscope 会在你的 Wi-Fi 上找到电视。</string>
     <string name="welcome_step_3">输入电视上显示的代码，或在电视询问时选择“允许”。</string>
+    <string name="mirror_channel">投屏</string>
+    <string name="mirror_note">正在投屏到 %1$s</string>
+    <string name="mirror_note_silent">正在投屏到 %1$s(无声音)</string>
+    <string name="mirror_starting">正在 %1$s 上启动…</string>
+    <string name="mirror_end_tv_left">投屏已停止：电视关闭了投屏</string>
+    <string name="mirror_end_capture">投屏已停止：Android 停止了屏幕录制</string>
+    <string name="mirror_end_offline">投屏已停止：无法连接电视</string>
+    <string name="mirror_end_link">投屏已停止：与电视的连接断开</string>
+    <string name="mirror_end_not_installed">投屏已停止：电视未安装投屏接收器</string>
+    <string name="mirror_end_no_answer">投屏已停止：投屏接收器未在电视上启动</string>
+    <string name="mirror_end_too_old">投屏已停止：这台电视需要 Android 10 或更高版本</string>
+    <string name="transfers_cast">投屏</string>
+    <string name="transfers_stop_casting">停止投屏</string>
 </resources>

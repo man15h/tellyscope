@@ -1,0 +1,961 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "Gathin23/cleanyourtv",
+    "commit": "1c3254d68d3f0e530de8d31e0076d179cd578ab9"
+  },
+  "devices": [
+    {"id":"acer-ar3-r3","name":"Acer R3","match":null,"reports":{"device":["R3"],"product":["ACER"]},"sdk":34,"file":"devices/acer-ar3-r3.json","sha256":"044a202218db0cd640d249b2f580e76cf50e99af12cf0cc5867191a42cd4891b"},
+    {"id":"acer-ar32ap2841hdfl","name":"Acer P Series AR32AP2841HDFL 32\" HD","match":null,"reports":{"device":["R1"],"product":["ACER"]},"sdk":null,"file":"devices/acer-ar32ap2841hdfl.json","sha256":"78cf50991b96081a3554e2663fa8cb179aff1cbbb6f211c868b6927bed14caae"},
+    {"id":"acer-ar32hdigu2841at","name":"Acer AR32HDIGU2841AT 32\" HD","match":null,"reports":{"device":["R3_GTV"],"product":["ACER"]},"sdk":null,"file":"devices/acer-ar32hdigu2841at.json","sha256":"c6eca1f367d01c7161fde7604ae4bc271d5d9049dcc7ac239e5c23c1bc94e4e8"},
+    {"id":"acer-ar55ar2851udpro","name":"Acer AR55AR2851UDPRO 55\"","match":null,"reports":{"device":["R4"]},"sdk":null,"file":"devices/acer-ar55ar2851udpro.json","sha256":"aa918f9675bcfaba6952c4f6815626494b78885f591d5d24acde507cec24e43b"},
+    {"id":"aipro2k","name":"AiPro2K","match":null,"reports":{"device":["dongnae"]},"sdk":null,"file":"devices/aipro2k.json","sha256":"8b8812a1d7155938f4989c9afdd0db6103e11fdbfa692fd0743b588c093fbf36"},
+    {"id":"aipro4k","name":"AiPro4K","match":null,"reports":{"device":["sepolia"]},"sdk":null,"file":"devices/aipro4k.json","sha256":"b705ba8798c98934f7a5c1f108d6705cf0c3aefde22b9b530e6c1bf99c23f31c"},
+    {"id":"aiwa-ai-pont-sa","name":"AIWA AI PONT SA","match":null,"reports":{"device":["osaka"],"product":["ISDB86AW"]},"sdk":34,"file":"devices/aiwa-ai-pont-sa.json","sha256":"4031cffc1f9f050cdf7344f948a842b24e64a746165bd46a03f67005e905e80c"},
+    {"id":"alwtniet-hy320-mini","name":"Alwtniet HY320 Mini projector","match":null,"reports":{"model":["HY320Mini"],"device":["adt3"]},"sdk":30,"file":"devices/alwtniet-hy320-mini.json","sha256":"236e44999b58758e07431c0fe1624f6d851450a642225fd005c14ddff92a740b"},
+    {"id":"amazon-fire-tv-aftdec012e","name":"Amazon Fire TV","match":null,"reports":{"model":["AFTDEC012E"],"device":["ginza"],"names":["AFTDEC012E"]},"sdk":30,"file":"devices/amazon-fire-tv-aftdec012e.json","sha256":"058f82416bf0aac9cca9e2a40181e3c6c3d783b4c3f8b6dc5b60bdb2981f12b1"},
+    {"id":"amazon-fire-tv-afteu014","name":"Amazon Fire TV smart TV","match":null,"reports":{"model":["AFTEU014"],"device":["greta"]},"sdk":28,"file":"devices/amazon-fire-tv-afteu014.json","sha256":"d5a27db98123f0dfb039e69f76b0f1acf54505f6aacb455e24fc468b1809ee17"},
+    {"id":"amazon-fire-tv-afttiff43","name":"Amazon Fire TV 50\" 4K smart TV","match":null,"reports":{"model":["AFTTIFF43"],"device":["brandenburg"]},"sdk":28,"file":"devices/amazon-fire-tv-afttiff43.json","sha256":"e2179bcd9c3cd620b00f4231819a0f5ef581b2f30ace7825e6aeb06fc41cec96"},
+    {"id":"amazon-fire-tv-stick-2020","name":"Amazon Fire TV Stick","match":null,"reports":{"model":["AFTSSS"],"device":["sheldonp"]},"sdk":28,"file":"devices/amazon-fire-tv-stick-2020.json","sha256":"931baab58cce06243b366f92d1c55f6f115fdf17a8c9bfdc1ec8762175c2bd8f"},
+    {"id":"amazon-fire-tv-stick-4k-2018","name":"Amazon Fire TV Stick 4K","match":null,"reports":{"model":["AFTMM"],"device":["mantis"]},"sdk":25,"file":"devices/amazon-fire-tv-stick-4k-2018.json","sha256":"91b5cb192ef4f099ca9e3ed5a0ba8722ad7bf63bd44d463e04f959d4ed46eef8"},
+    {"id":"amazon-fire-tv-stick-4k-2023","name":"Amazon Fire TV Stick 4K","match":null,"reports":{"model":["AFTKM"],"device":["karat"]},"sdk":30,"file":"devices/amazon-fire-tv-stick-4k-2023.json","sha256":"a56b9e5b883ad46ace7f0072245427d468666114a795bf269268985bca10b7ee"},
+    {"id":"amazon-fire-tv-stick-4k-max-2021","name":"Amazon Fire TV Stick 4K Max","match":null,"reports":{"model":["AFTKA"],"device":["kara"]},"sdk":28,"file":"devices/amazon-fire-tv-stick-4k-max-2021.json","sha256":"d212c3631f9868c4d8d74b115a0859a1f11fe595ab4c7bdc387beff144905273"},
+    {"id":"amazon-fire-tv-stick-4k-max-2023","name":"Amazon Fire TV Stick 4K Max","match":null,"reports":{"model":["AFTKRT"],"device":["karat"]},"sdk":30,"file":"devices/amazon-fire-tv-stick-4k-max-2023.json","sha256":"906f5b14196b7940c04ae405231a575e5fbb3a7f08d0f4aab36f9908a8770822"},
+    {"id":"amazon-fire-tv-stick-lite-2020","name":"Amazon Fire TV Stick Lite","match":null,"reports":{"model":["AFTSS"],"device":["sheldon"]},"sdk":28,"file":"devices/amazon-fire-tv-stick-lite-2020.json","sha256":"3f806029e70ce31d36e6dca43e1c11213eba9ef7c95ac5d7dffd51604921a348"},
+    {"id":"anker-nebula-d2140","name":"Anker Nebula Cosmos projector","match":null,"reports":{"model":["D2140"],"device":["D2140-Cosmos"]},"sdk":28,"file":"devices/anker-nebula-d2140.json","sha256":"c996053f7be816cac0672b3b66942eb49d8563d1a32ab8c9eadb76641e332e33"},
+    {"id":"anker-nebula-d2426","name":"Anker Nebula projector","match":null,"reports":{"model":["D2426"],"device":["baekdu"],"codes":["D2426_CapsuleIIIPro"]},"sdk":34,"file":"devices/anker-nebula-d2426.json","sha256":"b318f2d302525a85ed6ec4340b09fd7fcc6c866383a8312a25a9df0a6509c351"},
+    {"id":"anker-nebula-mars-3-air","name":"Anker Nebula Mars 3 Air projector","match":null,"reports":{"model":["D2325"],"device":["taihang"],"codes":["Nebula_Mars_2_V2"]},"sdk":34,"file":"devices/anker-nebula-mars-3-air.json","sha256":"6bf2d60611993a4088e4bb79e3ad4dbb7c773c7d80016e949163ff6e8f41f112"},
+    {"id":"aqua-matrixtv-ee-50","name":"AQUA MatrixTV EE 50\" 4K","match":null,"reports":{"model":["AQUA MatrixTV EE"],"device":["omonia"],"product":["AQ9676EU"]},"sdk":34,"file":"devices/aqua-matrixtv-ee-50.json","sha256":"c6d04feda19dc74fe8d4b4ce1641203f4e756efde65ab77cf584d3d1223adb4e"},
+    {"id":"artel-43d1200b","name":"Artel 43D1200B","match":null,"reports":{},"sdk":28,"file":"devices/artel-43d1200b.json","sha256":"5772946ed45ba19ab9dc0f470d0c09981a958839640a87e239c727c766dc6651"},
+    {"id":"artel-a55lu8500","name":"Artel A55LU8500 55\"","match":null,"reports":{"device":["R3GS"],"product":["ARTEL"]},"sdk":34,"file":"devices/artel-a55lu8500.json","sha256":"9cdf0a4de8c2d2c8938002d36179103b1252a78d76ae324ab157248995be91e0"},
+    {"id":"artel-cvte-mt5863","name":"Artel smart TV","match":null,"reports":{"model":["SMART_TV"],"product":["cvt_mt5863_eu"],"codes":["TP.MT5510S.PB782"]},"sdk":24,"file":"devices/artel-cvte-mt5863.json","sha256":"67691e39b0d0cda0607adebbee2c335da3ceea859b59a1e1989073987851f3e3"},
+    {"id":"asus-m1g","name":"ASUS M1G Google TV","match":null,"reports":{"model":["M1G"],"device":["dahu"]},"sdk":30,"file":"devices/asus-m1g.json","sha256":"8ee2d143e22282d97d5c4909a1fcd05ff8c991c9e3e091270eafa97969a6c96f"},
+    {"id":"aurzen-boom-air","name":"Aurzen BOOM Air portable projector","match":null,"reports":{"device":["himalaya"],"product":["AURZEN_BOOMAIR"]},"sdk":30,"file":"devices/aurzen-boom-air.json","sha256":"b9fca83248ce81b763209054d3176f77875c1e211e3776c8eedfb347a8defdf4"},
+    {"id":"beko-b43b880b","name":"Beko B43B880B 43\" Android TV","match":null,"reports":{"device":["sinchon"]},"sdk":30,"file":"devices/beko-b43b880b.json","sha256":"7bba2f7eb83866b4d6d28fa2bdf8e0a24528c4c9411927933f328a54919ba8a0"},
+    {"id":"bell-fibe-tv-vip7802","name":"Bell Fibe TV","match":null,"reports":{"device":["vip7802_bell"],"codes":["VIP7802"]},"sdk":30,"file":"devices/bell-fibe-tv-vip7802.json","sha256":"00e4520dfed9548809773839c202396b6ccac398daa2cdf862f1fbbea01b8722"},
+    {"id":"benq-e55-735","name":"BenQ E55-735","match":null,"reports":{"model":["AI PONT"],"product":["DVB96BQ"]},"sdk":null,"file":"devices/benq-e55-735.json","sha256":"efe2b13764df08af617fbe45d202db36ce207e4b56d0d5ffa71ae08fd1f38144"},
+    {"id":"benq-e55-750","name":"BenQ E55-750","match":null,"reports":{"model":["AI PONT"],"product":["DVB96BQ"]},"sdk":30,"file":"devices/benq-e55-750.json","sha256":"269242aa53cc6df6dbaeec7e8d0a9e5622a9a200fb18156316afe5e513433018"},
+    {"id":"benq-e55-760","name":"BenQ E55-760","match":null,"reports":{"model":["AI PONT"],"product":["GTVU64BQ"]},"sdk":34,"file":"devices/benq-e55-760.json","sha256":"ffe6a31a9d22163a04152c97aec02defc8d7d9a1391ff711c0bef1c80db91980"},
+    {"id":"benq-e65-730","name":"BenQ E65-730","match":null,"reports":{"model":["AI PONT"],"device":["longshan"]},"sdk":30,"file":"devices/benq-e65-730.json","sha256":"974e2d6f9556ad271eebb141795e2895416ae3c194778cf2353c13bd232d4f65"},
+    {"id":"benq-gp520","name":"BenQ GP520 projector","match":null,"reports":{"model":["BenQGP01"],"device":["khandala"]},"sdk":30,"file":"devices/benq-gp520.json","sha256":"725aefa3003998935b3c677630b5c53a968a2ab432c944309044544b21fe52d3"},
+    {"id":"benq-gv32","name":"BenQ GV32 portable projector","match":null,"reports":{"device":["himalaya"],"product":["BenQ_GV01"]},"sdk":34,"file":"devices/benq-gv32.json","sha256":"a31a4ee7e4de14b527261b1bc3138a2121fa32cc8993ff76ff1f5d898a89d0d1"},
+    {"id":"benq-qs01","name":"BenQ QS01 Android TV dongle for BenQ projectors","match":null,"reports":{"model":["QS01"]},"sdk":31,"file":"devices/benq-qs01.json","sha256":"608fa8097bf760815d461cd843fedfcceb2a8102052a2cbcb4f626519f20867b"},
+    {"id":"benq-qs02","name":"BenQ QS02 Android TV stick for BenQ projectors","match":null,"reports":{"device":["YUL"],"product":["QS02"]},"sdk":34,"file":"devices/benq-qs02.json","sha256":"b7d5cda2f012b7fc3694b13d0f250164c5c2cd14c9e90114270d49cac85b0b7a"},
+    {"id":"bgh-smart-tv-android14","name":"BGH Smart TV","match":null,"reports":{"codes":["UKNV.260821.001"]},"sdk":34,"file":"devices/bgh-smart-tv-android14.json","sha256":"1457a9f13ca8ff3b689d04e4837dcdbdc118a613a5d9f7f379f863b9c76a6c22"},
+    {"id":"bpl-32h-e5341","name":"BPL 32H-E5341","match":null,"reports":{"device":["osaka"],"product":["DVB86BL"]},"sdk":30,"file":"devices/bpl-32h-e5341.json","sha256":"1ea848fd8d49753648c954b873d8373315bd829a44a11b8e53961e95e7192be8"},
+    {"id":"btv-b11","name":"BTV B11","match":null,"reports":{"product":["franklin"]},"sdk":28,"file":"devices/btv-b11.json","sha256":"3dd498d6714f93438745e954f46d671bc64b99622b55484503f8d7415de25a29"},
+    {"id":"btv-b13","name":"BTV B13","match":null,"reports":{"device":["ohm"],"product":["ohm"]},"sdk":30,"file":"devices/btv-b13.json","sha256":"dba677afca9c91adb47c5cd8ae016fe6e8d07ce06165a973fc3ecff7295e0fb2"},
+    {"id":"byintek-t5-max","name":"BYINTEK T5 Max projector","match":null,"reports":{"model":["4K Google TV Stick"],"device":["YYT"]},"sdk":34,"file":"devices/byintek-t5-max.json","sha256":"25fbee6db3f7322daf0457a8b8153ee9b236bd436165313c3991e5bb67bdd56e"},
+    {"id":"byintek-u4","name":"BYINTEK Love U4","match":null,"reports":{"codes":["RG_HS352"]},"sdk":null,"file":"devices/byintek-u4.json","sha256":"16a61cae3e94e2b2da4b39a865ba9765e38da9666ff837c1c5009df059a01409"},
+    {"id":"candy-android-tv-dvb","name":"CANDY Android TV DVB","match":null,"reports":{},"sdk":null,"file":"devices/candy-android-tv-dvb.json","sha256":"4f895af75542d8629568f63bc3f0539092f6a3bd84013d5c389052f1c1e2fdfa"},
+    {"id":"caxium-58-realtek-rtk2851p","name":"Caxium 58\" 147 cm UHD Smart TV","match":null,"reports":{"device":["RealtekATV"],"product":["RealtekATV"],"codes":["RTD285O"]},"sdk":28,"file":"devices/caxium-58-realtek-rtk2851p.json","sha256":"2ba21909b30bbe463aeb882005f29f6dc045b1b82815158e881233edd59a5008"},
+    {"id":"cecotec-shandao","name":"Cecotec VQU10065S","match":null,"reports":{"model":["Android TV"],"device":["shandao"]},"sdk":34,"file":"devices/cecotec-shandao.json","sha256":"3c210242d81ed65674a54e766199d0063edc84760114a83c47d0b140b9a6bd9f"},
+    {"id":"challenger-32t22bt","name":"Challenger 32T22 BT","match":null,"reports":{"device":["cvt_mt5863_col"],"codes":["TP.MT5510.PB781"]},"sdk":24,"file":"devices/challenger-32t22bt.json","sha256":"18c7d401fdc0d537079d77f23cdd904cd4714a9bdbe0547475efc14ef4e26236"},
+    {"id":"challenger-r3","name":"Challenger R3","match":null,"reports":{"device":["R3"]},"sdk":30,"file":"devices/challenger-r3.json","sha256":"e337d08422cafe57e3ebb8b88614d40da74d7c5af4fccb2787154a414a651001"},
+    {"id":"chihi-hx-p30","name":"Chihi HX P30 projector","match":null,"reports":{"codes":["H713","h713m_tuna_p3"]},"sdk":30,"file":"devices/chihi-hx-p30.json","sha256":"e307220382a057cee2ee7affcab6ea69586730aa2f0efdf44d578dbe0d810166"},
+    {"id":"chiq-ai-pont","name":"CHiQ \"AI PONT\"","match":null,"reports":{"device":["samseong"],"codes":["DVB93CQ","43951UC-TAB","DVB93KO"]},"sdk":30,"file":"devices/chiq-ai-pont.json","sha256":"001d8885d64fe52f36df5c83f8e5ad646e5aeb766d51411504d6c0f9152e0a34"},
+    {"id":"chiq-gtvu65","name":"CHiQ \"AI PONT\"","match":null,"reports":{"device":["dangni"],"product":["GTVU65"],"names":["CHiQ L32FM10V"]},"sdk":34,"file":"devices/chiq-gtvu65.json","sha256":"ee9e4b4a2d6ced73580c00c359cc84bd319070e253ded1e811827e945c259de8"},
+    {"id":"chiq-m75q10s","name":"CHiQ M75Q10S 75\" 4K","match":null,"reports":{"model":["AI PONT MAX FF"],"device":["ventura"],"product":["G4FFDVB87"]},"sdk":34,"file":"devices/chiq-m75q10s.json","sha256":"cc0cf74ef8782f58ef3bf3927de8cbf12a72845ef0448f2643171fa475832503"},
+    {"id":"chiq-u43qm8v","name":"CHiQ U43QM8V 43\"","match":null,"reports":{"model":["AI PONT"],"device":["changi"],"product":["DVB99CQ"]},"sdk":30,"file":"devices/chiq-u43qm8v.json","sha256":"6e57f1dbaeb0a4f7b716f947d0d8edd8fdc666cf1db36e150c67af5ad42204a8"},
+    {"id":"compac-atv-r2","name":"Compac ATV R2","match":null,"reports":{"device":["R2"],"codes":["RTD285O"]},"sdk":28,"file":"devices/compac-atv-r2.json","sha256":"2605dd40ee5379357cf78acca0fdd5c07131a00c85d98f07d7f436ea82b4c8ae"},
+    {"id":"continental-edison-celed50sav222b6","name":"Continental Edison CELED50SAV222B6","match":null,"reports":{"device":["guandu"]},"sdk":null,"file":"devices/continental-edison-celed50sav222b6.json","sha256":"8b1778bb422f37b36510ecfeb58fbff3b7cc5b33cfa397f244ea6918a629c658"},
+    {"id":"coocaa-k3-pro-90p3d-max","name":"Skyworth Coocaa K3 Pro 90P3D Max","match":null,"reports":{"codes":["8R145_P3DM"]},"sdk":30,"file":"devices/coocaa-k3-pro-90p3d-max.json","sha256":"6ebce81a14d6bfb82edde07f28d4fc18201f889feb50a717917c183d6af4d0d9"},
+    {"id":"coocaa-p9-projector","name":"Coocaa P9 projector","match":null,"reports":{},"sdk":28,"file":"devices/coocaa-p9-projector.json","sha256":"4e91fed48f0f365aa415eaec3ac0a51cffdff20abbcdd0b4de29b307082fb408"},
+    {"id":"daewoo-50dm62ua-finch","name":"DAEWOO 50DM62UA","match":null,"reports":{"device":["finch"]},"sdk":34,"file":"devices/daewoo-50dm62ua-finch.json","sha256":"5a23936fa056fb02eef26b38d2feaf6df970c9db1de8c723ebb3e6c3747deaeb"},
+    {"id":"dangbei-atom","name":"Dangbei Atom laser projector","match":null,"reports":{"model":["DBOD02"],"device":["himalaya"],"product":["Dangbei_DBOD02"]},"sdk":30,"file":"devices/dangbei-atom.json","sha256":"cc9e06839c81a4e0d6ad80b8f43e89be3acfed28eca4c7eb95777e01d8fb70e5"},
+    {"id":"dcolor-gd2","name":"Dcolor GD2","match":null,"reports":{"device":["YHT"],"product":["GD2"]},"sdk":34,"file":"devices/dcolor-gd2.json","sha256":"21c9fa01091612beffbadc2c7bbec27efa07b7c7c0e9f0b52d93c5648f1b130b"},
+    {"id":"dexp-65uhg2","name":"DEXP 65UHG2","match":null,"reports":{"model":["4K PA Google TV"],"device":["lakeside"],"product":["HKC_4K_GTV_PA"]},"sdk":34,"file":"devices/dexp-65uhg2.json","sha256":"5ce9b28dcbe360f37261f72b5b6ba398ed9fd9eb4f7cdd46acd7ad9138ed4360"},
+    {"id":"dexp-a651","name":"DEXP A651","match":null,"reports":{"device":["longshan"],"codes":["H-LED50QBU7500"]},"sdk":34,"file":"devices/dexp-a651.json","sha256":"aaa176f25b7977d654604b070cbcbdb7f83fd4542b37e692cf3e60f93711913d"},
+    {"id":"dialog-viu-sei103dl","name":"Dialog ViU","match":null,"reports":{"device":["SEI103"],"codes":["SEI103DL"]},"sdk":28,"file":"devices/dialog-viu-sei103dl.json","sha256":"abee46fdb8b20aa857cacd528ab0e3f8b9b13585bf5e3a76f23bc99f1bbaa639"},
+    {"id":"durabrand-durat32isdb","name":"Durabrand DB Android TV 4K","match":null,"reports":{"device":["dupont"],"product":["DURAT32ISDB"]},"sdk":30,"file":"devices/durabrand-durat32isdb.json","sha256":"58345ee66aefbe2803e4cc65bf641dbbc7c986efcd8c373456eba2135e519870"},
+    {"id":"dyon-2k-android-tv","name":"DYON 2K Android TV","match":null,"reports":{"device":["komagome"]},"sdk":30,"file":"devices/dyon-2k-android-tv.json","sha256":"72b581d89a8e23bb283eb13daf7e52c7c65b5580a0ff4fb2f5cfbc162ede9640"},
+    {"id":"eko-2k-google-tv-tennoji","name":"EKO 2K Google TV","match":null,"reports":{"device":["tennoji"],"product":["MTK9216PA_EKO"],"codes":["T56"]},"sdk":34,"file":"devices/eko-2k-google-tv-tennoji.json","sha256":"4116d0c6cbf34e97bdbfdb78102f7aeabb43eaa34b1fed25d74195f7256c2ab4"},
+    {"id":"eko-4k-bangbae","name":"EKO 4K Android TV","match":null,"reports":{"device":["bangbae"]},"sdk":null,"file":"devices/eko-4k-bangbae.json","sha256":"e8ac69d0c25b82b03516852a9f476cf1cc0d1cb914db906add1f6045c5e22f97"},
+    {"id":"element-e450ad65g","name":"Element E450AD65G","match":null,"reports":{"device":["kaitak"],"codes":["65\""]},"sdk":34,"file":"devices/element-e450ad65g.json","sha256":"22e91a0edba1a46e18c476cc6a1db659ebb8e8a62d144233eba31dc46b0935d6"},
+    {"id":"engy-ai-pont","name":"ENGY AI PONT","match":null,"reports":{"device":["alimos"],"product":["DVB64"]},"sdk":34,"file":"devices/engy-ai-pont.json","sha256":"c20df8b8a93c582f104f17ca688e63a8830afbe04b42766328de825733a60f41"},
+    {"id":"epson-ef21","name":"Epson EF-21 laser projector","match":null,"reports":{"model":["HB35"],"device":["himalaya"],"product":["SMFR3"]},"sdk":34,"file":"devices/epson-ef21.json","sha256":"93b9a4fdc5326caaff46bd42c8855cbc3901f3dde0b3d3e31827994788b7730d"},
+    {"id":"epson-ls800","name":"Epson LS800 laser projector","match":null,"reports":{"device":["sti6202d101"],"product":["sti6202d101"],"codes":["HA90"]},"sdk":34,"file":"devices/epson-ls800.json","sha256":"4b94791d3d770e9e8e439911f7b3ecf3f2ebf2631a24a8131c1c18b6857a7a48"},
+    {"id":"essentiel-b-r3","name":"Essentiel b R3","match":null,"reports":{"device":["R3"],"product":["ESSENTIELB"]},"sdk":30,"file":"devices/essentiel-b-r3.json","sha256":"09765fed02aaff662a913c242bbbaad182e0b0b12936369a8f41f3245e539f1e"},
+    {"id":"ffalcon-65s585c-pro","name":"FFalcon","match":null,"reports":{"device":["tcl_mt5879_cn"],"codes":["鹤6","65S585C"]},"sdk":30,"file":"devices/ffalcon-65s585c-pro.json","sha256":"3baff1b567417230c8e00769200ed1e70c313df4fca8d616e039084af9d2ed41"},
+    {"id":"ffalcon-peng6-55s375c","name":"FFalcon","match":null,"reports":{"device":["tc8000_ay30a2"],"codes":["鹏6","55S375C","55\"","TC8000"]},"sdk":30,"file":"devices/ffalcon-peng6-55s375c.json","sha256":"d4555419591a1ee01f1a8d0c60b9f608a4a1d68a3a4eaeab89e88f83261f8e5e"},
+    {"id":"ffalcon-r34a0-cn","name":"FFALCON","match":null,"reports":{"codes":["r34a0","V8-A920T01-LF1V147"]},"sdk":22,"file":"devices/ffalcon-r34a0-cn.json","sha256":"1a3a97db84f162d2fa221819d23ec83f27e8f9dfae4f2a33020be4b89660cfd5"},
+    {"id":"formovie-laser-4k-hanlla","name":"Formovie Laser 4K projector","match":null,"reports":{"device":["hanlla"],"codes":["T31"],"names":["Formovie Theater"]},"sdk":34,"file":"devices/formovie-laser-4k-hanlla.json","sha256":"55fda7b84b5430dcfc23e2b50ff9600ec2f218addbc3184c212382f1a4c809cb"},
+    {"id":"formovie-mprojm05","name":"Formovie / Fengmi projector MiProjM05","match":null,"reports":{"device":["eva"],"names":["Fengmi projector MiProjM05"]},"sdk":28,"file":"devices/formovie-mprojm05.json","sha256":"0477b14595f2be5d6a027da8583f476d3bb36f13e9a2f90318168220b5642d3c"},
+    {"id":"formovie-theater-koroli","name":"Formovie Theater","match":null,"reports":{"model":["L206FGN-X2"],"device":["koroli"]},"sdk":30,"file":"devices/formovie-theater-koroli.json","sha256":"b7110d2f8f0b968b7e2434aeb01c9b1fde4887e5f05c9d05643ccf03cf77c037"},
+    {"id":"formovie-xming-page-one-tianshan","name":"Formovie XMing Page One projector","match":null,"reports":{"device":["tianshan"],"codes":["XMM2101"]},"sdk":30,"file":"devices/formovie-xming-page-one-tianshan.json","sha256":"41014ba968f152061821a1157d78434eed4f3adfe1e94e85c2d02faab880b508"},
+    {"id":"formuler-z10-neo","name":"Formuler Z10 Neo","match":null,"reports":{},"sdk":null,"file":"devices/formuler-z10-neo.json","sha256":"951306b636f31b66a2447a33796ba7d7413b82181a58138a6d50827555710db4"},
+    {"id":"freebox-player-pop","name":"Freebox Player POP","match":null,"reports":{"device":["fbx8am"]},"sdk":29,"file":"devices/freebox-player-pop.json","sha256":"2208810f3bd442bf93cf178d5b208fc1e12ba3c7cc9b74c73f49c84604ed8e76"},
+    {"id":"gadnic-proj100w","name":"Gadnic PROJ100W","match":null,"reports":{"device":["YYT"],"codes":["HP46B"]},"sdk":34,"file":"devices/gadnic-proj100w.json","sha256":"dea7f3d8077b58bcb06e31706c51bde9ebd66174762c933eb8bb924618c4794b"},
+    {"id":"glofiish-ix40","name":"Glofiish iX 40 Smart 40\"","match":null,"reports":{"codes":["7.1.1"]},"sdk":25,"file":"devices/glofiish-ix40.json","sha256":"2f586cc1609e307835e8207927cca7dd7159a54c827ab3152d8c927b473d9667"},
+    {"id":"google-chromecast-gtv-4k","name":"Chromecast with Google TV 4K","match":null,"reports":{"device":["sabrina"],"product":["sabrina_prod_stable"]},"sdk":34,"file":"devices/google-chromecast-gtv-4k.json","sha256":"a2de854f40901c9c9a1a162350e26c0443f7e217f44beeb2e4291cad887c5a43"},
+    {"id":"google-chromecast-gtv-hd","name":"Chromecast with Google TV HD","match":null,"reports":{"device":["boreal"],"product":["boreal"]},"sdk":34,"file":"devices/google-chromecast-gtv-hd.json","sha256":"e9b64ba05981d0b39451cc7853164a73caab284e1cc20a16537c03aa44626585"},
+    {"id":"google-tv-streamer-4k-kirkwood","name":"Google TV Streamer","match":null,"reports":{"model":["Google TV Streamer"],"device":["kirkwood"]},"sdk":34,"file":"devices/google-tv-streamer-4k-kirkwood.json","sha256":"5eeee1c14671c0c06d6d8d6edb71bcc33803b666d6428ea054a0530b90279bf6"},
+    {"id":"grundig-50gfu7850b","name":"Grundig 50 GFU 7850 B 50\" 4K Android TV","match":null,"reports":{"device":["sinchon"],"codes":["CO3Plus"]},"sdk":30,"file":"devices/grundig-50gfu7850b.json","sha256":"ca6adc95bbfa8e56b3c2de9ad780237d2d70b98fa9cee51234f84b28122fb216"},
+    {"id":"grundig-50vlx22ldlbv","name":"Grundig 50VLX22LDLBV 50\" Android TV","match":null,"reports":{"device":["sinchon"],"codes":["CO3Plus"]},"sdk":30,"file":"devices/grundig-50vlx22ldlbv.json","sha256":"2f576c9c15f02b1ad203aa7996884052f3172554a879d5421159c199b8933589"},
+    {"id":"grundig-kunyang","name":"Grundig Android UHD TV","match":null,"reports":{"device":["kunyang"],"product":["GxGrNM"]},"sdk":34,"file":"devices/grundig-kunyang.json","sha256":"6fe3bdba3370b7817c4468df6bdad0970ed433a2fae79c324900090f07426558"},
+    {"id":"haam-hm4k75s11tnd","name":"HAAM HM4K75S11TND","match":null,"reports":{"codes":["R4"]},"sdk":null,"file":"devices/haam-hm4k75s11tnd.json","sha256":"344e9122fe97b53d3ec6ec6688983e004c50678ce8a40d58d198cfc7e98282a7"},
+    {"id":"haier-android-tv-dvb2k","name":"Haier Android TV DVB2K","match":null,"reports":{"device":["broadway"],"product":["HaierATVT56DVB","CANDYATVT56"],"codes":["DVB2K"]},"sdk":30,"file":"devices/haier-android-tv-dvb2k.json","sha256":"c186d719fa18f80968557dca205c0619573c471f7597c2ff4e732c73e371fb0b"},
+    {"id":"haier-h32s80efx","name":"Haier H32S80EFX","match":null,"reports":{"model":["Haier MatrixTV CE"],"device":["deto"],"product":["HRT56EU"]},"sdk":34,"file":"devices/haier-h32s80efx.json","sha256":"100a8a8f914fc51e9f2f2e4a04dc2404ecec0574e5aa5279390a30acd7515ef3"},
+    {"id":"haier-h75s5ug","name":"Haier H75S5UG","match":null,"reports":{"device":["dupont"],"product":["HaierATVT32DVB"]},"sdk":null,"file":"devices/haier-h75s5ug.json","sha256":"6533b2ff0afa0eef2171a607b03a43df1d3e644238814e156fa8a81afa299b3e"},
+    {"id":"haier-hr9216eu","name":"Haier MatrixTV GE","match":null,"reports":{"model":["Haier MatrixTV GE"],"device":["haeundae"],"product":["HR9216EU"]},"sdk":34,"file":"devices/haier-hr9216eu.json","sha256":"8ab184c88946d03c8ff3764c49230c30712ff4602546c488cb1a19222820e881"},
+    {"id":"haier-hra962x2","name":"Haier HRA962X2_2G_ALI6G_A","match":null,"reports":{"codes":["HRA962X2_2G_ALI6G_A"]},"sdk":28,"file":"devices/haier-hra962x2.json","sha256":"47688c3e5f2d7eebd1807410d206ea57e3888df3e644dae259d7c9ef77e3af38"},
+    {"id":"haier-l55f5","name":"Haier L55F5","match":null,"reports":{"codes":["LRM9633_ALI7H_A"]},"sdk":33,"file":"devices/haier-l55f5.json","sha256":"82c100d4f423c0b74d49f4c0f50864f111a40950d8674fcf25fe85193a0a4d17"},
+    {"id":"haier-matrixtv-be","name":"Haier MatrixTV BE","match":null,"reports":{},"sdk":null,"file":"devices/haier-matrixtv-be.json","sha256":"716b4451306ff641c44343a6c120d553033bec3975aa39c24b4a9e4058175ed1"},
+    {"id":"haier-matrixtv-de","name":"Haier MatrixTV DE","match":null,"reports":{"model":["Haier MatrixTV DE"],"device":["omonia"],"product":["HR9676EUF"]},"sdk":34,"file":"devices/haier-matrixtv-de.json","sha256":"bd9a567b31a9794ba4e6f742291e1e949ff9cd844519509198682f77d51ac62e"},
+    {"id":"haier-oled-tv-ae","name":"Haier OLED TV AE","match":null,"reports":{"model":["Haier OLED TV AE"],"device":["irvine"],"product":["HRT51EUOL"]},"sdk":34,"file":"devices/haier-oled-tv-ae.json","sha256":"3953d5bdf6008cd5dfd3b7c74f0913a172a1a248f0cf8382ba0951695981d249"},
+    {"id":"hikeen-smart-rtd285o","name":"Hikeen smart TV","match":null,"reports":{"model":["Smart"],"device":["10839","RealtekATV"],"product":["RealtekATV"],"codes":["RTD285O"]},"sdk":28,"file":"devices/hikeen-smart-rtd285o.json","sha256":"fbd6c56e59923abe7b01302b99c4a3f01f0ae6137095c7889a8d7264d60d07ba"},
+    {"id":"hisense-40a4h","name":"Hisense 40A4H","match":null,"reports":{"model":["SmartTV"],"device":["hayward"],"product":["huashan_na"]},"sdk":34,"file":"devices/hisense-40a4h.json","sha256":"d8eeb5f4f13bbe853fc2f51206c10f7af96378d0f75e622b862d7ad0c4926f5e"},
+    {"id":"hisense-40e2f","name":"Hisense VIDAA_TV","match":null,"reports":{"model":["40E2F"],"device":["MTK9255"]},"sdk":28,"file":"devices/hisense-40e2f.json","sha256":"bde63690d1e645dc8850e827a361bbfcdb0373c58bef97c2745c2df6b6e21e20"},
+    {"id":"hisense-55d3kh","name":"Hisense 55D3KH","match":null,"reports":{"model":["VIDAA_TV"],"device":["MT9603"],"product":["D3K"]},"sdk":30,"file":"devices/hisense-55d3kh.json","sha256":"845950d922a981cd0e98c7a4ecf59f5a2108e2d2ccbdc1a4256dd65cfa3f0876"},
+    {"id":"hisense-65d62qh","name":"Hisense 65D62QH","match":null,"reports":{"model":["VIDAA_TV"],"device":["MT9653"]},"sdk":30,"file":"devices/hisense-65d62qh.json","sha256":"eb08b72911afe416614259bc28b2c870334da50e695ee76c6882d5457329d75a"},
+    {"id":"hisense-65e5h","name":"Hisense 65E5H","match":null,"reports":{"model":["VIDAA_TV"],"device":["MTK9652"],"codes":["hisense_m7642_cn"],"names":["85U7G PRO"]},"sdk":28,"file":"devices/hisense-65e5h.json","sha256":"29375156f34ce978635ee5310747a59c90decc1a46897cd764ab860fdcb61861"},
+    {"id":"hisense-65u8h","name":"Hisense 65U8H","match":null,"reports":{"model":["SmartTV 4K FFM"],"device":["wuyishan"]},"sdk":30,"file":"devices/hisense-65u8h.json","sha256":"68971d04d24db1ed7d4127a5ce9637f52f2dd041bfa32933133cf99494ac9272"},
+    {"id":"hisense-85e7q","name":"Hisense 85E7Q","match":null,"reports":{"model":["VIDAA_TV"],"device":["MT9655"]},"sdk":34,"file":"devices/hisense-85e7q.json","sha256":"2f672e173b13d6379402316bbf2b237fb168e00c73806503925e0dd94a622a95"},
+    {"id":"hisense-amlogict963-android9","name":"Hisense VIDAA_TV","match":null,"reports":{"device":["AMLOGICT963"]},"sdk":null,"file":"devices/hisense-amlogict963-android9.json","sha256":"d5838e4e5e68779748db509899d95297d55787e786d8786c929af816023264a5"},
+    {"id":"hisense-e5q-pro","name":"Hisense E5Q Pro","match":null,"reports":{"model":["VIDAA_TV"]},"sdk":null,"file":"devices/hisense-e5q-pro.json","sha256":"8ea2a67693b2c6d83d099eb4edb2caa322bb1473674cca409d17b6cc56c68cf3"},
+    {"id":"hisense-fire-tv-55qd6qf","name":"Hisense 55QD6QF Fire TV","match":null,"reports":{"model":["AFTOLCBC82"],"device":["ginza"],"names":["43QD65QFC Fire TV"]},"sdk":30,"file":"devices/hisense-fire-tv-55qd6qf.json","sha256":"2e0eb38dfb77a4031cd2aaa3e116e8e0b39ff308dcce774a7840a97f9c946a06"},
+    {"id":"hisense-fire-tv-aftcibfbd1","name":"Hisense Fire TV","match":null,"reports":{"model":["AFTCIBFBD1"],"device":["coyote"]},"sdk":30,"file":"devices/hisense-fire-tv-aftcibfbd1.json","sha256":"c549b1567fdb4176ea199d287c7d15361d25d8faf06d7b0593f824fb39346332"},
+    {"id":"hisense-hg9","name":"Hisense HG9","match":null,"reports":{"device":["laohushan"],"codes":["A4FFM"]},"sdk":28,"file":"devices/hisense-hg9.json","sha256":"fe59012f83bb6bb2c73e7e3aeb1ad805d0a9e1f153a4a361f2e8b5931fe95a23"},
+    {"id":"hisense-hismart-2k-atv4-hamamatsucho","name":"Hisense HiSmart 2K ATV4","match":null,"reports":{"model":["HiSmart 2K ATV4"],"device":["hamamatsucho"]},"sdk":30,"file":"devices/hisense-hismart-2k-atv4-hamamatsucho.json","sha256":"7938a2bd14a934497998197bba76eced168abc8ae8be3bf2054af18b6c79264a"},
+    {"id":"hisense-hismarttv-a4-android11","name":"Hisense HiSmartTV A4","match":null,"reports":{"device":["xiaoyushan"],"names":["75A53FUA"]},"sdk":null,"file":"devices/hisense-hismarttv-a4-android11.json","sha256":"55a973698f3d9d5bd637ff0d9945ea395760d58149629972f1889af0de94546b"},
+    {"id":"hisense-hismarttv-a4","name":"Hisense HiSmartTV A4","match":null,"reports":{"device":["xiaoyushan"],"product":["xiaoyushan-em"]},"sdk":null,"file":"devices/hisense-hismarttv-a4.json","sha256":"ef3d9e41fd218d9ca96442f6309a6fe13a245fdde33fd334132cf0920abae06c"},
+    {"id":"hisense-smarttv-4k-ffm-android11","name":"Hisense SmartTV 4K FFM","match":null,"reports":{"model":["SmartTV 4K FFM"],"device":["songshan"],"product":["songshan_emH_FFM"],"codes":["50A6H4","65U6G","43A7K"],"names":["Hisense 50A6H4"]},"sdk":30,"file":"devices/hisense-smarttv-4k-ffm-android11.json","sha256":"0a19963f84ee3a0af863cca3a08afd190271eef53a8841b9c16cc11ad6e21ecb"},
+    {"id":"hisense-smarttv-4k-ffm-lushan","name":"Hisense SmartTV 4K FFM","match":null,"reports":{"model":["SmartTV 4K FFM","SmartTV 4K"],"device":["lushan"],"product":["lushan-NF"],"codes":["65QD5N","43A7N"],"names":["Hisense 65QD5N","Hisense 43A7N"]},"sdk":null,"file":"devices/hisense-smarttv-4k-ffm-lushan.json","sha256":"00815ccd65815db916debbd919644184d49e896ffa594f5b28d56f8c12f23809"},
+    {"id":"hisense-smarttv-4k-ffm","name":"Hisense SmartTV 4K FFM","match":null,"reports":{"model":["SmartTV 4K FFM"],"device":["huangshan"]},"sdk":null,"file":"devices/hisense-smarttv-4k-ffm.json","sha256":"7807abe1ac9c0c7d01763794912067dbd6c6e3579397cd902ecc38718c53c588"},
+    {"id":"hisense-u7-wutaishan","name":"Hisense U7 55U7SG","match":null,"reports":{"model":["SmartTV 4K FFM"],"device":["wutaishan"],"names":["55U7SG"]},"sdk":null,"file":"devices/hisense-u7-wutaishan.json","sha256":"9e14b17e050e67b34e78e430971efa750db97e7be1cc24d880c58b909007f61f"},
+    {"id":"hisense-u75-hengshan-android14","name":"Hisense 65U75K","match":null,"reports":{"model":["SmartTV 4K FFM"],"device":["hengshan"]},"sdk":null,"file":"devices/hisense-u75-hengshan-android14.json","sha256":"703f77ef1877027bbf3b8c6745da834dc7837ac055c00e5ba1ec1408eb4a5a6b"},
+    {"id":"hisense-u75-hengshan","name":"Hisense U75","match":null,"reports":{"model":["SmartTV 4K FFM"],"device":["hengshan"],"names":["75U75N","65U7ESG","65U86LUA","75U75LUA","Hisense 75U75N","Hisense 55U7N","Hisense 65U7ESG"]},"sdk":null,"file":"devices/hisense-u75-hengshan.json","sha256":"c5474f381cdeadf7c92d2872f6ad64961d2220405275973becf4d5336b46581c"},
+    {"id":"hitachi-65qledsm20","name":"Hitachi 65QLEDSM20","match":null,"reports":{"device":["bangbae"],"product":["MTCMSD6886EU_Hitachi"]},"sdk":30,"file":"devices/hitachi-65qledsm20.json","sha256":"2e65fabc8f52bc265c2edd3024dc59faa31d70820cd364f9baf76c3c411e3ff6"},
+    {"id":"hitachi-cdh-le32smart21","name":"Hitachi CDH-LE32SMART21","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"]},"sdk":30,"file":"devices/hitachi-cdh-le32smart21.json","sha256":"37b55c1c0869d616441f08a4be702d24bdd104fbddb03366978de3e58ec64ef9"},
+    {"id":"homatics-box-4k-v2","name":"Homatics Box 4K V2","match":null,"reports":{"model":["SEID00BHMG"],"device":["HPH"]},"sdk":34,"file":"devices/homatics-box-4k-v2.json","sha256":"2147042748a0a030296bc71b62b87da5d8817b495e037a6a4cce595afa2291a4"},
+    {"id":"homatics-box-r-4k-plus","name":"Homatics Box R 4K Plus","match":null,"reports":{"device":["YYJ"],"product":["SEI804HM"]},"sdk":34,"file":"devices/homatics-box-r-4k-plus.json","sha256":"68ad51be811f80fa58cf2530ace1f1df851308810c5c70a0a4ba4e28f9d8f1b7"},
+    {"id":"homeplus-stb-6252c","name":"Home+","match":null,"reports":{"device":["STB6252C"],"product":["STB6252C"]},"sdk":30,"file":"devices/homeplus-stb-6252c.json","sha256":"0ad4c75d8f6dc449d08c2e9b6a4be8e9f33d5d5afea7ba9392e91209708f05a3"},
+    {"id":"hotack-l018","name":"HOTACK L018 Smart Projector","match":null,"reports":{"device":["adt3"],"product":["adt3"],"codes":["H713","ADT-3"]},"sdk":30,"file":"devices/hotack-l018.json","sha256":"e153b0d8331b431f4710c72455f7e407eead9e65d7b1f0dd474b21517e7e9df2"},
+    {"id":"hotack-smart2kpjt","name":"HOTACK SMART2KPJT projector","match":null,"reports":{"model":["SMART2KPJT","S36"],"codes":["am30b8","S8E"],"names":["Whale TV 95C8"]},"sdk":33,"file":"devices/hotack-smart2kpjt.json","sha256":"8b5662ef9c649adbeeb3f2df2f9ad2123526af327a280defdecb97eb7918df6c"},
+    {"id":"hy320","name":"HY320 projector","match":null,"reports":{},"sdk":33,"file":"devices/hy320.json","sha256":"d82ba1aef04d553329fa768e3ee9849beeb27d446d1f29fe2b1eef6ffc9815ca"},
+    {"id":"impex-evoq-4k","name":"Impex evoQ 4K","match":null,"reports":{"product":["GTVU64IP"]},"sdk":34,"file":"devices/impex-evoq-4k.json","sha256":"597b70c83a90c1358401e09388e34176656114fb0fbd706e7dc42768538c369c"},
+    {"id":"inclo-google-tv-4k","name":"INCLO Google TV 4K","match":null,"reports":{"device":["khardi"],"product":["KTC_INCLO_4K_EU_23GV1"]},"sdk":30,"file":"devices/inclo-google-tv-4k.json","sha256":"1d197fc3991954d61aaa2d8a7153f959db4d0b5646eab088af54926b01dbc41b"},
+    {"id":"indurama-google-tv-4k-ktc-hongkong","name":"Indurama Google TV 4K","match":null,"reports":{"device":["hongkong"],"product":["KTC_4K_ISDB_22GV1"]},"sdk":34,"file":"devices/indurama-google-tv-4k-ktc-hongkong.json","sha256":"d7dd0ca0cf36c6503ba38052b1be4453335ca2c9e41a46e78fcb5a6b4542ff00"},
+    {"id":"insignia-ns42f201na22","name":"Insignia 42\" F20 Fire TV","match":null,"reports":{"model":["AFTEAMR311"],"device":["blanche"],"codes":["NS-42F201NA22"]},"sdk":25,"file":"devices/insignia-ns42f201na22.json","sha256":"65a6784698064ea02a11f103542019b82be65aacf15f298c5faad6938400e3e1"},
+    {"id":"insignia-ns55f301na25","name":"Insignia 55\" Class F30 4K Fire TV","match":null,"reports":{"model":["AFTDCT31"],"device":["duckie"],"codes":["NS-55F301NA25"]},"sdk":28,"file":"devices/insignia-ns55f301na25.json","sha256":"423fbd6bff9a531b1c150547e60f5490935ab2d5e2c6d13065552b6af479870f"},
+    {"id":"jio-stb-c200a","name":"Jio STB C200A","match":null,"reports":{"device":["MSTB"],"product":["4KOTTSTB"]},"sdk":30,"file":"devices/jio-stb-c200a.json","sha256":"c0e8d56b28e63196cf8804f52185ff4f49dd5074578eac748315536692f9be7f"},
+    {"id":"jmgo-n1s-4k-lonavla","name":"JMGO N1S 4K projector","match":null,"reports":{"model":["S91A"],"device":["lonavla"]},"sdk":34,"file":"devices/jmgo-n1s-4k-lonavla.json","sha256":"e02dba93332ba85472831f2c0d27cd31ab677642af4903e2f578d6bb45ac107f"},
+    {"id":"jmgo-n1s-holan","name":"JMGO N1S projector","match":null,"reports":{"model":["K80A"],"device":["holan"]},"sdk":34,"file":"devices/jmgo-n1s-holan.json","sha256":"d2a40c53675c54ff171b1364d5c4362e4e03dd752a286f78ec61540f9074aecd"},
+    {"id":"jvc-4k-isdb-ktc-hongkong","name":"JVC 4K ISDB TV","match":null,"reports":{"device":["hongkong"],"product":["KTC_JVC_4K_ISDB_22GV1"]},"sdk":30,"file":"devices/jvc-4k-isdb-ktc-hongkong.json","sha256":"e1da0f1a830c1eb790200557515579d0dd4a8904b5bd9251674969572f3883b5"},
+    {"id":"jvc-4k-smart-tv-elliniko","name":"JVC 4K Smart TV","match":null,"reports":{"device":["elliniko"],"product":["KTC_JVC_4K_24GV1"]},"sdk":34,"file":"devices/jvc-4k-smart-tv-elliniko.json","sha256":"39bc6d9ef124e13f5c89421c2fa4614a5d062f76f6e1bf063635721d0e3a79c7"},
+    {"id":"jvc-android-tv-menlo","name":"JVC Android TV","match":null,"reports":{"model":["Android TV"],"device":["menlo"],"product":["BARTU_Jvc"]},"sdk":30,"file":"devices/jvc-android-tv-menlo.json","sha256":"92431ea2ca1d41147c18acc5d40d98c7488711ca56f600298a65f393aca56b47"},
+    {"id":"jvc-lt-39vah3055","name":"JVC LT-39VAH3055","match":null,"reports":{"model":["5555"],"device":["tokyo"],"product":["Ata"]},"sdk":30,"file":"devices/jvc-lt-39vah3055.json","sha256":"049c0df5b0fd43a88e6e363f8e5293adbb9ae55f126f04fd25fdf63e91c39073"},
+    {"id":"jvc-lt-43km348","name":"JVC LT-43KM348","match":null,"reports":{"device":["jagalchi"],"product":["KTC_JVC_2K_25GV1"],"codes":["T56"]},"sdk":34,"file":"devices/jvc-lt-43km348.json","sha256":"9177f4fef4bb7de40c778469179f00ef8d2146003b38c38accebb873ab53d987"},
+    {"id":"jvc-lt-43km4584","name":"JVC LT-43KM4584","match":null,"reports":{"model":["2K SMART TV"],"device":["jagalchi"]},"sdk":null,"file":"devices/jvc-lt-43km4584.json","sha256":"1873a45830eac5be99909bcaa76c04cc65d73f3246b94a1ccc7de6bb51fe5a59"},
+    {"id":"jvc-lt55mb508","name":"JVC LT55MB508","match":null,"reports":{"device":["seocho"],"product":["MTCMSD6886SA"],"codes":["MSD6886"]},"sdk":30,"file":"devices/jvc-lt55mb508.json","sha256":"4d51bc8fea5abba69c6570f9811cfb017db7b95614e8fbbed6b097b2351c7eab"},
+    {"id":"jvc-uk-4k-sadang","name":"JVC LT-58CA810","match":null,"reports":{"device":["sadang"],"product":["MTCMSD6886UK"]},"sdk":30,"file":"devices/jvc-uk-4k-sadang.json","sha256":"ac41fe507a149dae65d871ddc1745ef1622355a09bbf1bef9a791d4f35b493dd"},
+    {"id":"kagis-4k-android-tv-yeongdeungpo","name":"KAGIS 4K Android TV","match":null,"reports":{"model":["AiPlus4K"],"device":["yeongdeungpo"],"product":["KAGIS_4K_ATV"]},"sdk":30,"file":"devices/kagis-4k-android-tv-yeongdeungpo.json","sha256":"94c0404ab07e15036e0373fd7f4249243baa08cf0fb30bbc8493c873e1a85628"},
+    {"id":"kalley-43g200","name":"Kalley 43G200","match":null,"reports":{"model":["RC860G"],"device":["R3_GTV"],"product":["KALLEY"]},"sdk":null,"file":"devices/kalley-43g200.json","sha256":"0fbad0b15f339912069a98dc1a7c0c59ba75fed5b690fcac870d70ed78279265"},
+    {"id":"kalley-r10g","name":"Kalley R10G","match":null,"reports":{"model":["RC860G Consumer Control"],"device":["R10G"],"product":["ACER_FFM","KALLEY_FFM"]},"sdk":null,"file":"devices/kalley-r10g.json","sha256":"3d3aa9ad7f66c5a6831d1915fb9aac67121b9041b1b1dd564d0783a3cf3be66a"},
+    {"id":"karbonn-swtv-20ae","name":"Karbonn SWTV-20AE","match":null,"reports":{"device":["SW4H"],"product":["SW4_TG"],"names":["Motorola"]},"sdk":29,"file":"devices/karbonn-swtv-20ae.json","sha256":"e06d2e1ece118ff82a86102cad8b78c23175c6b19df98167448fe9542b3b908f"},
+    {"id":"kivi-43u740nb","name":"KIVI 43U740NB","match":null,"reports":{"device":["bangbae"],"product":["MTCMSD6886EU_KIVI"]},"sdk":30,"file":"devices/kivi-43u740nb.json","sha256":"f95a75124cf319beec90cc5e09faa26b79861d03075154b6d70370bfb51e265b"},
+    {"id":"kivi-65u710kb","name":"KIVI 65U710KB","match":null,"reports":{"device":["bangbae"],"product":["MTCMSD6886EU_KIVI"]},"sdk":30,"file":"devices/kivi-65u710kb.json","sha256":"f279d0afc380ecacb0a48cb4c53cc9eaec28e722f4944a626c067941d3fbe8af"},
+    {"id":"kodak-55ca0909","name":"Kodak 55CA0909","match":null,"reports":{"model":["SWTV"],"device":["SW3_ATV"],"product":["SW3_ATV_T"]},"sdk":28,"file":"devices/kodak-55ca0909.json","sha256":"b229b4c4152bfe25ff94a379def7eb3667dd3dc42d73e58a689aea81fc8c5537"},
+    {"id":"kogan-g7","name":"Kogan G7 Google TV","match":null,"reports":{"model":["Kogan G7"],"device":["cottongreen"]},"sdk":30,"file":"devices/kogan-g7.json","sha256":"bcd9fe67c1fec70eb6bc6660acf63360d1a3c459ac5f987c5bff8e28eccef09b"},
+    {"id":"kogan-gtvu65kg","name":"Kogan Google TV","match":null,"reports":{"device":["dangni"],"product":["GTVU65KG"]},"sdk":34,"file":"devices/kogan-gtvu65kg.json","sha256":"becd7d3d0cba737e6e67618dd2674e1717f5640673baaa3519ca295161619af6"},
+    {"id":"koryo-smart-tv-hi3751v553","name":"Koryo 55\" 4K Smart TV","match":null,"reports":{"codes":["TP.HV553.PC821B"]},"sdk":null,"file":"devices/koryo-smart-tv-hi3751v553.json","sha256":"4391f8be5bbce1a39cf65668a796938864cc53491713d300102bbe183e2d8039"},
+    {"id":"ktc-4k-smart-tv-hongkong","name":"KTC 4K Smart TV","match":null,"reports":{"device":["hongkong"]},"sdk":null,"file":"devices/ktc-4k-smart-tv-hongkong.json","sha256":"ca20e9597e28a16a3f2d4305f6fcb58832ccc234a046d2a9f451b0be59ca67d1"},
+    {"id":"kunft-k8415h40f","name":"KUNFT K8415H40F","match":null,"reports":{"device":["redwood"],"product":["DVB92KT"]},"sdk":30,"file":"devices/kunft-k8415h40f.json","sha256":"5bd3c9a6c050e1f15050f49fdc1fb3f4808c995df9dd22b0966b1fdc3e028f04"},
+    {"id":"liberton-ltv-24h01at","name":"Liberton LTV 24H01AT","match":null,"reports":{"device":["redwood"]},"sdk":30,"file":"devices/liberton-ltv-24h01at.json","sha256":"195e1b4ab82d6aba9b9da757ad9fd0173b76b532a5a47fa3d85d023afc3722ef"},
+    {"id":"lumio-arc-5","name":"Lumio Arc 5 Projector","match":null,"reports":{},"sdk":34,"file":"devices/lumio-arc-5.json","sha256":"500db46adb6b4940f2cb4339f60c2668746cf128d3f233c3107334ad5d2fbe4c"},
+    {"id":"lumio-vision-7","name":"Lumio Vision 7","match":null,"reports":{"device":["khardi"],"product":["KTC_LUMIO_4K_EU_23GV1"]},"sdk":34,"file":"devices/lumio-vision-7.json","sha256":"cccf5c3282387c7e5cf8e633c83de3774b890cc6b2ef423d24a3c7ebfd83dfb3"},
+    {"id":"lyncast-x3aq","name":"LYNCAST X3AQ / Allwinner H726","match":null,"reports":{"model":["rk3562_projector"],"codes":["H726"]},"sdk":34,"file":"devices/lyncast-x3aq.json","sha256":"61592468753c72afec585a24f1f119d2cc9415db8fc6a3c92fe646bffcd1344a"},
+    {"id":"magcubic-hy300-pro-plus","name":"Magcubic HY300 Pro+ projector","match":null,"reports":{"codes":["rk3566_rgo"]},"sdk":34,"file":"devices/magcubic-hy300-pro-plus.json","sha256":"6ca75749a0d347b63d8f93a8f4c9308b7979d7d4dd8485126c8859b8bb30f02b"},
+    {"id":"magcubic-hy300-pro","name":"Magcubic HY300 Pro projector","match":null,"reports":{"device":["adt3"],"codes":["rk3566_rgo"]},"sdk":30,"file":"devices/magcubic-hy300-pro.json","sha256":"5a5f68a5e91888a584d54f69dc5b541bb8f92227ba69f2cf5627f4d4aaae33b4"},
+    {"id":"marq-4k-android-tv","name":"MarQ 4K Android TV","match":null,"reports":{"device":["bangbae"]},"sdk":30,"file":"devices/marq-4k-android-tv.json","sha256":"01dcbac1ffd7cddef09f62f09e08fade2defa05440ca94615d056b29e095f29f"},
+    {"id":"master-g-2k-atv-martin","name":"Master-G Android TV 2K","match":null,"reports":{"device":["martin"],"product":["MASTERG_2K_ATV"]},"sdk":null,"file":"devices/master-g-2k-atv-martin.json","sha256":"1df0fb144cecf69ecff316bac1376cc1e5dc70b343726db7571888eaea7626d4"},
+    {"id":"master-g-2k-smart-tv-jordanfarias","name":"Master-G 2K Smart TV","match":null,"reports":{"device":["mountbaker"],"product":["KTC_MASTER_G_2K_SA_22GV1"]},"sdk":null,"file":"devices/master-g-2k-smart-tv-jordanfarias.json","sha256":"60ce96c613a7693a0b66343d7053ccf842e8286371e62b2bbe6834baae86f47c"},
+    {"id":"master-g-mga3200","name":"Master-G MGA3200","match":null,"reports":{"device":["R1"],"product":["MASTER-G"],"codes":["R1`"]},"sdk":28,"file":"devices/master-g-mga3200.json","sha256":"573b5aa989ef3a81ad2385860777d86dab07a23b647ad3c0f9e5899c17649529"},
+    {"id":"mecool-km2-plus","name":"MECOOL KM2 Plus","match":null,"reports":{"model":["4K Android TV Box"]},"sdk":34,"file":"devices/mecool-km2-plus.json","sha256":"46a1265e5bcdaa150fc1837be3d1681c83de90ddad0adbb4aa8c80e93f6b41b4"},
+    {"id":"mecool-km2","name":"MECOOL KM2","match":null,"reports":{"model":["LEAP-S1"],"device":["LAS"]},"sdk":34,"file":"devices/mecool-km2.json","sha256":"337c1853ca0c42c582059fd256e1cf2f04e26cf5db33d5f664b7bc0d3f03d67f"},
+    {"id":"mediatek-m7332","name":"MediaTek m7332 Android TV board","match":null,"reports":{"product":["m7332_eu"],"codes":["firmware"]},"sdk":30,"file":"devices/mediatek-m7332.json","sha256":"b2bac8d809475206c4d44ca829981c9d0128d3997c2903fae1d9ffd4a5786499"},
+    {"id":"metz-40mtc6120z","name":"METZ 40MTC6120Z","match":null,"reports":{},"sdk":null,"file":"devices/metz-40mtc6120z.json","sha256":"afae96f773466e83b90808d152cc275b69d757b6e057bd0056571eedafa8bf89"},
+    {"id":"metz-43mub8000","name":"Metz 43MUB8000","match":null,"reports":{"model":["SWTV"],"product":["SW3H_ATV_G"],"codes":["SW3H_ATV"]},"sdk":28,"file":"devices/metz-43mub8000.json","sha256":"1a907960109c4d39235ea766c98305329704f1f6e806ebdb9d643a4d490cbee7"},
+    {"id":"motorola-mt4310","name":"Motorola MT4310","match":null,"reports":{"model":["MotorolaTV"],"device":["hayward"]},"sdk":30,"file":"devices/motorola-mt4310.json","sha256":"28a62dfd35bb0cf8000cf0fa0b62104d0d25a400c6a63467739248167e1491f9"},
+    {"id":"motorola-swtv-24ae-4k","name":"Motorola SWTV-24AE-4K","match":null,"reports":{"device":["eleonas"],"product":["SW10_TG"]},"sdk":34,"file":"devices/motorola-swtv-24ae-4k.json","sha256":"1972e591a6d0c05b30bc9a7c1daff44457726a2c46c1aa583880704582ee8232"},
+    {"id":"motorola-swtv-24ae-fhd","name":"Motorola / Coocaa / Telefunken SWTV-24AE-FHD","match":null,"reports":{"device":["beomil"],"product":["SW11_TG"],"codes":["24LP6000G"],"names":["Coocaa","Telefunken SWTV-24AE-FHD"]},"sdk":34,"file":"devices/motorola-swtv-24ae-fhd.json","sha256":"174c4a31528da260f597a07e0ff7af95c561e855ddbe77accaa2d660698000f9"},
+    {"id":"mtc-uk-2k-android-tv","name":"MTC UK 2K Android TV","match":null,"reports":{"device":["tabata"]},"sdk":null,"file":"devices/mtc-uk-2k-android-tv.json","sha256":"b8b30db28671d6aaaaa49f5710aa0516acf1d5f0692e0fafb304ad19c30f7922"},
+    {"id":"next-nek7","name":"Next NEK7","match":null,"reports":{"device":["newton"],"product":["franklin","newton"]},"sdk":28,"file":"devices/next-nek7.json","sha256":"d5ba5fbfb8a587e7923ea3b119d4305e2323e295b61f20444c85f8f9cbe2880b"},
+    {"id":"next-start-pro-4k","name":"Next Start Pro 4K TV Box","match":null,"reports":{"model":["UHD_Google_TV_STB"],"device":["RMQ"],"product":["HPR314-Next"]},"sdk":34,"file":"devices/next-start-pro-4k.json","sha256":"bdce672d5a8257f16719ee978d8aa54d1b142598b9540188102060a17815e772"},
+    {"id":"noblex-db58x7550","name":"Noblex DB58X7550","match":null,"reports":{"model":["AI PONT"],"device":["sindorim"],"product":["ISDB93CH"]},"sdk":30,"file":"devices/noblex-db58x7550.json","sha256":"f44669758748cf229f0a02015ccd71d3e08233551c25ef5878d0fed17d7bfc6a"},
+    {"id":"noblex-dr55x9500","name":"Noblex DR55X9500","match":null,"reports":{"model":["Smart TV 4K"],"device":["SW6H"],"product":["SW6H_Noblex_NF"],"codes":["`prismplus-p4ka-sw6h"]},"sdk":30,"file":"devices/noblex-dr55x9500.json","sha256":"7ebecee4695e19626bed901bc59fdd7412d4f34ce965d163d43cb4afc0ba744a"},
+    {"id":"noblex-shinjuku","name":"Noblex NoblexTV","match":null,"reports":{"device":["shinjuku"]},"sdk":30,"file":"devices/noblex-shinjuku.json","sha256":"ed2cd50db29664f5239e7b1d75380c91053ec675def64e3c830ff66e41db5d1b"},
+    {"id":"nokia-atv-r2","name":"Nokia ATV R2","match":null,"reports":{"device":["R2"],"product":["NOKIA"],"codes":["RTD285O"]},"sdk":30,"file":"devices/nokia-atv-r2.json","sha256":"46e29e656e0259190207dd219e562a90fad846674d67ee3fe2fdb89f23797e3c"},
+    {"id":"nokia-r4","name":"Nokia R4 smart TV","match":null,"reports":{"device":["R4"],"product":["R4","NOKIA"]},"sdk":30,"file":"devices/nokia-r4.json","sha256":"3471b293b890fc64fa35bd1004d008543d71d3c4415f199190c20b274995c198"},
+    {"id":"nokia-streaming-box-8000","name":"Nokia Streaming Box 8000","match":null,"reports":{"device":["HND"],"product":["SEI600NK4"]},"sdk":34,"file":"devices/nokia-streaming-box-8000.json","sha256":"4daf869dc6d68264412303bbcccd9c009cdfa3939c738b7e5ae670d49cf5ba77"},
+    {"id":"nokia-streaming-box-8010","name":"Nokia Streaming Box 8010","match":null,"reports":{"device":["YYJ"],"product":["SEI804NK"]},"sdk":34,"file":"devices/nokia-streaming-box-8010.json","sha256":"70ac261f416f395ef4f77190413e3c2cb6b247c456e5bf4ec19830687446747f"},
+    {"id":"nonete-portable-projector-h726","name":"Nonete portable projector","match":null,"reports":{"codes":["H726","h726_p2","ADT-3"]},"sdk":34,"file":"devices/nonete-portable-projector-h726.json","sha256":"5e96f7b567434a1554058f711c885057152756bcb77bfb4bcae16c564e81a446"},
+    {"id":"nvidia-shield-tv-2015","name":"NVIDIA SHIELD Android TV 2015","match":null,"reports":{"model":["P2571"],"device":["foster"],"product":["foster_e"]},"sdk":30,"file":"devices/nvidia-shield-tv-2015.json","sha256":"7a87a4a2d61bb9d48884b046e41a85972a75ba16c457e83045b4d57e85e008c0"},
+    {"id":"nvidia-shield-tv-2017","name":"NVIDIA SHIELD TV 2017","match":null,"reports":{"device":["darcy"]},"sdk":30,"file":"devices/nvidia-shield-tv-2017.json","sha256":"a48ea3bc45c4609aeff6b2cedbf59b5bb5b3a73347f5dfa8c5b9dca462718557"},
+    {"id":"nvidia-shield-tv-2019","name":"NVIDIA SHIELD TV 2019 tube","match":null,"reports":{"model":["P3430"],"device":["sif"]},"sdk":30,"file":"devices/nvidia-shield-tv-2019.json","sha256":"b2ade59f2ecb0f59a66b67c2f95a6e8371ecec415131689b20565874641e21df"},
+    {"id":"nvidia-shield-tv-pro-2019","name":"NVIDIA SHIELD TV Pro","match":null,"reports":{"model":["P2897"],"device":["mdarcy"]},"sdk":30,"file":"devices/nvidia-shield-tv-pro-2019.json","sha256":"713f3febc4f7099ef53055e26c5b0e7461efb70fbca79af176296f1a585a4fcd"},
+    {"id":"ok-ai-pont-ikebukuro","name":"OK. \"AI PONT\"","match":null,"reports":{"device":["ikebukuro"]},"sdk":30,"file":"devices/ok-ai-pont-ikebukuro.json","sha256":"375414f10c8606888163538748c6cb1e67bf7e105a8e1f7f8be3a8674a557ea1"},
+    {"id":"oneplus-tv-cebu","name":"OnePlus TV","match":null,"reports":{"model":["C00"],"device":["Cebu"]},"sdk":29,"file":"devices/oneplus-tv-cebu.json","sha256":"25bcbbbb6ae88bbdeaff1e3370976cbecfe12312801974d6471b09eb63553dbf"},
+    {"id":"oneplus-tv-dosa","name":"OnePlus TV","match":null,"reports":{"codes":["Oneplus_Dosa_IN"]},"sdk":30,"file":"devices/oneplus-tv-dosa.json","sha256":"c6efbd079b6addb9377b3c66e80194108ff26e1cb86a2ec6ca27462471e5ce4b"},
+    {"id":"oneplus-tv-dubai","name":"OnePlus TV","match":null,"reports":{"model":["D00"],"device":["Dubai"]},"sdk":null,"file":"devices/oneplus-tv-dubai.json","sha256":"f8af41eed888c161371bc7e3b5e716a74b9a9ca7805022a002547ca29da81d8b"},
+    {"id":"oneplus-tv-y1","name":"OnePlus TV Y1 43\" and Model Y 32\"","match":null,"reports":{"device":["shibuya"],"product":["OnePlus_Y_Series"],"names":["Model Y 32"]},"sdk":30,"file":"devices/oneplus-tv-y1.json","sha256":"49b6f12417e72a63065629db9152f43e40e770ecd579e58a8496c64344591fc2"},
+    {"id":"onn-4k-plus-2025","name":"onn. 4K Plus Streaming","match":null,"reports":{"model":["onn. 4K Plus Streaming"],"device":["coffey"]},"sdk":34,"file":"devices/onn-4k-plus-2025.json","sha256":"2908dd7259646d4c0eb2888f7a13bdcfa2d89707e7611f1352847d081fe49192"},
+    {"id":"onn-4k-pro-gen2","name":"onn 4K Pro Streaming Device","match":null,"reports":{"device":["jarvis2"]},"sdk":34,"file":"devices/onn-4k-pro-gen2.json","sha256":"cc218239a0257a037c230375254c96ecf3537fed3b6656c8bd2e56027c85b23b"},
+    {"id":"onn-4k-streaming-box-2023","name":"onn 4K Streaming Box","match":null,"reports":{"device":["YOC"],"product":["onn_4k_gtv"]},"sdk":34,"file":"devices/onn-4k-streaming-box-2023.json","sha256":"4e262a5048e873f5ba1e051bf2752b0822a493878dff8e972c80fb785759ba00"},
+    {"id":"oppo-k9-55-oppocnm632","name":"OPPO K9 55","match":null,"reports":{"codes":["OPPOCNM632"]},"sdk":null,"file":"devices/oppo-k9-55-oppocnm632.json","sha256":"21bcb12337c1e63952bd57883dc7168287861b09fa096f75f04dc77344d176f1"},
+    {"id":"panasonic-4ktv-0su","name":"Panasonic 4KTV-0SU","match":null,"reports":{"device":["SW4H"],"product":["SW4H_PANATV"]},"sdk":29,"file":"devices/panasonic-4ktv-0su.json","sha256":"61e0e47de0b73fbb6f58b1ad9489f837b0d6a20a3d8ad4e109f1c4f4705e743f"},
+    {"id":"panasonic-4ktv-3mup","name":"Panasonic 4KTV-3MUP","match":null,"reports":{"model":["4KTV-3MUP"],"codes":["R4_GTV"],"names":["TH-65MX660DX"]},"sdk":34,"file":"devices/panasonic-4ktv-3mup.json","sha256":"bbda8992ad7daf53a8615504d989e2bc29ae784ebbcf61d1b598c2545ce88198"},
+    {"id":"panasonic-4ktv-3su","name":"Panasonic 4KTV-3SU","match":null,"reports":{"device":["SW6H"],"product":["SW6H_PANATV_NF"],"codes":["`thomson-sppl-4k-sw6h"]},"sdk":34,"file":"devices/panasonic-4ktv-3su.json","sha256":"301f6f07647880b89b9d4ea54d46bece5c3b4c35ec2a6f1d38f4954bf62901f5"},
+    {"id":"panasonic-4ktv-jup","name":"Panasonic 4KTV-JUP","match":null,"reports":{"codes":["Jupiter_PA"]},"sdk":30,"file":"devices/panasonic-4ktv-jup.json","sha256":"bd48ebb854373496fd1366789655883d7303bee082d5163d9f64b1320a08d426"},
+    {"id":"panasonic-atv-r2","name":"Panasonic ATV R2","match":null,"reports":{"device":["R2"],"product":["PANASONIC"],"codes":["RTD285O"]},"sdk":30,"file":"devices/panasonic-atv-r2.json","sha256":"34bf7ab477674d4bded33ac1ea237ea071ff98d79d2d48e2bc52b1b54659dd5f"},
+    {"id":"panasonic-gs655","name":"Panasonic GS655","match":null,"reports":{"device":["shibuya"],"product":["PanasonicTV"],"codes":["SW1"]},"sdk":28,"file":"devices/panasonic-gs655.json","sha256":"f4ddf548d3606273e4f33a6b3ee97f4514ed23351abf3815ccc7b1b2f850e49d"},
+    {"id":"panasonic-kowloon","name":"Panasonic Google TV LCD","match":null,"reports":{"device":["kowloon"],"product":["OZUM_Panasonic"]},"sdk":34,"file":"devices/panasonic-kowloon.json","sha256":"bb8c686d573e2086cd3850c5cdb3a9bc8cbcc57ecf4e97446c1b3cb214ca42e7"},
+    {"id":"panasonic-th-40hs550k","name":"Panasonic TH-40HS550K","match":null,"reports":{"device":["shibuya"],"codes":["GS655"]},"sdk":30,"file":"devices/panasonic-th-40hs550k.json","sha256":"ece65707c42cea285de459ba2b1717fa042e050c2cef27072f709ace030bf9a7"},
+    {"id":"panavox-google-tv","name":"TV Brand/Model","match":null,"reports":{"model":["PANAVOX Google TV"],"device":["dongnae"]},"sdk":null,"file":"devices/panavox-google-tv.json","sha256":"59e770d973b43c48fdd2b6afeea087e745a61aa8941c5663da66482141ee38af"},
+    {"id":"peaq-ptv43aqu-5023c","name":"PEAQ PTV 43AQU-5023C","match":null,"reports":{"model":["AI PONT"],"device":["dundas"]},"sdk":30,"file":"devices/peaq-ptv43aqu-5023c.json","sha256":"2cd33abc146738d0934a69a9d729d8c664846e8911ccc850e5163933d576c1e6"},
+    {"id":"philco-smart-tv-sunnyvale","name":"Philco Smart TV","match":null,"reports":{"device":["sunnyvale"]},"sdk":34,"file":"devices/philco-smart-tv-sunnyvale.json","sha256":"861b2bab0717caa9c7608243c3f4668a1bc2191e8c64205ed3db249b838fac1f"},
+    {"id":"philips-24na-4k","name":"Philips 24NA-4K","match":null,"reports":{"model":["Philips-24NA-4K"],"device":["eleonas"],"product":["SW10_Philips"]},"sdk":34,"file":"devices/philips-24na-4k.json","sha256":"0f3f0eebce2fb9c18b6530d1a60ba6c3e3c9eb0d9525568e2a745bc07ee2c0cb"},
+    {"id":"philips-32pfs6402","name":"Philips 32PFS6402/12","match":null,"reports":{"device":["QM16XE_F"],"product":["QM16XE_F"],"codes":["QM164E"]},"sdk":25,"file":"devices/philips-32pfs6402.json","sha256":"14992431cccb247eb041c81ec8702f41f11ac7c2d6a107b2960bca4af427f0f8"},
+    {"id":"philips-49pus6561","name":"Philips 49PUS6561/12","match":null,"reports":{"model":["QM163E"],"device":["QM16XE_U"],"product":["QM16XE_U"],"names":["55PUS6581/12","Philips 55PUS6581/12"]},"sdk":26,"file":"devices/philips-49pus6561.json","sha256":"d4a7a3367ce2b312131d292281bffbef138beaaf36527da32ea1f9a6b895881a"},
+    {"id":"philips-50pud7406","name":"Philips 50PUD7406/43","match":null,"reports":{"model":["2020/2021 UHD Android TV"],"device":["PH0M_EA_T32"],"product":["PH0M_LT_T32","PH0M_EA_T32"]},"sdk":30,"file":"devices/philips-50pud7406.json","sha256":"88e13accfd50579c32542c9b33b7c1b76b25297d955011f2cd498bbf33fff21a"},
+    {"id":"philips-50puf7099-t3","name":"Philips 50PUF7099/T3 — China-market set","match":null,"reports":{"model":["V560V2_CPFC1_0"],"device":["EBONY_V560"]},"sdk":28,"file":"devices/philips-50puf7099-t3.json","sha256":"c979cc54000134346148667b2ea458a34223fc178695b0b6ed8eb4b02c0a6dac"},
+    {"id":"philips-50pus8517","name":"Philips 50PUS8517/12","match":null,"reports":{"model":["2021_22_Philips_UHD_Android_TV"],"device":["PH1M_EA_9970A"],"product":["PH1M_EA_9970A"]},"sdk":null,"file":"devices/philips-50pus8517.json","sha256":"9ff887e1c6105a443efa883a29fea7d1ab511b6e081f80f46de1aad6f400f601"},
+    {"id":"philips-55oled707","name":"Philips 55OLED707/12","match":null,"reports":{"model":["2021/22 Philips UHD Android TV"],"device":["PH1M_EA_9970A"],"product":["PH1M_EA_9970A"],"names":["55OLED887/12","77OLED806/12","65OLED707/12","55OLED806/12"]},"sdk":null,"file":"devices/philips-55oled707.json","sha256":"49ff98253c09f3c346ab0a7c6e2d44011a0caf08ef80e25c85bccf35df61476c"},
+    {"id":"philips-55oled708","name":"Philips 55OLED708/12","match":{"manufacturer":["TPV"],"model":["Philips Google TV TA1"],"device":["PH1M_WW_9972"]},"reports":{"model":["Philips Google TV TA1"],"device":["PH1M_WW_9972"],"product":["PH1M_WW_9972"]},"sdk":31,"file":"devices/philips-55oled708.json","sha256":"1208e28df759bb73f86a8258b7fd5b48fcf28c4c095df7495a151a0675e1412e"},
+    {"id":"philips-55oled820","name":"Philips 55OLED820/12","match":null,"reports":{"model":["Philips_Google_TV_TA5"],"device":["PH1M_WW_9972"],"product":["PH1M_WW_9972"]},"sdk":34,"file":"devices/philips-55oled820.json","sha256":"bd49891a72ee0d048532ce5fad913b21daffd7ea732b5e3735dab7fc895565a9"},
+    {"id":"philips-55pos9002","name":"Philips 55POS9002/12","match":null,"reports":{"device":["PH7M_EU_5596"],"product":["PH7M_EU_5596"],"codes":["TPM171E"]},"sdk":26,"file":"devices/philips-55pos9002.json","sha256":"2588d834e4612809de38ce380bd7643ab949330e9c9f8cf2da5454abb7931357"},
+    {"id":"philips-55pus7503","name":"Philips 55PUS7503/12","match":null,"reports":{"device":["PH7M_EU_5596"],"product":["PH7M_EU_5596"],"codes":["TPM171E"],"names":["50PUS7303/12","49PUS7502/12","55PUS7363/12","55OLED903/12","Philips 50PUS7303/12","Philips 49PUS7502/12"]},"sdk":26,"file":"devices/philips-55pus7503.json","sha256":"aa670235c0846e32d33bcaa22dca867a1f744421ffd29281b1dbc40758fe1252"},
+    {"id":"philips-65oled706","name":"Philips 65OLED706/12","match":null,"reports":{"model":["2021/22 Philips UHD Android TV"],"device":["PH1M_EA_9970A"],"product":["PH1M_EA_9970A"]},"sdk":30,"file":"devices/philips-65oled706.json","sha256":"02d78d09f6e17ae8ddad2b7f2dac4b688eda034ac1e20eb12e2cdbe4c7af76e2"},
+    {"id":"philips-65oled807","name":"Philips 65OLED807/12","match":null,"reports":{"model":["2021/22 Philips UHD Android TV"],"device":["PH1M_EA_9970A"],"product":["PH1M_EA_9970A"]},"sdk":30,"file":"devices/philips-65oled807.json","sha256":"ba813000b5e2b5456f8825eeec3d82a76d61dbfa94f4b41c01f02491f25978eb"},
+    {"id":"philips-65oled907","name":"Philips 65OLED907/12","match":null,"reports":{"model":["2021/22 Philips UHD Android TV"],"device":["PH1M_EA_9970A"],"names":["55OLED907/12"]},"sdk":30,"file":"devices/philips-65oled907.json","sha256":"068d20f5d8d04221b806757f516944de5bb6538074058d90d0d253a6a3aedabc"},
+    {"id":"philips-65oled908","name":"Philips 65OLED908/12","match":null,"reports":{"model":["Philips Google TV TA2"],"device":["PH1M_WW_9972"]},"sdk":34,"file":"devices/philips-65oled908.json","sha256":"f09d3cadd6d33dd48699d4cb8e437cb773e2f92c72d133c5a5c169d1ddbadd44"},
+    {"id":"philips-65pml9506","name":"Philips 65PML9506/12","match":null,"reports":{"device":["PH1M_EA_9970A"],"product":["PH1M_EA_9970A"]},"sdk":30,"file":"devices/philips-65pml9506.json","sha256":"fc9566525d24fd63f2f8788da72389a0150c1d0d5b3809991a79f09131bca655"},
+    {"id":"philips-65pqt8169","name":"Philips 65PQT8169/56","match":null,"reports":{"model":["4K SMART TV","EcoTV Plus D"],"device":["hongkong"],"product":["KTC_PHILIPS_4K_DVB_22GV1"]},"sdk":null,"file":"devices/philips-65pqt8169.json","sha256":"94106f0e19bbc9e551a9fcf36085c0a0f5cd6834ca679c40b042e5862214a655"},
+    {"id":"philips-65pus8102","name":"Philips 65PUS8102/12","match":null,"reports":{"device":["PH7M_EU_5596"],"product":["PH7M_EU_5596"],"codes":["TPM171E"],"names":["65PUS8602/12"]},"sdk":26,"file":"devices/philips-65pus8102.json","sha256":"d3ba1f31bafc867f88f60f9653649f6d6124a4780e10a0d5319477b0374666d4"},
+    {"id":"philips-65pus9435","name":"Philips 65PUS9435/12","match":null,"reports":{"model":["TPM191E"],"device":["PH9M_EA_5599"],"product":["PH9M_EA_5599"],"names":["55PUS9435/12"]},"sdk":31,"file":"devices/philips-65pus9435.json","sha256":"c4360378a0766a8fc8270b2620eb749d34344d33917038136292178aca15760f"},
+    {"id":"philips-75pus8303","name":"Philips 75PUS8303/12","match":null,"reports":{"device":["PH7M_EU_5596"],"product":["PH7M_EU_5596"],"codes":["TPM171E"]},"sdk":26,"file":"devices/philips-75pus8303.json","sha256":"511dafecf4e9b523600e86b2add7883645413e23c508d13453391c3339969185"},
+    {"id":"philips-75pus8505","name":"Philips 75PUS8505/12","match":null,"reports":{"model":["TPM191E"],"device":["PH9M_EA_5599"],"product":["PH9M_EA_5599"],"names":["58PUS8555/12"]},"sdk":31,"file":"devices/philips-75pus8505.json","sha256":"3fd816f9b551887233c283073226da1360ab840c69d6a1ceb1f8ea97e6f89420"},
+    {"id":"philips-77oled810","name":"Philips 77OLED810/12","match":null,"reports":{"model":["Philips Google TV TA5"],"device":["PH1M_WW_9972"],"product":["PH1M_WW_9972_20"]},"sdk":34,"file":"devices/philips-77oled810.json","sha256":"efc266ec1ba8646d5a5c0bfaf71651f73e6dd3bfd888653898ad3e47074278e7"},
+    {"id":"philips-google-tv-ta1","name":"Philips Google TV TA1","match":null,"reports":{"codes":["PH1M_WW_9972"],"names":["Philips 55OLED718/12"]},"sdk":null,"file":"devices/philips-google-tv-ta1.json","sha256":"90b221b7287888d425b71e3761c12759d12d2853f26dafe9ca3f309c47e4705c"},
+    {"id":"philips-google-tv-ta7","name":"Philips Google TV TA7","match":null,"reports":{"device":["PH3M_AL_T32"],"product":["PH3M_LT_T32"],"names":["50PUD7408/77"]},"sdk":34,"file":"devices/philips-google-tv-ta7.json","sha256":"3b13bb7959376f7d8413c2b6478c0d94f51f43abe51b864e8da5d558e2b7e451"},
+    {"id":"philips-r8g-google-tv","name":"Philips R8G Google TV","match":null,"reports":{"model":["R8G"],"device":["whitefield"]},"sdk":34,"file":"devices/philips-r8g-google-tv.json","sha256":"2d830a1e10cfeb3f9b6eb0281f42c4aa03d175d40ae81b3628d3571d4c4d9dff"},
+    {"id":"philips-smart-4k-google-tv","name":"Philips Smart 4K TV","match":null,"reports":{"model":["Philips Smart 4K TV"],"device":["eleonas"]},"sdk":null,"file":"devices/philips-smart-4k-google-tv.json","sha256":"752e531d8510c288f109926960a9950085324903c1010be292e1af107b857780"},
+    {"id":"philips-tpm191e","name":"Philips TPM191E","match":null,"reports":{"device":["PH9M_EA_5599"],"product":["PH9M_EA_5599"],"names":["50PUS8505","55OLED854","65OLED804","50PUS7354","43PUS7304","50PUS7304/12","65PUS8204","65PUS7354","70PUS8545","58PUS8505","65OLED894"]},"sdk":31,"file":"devices/philips-tpm191e.json","sha256":"9fae7910359598125eea959333cc4f47949a01007d26f496ebe9a0c6322035d8"},
+    {"id":"polytron-2k-hayward","name":"Polytron 2K Android TV","match":null,"reports":{"device":["hayward"],"codes":["POLYTRON2K"]},"sdk":null,"file":"devices/polytron-2k-hayward.json","sha256":"5bdf59d2ac837e13350d3a5c7414b8c46724c46ae124a05a26e47e7007338bcf"},
+    {"id":"portronics-beem-470","name":"Portronics Beem 470 Smart LED Projector","match":null,"reports":{"codes":["H713"]},"sdk":30,"file":"devices/portronics-beem-470.json","sha256":"a49996cebc50d5013d72d5d4b21d2d5db76e9071833b97f1b90c7c89f6f03f21"},
+    {"id":"pptv-p34a4p","name":"PPTV p34a4p","match":null,"reports":{},"sdk":22,"file":"devices/pptv-p34a4p.json","sha256":"d94245b734706707bb86925276d7445404bde7a4c3150686a525712f9d72e888"},
+    {"id":"prismplus-p4ka-sw6h","name":"PRISM+ P4KA 4K AI TV","match":null,"reports":{"device":["SW6H"]},"sdk":30,"file":"devices/prismplus-p4ka-sw6h.json","sha256":"27d42a071e631c8741b96361c2715187b9843a41b290a7a10caf2184fd73704a"},
+    {"id":"prismplus-q65-ultra-r10g","name":"PRISM+ Q65 Ultra 2026 QLED 4K AI Google TV","match":null,"reports":{"device":["R10G"],"product":["PRISMPLUS_FFM"]},"sdk":null,"file":"devices/prismplus-q65-ultra-r10g.json","sha256":"97a58978d6f849a1be7f13f9fd2b05dfa059ef7b45168e343657dfce74ee3e3f"},
+    {"id":"prosonic-bodrum-finch","name":"Prosonic Android TV","match":null,"reports":{"model":["Android TV"],"device":["finch"],"product":["BODRUM"]},"sdk":34,"file":"devices/prosonic-bodrum-finch.json","sha256":"e752dd94b3aed31db3a9e4b3eae72ce641c4a426ddf3426f3b882d73b58f4705"},
+    {"id":"rca-2k-android-tv-lasalle","name":"RCA 2K Android TV","match":null,"reports":{"device":["lasalle"],"product":["KKRTK2841ISDB_RCA"]},"sdk":30,"file":"devices/rca-2k-android-tv-lasalle.json","sha256":"10bfe42d1b1ab66fecdf4476604741f2014de2c6a21257bb33b088f71e6ea2e7"},
+    {"id":"rca-ai-pont","name":"RCA AI PONT SA","match":null,"reports":{"device":["redwood"],"product":["ISDB92RC","ISDB92AW","DVB92YC"],"codes":["40-inch","AW32B4SMG","DVB92CQ"],"names":["AIWA AW32B4SMG","ERGO DVB92YC"]},"sdk":null,"file":"devices/rca-ai-pont.json","sha256":"30a2049a8a6b8659ca58d80a1a0120a21d316c157b200f1eb6e6fae188771f7d"},
+    {"id":"rca-rc50a21s-4ksm","name":"RCA Android TV","match":null,"reports":{"model":["SmartTV"],"device":["SmartTV","RealtekATV"],"product":["RealtekATV"],"codes":["mac6p"]},"sdk":28,"file":"devices/rca-rc50a21s-4ksm.json","sha256":"d5b6c37b96612a1a322c14a42750036b7bcd8e9a23f55eeb17c742f023b04f0c"},
+    {"id":"realme-smart-tv","name":"realme Smart TV","match":null,"reports":{"model":["realme Smart TV"],"device":["SW4H_FF"],"product":["SW4H_FF_realme"]},"sdk":30,"file":"devices/realme-smart-tv.json","sha256":"61be041f6bafe702132d5707f336a0c89f8b488e12f32f81fd39103b3277e0af"},
+    {"id":"redmi-mitv-antl0","name":"Redmi TV","match":null,"reports":{"device":["2026-10-19","starwars"],"codes":["MiTV-ANTL0"]},"sdk":22,"file":"devices/redmi-mitv-antl0.json","sha256":"bda81d32aabcdb8252594717813ee105feef9e43cd2664ce8df7ad7a1f87764e"},
+    {"id":"redmi-mitv-mftp0","name":"Redmi TV","match":null,"reports":{"device":["alita"],"codes":["MiTV-MFTP0"]},"sdk":28,"file":"devices/redmi-mitv-mftp0.json","sha256":"faade8df9d7f170c0de598e9ed4234261d204af8dd3ce7114586383054adf45f"},
+    {"id":"redmi-mitv-mooq3","name":"Redmi TV 43\"","match":null,"reports":{"device":["tarzan"],"codes":["MiTV-MOOQ3"]},"sdk":null,"file":"devices/redmi-mitv-mooq3.json","sha256":"a3e07eee3bfcd236aff346f0ad8a2895a5265e9d5f3476fe3235dea9360d8020"},
+    {"id":"rockchip-u1-max","name":"U1 Max","match":null,"reports":{"product":["rk3328"]},"sdk":28,"file":"devices/rockchip-u1-max.json","sha256":"5da94d55b1b29818b10de895a1e24da80b260ec7e67c4caf525dbc33feb097fe"},
+    {"id":"rocktek-g2-next","name":"RockTek G2 Next","match":null,"reports":{"codes":["RT-G2"]},"sdk":34,"file":"devices/rocktek-g2-next.json","sha256":"efd518d43cd97cd13274f723761405d04372257e2480998164e390b6ffdcde3b"},
+    {"id":"rocktek-g2","name":"RockTek G2","match":null,"reports":{"device":["YYJ"],"product":["SEI804RT"],"codes":["RT-G2"]},"sdk":34,"file":"devices/rocktek-g2.json","sha256":"011b5fa1a2f01fa190b6db64489746d25070b1dad080ba7f7c7ce0fe6af7ef1f"},
+    {"id":"rocktek-gb1","name":"RockTek GB1","match":null,"reports":{},"sdk":null,"file":"devices/rocktek-gb1.json","sha256":"0cf8d0fd7b0ef3686abd0aaf0edadecc0653c2ea6ed742de01cbd4ad874b7107"},
+    {"id":"rocktek-gx1","name":"RockTek GX1","match":null,"reports":{"codes":["HPR3A1325_4K"]},"sdk":null,"file":"devices/rocktek-gx1.json","sha256":"8ce63c9b50031d68f199dbf9608fa010ff8cfc4d107d2325617b5571f4de9683"},
+    {"id":"salora-smart24tv","name":"Salora SMART24TV","match":null,"reports":{"model":["Android TV"],"device":["tokyo"],"product":["Ata","Aslan"],"names":["Hitachi 32HAK4258"]},"sdk":30,"file":"devices/salora-smart24tv.json","sha256":"8e183937ee99369103c79903572af7c055f5ed1b7a806e7bbaaafd950ed823ae"},
+    {"id":"sampo-oled-55zw8212","name":"SAMPO OLED-55ZW8212","match":null,"reports":{"codes":["SWTV-22TW-4K"]},"sdk":30,"file":"devices/sampo-oled-55zw8212.json","sha256":"24a347e7f465033734b5ff4133ff30380d4602f45bb4dd2a05bdfb8f9a20b3cd"},
+    {"id":"sankey-smart-tv-hi3751v350","name":"Sankey SMART_TV","match":null,"reports":{},"sdk":null,"file":"devices/sankey-smart-tv-hi3751v350.json","sha256":"ec880fec6dbd36a0849425ab04f02b774d200a94d2da25b4dc75ad8a497301d1"},
+    {"id":"sankey-smart2ktvse","name":"Sankey SMART2KTVSE","match":null,"reports":{"model":["SMART2KTVSE"],"device":["am30bm"],"product":["WhaleTV"]},"sdk":null,"file":"devices/sankey-smart2ktvse.json","sha256":"a15b6ffc4311943ffa173f620cf42d110e193a0b5bc2189e1d93c57c6bdb4dd2"},
+    {"id":"sanyo-atv-r2","name":"SANYO ATV R2","match":null,"reports":{"device":["R2"],"product":["SANYO"],"codes":["RTD285O"]},"sdk":28,"file":"devices/sanyo-atv-r2.json","sha256":"6729db07ec277e8fd4eafe3d44b0d375406e7ff5d3d5d0708fbce5310c752c88"},
+    {"id":"sber-salute-tv-at30a6","name":"Sber Salute TV 43\"","match":null,"reports":{"device":["at30a6"],"codes":["TP.T962D4.PC756"]},"sdk":null,"file":"devices/sber-salute-tv-at30a6.json","sha256":"a7e6231b9f74c0c9943995e0310cb2b5dd5cf0ac2eb52656659b39d20a6e41c2"},
+    {"id":"sber-salute-tv-pb766","name":"Sber Salute TV 32\"","match":null,"reports":{"model":["MD_CVTE_OVERSEA_MT9256_11_0_1GB_STARKOS"],"codes":["TPD.MT9216.PB766"]},"sdk":null,"file":"devices/sber-salute-tv-pb766.json","sha256":"5589316bdf42e350ba7fe749bc1d690a788fd956f21ae7e6a2d84af8dec1c0e6"},
+    {"id":"sber-salute-tv-t5d","name":"Sber Salute TV","match":null,"reports":{"model":["SaluteTV"],"codes":["t5d"]},"sdk":33,"file":"devices/sber-salute-tv-t5d.json","sha256":"0210155e2213a2a3d71312058ba6513ba4016623534eef0ece1180852c130346"},
+    {"id":"seleco-tv39020hda9smart","name":"Seleco TV39020HDA9SMART 39\"","match":null,"reports":{"product":["AT_SmartScreen"]},"sdk":28,"file":"devices/seleco-tv39020hda9smart.json","sha256":"021402c319dcfd5133ce35d16eccddcbeca112ba733f925569912e0248c70c3d"},
+    {"id":"semp-tcl-50p8m","name":"SEMP TCL 50P8M","match":null,"reports":{"device":["BeyondTV"],"product":["BeyondTV"],"codes":["R851T02"]},"sdk":30,"file":"devices/semp-tcl-50p8m.json","sha256":"a92f96ef6239b72277ae875f4eac437c7907a5d76fb76de5c6b8fac3fba83de8"},
+    {"id":"sharp-2k-eu","name":"SHARP 2K EU Android TV","match":null,"reports":{"device":["martin"],"product":["SHARP_2K_ATV2"]},"sdk":34,"file":"devices/sharp-2k-eu.json","sha256":"0ac395d7d13fe13284ed5328e0039e2fd2307126199bc5a6d7f970e44da66be8"},
+    {"id":"sharp-2t-c32gh3000i","name":"SHARP 2T-C32GH3000I","match":null,"reports":{"device":["beomil"],"product":["SW11_SHARP_APEU"]},"sdk":34,"file":"devices/sharp-2t-c32gh3000i.json","sha256":"4a34c1c63cd99d35570cdf18724152971506bfa4712cecaf3c91d8e091cb26ff"},
+    {"id":"sharp-2t-c43gh3000x","name":"SHARP 2T-C43GH3000X","match":null,"reports":{"model":["SHARP 2K Smart TV"],"device":["umeda"],"product":["SW7_SHARP_PH"]},"sdk":30,"file":"devices/sharp-2t-c43gh3000x.json","sha256":"78f2cb2f43e32b1d2a3d52085e3ad513c90269752613a493dab4144387a383b5"},
+    {"id":"sharp-32gf3265e","name":"Sharp 32GF3265E","match":null,"reports":{"device":["umeda"]},"sdk":30,"file":"devices/sharp-32gf3265e.json","sha256":"cbd58d09913861628e9eed5911aad1aa8d38b44688d9a3b4bb20c4e85e0373a4"},
+    {"id":"sharp-4t-c43dl1","name":"SHARP AQUOS 4T-C43DL1","match":null,"reports":{"codes":["AQUOS-TVJ21-2","tcve2uj"]},"sdk":30,"file":"devices/sharp-4t-c43dl1.json","sha256":"fac78597e82f8e42b0033f5cdb03a7f6bb0b6819b2ca14be2634fd068c485bd4"},
+    {"id":"sharp-55gp6260e","name":"SHARP 55GP6260E","match":null,"reports":{"device":["kaitak"],"product":["MTK9612PA"],"codes":["MTK9612"]},"sdk":30,"file":"devices/sharp-55gp6260e.json","sha256":"9c67f59e95b031e72c342794ee788deb1e54699c0331960180c20183931ec73d"},
+    {"id":"sharp-85hp5465e","name":"SHARP 85HP5465E","match":null,"reports":{"device":["maniatika"],"product":["MT9676_Sharp"]},"sdk":34,"file":"devices/sharp-85hp5465e.json","sha256":"766ed751d52ff88757ce4be4da7584efcb6d99784dc06307a720d9046421969a"},
+    {"id":"sharp-aquos-tve19c","name":"Sharp AQUOS-TVE19C","match":null,"reports":{"device":["sindang"],"product":["tcbrae_a"],"names":["TVE19A","Sharp AQUOS-TVE19A"]},"sdk":null,"file":"devices/sharp-aquos-tve19c.json","sha256":"8a275e35ac9d0a263ff0e6aca8dd99d9828dd976e02406f715ef08989c41228a"},
+    {"id":"sharp-aquos-tve21f","name":"SHARP AQUOS TVE21F","match":null,"reports":{"device":["banqiao"],"product":["tcpreue_b"],"codes":["AQUOS-TVE21F"]},"sdk":34,"file":"devices/sharp-aquos-tve21f.json","sha256":"bf9074e3625286b4f4b41b289b7be538f28c91ef1d19513d74b1fa432f0e1054"},
+    {"id":"sharp-aquos-tve23a","name":"SHARP AQUOS TVE23A","match":null,"reports":{"device":["sandiego"],"product":["tctrnue_a"],"codes":["AQUOS-TVE23A"]},"sdk":34,"file":"devices/sharp-aquos-tve23a.json","sha256":"a391f9cb2485a055a00cbb730eeee94b224a1e1300f1b1e683842ce04a2fbaf5"},
+    {"id":"sharp-aquos-tvx18","name":"SHARP AQUOS-TVX18","match":null,"reports":{"device":["tcth2ux"],"codes":["AQUOS-TVX18"]},"sdk":26,"file":"devices/sharp-aquos-tvx18.json","sha256":"058a3e52b2d6195bd8c0a21c1c68cb413a6a198d8f49eb4b6a1a1416fa6b1517"},
+    {"id":"sharp-aquos-tvx19b","name":"SHARP AQUOS-TVX19B","match":null,"reports":{"device":["gangnam"],"codes":["AQUOS-TVX19B"]},"sdk":30,"file":"devices/sharp-aquos-tvx19b.json","sha256":"5e549d1144f52301e396791014a563c75b948626728aedb1b73d1be41668cf8a"},
+    {"id":"siragon-4k-smart-tv-elliniko","name":"Síragon 4K Smart TV","match":null,"reports":{"device":["elliniko"],"product":["KTC_SIRAGON_4K_24GV1"]},"sdk":34,"file":"devices/siragon-4k-smart-tv-elliniko.json","sha256":"caa891274100351abee97e558e8b818974e00755f7ce0653e3f3ffcae3b81820"},
+    {"id":"siragon-58da7000","name":"Siragon 58DA7000","match":null,"reports":{"device":["zhongshan"],"product":["KTC_SIRAGON_4K_SA_21V2"]},"sdk":30,"file":"devices/siragon-58da7000.json","sha256":"57245b1711fda0b4ad6980b879663e887e3bb492c6e26dee931b50d82fbd3643"},
+    {"id":"skyworth-43e6a","name":"Skyworth 43E6A","match":null,"reports":{"codes":["open_fhd"]},"sdk":26,"file":"devices/skyworth-43e6a.json","sha256":"3f1931e7ade504305c0379a84c424b342d343f8fdca52f73e596eb3dbe97785d"},
+    {"id":"skyworth-4k-google-tv-stick","name":"Skyworth 4K Google TV Stick","match":null,"reports":{"device":["YYT"],"codes":["HP4609-Skyworth"]},"sdk":34,"file":"devices/skyworth-4k-google-tv-stick.json","sha256":"21c8cce623141aa3e32010b8458b8b12967192c7f62e5a7e940b363df48b9cf8"},
+    {"id":"skyworth-65a3f","name":"Skyworth 65A3F","match":null,"reports":{"codes":["7T641_A3F"]},"sdk":33,"file":"devices/skyworth-65a3f.json","sha256":"0b5485bfe2ee5720f2f6de39292c0c19ac5ffee11494a30a37e13988f7acc063"},
+    {"id":"skyworth-7s60-a5","name":"Skyworth 7S60_A5","match":null,"reports":{"codes":["sky8S34"]},"sdk":26,"file":"devices/skyworth-7s60-a5.json","sha256":"dd3a7d6696e57bcdb05bb409b7b780b2a958bc9abebb49c7a09b35dc1349b122"},
+    {"id":"skyworth-7t861-a23","name":"Skyworth 7T861_A23","match":null,"reports":{},"sdk":29,"file":"devices/skyworth-7t861-a23.json","sha256":"b72c809b3df4061db675a0e3106d3b5a0128a9fcba165271968e984cf6f525dd"},
+    {"id":"skyworth-7t864-h5d","name":"Skyworth 7T864_H5D","match":null,"reports":{},"sdk":29,"file":"devices/skyworth-7t864-h5d.json","sha256":"68440c91246ea75bc5442a310424771feaa7d97c3a07e00ddec70c8c13a9c21f"},
+    {"id":"skyworth-8n05-q30","name":"Skyworth 8N05 Q30 / 65Q30","match":null,"reports":{"codes":["nt72671_a32","NT72671"],"names":["65Q30"]},"sdk":26,"file":"devices/skyworth-8n05-q30.json","sha256":"0916d7d92718829599c25fc3122a8e670f7c46c300904125ead1773552164226"},
+    {"id":"skyworth-8r40-k5c","name":"Skyworth / Coocaa 8R40_K5C","match":null,"reports":{"codes":["rtd285x","32-bit"],"names":["Coocaa 8R40_K5C"]},"sdk":26,"file":"devices/skyworth-8r40-k5c.json","sha256":"6ec96ecaa71f391a87e3ff74781b0353e4618570bf6654f157c9fc30f0cbf3ec"},
+    {"id":"skyworth-sw-22hk-nf","name":"Skyworth SW-22HK NF","match":null,"reports":{"device":["SW6H"]},"sdk":30,"file":"devices/skyworth-sw-22hk-nf.json","sha256":"de29d6eabefba2f1ce92167cefad3a9a6146863daf860a0f64d376a86b793981"},
+    {"id":"skyworth-sw-22sa","name":"Skyworth SW-22SA","match":null,"reports":{"device":["SW6H"]},"sdk":34,"file":"devices/skyworth-sw-22sa.json","sha256":"a6abb1f346ff673bdcda1ba76852dad1a27c77a5043f9b8a4dd1077a6e07e3f2"},
+    {"id":"skyworth-swtv-20sa-pro","name":"Skyworth SWTV-20SA-PRO","match":null,"reports":{"device":["SW4H_FF"],"product":["SW4H_FF_B"]},"sdk":29,"file":"devices/skyworth-swtv-20sa-pro.json","sha256":"6444e4314158d50d32cc211537cadab2362749bd2fa0fdb029f4389553958d3a"},
+    {"id":"skyworth-swtv-21ae","name":"Skyworth SWTV-21AE","match":null,"reports":{"device":["sunnyvale"]},"sdk":null,"file":"devices/skyworth-swtv-21ae.json","sha256":"7f5341c0c03549ff89aae7737f12932dee27301c758345c215a5e292a5c693b1"},
+    {"id":"skyworth-swtv-22ae-fhd-android11","name":"Skyworth SWTV-22AE-FHD","match":null,"reports":{"device":["umeda"]},"sdk":30,"file":"devices/skyworth-swtv-22ae-fhd-android11.json","sha256":"da4adc815fec44a2192ac8c7d2982de18bc535175dcf2f552f898fa02d5f8909"},
+    {"id":"skyworth-swtv-22ae-fhd","name":"Skyworth SWTV-22AE-FHD","match":null,"reports":{"model":["2K NSTV","SWTV-22AE-FHD"],"device":["umeda"]},"sdk":34,"file":"devices/skyworth-swtv-22ae-fhd.json","sha256":"2af6eaf0350a3b87eb4f769a7515d57dfb0e9530fed944de9cc723db3ed80ae5"},
+    {"id":"skyworth-swtv-24ae-4k-nf","name":"Skyworth SWTV-24AE-4K NF","match":null,"reports":{"model":["SWTV-24AE-4K NF"],"device":["eleonas"],"product":["SW10_NA_NF"]},"sdk":34,"file":"devices/skyworth-swtv-24ae-4k-nf.json","sha256":"7bd77e443a35a5c49f244f8359ce4e5dab79537d8b1e0f481b1465a845ef6c05"},
+    {"id":"skyworth-swtv-24na-4k-nf","name":"Skyworth SWTV-24NA-4K NF","match":null,"reports":{"model":["SWTV-24NA-4K NF"],"device":["eleonas"],"product":["SW10_NA_NF"]},"sdk":34,"file":"devices/skyworth-swtv-24na-4k-nf.json","sha256":"a14cf1399f4c794a0dbf147ed4db7b172fa9d6398fbe9a5deca39a201d6b76c6"},
+    {"id":"skyworth-xiaopai-p3","name":"Skyworth Xiaopai P3","match":null,"reports":{"device":["cupid-p2"],"product":["cupid_p2"],"codes":["Q5001"]},"sdk":null,"file":"devices/skyworth-xiaopai-p3.json","sha256":"98dc5cd42c9fe824e075c2a264b0e990a917857655ad6c3b080b720833e903f9"},
+    {"id":"smarttech-apollo-premium-4k","name":"Smarttech Apollo Premium 4K","match":null,"reports":{"device":["marina"],"product":["SMARTTECH_4K_ATV3"]},"sdk":null,"file":"devices/smarttech-apollo-premium-4k.json","sha256":"474215a1e187f9abf75e2577046b3c9944fc0440b592be0c681fa4b6c8d42393"},
+    {"id":"sony-bravia-4k-gb-us","name":"Sony BRAVIA 4K GB","match":null,"reports":{"codes":["BRAVIA_ATV2_UC"]},"sdk":null,"file":"devices/sony-bravia-4k-gb-us.json","sha256":"2bad2c791baae144a21534ef13825f197591dfee493af817518f8d6fac594dba"},
+    {"id":"sony-bravia-4k-gb","name":"Sony BRAVIA 4K GB","match":null,"reports":{"device":["BRAVIA_ATV2_EU"],"product":["BRAVIA_ATV2","BRAVIA_ATV2_EU"],"codes":["KD-75XE8596","KD-55XE9005","KD-75XE9005","KD-65XD7505","XBR-49X705D","BRAVIA_ATV2_BR","BRAVIA_ATV2_SA"]},"sdk":28,"file":"devices/sony-bravia-4k-gb.json","sha256":"309753d25aeea7fa7b18a784daad72bfb1df6a1742ebb3af105930bf513c4a28"},
+    {"id":"sony-bravia-4k-ur2","name":"Sony BRAVIA 4K UR2","match":null,"reports":{"device":["BRAVIA_UR2_4K"]},"sdk":29,"file":"devices/sony-bravia-4k-ur2.json","sha256":"3868cc55c25090c321dce10faa884e1c3bba564ab92880b1840d0c5a02fafbe0"},
+    {"id":"sony-bravia-4k-ur3","name":"Sony BRAVIA 4K UR3 / KD-55X8000H / KD-65A8","match":null,"reports":{"device":["BRAVIA_UR3"],"product":["BRAVIA_UR3_EU","BRAVIA_UR3_TW","BRAVIA_UR3_JP"],"names":["KD-55X8000H","KD-65A8","XBR-55A8H","KD-43XH8196","KD-65XH8096","KJ-48A9S"]},"sdk":29,"file":"devices/sony-bravia-4k-ur3.json","sha256":"205e2dd5950f87bc0e5e771096f943ca0dce6662162f313065e5a8688e0aead6"},
+    {"id":"sony-bravia-4k-vh1","name":"Sony BRAVIA 4K VH1","match":null,"reports":{"device":["BRAVIA_VH1","Valhalla_EU"],"product":["BRAVIA_VH1_EU","BRAVIA_VH1_UC"],"codes":["KD-55XH9096","KD-65XH9296","XBR-55X900H"]},"sdk":31,"file":"devices/sony-bravia-4k-vh1.json","sha256":"3f04eaa628364b33962554f505c02380d0e52b3915365779168d16c41003b867"},
+    {"id":"sony-bravia-4k-vh2","name":"Sony BRAVIA 4K VH2","match":null,"reports":{"device":["BRAVIA_VH2"],"product":["BRAVIA_VH2_EU"],"codes":["KD-55X80J","XR-65A83J","XR-55X90J","XR-55X90JK"]},"sdk":31,"file":"devices/sony-bravia-4k-vh2.json","sha256":"333fc52e26a8dc9d85107e2f09b41d891f959bee3e0abbda8432d4198012499a"},
+    {"id":"sony-bravia-4k-vh21-eu","name":"Sony BRAVIA 4K VH21","match":null,"reports":{"device":["BRAVIA_VH21"],"product":["BRAVIA_VH21_EU"],"codes":["XR-55A80K","XR-77A80K"]},"sdk":31,"file":"devices/sony-bravia-4k-vh21-eu.json","sha256":"f0b0641831bb6d3909693d0ab7bc833564f575f71fdcfd378901231b83d943f4"},
+    {"id":"sony-bravia-4k-vh21-sa","name":"Sony BRAVIA 4K VH21","match":null,"reports":{"device":["BRAVIA_VH21"],"product":["BRAVIA_VH21_SA"],"codes":["KD-43X80K"]},"sdk":31,"file":"devices/sony-bravia-4k-vh21-sa.json","sha256":"bbfd327f8ea37fbcbee738b670ada7c028ae7c2dcf4e2daab930649c47fd8d98"},
+    {"id":"sony-bravia-4k-vh21-tw","name":"Sony BRAVIA 4K VH21","match":null,"reports":{"device":["BRAVIA_VH21"],"product":["BRAVIA_VH21_M_TW"],"codes":["XRM-65X95K"]},"sdk":31,"file":"devices/sony-bravia-4k-vh21-tw.json","sha256":"134b0b1ed52e4864f86f1f02ec512b1f6ebba7597de4445a50d11f653218a6e2"},
+    {"id":"sony-bravia-4k-vh21-us","name":"Sony BRAVIA 4K VH21","match":null,"reports":{"device":["BRAVIA_VH21"],"product":["BRAVIA_VH21_M_UC"],"codes":["XR-65A95K","XR-55A95K"]},"sdk":31,"file":"devices/sony-bravia-4k-vh21-us.json","sha256":"98f9b17aab8c88bd48ca6fcce9e462c48109b0e56e90a7007033dc1ebed3d2de"},
+    {"id":"sony-bravia-4k-vh21","name":"Sony BRAVIA 4K VH21","match":null,"reports":{"device":["BRAVIA_VH21"],"product":["BRAVIA_VH21_M_PA"],"codes":["KD-65X85K"]},"sdk":31,"file":"devices/sony-bravia-4k-vh21.json","sha256":"b57b40bbe3554378b8cdba1d4df586001aee9ec1a4c457467fc2316100ded2e3"},
+    {"id":"sony-bravia-8-ii","name":"Sony BRAVIA 8 II","match":null,"reports":{"model":["BRAVIA 4K AE2"],"device":["BRAVIA_AE2"],"product":["BRAVIA_AE2_EU"],"codes":["K-55XR8M2"]},"sdk":34,"file":"devices/sony-bravia-8-ii.json","sha256":"2cdc89022ea15b5aeadc3a7f407847f200648c276ec3aebf4cff63880562f007"},
+    {"id":"sony-bravia-9-ii","name":"Sony BRAVIA 9 II","match":null,"reports":{"device":["BRAVIA_AE3"],"product":["BRAVIA_AE3_PA"],"codes":["K-65XR90M2"]},"sdk":34,"file":"devices/sony-bravia-9-ii.json","sha256":"26cd03d15a12695989c4e14fdad5a41cfdfafea842ace00b9df1335e4dcde664"},
+    {"id":"sony-bravia-ae1","name":"Sony BRAVIA XR-55A95L","match":null,"reports":{"model":["BRAVIA 4K AE1"],"device":["BRAVIA_AE_M6L"],"product":["BRAVIA_AE1_EU"],"codes":["A95L","AE1"]},"sdk":31,"file":"devices/sony-bravia-ae1.json","sha256":"9a1cc3561ec5f45a5ba0e3465f5ee7a5aac82586f0d91a5369b2568559a24a4c"},
+    {"id":"sony-bravia-ae2","name":"Sony BRAVIA 4K AE2","match":null,"reports":{"product":["BRAVIA_AE2_NA"],"codes":["BRAVIA_AE2"]},"sdk":34,"file":"devices/sony-bravia-ae2.json","sha256":"b9b330920720432dc84d81c3150bc61bfaa50abfff5dd250c566891e8a1ac57f"},
+    {"id":"sony-bravia-bf1","name":"Sony BRAVIA BF1","match":null,"reports":{"device":["BRAVIA_BF1_4K_A"]},"sdk":31,"file":"devices/sony-bravia-bf1.json","sha256":"5312a634325023b30291f4d1e6a6777909d0d9249bb107a59e1449323630b199"},
+    {"id":"sony-bravia-tl2","name":"Sony BRAVIA TL2","match":null,"reports":{"device":["OD0M_EA_T32"],"product":["BRAVIA_TL2"]},"sdk":30,"file":"devices/sony-bravia-tl2.json","sha256":"d56e7c918d0dcd684bee888ba08dfe9f9bf8bf128dbd9b0049db7535152afeb1"},
+    {"id":"sony-bravia-vu1","name":"Sony BRAVIA VU1","match":null,"reports":{"product":["BRAVIA_VU1_UC"],"codes":["KD-43X7500H","KD-65X750H"]},"sdk":30,"file":"devices/sony-bravia-vu1.json","sha256":"1a25ca8f21a20f8ba9212d68ec4733d05540a002e6d56e561da619a85f669a45"},
+    {"id":"sony-bravia-vu2","name":"Sony BRAVIA VU2","match":null,"reports":{"device":["BRAVIA_VU1_4K"],"product":["BRAVIA_VU2"]},"sdk":30,"file":"devices/sony-bravia-vu2.json","sha256":"3d93d26dd6c52ab9ce43f4c7a637b5341838e05d8b9fed11a8149fac64c28d85"},
+    {"id":"sony-bravia-vu3","name":"Sony KD-55X75K","match":null,"reports":{"product":["BRAVIA_VU3"],"codes":["BRAVIA_VU3_4K"]},"sdk":34,"file":"devices/sony-bravia-vu3.json","sha256":"7fc6352a23b2a1dc00c50201d8b9651ba1a557aa3b53673e5cc78a971f481665"},
+    {"id":"sony-bravia-vu31","name":"Sony BRAVIA VU31 4K","match":null,"reports":{"device":["BRAVIA_VU31_4K"],"codes":["K-50S20B"]},"sdk":34,"file":"devices/sony-bravia-vu31.json","sha256":"68ed9902c10fc5da6185a6505a5d3541891cbb148c94fa4b68ad4ea6bdf3a6f4"},
+    {"id":"sony-kd-43x8000g","name":"Sony BRAVIA KD-43X8000G","match":null,"reports":{"device":["BRAVIA_ATV3_4K"],"product":["BRAVIA","BRAVIA_ATV3_4K_PA"]},"sdk":28,"file":"devices/sony-kd-43x8000g.json","sha256":"d30f26b2c89be16fb58eaa007e809270bae613a62ba60e3c749c0187ce7306b7"},
+    {"id":"sony-kd-43x80l","name":"Sony BRAVIA KD-43X80L","match":null,"reports":{"model":["BRAVIA 4K VH22"],"device":["BRAVIA_VH22"],"product":["BRAVIA_VH22_M_EU"],"names":["KD-55X80L"]},"sdk":31,"file":"devices/sony-kd-43x80l.json","sha256":"d6a4ec18b5af4ab02684d18afe9c38e0eeb783dc8723c0f6fcebb9315edc519f"},
+    {"id":"sony-kd-43x8200e","name":"Sony BRAVIA KD-43X8200E","match":null,"reports":{"device":["BRAVIA_ATV2"],"product":["BRAVIA_ATV2_PA"]},"sdk":28,"file":"devices/sony-kd-43x8200e.json","sha256":"8dd6d9a99cc3bf69a6524b3da4d143b1ce99c8a030ef68c4e35e41f7866ccc30"},
+    {"id":"sony-kd-49x8000g-hk","name":"Sony BRAVIA KD-49X8000G","match":null,"reports":{"device":["BRAVIA_ATV3_4K"],"product":["BRAVIA","BRAVIA_ATV3_4K_HK"]},"sdk":28,"file":"devices/sony-kd-49x8000g-hk.json","sha256":"0e26855103a5effb907594851049c01b24338ba0ee1ccf87afff4f31944747fb"},
+    {"id":"sony-kd-49x8307c","name":"Sony BRAVIA KD-49X8307C","match":null,"reports":{"model":["BRAVIA 4K 2015"],"device":["SVP-DTV15"],"product":["SVP4KDTV15_EU"]},"sdk":24,"file":"devices/sony-kd-49x8307c.json","sha256":"2e24c1d6635a02d2bd51549d1745e7f6e3a626020f28747a47bd2aa82b01d150"},
+    {"id":"sony-kd-55x7500-cn","name":"Sony KD-55X7500","match":null,"reports":{"model":["BRAVIA 4K GB ATV3"],"product":["BRAVIA_ATV3_4K_CN"],"codes":["ATV3"]},"sdk":28,"file":"devices/sony-kd-55x7500-cn.json","sha256":"6fc67846adb29937089e7fc83b14d866c0d72aa9cf34efc637fd5d0f2b7f678a"},
+    {"id":"sony-kd-55x8000c","name":"Sony BRAVIA KD-55X8000C","match":null,"reports":{"model":["BRAVIA 4K 2015"],"device":["SVP-DTV15"],"product":["SVP4KDTV15_CN"]},"sdk":24,"file":"devices/sony-kd-55x8000c.json","sha256":"344560677bbf71c2784e69a46759cdf7c238d59f22d7e3bc3eb25e84bcf093ed"},
+    {"id":"sony-kd-55x80j","name":"Sony BRAVIA KD-55X80J","match":null,"reports":{"product":["BRAVIA_VH2_M_CN"],"codes":["BRAVIA_VH2"]},"sdk":31,"file":"devices/sony-kd-55x80j.json","sha256":"48b3c0951a3291f09fa73515a70bf9deeed5a86e12787a773c6048950e04f486"},
+    {"id":"sony-kd-55x8509c","name":"Sony BRAVIA KD-55X8509C","match":null,"reports":{"model":["BRAVIA 4K 2015"],"device":["SVP-DTV15"],"product":["SVP4KDTV15_EU"]},"sdk":24,"file":"devices/sony-kd-55x8509c.json","sha256":"9adad40fb3ad8e0ff2bc6780549254afe0b817479ed5cc5eaa09d6275c067e2e"},
+    {"id":"sony-kd-55x85j","name":"Sony BRAVIA KD-55X85J","match":null,"reports":{"device":["BRAVIA_VH2"],"product":["BRAVIA_VH2_SA"]},"sdk":31,"file":"devices/sony-kd-55x85j.json","sha256":"0907075da5e19fcee880da481d2992b69ee24bf50861742fe24ae0159e5fcdcc"},
+    {"id":"sony-kd-55x9500g-cn","name":"Sony BRAVIA KD-55X9500G","match":null,"reports":{"codes":["BRAVIA_UR2_4K_CN"]},"sdk":29,"file":"devices/sony-kd-55x9500g-cn.json","sha256":"24b5740e9f3005116b0eac3e0a5aa818d37d248ecec7fafe7418ed939183201a"},
+    {"id":"sony-kd-55xe8596","name":"Sony BRAVIA KD-55XE8596","match":null,"reports":{"model":["BRAVIA 4K GB"],"device":["BRAVIA_ATV2"],"product":["BRAVIA_ATV2_EU"]},"sdk":28,"file":"devices/sony-kd-55xe8596.json","sha256":"54694e651003c459532f6bf478f2fd2fded43b578ee617f7196557f08d89de31"},
+    {"id":"sony-kd-55xf7596","name":"Sony BRAVIA KD-55XF7596","match":null,"reports":{"model":["BRAVIA 4K GB ATV3"],"device":["BRAVIA_ATV3_4K"],"product":["BRAVIA_ATV3_4K_EU"]},"sdk":28,"file":"devices/sony-kd-55xf7596.json","sha256":"d0919726f3c6539b21e3d5da3bb5c92b36c2c896bcd89de7a1879fbcbef26287"},
+    {"id":"sony-kd-55xf8096","name":"Sony BRAVIA KD-55XF8096","match":null,"reports":{"model":["BRAVIA 4K GB ATV3"],"device":["BRAVIA_ATV3_4K"],"product":["BRAVIA_ATV3_4K_EU"],"names":["KD-43XF8096"]},"sdk":28,"file":"devices/sony-kd-55xf8096.json","sha256":"c094b14958b24aebd570699faf61e02575e61e738182b6e84680156083b8a212"},
+    {"id":"sony-kd-65x80j","name":"Sony BRAVIA KD-65X80J","match":null,"reports":{"product":["BRAVIA_VH2_PA"],"codes":["BRAVIA_VH2"]},"sdk":29,"file":"devices/sony-kd-65x80j.json","sha256":"ddc92504f0cbb6046c0cc3158f335f88916382b82812372169c1e0c5e911da6b"},
+    {"id":"sony-kd-65x82l","name":"Sony BRAVIA KD-65X82L","match":null,"reports":{"device":["BRAVIA_VH22"],"product":["BRAVIA_VH22_M_PA","BRAVIA_VH22_M_UC"],"names":["KD-65X82L","KD-75X82L","XR-65X90L","BRAVIA 4K VH22","SONY KD-65X82L"]},"sdk":31,"file":"devices/sony-kd-65x82l.json","sha256":"1bac24ece76c34f7eaaade780d17ed59ffe5367795edd52a142fe3bef657e04a"},
+    {"id":"sony-kd-65x9300d","name":"Sony BRAVIA KD-65X9300D","match":null,"reports":{"codes":["SVP-DTV15"]},"sdk":null,"file":"devices/sony-kd-65x9300d.json","sha256":"2803728e4500ed61ea9fb872710a1653e8a41a3aa75ea9b074b453ffe62f49fc"},
+    {"id":"sony-kdl-43w800d","name":"Sony BRAVIA KDL-43W800D","match":null,"reports":{"model":["BRAVIA 2015"],"device":["SVP-DTV15"]},"sdk":26,"file":"devices/sony-kdl-43w800d.json","sha256":"ce4e3ed7bbe8a7f2eb971f1f7ea4956644cc95519c63bb2cccc77f3608944286"},
+    {"id":"sony-kdl-43w950d","name":"Sony BRAVIA KDL-43W950D","match":null,"reports":{"model":["BRAVIA 2015"],"codes":["SVP-DTV15"]},"sdk":26,"file":"devices/sony-kdl-43w950d.json","sha256":"a4fcf2b7cee61525c825241accf5ae76beb3ab86121dd841fa21dd92e745e39f"},
+    {"id":"sony-kdl-55w800c","name":"Sony BRAVIA KDL-55W800C","match":null,"reports":{"model":["BRAVIA 2015"],"device":["SVP-DTV15"]},"sdk":24,"file":"devices/sony-kdl-55w800c.json","sha256":"6c91dc863e9d3d58bddccae530127df82a7ef2d940b7b8b01e1d0b9367a77129"},
+    {"id":"sony-kdl-55w805c","name":"Sony BRAVIA KDL-55W805C","match":null,"reports":{"model":["BRAVIA 2015"],"device":["SVP-DTV15"],"product":["SVPDTV15_EU"]},"sdk":24,"file":"devices/sony-kdl-55w805c.json","sha256":"122cc50e15f1cf0b965fd3601a59720769225d173b2d3d9efdddfee9d6112bba"},
+    {"id":"sony-kj-55x9300d","name":"Sony BRAVIA KJ-55X9300D","match":null,"reports":{"codes":["SVP-DTV15"]},"sdk":null,"file":"devices/sony-kj-55x9300d.json","sha256":"fdebc889cd1aca419f1b4d9f3396de2d8fa325eb6c2bf736eb387ae5543ea1cc"},
+    {"id":"sony-x9000h-cn","name":"Sony BRAVIA X9000H","match":null,"reports":{"device":["BRAVIA_VH1_CN"],"product":["BRAVIA_VH1","BRAVIA_VH1_CN"]},"sdk":31,"file":"devices/sony-x9000h-cn.json","sha256":"c8b2f2b7fe2cb005424ca99078dae21f0901e3b5eaf452d53f4eff77efe24b4c"},
+    {"id":"sony-xbr-55x805g-br","name":"Sony BRAVIA XBR-55X805G","match":null,"reports":{"model":["BRAVIA 4K GB ATV3"],"device":["BRAVIA_ATV3_4K"],"product":["BRAVIA_ATV3_4K_BR"]},"sdk":28,"file":"devices/sony-xbr-55x805g-br.json","sha256":"0a9f97ecdde1d44498b9a8caba52758074b5ac72f6eab97a9adc0568cfd1f8da"},
+    {"id":"sony-xbr-55x850c","name":"Sony BRAVIA XBR-55X850C","match":null,"reports":{"model":["BRAVIA 4K 2015"],"product":["SVP4KDTV15_UC"],"codes":["SVP-DTV15"],"names":["XBR-75X850C"]},"sdk":26,"file":"devices/sony-xbr-55x850c.json","sha256":"637c45c761ee88bb0d2e1c7ba2611621b0f12107ef98e3e58cbc98c87633484d"},
+    {"id":"sony-xbr-55x850d","name":"Sony BRAVIA XBR-55X850D — Android TV 8.0.0 / API 26","match":null,"reports":{"model":["BRAVIA 4K 2015"]},"sdk":26,"file":"devices/sony-xbr-55x850d.json","sha256":"85d0b954014f0e2ae3035f282511c56f0bf99d1bc14a4154adf64a44dd8faa53"},
+    {"id":"sony-xbr-65x900f","name":"Sony BRAVIA XBR-65X900F","match":null,"reports":{"model":["BRAVIA 4K GB ATV3"],"product":["BRAVIA_ATV3_4K_UC"],"codes":["BRAVIA_ATV3_4K"]},"sdk":28,"file":"devices/sony-xbr-65x900f.json","sha256":"e39ca0a133801ca08f3b2cfd37ab610364f09490e5eb85332727aa297afe12be"},
+    {"id":"sony-xbr-x805g-sa","name":"Sony BRAVIA XBR-x805G","match":null,"reports":{"model":["BRAVIA 4K GB ATV3"],"product":["BRAVIA_ATV3_4K_SA"],"codes":["BRAVIA_ATV3_4K"]},"sdk":28,"file":"devices/sony-xbr-x805g-sa.json","sha256":"cfc3ce242c284de6681a97fad5d488edf3187f1a6ee5a0079e136f38326807a6"},
+    {"id":"sony-xbr-x900e","name":"Sony BRAVIA XBR-65X900E","match":null,"reports":{"codes":["BRAVIA_ATV2"]},"sdk":null,"file":"devices/sony-xbr-x900e.json","sha256":"a7f21e7637506203aacf919aef5afce80527fe8c671604a1b778fe5be6da2b23"},
+    {"id":"sony-xr-65a80j","name":"Sony XR-65A80J","match":null,"reports":{"model":["BRAVIA 4K VH2"],"device":["BRAVIA_VH2"],"product":["BRAVIA_VH2_EU"],"names":["XR-55A80J"]},"sdk":31,"file":"devices/sony-xr-65a80j.json","sha256":"8bd263b04d355fa591a3cd32152887f19897f87a848f79bbf3db0231681ca167"},
+    {"id":"sony-xr-65x90j-cn","name":"Sony XR-65X90J","match":null,"reports":{"product":["BRAVIA_VH2_M_CN"],"codes":["BRAVIA_VH2"]},"sdk":29,"file":"devices/sony-xr-65x90j-cn.json","sha256":"4fbe38997b3b8ad0dd2ad251b8a23c8e3d78c8a12b7cbfa0e7986144ce8dcc7e"},
+    {"id":"sony-xr-77a80l","name":"Sony XR-77A80L","match":null,"reports":{"model":["BRAVIA 4K VH22"],"device":["BRAVIA_VH22"],"product":["BRAVIA_VH22_M_UC"],"codes":["77-inch"]},"sdk":31,"file":"devices/sony-xr-77a80l.json","sha256":"78bb1b4213acd1fd2482e12a421217c9955aad4a883c9ba9ffc50fbf4cc6f8eb"},
+    {"id":"sony-xr-85x90l-cn","name":"Sony BRAVIA XR-85X90L","match":null,"reports":{"device":["BRAVIA_VH22"],"product":["BRAVIA_VH22_M_CN"]},"sdk":31,"file":"devices/sony-xr-85x90l-cn.json","sha256":"3ea30498388887639de99971e18dedece057bfaa4ee1cc4c60799403c3bea722"},
+    {"id":"stellamore-t950s","name":"Stellamore T950S projector","match":null,"reports":{"device":["r34a1"],"product":["r34a1"],"codes":["be30a3","txhd2"]},"sdk":33,"file":"devices/stellamore-t950s.json","sha256":"2c7fe3e950ee692a97db4f79cb4f3e1342cb154592e75d232cf992b7e3e83a3e"},
+    {"id":"strong-leap-s3","name":"Strong LEAP-S3 box","match":null,"reports":{"model":["4K Google TV Box"],"device":["YDA"]},"sdk":34,"file":"devices/strong-leap-s3.json","sha256":"f06fc2f6d0597b628e749a503fdcadbe56131c98f7c04ecec5975840c43dc298"},
+    {"id":"strong-srt-43ud6593","name":"STRONG SRT 43UD6593","match":null,"reports":{"model":["AI PONT"],"device":["dundas"],"product":["DVB94ST"]},"sdk":30,"file":"devices/strong-srt-43ud6593.json","sha256":"0b7c3975dcc9ea64bc566d9716ca26c990e5e9deb374eada618faddca45fe8cd"},
+    {"id":"sunwind-sun-led32xs305","name":"SunWind SUN-LED32XS305 32\" HD","match":null,"reports":{"codes":["TP.MT9256.PB721"]},"sdk":30,"file":"devices/sunwind-sun-led32xs305.json","sha256":"088c7c5812b0aa15be5da42a6231b8ed168739a4b075392e94faca0511435547"},
+    {"id":"super-general-cvte-t972","name":"Super General 55\" 4K smart TV","match":null,"reports":{"product":["x30a4"],"codes":["TP.SK708D.PC821"]},"sdk":28,"file":"devices/super-general-cvte-t972.json","sha256":"9315aa27399d367f7d030b32b85b37718e81628389288293dcd3ad8e36493278"},
+    {"id":"supersonic-sc-4350gtv","name":"Supersonic SC-4350GTV","match":null,"reports":{"model":["SC-4350GTV"]},"sdk":34,"file":"devices/supersonic-sc-4350gtv.json","sha256":"66ccbdd60af0c7660f5f953319a2e441b19776a98172a0e3c5826a90512a271e"},
+    {"id":"tanix-tx6s","name":"Tanix TX6S","match":null,"reports":{"model":["TX6s"],"product":["cupid_p1"],"codes":["H616"]},"sdk":29,"file":"devices/tanix-tx6s.json","sha256":"edf73340d4676e35f5390e23b1d06877ff6b02c4c221279f52f2beabdaa5327b"},
+    {"id":"tcl-32es570f","name":"TCL 32ES570F","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"]},"sdk":30,"file":"devices/tcl-32es570f.json","sha256":"4ea5019118b63f215eb9a686ccc4f2691b44ac18e62d9b364de3fd5624ed5283"},
+    {"id":"tcl-32l5a","name":"TCL 32L5A","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"codes":["model"]},"sdk":30,"file":"devices/tcl-32l5a.json","sha256":"99c01b92b4e24031be88c7120db219ed5c28f242be09564b2018b6dd147a3cab"},
+    {"id":"tcl-32s334","name":"TCL 32S334","match":null,"reports":{"device":["BeyondTV"],"product":["BeyondTV5"]},"sdk":28,"file":"devices/tcl-32s334.json","sha256":"4e8a111c0091c2f24c6e427cab59832301a4460326eadfa462ef2e7231b3c998"},
+    {"id":"tcl-32s5400a","name":"TCL 32S5400A","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"]},"sdk":30,"file":"devices/tcl-32s5400a.json","sha256":"636b5a551d51e1f252831e7f8d42836a68ab0b3aeb7c7ecb71ba59f597587b9a"},
+    {"id":"tcl-32s5k","name":"TCL 32S5K","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"]},"sdk":30,"file":"devices/tcl-32s5k.json","sha256":"c3547de96f7be189ee8f35f45d5f18867b5d15536846872b262d889a0d9614a4"},
+    {"id":"tcl-32s6200","name":"TCL 32S6200","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"],"codes":["S65A"]},"sdk":30,"file":"devices/tcl-32s6200.json","sha256":"5de5a1ff5f2791351cf050add2f73d8dab49cecef066b312a005e9e44f946e66"},
+    {"id":"tcl-32sf560-fire-tv","name":"TCL 32SF560","match":null,"reports":{"model":["AFTSHN02"],"device":["shine"]},"sdk":28,"file":"devices/tcl-32sf560-fire-tv.json","sha256":"77496650064bbb9bad569b16ea7172ee46d20ea8692d51557edbfe161b1667aa"},
+    {"id":"tcl-40s5400a","name":"TCL 40S5400A","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"]},"sdk":30,"file":"devices/tcl-40s5400a.json","sha256":"776eb15e6279eba3fb2fcc402971fc856e0cdd9cde8d75733e38adcf22e24d9d"},
+    {"id":"tcl-43c645","name":"TCL G03 / BeyondTV4 firmware V8-R51MT05-LF1V652","match":null,"reports":{"model":["Smart TV Pro"],"device":["BeyondTV4"],"product":["G03_4K_GB"],"codes":["R51MT05","V8-R51MT05-LF1V652","50C635","60C635","rtd288o"],"names":["55C645"]},"sdk":30,"file":"devices/tcl-43c645.json","sha256":"fd770ef8d6e760cb2ca4f4be50da995029eda0d4004724d3e5a59cc6c2dfc2d6"},
+    {"id":"tcl-43ep660","name":"TCL 43EP660","match":null,"reports":{"model":["BeyondTV"],"codes":["rtd285o","V8-R851T02-LF1V378"]},"sdk":28,"file":"devices/tcl-43ep660.json","sha256":"b66c8785d3f7d3b2ced1530a33e0525e70d234c3a964761191a0f6e1d4a7a1ce"},
+    {"id":"tcl-43p615","name":"TCL 43P615","match":null,"reports":{"model":["BeyondTV"],"device":["BeyondTV"],"product":["BeyondTV"],"codes":["AR06"]},"sdk":30,"file":"devices/tcl-43p615.json","sha256":"66e6d0a6664e8fb0bc46998c6e08288e48cfc84778d2f0a930114d55d0616c92"},
+    {"id":"tcl-43p725","name":"TCL 43P725","match":null,"reports":{"model":["Smart TV Pro"],"device":["BeyondTV4"],"product":["BeyondTV6"],"codes":["rtd288o"]},"sdk":30,"file":"devices/tcl-43p725.json","sha256":"fcd093041aed94e2c421e0ea1588af18f189c0fdec8f08d2ad4abbf5344400cc"},
+    {"id":"tcl-43p7l","name":"TCL 43P7L","match":null,"reports":{"model":["Smart TV Pro"],"device":["G10"],"product":["G10_4K_GB_32BIT"]},"sdk":null,"file":"devices/tcl-43p7l.json","sha256":"e71c1bfa2754f85fb1f073c30c464cae2b42e17a37bbc4910e1cb29ab566b0d5"},
+    {"id":"tcl-43s434","name":"TCL 43S434","match":null,"reports":{"model":["Smart TV"],"device":["BeyondTV"],"product":["C02_4K_US"],"codes":["4-Series"]},"sdk":28,"file":"devices/tcl-43s434.json","sha256":"1f97351e041c9e9fb1249c61d54ccab10cd30426d9e9438b188fef53936ee73f"},
+    {"id":"tcl-43s450f-ca","name":"TCL 43S450F-CA","match":null,"reports":{"model":["AFTDEC012E"],"device":["ginza"],"codes":["S4"]},"sdk":30,"file":"devices/tcl-43s450f-ca.json","sha256":"085b82fc103e579c26c7d0fcd3b4ffab3b57953777b11ffac3f93bde5de4bd9a"},
+    {"id":"tcl-43s5400a","name":"TCL 43S5400A","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"]},"sdk":30,"file":"devices/tcl-43s5400a.json","sha256":"8b32e948d43984ca1f316353739118bfb7bb492ec9e7ae5060bbf15196ec1344"},
+    {"id":"tcl-43s5k","name":"TCL 43S5K and 32V5C","match":null,"reports":{"model":["Smart TV"],"device":["G13"],"product":["G13_2K_GB"],"codes":["40\"","V5C","AU13","32V51C","AU10","50S5K","AU11"],"names":["32V5C"]},"sdk":34,"file":"devices/tcl-43s5k.json","sha256":"aeb478447229d8cddd988272d24f957d5f6cc18ae756c3e85e21fb85dad3e563"},
+    {"id":"tcl-50c725k","name":"TCL 50C725K","match":null,"reports":{"model":["Smart TV Pro"],"device":["BeyondTV4"],"product":["BeyondTV6"],"codes":["rtd288o"]},"sdk":30,"file":"devices/tcl-50c725k.json","sha256":"87d6243179bfeafef120c4cca0cae719527e05e2a5cce3ac9c0589b0a97dd8d0"},
+    {"id":"tcl-50dp660","name":"TCL 50DP660","match":null,"reports":{"model":["Percee TV"],"device":["tcl_eu"],"product":["Percee TV"],"codes":["V8-T658T01-LF1V602","V570"],"names":["L49C2US","TCL L49C2US"]},"sdk":26,"file":"devices/tcl-50dp660.json","sha256":"140d9e5fd97942bc1f1517ad52559b083da9e981feee509a742d46105b45efaf"},
+    {"id":"tcl-50ep660","name":"TCL 50EP660","match":null,"reports":{"model":["BeyondTV"],"codes":["AP06"]},"sdk":28,"file":"devices/tcl-50ep660.json","sha256":"35d927e00d00b2a1402321038b9efab352e2deae45faece40ae9add1a772dbd4"},
+    {"id":"tcl-50ep680","name":"TCL 50EP680","match":null,"reports":{"device":["BeyondTV"],"product":["BeyondTV"],"codes":["rtd285o"]},"sdk":30,"file":"devices/tcl-50ep680.json","sha256":"700d4a80fd55dee8b36d3e13e20ce11fc3724eda4a19b2a1187fc1b45cec8e56"},
+    {"id":"tcl-50j7000a","name":"TCL 50J7000A","match":null,"reports":{"model":["BeyondTV"],"codes":["RT2851","rtd285o","AR04","V8-R851T02-LF1V674"]},"sdk":30,"file":"devices/tcl-50j7000a.json","sha256":"50c626d00e373e0329763810aaa0ef4f0911291e42371b4c8f90dc702bb09bda"},
+    {"id":"tcl-50p615","name":"TCL 50P615","match":null,"reports":{"model":["BeyondTV"],"device":["BeyondTV"],"product":["BeyondTV"],"codes":["rtd285o","AR05"]},"sdk":30,"file":"devices/tcl-50p615.json","sha256":"6095873ec487b2aca05acbc2b89388c685d88a361ae278c7731ebe5195bf1a88"},
+    {"id":"tcl-50p735","name":"TCL 50P735 BeyondTV4","match":null,"reports":{"codes":["BeyondTV4"]},"sdk":30,"file":"devices/tcl-50p735.json","sha256":"4ae752cdeb7a977c55e7cee90769f08425f815bea93b5999ec3fd33b99d5ecfd"},
+    {"id":"tcl-50s434","name":"TCL 50S434","match":null,"reports":{"model":["Smart TV"],"device":["BeyondTV4"],"product":["C03_4K_NA"],"codes":["4-Series","rtd288o"]},"sdk":30,"file":"devices/tcl-50s434.json","sha256":"32a37a3c64d1cb361bb80c076391c8ee43e6df8acfe59b3cf8e2d33c1d9118cb"},
+    {"id":"tcl-55a300w","name":"TCL 55A300W picture-frame QLED Google TV","match":null,"reports":{"model":["Smart TV"],"device":["G08"],"product":["G08_4K_US_NF"],"codes":["2023-2024"],"names":["65A300W picture-frame TVs","TCL 65"]},"sdk":31,"file":"devices/tcl-55a300w.json","sha256":"5ef51491f82ea94af2d3dae27bfb145cdcc2fdb8291a7ad7d0b9769b17ed82f3"},
+    {"id":"tcl-55c715","name":"TCL 55C715 QLED","match":null,"reports":{"model":["BeyondTV2"],"device":["BeyondTV"],"product":["BeyondTV2"],"codes":["V8-R851T02-LF1V606","55C718"],"names":["TCL 55C718"]},"sdk":28,"file":"devices/tcl-55c715.json","sha256":"c280b9c8d5a3b56e92d0473af545770ef40d0a1a35bad613d97e26a5e6c36f22"},
+    {"id":"tcl-55c725","name":"TCL 55C725","match":null,"reports":{"model":["Smart TV Pro"],"device":["BeyondTV4"],"product":["G03_4K_GB"],"codes":["R51MT05","V8-R51MT05-LF1V620","65C655"]},"sdk":30,"file":"devices/tcl-55c725.json","sha256":"5e2afbf121821b0bdc37186207dc45219106aba9d10cbb061b3277e444563b51"},
+    {"id":"tcl-55c745","name":"TCL 55C745","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":34,"file":"devices/tcl-55c745.json","sha256":"ccb4dcac6b13d158f152a42e1701dd09cf6c03678ea5d516b8b086c5b2384d5f"},
+    {"id":"tcl-55c765","name":"TCL 55C765X1","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":34,"file":"devices/tcl-55c765.json","sha256":"77edca356d5ea1eb357c8e072a0b80a09cd58f1cb4a5e4f0fa27bf8916d78995"},
+    {"id":"tcl-55c7k-uk","name":"TCL 55C7K-UK QD-Mini LED Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"],"names":["TCL 50C7K","TCL C6K"]},"sdk":null,"file":"devices/tcl-55c7k-uk.json","sha256":"f87c72536450c7223725e334cf7071e341dd0f6e3da15b2857f9c443c82fcfdf"},
+    {"id":"tcl-55c815","name":"TCL 55C815","match":null,"reports":{"device":["BeyondTV"],"product":["BeyondTV2"],"codes":["rtd285o"]},"sdk":30,"file":"devices/tcl-55c815.json","sha256":"c475138898df6b79da040b76c101a1cc2e111e7ba31ec2444b0cdddee2762e86"},
+    {"id":"tcl-55ep640","name":"TCL 55EP640","match":null,"reports":{"model":["BeyondTV"],"device":["BeyondTV"],"product":["BeyondTV"],"codes":["rtd285o","AR04"]},"sdk":30,"file":"devices/tcl-55ep640.json","sha256":"7966ca3e9af1582a7079d563576dd6fc3026e16df09ebb1d4ae58cc403721c0b"},
+    {"id":"tcl-55p638","name":"TCL 55P638","match":null,"reports":{"model":["Smart TV"],"device":["BeyondTV4"]},"sdk":null,"file":"devices/tcl-55p638.json","sha256":"a1fe97a12e2586bfe5744e88c544ac20970154d53d5fe286256fd0811e7d133f"},
+    {"id":"tcl-55p7k","name":"TCL 55P7K","match":null,"reports":{"model":["Smart TV Pro"],"device":["G10"],"product":["G10_4K_GB","G10_4K_GB_NF_32BIT"],"codes":["55C655","55T7B","43T69C","AS50"],"names":["TCL 55C655","TCL 55T7B","TCL 43T69C"]},"sdk":null,"file":"devices/tcl-55p7k.json","sha256":"f3ba2f4554eabf3d2be465e55cf88d0503da2b0363b90f17a9036b2aead87bed"},
+    {"id":"tcl-55p8ls","name":"TCL 55P8LS QD-Mini LED","match":null,"reports":{"model":["Smart TV Pro"],"device":["G10"],"product":["G10_4K_GB_32BIT"]},"sdk":null,"file":"devices/tcl-55p8ls.json","sha256":"eb442accd2181983708ce89279c324b59aa474062073ac38506b14bf96198a4b"},
+    {"id":"tcl-55q6cx1","name":"TCL 55Q6CX1","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":31,"file":"devices/tcl-55q6cx1.json","sha256":"34ef088404c144447f341a42671a58f15e4a9315166c205251124c5a490f3221"},
+    {"id":"tcl-55q7d-pro-google-tv","name":"TCL 55Q7D Pro","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"],"names":["65Q7D Pro","50QM8B"]},"sdk":null,"file":"devices/tcl-55q7d-pro-google-tv.json","sha256":"07486a1d6a047ec40654c3b5ba3fa1d11ae136c4351a938e41ea98e961db3845"},
+    {"id":"tcl-55q9k","name":"TCL 55Q9K","match":null,"reports":{"device":["tcl_mt5879_cn"],"product":["tcl_mt5879_cn_db"]},"sdk":30,"file":"devices/tcl-55q9k.json","sha256":"d7c136df64b83c995c452fa136a7c458fd8991c253b6326b830222cfdf951fd2"},
+    {"id":"tcl-55s450g","name":"TCL 55S450G / 55S450G-CA / 43S450G","match":null,"reports":{"model":["Smart TV"],"device":["BeyondTV4"],"product":["G03_4K_US_NF_DB"],"codes":["AR24"],"names":["55S450G-CA","43S450G"]},"sdk":30,"file":"devices/tcl-55s450g.json","sha256":"e6fae0e79a5db7dddd6e1e29d71efc920050b5060c58c88b8a1c7041dc2377cc"},
+    {"id":"tcl-55s470g","name":"TCL 55S470G","match":null,"reports":{"device":["G10"],"product":["G10_4K_US_NF"],"codes":["65S450G-CA"]},"sdk":null,"file":"devices/tcl-55s470g.json","sha256":"976c9ef8cf965d9e4569eff4c6d2ae1e1a6cd35219100ecc11316ee6a20a47a4"},
+    {"id":"tcl-55s546-us","name":"TCL 55S546","match":null,"reports":{"device":["BeyondTV4"],"product":["G03_4K_US"],"codes":["5-Series","GTV93"]},"sdk":30,"file":"devices/tcl-55s546-us.json","sha256":"6028ab27ea77a844a08c3eac44bb14159ce22d1e206f49e9d2af9dfbde69f6f9"},
+    {"id":"tcl-58s571f-fire-tv","name":"TCL 58S571F","match":null,"reports":{"model":["AFTDEC012E"],"device":["ginza"]},"sdk":30,"file":"devices/tcl-58s571f-fire-tv.json","sha256":"7f30e1679a6c68a94de8a5aef87f213bfe72899f6ef1a24d224f2923fbf6633c"},
+    {"id":"tcl-65c6k-google-tv","name":"TCL 65C6K","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"],"codes":["55C6K","85C6K"]},"sdk":34,"file":"devices/tcl-65c6k-google-tv.json","sha256":"b980a9616446aa853927ad86ff63e7eefcf4c9d9d39c4132712010ac684ff1c6"},
+    {"id":"tcl-65c725","name":"TCL 65C725","match":null,"reports":{"model":["Smart TV Pro"],"device":["BeyondTV4"]},"sdk":30,"file":"devices/tcl-65c725.json","sha256":"0a0c9505682136f8cc746d1853b09c0cd335c390ffdcea6ec5b66af96453bae6"},
+    {"id":"tcl-65c735","name":"TCL 65C735","match":null,"reports":{"model":["Smart TV Pro"],"device":["G05"],"product":["G05_4K_GB"]},"sdk":30,"file":"devices/tcl-65c735.json","sha256":"37cb59e47b0ee2d5a0715cee791bc9bc4e5518b398b9fcf8cebdc386744ed3d3"},
+    {"id":"tcl-65c7k-google-tv","name":"TCL 65\" C7K QD-Mini LED Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":null,"file":"devices/tcl-65c7k-google-tv.json","sha256":"95f3d285d7649ddf831e6b75388abbe41629e6e92fc7eb2a0b5593b94e20220b"},
+    {"id":"tcl-65c7l-google-tv","name":"TCL 65\" C7L Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"],"codes":["55C7L"]},"sdk":null,"file":"devices/tcl-65c7l-google-tv.json","sha256":"8073523fce0c2294c0c3ff460d3d8b912fd3d5b8f60cbf062ea9b505351cb9a3"},
+    {"id":"tcl-65c8l-google-tv","name":"TCL 65C8L Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G17"],"product":["G17_4K_GB"]},"sdk":null,"file":"devices/tcl-65c8l-google-tv.json","sha256":"abb583d46250dda348bba584480a0564a7db31d98da47c5ba44b8ac604e5fc3f"},
+    {"id":"tcl-65ep640","name":"TCL 65EP640","match":null,"reports":{"model":["BeyondTV"],"device":["BeyondTV"],"product":["BeyondTV"],"codes":["rtd285o","AP06"]},"sdk":28,"file":"devices/tcl-65ep640.json","sha256":"da37b02e0e27f97432c441500db7e0e89e2f80f74aa1236b54c50ec614c70fff"},
+    {"id":"tcl-65ep68","name":"TCL 65EP68","match":null,"reports":{"model":["BeyondTV"],"device":["BeyondTV"],"product":["BeyondTV"],"codes":["rtd285o","V8-R851T02-LF1V722"]},"sdk":30,"file":"devices/tcl-65ep68.json","sha256":"7bfe7c39d85152c06785ba144b361028f4c00b90ee25268ddd337dcd0816deee"},
+    {"id":"tcl-65mqled80-google-tv","name":"TCL 65MQLED80 Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"]},"sdk":null,"file":"devices/tcl-65mqled80-google-tv.json","sha256":"df009547f323d147af95139ab4e0ec88060b2a1c3732a9d1bee8191f0a762236"},
+    {"id":"tcl-65p615","name":"TCL 65P615","match":null,"reports":{"model":["BeyondTV"],"device":["BeyondTV"],"product":["BeyondTV"],"codes":["AP06","V8-R851T02-LF1V637"]},"sdk":28,"file":"devices/tcl-65p615.json","sha256":"ca48a640632084bd00fe77f1429227d1692fc5577c8f4287c8247edeb58f1ce7"},
+    {"id":"tcl-65q550g","name":"TCL 65Q550G","match":null,"reports":{"codes":["V8-R51MT08-LF1V095.021344"]},"sdk":null,"file":"devices/tcl-65q550g.json","sha256":"a0495d313d1ddf753651451ab4ae75d25b22366705972866b7c1a02b653dd833"},
+    {"id":"tcl-65q6-cn","name":"TCL 65Q6","match":null,"reports":{"codes":["sugarcane","MS848"]},"sdk":26,"file":"devices/tcl-65q6-cn.json","sha256":"ed8e1493c908d1fb36956c611fe849e8d0398629f422822a3e3aeaf9ad15eb11"},
+    {"id":"tcl-65q650g","name":"TCL 65Q650G","match":null,"reports":{"model":["Smart TV"],"codes":["Q6","BeyondTV4","R51MT08","V8-R51MT08-LF1V095"]},"sdk":30,"file":"devices/tcl-65q650g.json","sha256":"bedcecde15a88947d7558df722cc2f2b776eee8310ded553f90bba8c2bd2dea7"},
+    {"id":"tcl-65qm8l-google-tv","name":"TCL 65QM8L Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G17"],"product":["G17_4K_US"],"names":["75QM8L"]},"sdk":null,"file":"devices/tcl-65qm8l-google-tv.json","sha256":"4a2ef3a4c851c0fe3b0c7203239e93e35a89dbea763bf9b9e46f0774f905325d"},
+    {"id":"tcl-65x10","name":"TCL 65X10 QLED","match":null,"reports":{"model":["BeyondTV2"],"device":["BeyondTV"],"product":["BeyondTV2"],"codes":["V8-R851T02-LF1V363"]},"sdk":28,"file":"devices/tcl-65x10.json","sha256":"7cd403b0a53cdd8ba2b1cdd1bfabe3ed490f8a39607be9c8f59ac5724315afd0"},
+    {"id":"tcl-75a300-pro","name":"TCL 75A300 Pro","match":null,"reports":{"model":["Smart TV"],"device":["G08"],"product":["G08_4K_GB_NF"]},"sdk":31,"file":"devices/tcl-75a300-pro.json","sha256":"1f5a8e07cb397de41d0c21f6ff5b288249014dfbab36b7128cd16c6cd1ea8623"},
+    {"id":"tcl-75p635","name":"TCL 75P635","match":null,"reports":{"model":["Smart TV"],"device":["G07"],"product":["G07_4K_GB_NF"],"codes":["BeyondTV4"]},"sdk":30,"file":"devices/tcl-75p635.json","sha256":"7f9b0abded75d7b0439f3c34d76d1bc02c3c71299928af5434c0b689a1798eb9"},
+    {"id":"tcl-75p8k","name":"TCL 75P8K","match":null,"reports":{"model":["Smart TV Pro"],"device":["G10"],"product":["G10_4K_GB"],"codes":["C6KS"],"names":["Nordics"]},"sdk":31,"file":"devices/tcl-75p8k.json","sha256":"662e6589d2c3bba7eec918b3eeed962dc6f218102895f7e0622e25f49c80d457"},
+    {"id":"tcl-85qm7k-google-tv","name":"TCL 85QM7K","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_US"]},"sdk":31,"file":"devices/tcl-85qm7k-google-tv.json","sha256":"24a9e0ac6dcf00f25e1159d8a48e5882af6fd397af8c238ff716428dde110ba9"},
+    {"id":"tcl-85rm7l-google-tv","name":"TCL 85RM7L Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":null,"file":"devices/tcl-85rm7l-google-tv.json","sha256":"b66517435ec5204878f024e965c3345cb4ef1a8b3aeaec1324332bcbbca68e49"},
+    {"id":"tcl-ak30a5","name":"TCL ak30a5 — Chinese-market TCL Android TV 9","match":null,"reports":{},"sdk":null,"file":"devices/tcl-ak30a5.json","sha256":"d37a6ab31deb775bd780525a3382ae45f166203a810d2192939f735ed187c2fc"},
+    {"id":"tcl-beyondtv-jp","name":"TCL BeyondTV","match":null,"reports":{"model":["BeyondTV"],"codes":["V8-R851T03-LF1V153"]},"sdk":28,"file":"devices/tcl-beyondtv-jp.json","sha256":"283bc9f6164af258359dfd939a3e24e1783683067fa23b2e40a605f006936fbc"},
+    {"id":"tcl-beyondtv-pl","name":"TCL BeyondTV","match":null,"reports":{"model":["BeyondTV"],"codes":["AP03"]},"sdk":28,"file":"devices/tcl-beyondtv-pl.json","sha256":"20cd3ca1342d0f59fefadca952c03a5e6e8c280a666962a03b69c973576f5b68"},
+    {"id":"tcl-beyondtv-rt2851","name":"TCL BeyondTV","match":null,"reports":{"model":["BeyondTV"],"codes":["V8-R851T02-LF1V606"]},"sdk":28,"file":"devices/tcl-beyondtv-rt2851.json","sha256":"e95294d5a9303260c54eda36178486795b0f259a516f17ef5f0983db974456ea"},
+    {"id":"tcl-beyondtv","name":"TCL BeyondTV","match":null,"reports":{"model":["BeyondTV"]},"sdk":28,"file":"devices/tcl-beyondtv.json","sha256":"e8aae76f2594a934c701c84337834a42eec6a128b59e93103127f570e0902689"},
+    {"id":"tcl-beyondtv2-android-11","name":"TCL BeyondTV2","match":null,"reports":{"model":["BeyondTV2"],"device":["BeyondTV"],"product":["BeyondTV","BeyondTV2"],"codes":["AR05","rtd285o","CDH-LE554KSMART22","65P615","43A8","AR04"],"names":["Hitachi CDH-LE554KSMART22"]},"sdk":30,"file":"devices/tcl-beyondtv2-android-11.json","sha256":"a18dd093a29afe4890346edf4e881c26f1463bd01597919e8acd3ad2762fff42"},
+    {"id":"tcl-beyondtv2-latin-america","name":"TCL BeyondTV2","match":null,"reports":{"model":["BeyondTV2"],"device":["BeyondTV"],"product":["BeyondTV2"]},"sdk":28,"file":"devices/tcl-beyondtv2-latin-america.json","sha256":"c6da87ed0cd7a2be9e50df6cd2ba662d39f7ebf11875c9701999f6c11da4b64b"},
+    {"id":"tcl-beyondtv4-uk","name":"TCL \"Smart TV Pro\"","match":null,"reports":{"device":["BeyondTV4"],"product":["BeyondTV6"],"codes":["rtd288o","AR05"]},"sdk":30,"file":"devices/tcl-beyondtv4-uk.json","sha256":"985f6dccd37aad78d58d7c5ab1607718e5f14ea4cc80ea9a443d3bf119102a8a"},
+    {"id":"tcl-c635","name":"TCL C635","match":null,"reports":{"model":["Smart TV Pro"],"device":["BeyondTV4"],"product":["BeyondTV6","BeyondTV4"],"codes":["rtd288o"],"names":["TCL 55C635i"]},"sdk":30,"file":"devices/tcl-c635.json","sha256":"0aca084fcef76f7e742c221b961e5e9eb1a7bc6c3275cc056ed23284c280a9ca"},
+    {"id":"tcl-c755-google-tv","name":"TCL 75\" C755 QD-Mini LED Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"],"names":["C805 in Europe"]},"sdk":null,"file":"devices/tcl-c755-google-tv.json","sha256":"bec61d09db09003ff1e2c41e1fb17222189e084e9f5149092dbcf558b14571ae"},
+    {"id":"tcl-c845x2-google-tv","name":"TCL 75\" C845X2 Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"],"names":["75C845X2","55C845X2"]},"sdk":null,"file":"devices/tcl-c845x2-google-tv.json","sha256":"244c80026868a9905e7df747ab74c88f7323876d8b5ea9303000f2b765ca20c2"},
+    {"id":"tcl-c89b-google-tv","name":"TCL C89B 85\" Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"],"names":["TCL 65C89K","TCL 55QM8B"]},"sdk":null,"file":"devices/tcl-c89b-google-tv.json","sha256":"0c6edb0d2f6b19e679a7be7be1d46058b9b19ee8df9f06dadf1a0f71d945d304"},
+    {"id":"tcl-es560","name":"TCL ES560","match":null,"reports":{"codes":["RT2841"],"names":["32ES560"]},"sdk":28,"file":"devices/tcl-es560.json","sha256":"556938113e97a3dd65969144dddb9d5cc3f7891a7f7890e67c2ead3671f17c66"},
+    {"id":"tcl-g03-google-tv","name":"TCL Smart TV Pro","match":null,"reports":{"device":["BeyondTV4"],"product":["G03_4K_GB"],"codes":["G03","G03_4K_US","R51MT05","R51MT08","V8-R51MT05-LF1V620","LF1V652","LF1V813","V8-R51MT08-LF1V053","50C641","65S45G"]},"sdk":30,"file":"devices/tcl-g03-google-tv.json","sha256":"d19727221c237c16df10275ce22d96094abc3a1dccc8839cf7bf6f793d543f9f"},
+    {"id":"tcl-g05-google-tv","name":"TCL Smart TV Pro","match":null,"reports":{"device":["G05"],"product":["G05_4K_US"],"names":["TCL 55Q750G"]},"sdk":null,"file":"devices/tcl-g05-google-tv.json","sha256":"2095c17ecd2559a85295fb78c20d337a4e0896f0b7199a894fbf5abbf50fc3a6"},
+    {"id":"tcl-g06-google-tv-indonesia","name":"TCL 40\" Smart TV","match":null,"reports":{"model":["Smart TV"],"device":["G06"],"codes":["T221","AR2101","V8-T221T02-LF1V058"]},"sdk":30,"file":"devices/tcl-g06-google-tv-indonesia.json","sha256":"2e5cb8c78a1b45a55767216745dc79960cece6de6469b6f444276af51aeadd63"},
+    {"id":"tcl-g06-us-google-tv","name":"TCL Smart TV","match":null,"reports":{"model":["Smart TV"],"device":["G06"],"product":["G06_2K_US"],"codes":["T221","AR2101","V8-T221T04-LF1V122"]},"sdk":30,"file":"devices/tcl-g06-us-google-tv.json","sha256":"99167804df4e85deee6e9d565cc80f59b7372885ab88e24d879c5074cbb31c6a"},
+    {"id":"tcl-g07-google-tv","name":"TCL Smart TV","match":null,"reports":{"model":["Smart TV"],"device":["G07"],"product":["G07_4K_GB_NF"],"codes":["55P61B"],"names":["TCL 55P61B"]},"sdk":30,"file":"devices/tcl-g07-google-tv.json","sha256":"066936b49ef0e79813fdbc15483128a673ee41dab8764783664ddc89aa7344b0"},
+    {"id":"tcl-g08-au-android12","name":"TCL Smart TV Pro","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":null,"file":"devices/tcl-g08-au-android12.json","sha256":"18eaf146c0d9a48a17ce09f76dddfa430871e1e3e5f9bd9901f8828c3c63d554"},
+    {"id":"tcl-g08-au-android14","name":"TCL Smart TV Pro","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":null,"file":"devices/tcl-g08-au-android14.json","sha256":"064700269020b9ea937da6f6d4b0ff99933e6db1094c2374425d843f97ac0724"},
+    {"id":"tcl-g08-eu-android12","name":"TCL Smart TV Pro","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":null,"file":"devices/tcl-g08-eu-android12.json","sha256":"44d7be4ee59db8c86c8ef3d7cc4d7a7fcaabb2b0b1488dda010b212efc1e685b"},
+    {"id":"tcl-g08-us-google-tv","name":"TCL 75\" T7 Series 4K 144Hz QLED Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_US"],"names":["55Q77K","55A400U","TCL 55Q77K"]},"sdk":null,"file":"devices/tcl-g08-us-google-tv.json","sha256":"13d5f4e4524ee3345f919833938f91fc16198a687e9e9e8a68949cea0003f548"},
+    {"id":"tcl-g09-google-tv","name":"TCL Smart TV Pro","match":null,"reports":{"device":["G09"],"product":["G09_4K_GB","G09_4K_GB_NF"],"codes":["T5M","50P7K","AS23"]},"sdk":null,"file":"devices/tcl-g09-google-tv.json","sha256":"cd94a54f956fcd3497c4c389542973ca54d9cde3321318830e660066b11ba13e"},
+    {"id":"tcl-g10-google-tv","name":"TCL 55\" 4K Google TV","match":null,"reports":{"device":["G10"],"product":["G10_4K_US_NF"],"codes":["55P6K","43P69K","G10_4K_GB_NF_32BIT","55Q651G","55Q6CS","G10_4K_GB","55C6KS","55C61KS","55C69B","55QM5K","S551G","AU02"]},"sdk":31,"file":"devices/tcl-g10-google-tv.json","sha256":"3f23a2a4e02ab443b315425d1d88703a8a105a2a33404f9c67a1047d643cdbba"},
+    {"id":"tcl-l40s66e","name":"TCL L40S66E","match":null,"reports":{"model":["Smart TV"],"device":["C06"],"product":["C06_2K_GB"]},"sdk":30,"file":"devices/tcl-l40s66e.json","sha256":"232f26092970a94ef5320c81ef6091f10fd4ee911ba0ef50bcc09aaca241d1fe"},
+    {"id":"tcl-mt9655-cn-android14","name":"TCL / FFalcon China 2026","match":null,"reports":{"device":["tcl9655_cn"],"product":["MT9655_4K_CN","tcl9655_cn_an64"],"codes":["UTT2.250416.001","AU01"],"names":["FFalcon China"]},"sdk":34,"file":"devices/tcl-mt9655-cn-android14.json","sha256":"58544c570ab2f20a8156b472b8839dd84b8660d16f15f238641d415d0f756266"},
+    {"id":"tcl-q10g-pro","name":"TCL 55Q10G Pro","match":null,"reports":{"device":["tcl_mt5879_cn"],"product":["tcl_mt5879_cn_db"]},"sdk":30,"file":"devices/tcl-q10g-pro.json","sha256":"c9e89a8430647bac50aeff551a72777cb04aef269990bfb7b891b05908055417"},
+    {"id":"tcl-q7c-google-tv","name":"TCL Q7C QD-Mini LED","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"],"product":["G08_4K_GB"]},"sdk":34,"file":"devices/tcl-q7c-google-tv.json","sha256":"6b34449ebcc8eb75b1a31d8a313a014698399e8db39958dc7ff375bb96f42aef"},
+    {"id":"tcl-qm6k-google-tv","name":"TCL QM6K Pro Google TV","match":null,"reports":{"model":["Smart TV Pro"],"device":["G08"]},"sdk":null,"file":"devices/tcl-qm6k-google-tv.json","sha256":"4d9d1436ba2e284ef299dc6a777594bfcbc5fcbcc053edb5b49b0e14359ef385"},
+    {"id":"tcl-tc8000-ay30a2","name":"TCL tc8000_ay30a2 — Chinese-market TCL","match":null,"reports":{"codes":["TC8000"]},"sdk":30,"file":"devices/tcl-tc8000-ay30a2.json","sha256":"aa96285e98b7761c4a0f66a5f9245835bf9ca9feee053024b7072fe8579409f7"},
+    {"id":"tcl-uniontv-latin-america","name":"TCL UnionTV","match":null,"reports":{"model":["UnionTV"],"device":["UnionTV"],"product":["UnionTV"],"codes":["32HE5800","RT2841","32S6500S","L40S6500","32S5209K","32S615"]},"sdk":28,"file":"devices/tcl-uniontv-latin-america.json","sha256":"41c4f5651c1f5a5a4833ed69bdd74c2380cd07283c6df7451c8081a44d601ad2"},
+    {"id":"tdsystems-ch17f40s-redwood","name":"TD Systems CH17F40S","match":null,"reports":{"device":["redwood"],"product":["DVB92TD"],"codes":["CH17F40S"]},"sdk":null,"file":"devices/tdsystems-ch17f40s-redwood.json","sha256":"80dc349de976f4b0fc99d491b5eb2148399a0ea8b452162cc4277de4470d639a"},
+    {"id":"telekom-tv-sdmc-dv8519b","name":"Magyar Telekom TV box","match":null,"reports":{"device":["DV8519B-Telekom"],"product":["TelekomTV-STB"],"codes":["DV8519B"]},"sdk":31,"file":"devices/telekom-tv-sdmc-dv8519b.json","sha256":"242101ce2c3fcb0f60daefa42945d7b2ce91acfdea508778a49dffd73207ffbf"},
+    {"id":"telesystem-ont2hd","name":"Tele System TS ON T2/HD","match":null,"reports":{"codes":["ONT2HD"]},"sdk":30,"file":"devices/telesystem-ont2hd.json","sha256":"9b381551cacb729c4dbce6c488e7bd142b83ebcc3727545500fc58fb0db43b95"},
+    {"id":"tesla-q55e655gus","name":"Tesla Smart TV Q55E655GUS","match":null,"reports":{"device":["sepolia"],"product":["Tesla_4K_ATV5"]},"sdk":34,"file":"devices/tesla-q55e655gus.json","sha256":"7cd0078430d425d852fd6e14efd2a537b47421da3355f32d68c2876317c065d9"},
+    {"id":"thomson-32he5800","name":"Thomson 32HE5800","match":null,"reports":{"model":["UnionTV"],"codes":["RT2841"]},"sdk":28,"file":"devices/thomson-32he5800.json","sha256":"2e0bfb1d9c439d45fcc9930394984e0ffb347b8f97ef2a174f72aee8f1265451"},
+    {"id":"thomson-43rt1055","name":"Thomson 43RT1055 FA Series","match":null,"reports":{"model":["SPPL 2K ANDROID TV"],"device":["sauve"],"product":["SPPL_2K_RT41"]},"sdk":34,"file":"devices/thomson-43rt1055.json","sha256":"813acea637a616a25ed9f358e102192cbe45e7e1e7f7aaeb08429dc0d35cb69d"},
+    {"id":"thomson-65qg7c14","name":"Thomson 65QG7C14","match":null,"reports":{"model":["Thomson TV"],"device":["cottongreen"],"product":["Thomson_4K_RATV3"],"names":["65MG7C15"]},"sdk":34,"file":"devices/thomson-65qg7c14.json","sha256":"8355b26a8ccfee601f911551c831e0b103c24dbb2db302e7e09e7ab0c909b0e4"},
+    {"id":"thomson-atv-r1","name":"Thomson ATV R1 TV stick","match":null,"reports":{"model":["ATV R1"],"device":["R1"]},"sdk":28,"file":"devices/thomson-atv-r1.json","sha256":"0673e82cdf75f791526072d528868cfd142f1cc826fa73829405cfeca8be755b"},
+    {"id":"thomson-sppl-4k-sw6h","name":"Thomson SPPL 4K Google TV","match":null,"reports":{"model":["SPPL 4K GSmartTV FF"],"device":["SW6H"],"product":["SW6H_Thomson"],"codes":["`skyworth-sw-22sa"]},"sdk":34,"file":"devices/thomson-sppl-4k-sw6h.json","sha256":"7af1890f7d01c50f9f02fb9bf15c77b5a47b0d40870ca549901b15f2a15e3a27"},
+    {"id":"thomson-t32rtl6000","name":"Thomson T32RTL6000","match":null,"reports":{"device":["R1"],"product":["THOMSON"],"codes":["R1`"]},"sdk":28,"file":"devices/thomson-t32rtl6000.json","sha256":"6f419c2c3e0835b3d36c8701e97b333e7b490553b0e86b652715c3b82b514edd"},
+    {"id":"tim-timvision-box-dwt765ti","name":"TIM TIMVISION Box","match":null,"reports":{"device":["dwt765ti"]},"sdk":null,"file":"devices/tim-timvision-box-dwt765ti.json","sha256":"7dd0d11bbe9c99922645ebd570f06873886b9fb5614e58fbc2b5ce23bda7a8ca"},
+    {"id":"tim-timvision-box-uzw4010tim","name":"TIM TIMVISION Box","match":null,"reports":{"device":["uzw4010tim"],"codes":["BG4CT"]},"sdk":null,"file":"devices/tim-timvision-box-uzw4010tim.json","sha256":"db6dd40641929b2bd20ee409e08e57215838defe28d543d2516722d67190f268"},
+    {"id":"tivo-stream-4k","name":"TiVo Stream 4K","match":null,"reports":{"device":["SEI400TV"],"codes":["IPA1104HDW"]},"sdk":31,"file":"devices/tivo-stream-4k.json","sha256":"920b68c05746a8b9a98ef4cc4973b793a0cc860b52cbffd1fc194aae76917823"},
+    {"id":"tornado-65ua1400e","name":"Tornado 65UA1400E","match":null,"reports":{"model":["TORNADO Android TV"],"device":["SW4H_FF","SW4H"],"product":["SW4H_Tornado","SW4H_FF_realme"]},"sdk":30,"file":"devices/tornado-65ua1400e.json","sha256":"541408ec2a065443c31ab5e3cb539764f7b7c6d26d2e20ed24baf397c426186e"},
+    {"id":"toshiba-43v35kp","name":"Toshiba 43V35KP","match":null,"reports":{"model":["Toshiba TV"],"device":["hayward"],"product":["huashan_emT"]},"sdk":30,"file":"devices/toshiba-43v35kp.json","sha256":"dd0f02363954434ea6f048150ec7026b03a46de954205d32129c8617cee7e89e"},
+    {"id":"toshiba-55m550lp","name":"Toshiba 55M550LP","match":null,"reports":{"model":["Toshiba TV with MIC"],"device":["songshan"],"product":["songshan_emT_FFM"]},"sdk":30,"file":"devices/toshiba-55m550lp.json","sha256":"1a7d6521be502b4db2003e46bb2d2cc192aff8cd4bbab7a783e5476a6d42cd46"},
+    {"id":"toshiba-65ua2363dg","name":"Toshiba 65UA2363DG","match":null,"reports":{"model":["Android TV"],"device":["finch"],"product":["BODRUM_Toshiba"]},"sdk":34,"file":"devices/toshiba-65ua2363dg.json","sha256":"a47cadc38feee6c51cc506e7bff52fad5ddfffa6e2e36b37642fb9f137e7da03"},
+    {"id":"toshiba-cosmos-android-tv","name":"Toshiba","match":null,"reports":{"model":["Cosmos"],"device":["yeoksam"],"product":["Cosmos170"]},"sdk":30,"file":"devices/toshiba-cosmos-android-tv.json","sha256":"019d18c790fe0435a3a515a562d53ef5349623990bbc7142138bcf19b4668e56"},
+    {"id":"toshiba-fire-tv-aftha004","name":"Toshiba Fire TV","match":null,"reports":{"model":["AFTHA004"],"device":["hazel"]},"sdk":28,"file":"devices/toshiba-fire-tv-aftha004.json","sha256":"04050fb17b50a155d91b54dbf7506f378797e9ec877469acbe4987dfc67bd5c8"},
+    {"id":"toshiba-shandao-atv11","name":"Toshiba Android TV","match":null,"reports":{"device":["shandao"],"product":["EMIR_Toshiba"]},"sdk":30,"file":"devices/toshiba-shandao-atv11.json","sha256":"cd4628326cc9ac45ed593e5b397ad40ce25ba760da9e4ecade3593c8c93ecfd7"},
+    {"id":"turbo-x-40as60t","name":"Turbo-X 40AS60T","match":null,"reports":{"model":["Android TV"],"device":["menlo"],"product":["BARTU_TurboX"]},"sdk":34,"file":"devices/turbo-x-40as60t.json","sha256":"031cb30e52df5f19f97dbd67ccf4aef44bc0cc842b9563abd3109cc35f46aeb6"},
+    {"id":"turkcell-tv-plus-4k-box-dv6069y","name":"Turkcell TV+ 4K Box","match":null,"reports":{"device":["DV6069Y_TVPLUS"],"product":["TVPLUS_OTT"],"codes":["DV6069Y"]},"sdk":29,"file":"devices/turkcell-tv-plus-4k-box-dv6069y.json","sha256":"468b04812b1c0ce674cb177832dd7f0845fe808fafd6d9bb26ae695e80938c2d"},
+    {"id":"tuvio-td43ufbcv5","name":"Tuvio TD43UFBCV5","match":null,"reports":{"model":["AI PONT"],"product":["DVB96"],"names":["TD50UFBCV5"]},"sdk":34,"file":"devices/tuvio-td43ufbcv5.json","sha256":"e086280b9540d523cf9c72bd813ff59a7bfdf032b2023b5e3f807db5a7281297"},
+    {"id":"verizon-stream-tv-gen2","name":"Verizon Stream TV","match":null,"reports":{"model":["Stream TV"],"device":["f354"],"codes":["VIP7802W"]},"sdk":34,"file":"devices/verizon-stream-tv-gen2.json","sha256":"07488ab3893212fd83219aaabbf909c15f981378546512ad40301380404c92b2"},
+    {"id":"verizon-stream-tv","name":"Verizon Stream TV","match":null,"reports":{"model":["Stream TV"],"codes":["JS8V"]},"sdk":31,"file":"devices/verizon-stream-tv.json","sha256":"0884487f83698c09358ea499fdd00631788af1f332d99bf33d8d6fbae5fb5e26"},
+    {"id":"vidda-c1s-mt9669","name":"Vidda C1S 4K laser projector","match":null,"reports":{"device":["MT9669"],"codes":["VIDAA_TV"],"names":["C1 4K laser projectors"]},"sdk":null,"file":"devices/vidda-c1s-mt9669.json","sha256":"010f5c09a22143beda4e527144f8306d11b3646c1085974275cdfddcaf33aaa4"},
+    {"id":"vidda-mt9653","name":"Vidda VIDAA_TV","match":null,"reports":{"model":["VIDAA_TV"],"device":["MT9653"]},"sdk":null,"file":"devices/vidda-mt9653.json","sha256":"83c00fd8ddecc0a31d8e128b8043d362879a25d22bb03930fa8b021290d51ada"},
+    {"id":"vidda-vl7r-pro","name":"Vidda VL7R-PRO 4K laser projector","match":null,"reports":{"device":["MT9655"]},"sdk":34,"file":"devices/vidda-vl7r-pro.json","sha256":"de4784204f824f422645844ad3fbd8ccc2811bdf97987876e6efb6cb6c59256a"},
+    {"id":"visio-32","name":"VISIO 32\"","match":null,"reports":{"codes":["shinagawa"]},"sdk":null,"file":"devices/visio-32.json","sha256":"33e010fb41e21723c102805b3c11587aae60d3a60a9962eb4c5d25a4ba584cf7"},
+    {"id":"vision-2024vision43stv","name":"Vision 2024VISION43STV","match":null,"reports":{"codes":["TP.T950D4T.PB751"]},"sdk":33,"file":"devices/vision-2024vision43stv.json","sha256":"b9ebdf75a9fb2a75333cd03698dce2bee8ed9f16fefca157d7696abbd62a979b"},
+    {"id":"vityas-hitv-50-m7332","name":"Vityas \"Hi TV\" 50","match":null,"reports":{"product":["m7332_vityas"]},"sdk":null,"file":"devices/vityas-hitv-50-m7332.json","sha256":"0fe5332c192076356545a5e4f41c4f8a9ffbbbd63ae5147cc1ce6e1446a5b98e"},
+    {"id":"vivensis-vx-smart","name":"Vivensis VX Smart","match":null,"reports":{"device":["HYR2B-Vivensis"],"codes":["`HYR2B-Vivensis`"]},"sdk":31,"file":"devices/vivensis-vx-smart.json","sha256":"b0247199949ce0cd83de82afc4a0d64112c80c410f43d717264f4e0d3f397e72"},
+    {"id":"vstv-mt9255t","name":"VSTV MT9255T / MT5862","match":null,"reports":{"device":["mt5862"],"product":["mt5862"]},"sdk":28,"file":"devices/vstv-mt9255t.json","sha256":"ab58dd134e77b0030069a054b597cb0aaa81d0360f5ad3e5f6a873981ccdda36"},
+    {"id":"vu-4k-lushan","name":"Vu 4K","match":null,"reports":{"model":["VU 4K"],"device":["lushan"]},"sdk":31,"file":"devices/vu-4k-lushan.json","sha256":"1ea363528914cce721a57809fa108cfa87f4c3a939f0b9463eaac77987981aff"},
+    {"id":"vu-premium-fhd-43-hamamatsucho","name":"Vu Premium FHD 43-inch","match":null,"reports":{"model":["Smart 2K ATV4"],"device":["hamamatsucho"],"codes":["ATV4"]},"sdk":28,"file":"devices/vu-premium-fhd-43-hamamatsucho.json","sha256":"430d2def122f28a5f6be837d4d60cbe571e9e9ce20d1c759e312f26868b28ff4"},
+    {"id":"vu-vibe-tv","name":"Vu VIBE TV","match":null,"reports":{"model":["Vu VIBE TV"],"device":["bandra"]},"sdk":34,"file":"devices/vu-vibe-tv.json","sha256":"15e39454facfd41d309116048fc9c71ae33ddbed3f29dcad147d4d94f41fef11"},
+    {"id":"walton-gsmart-2ktv","name":"WALTON GSMART 2KTV","match":null,"reports":{},"sdk":null,"file":"devices/walton-gsmart-2ktv.json","sha256":"04467931f31daaec569aed2833017484b6f82986fe25d7c3d20c418bb4eb25d6"},
+    {"id":"wanbo-vali-1-pro","name":"Wanbo Vali 1 Pro projector","match":null,"reports":{"model":["Vali1 Pro"],"device":["coorg"],"product":["Vali1_Pro"]},"sdk":34,"file":"devices/wanbo-vali-1-pro.json","sha256":"9b6452edd8df158970e3aa1b9ae0660ff1d73466dab907d6643118a0190a1ffc"},
+    {"id":"wanbo-x5-pro","name":"Wanbo X5 Pro projector","match":null,"reports":{"model":["4K Google TV Stick"],"device":["YYT"],"product":["HP4609-Skyworth"]},"sdk":34,"file":"devices/wanbo-x5-pro.json","sha256":"e8930bcbe85f239547e313ef43045c22a2193dca9c0a5a1ab8f4da2abff4b56b"},
+    {"id":"wimius-g2","name":"WiMiUS G2 projector","match":null,"reports":{"device":["coorg"],"product":["WiMiUS_G2"]},"sdk":34,"file":"devices/wimius-g2.json","sha256":"48f51654e6ec4538eda2a162e7b9e2d8ad2c0cbc634defbe5194a5426d044c97"},
+    {"id":"xgimi-horizon-20","name":"XGIMI Horizon 20","match":null,"reports":{"model":["XR13A"],"device":["kasol"],"product":["athenamin"]},"sdk":null,"file":"devices/xgimi-horizon-20.json","sha256":"d0a0399e27223a0acc48a8fb42b7b8708f8a458c9d1655b0c4532621b2db65f1"},
+    {"id":"xgimi-horizon-s-pro","name":"XGIMI Horizon S Pro projector","match":null,"reports":{"model":["XK03H"],"device":["xgimigalileo"],"names":["Halo+","Horizon Pro projector","XGIMI HORIZON PRO"]},"sdk":30,"file":"devices/xgimi-horizon-s-pro.json","sha256":"9d8673330f469f7b65eed301d7e3970fa8ad03318dd00efd55de102110ddd256"},
+    {"id":"xgimi-mogo-2","name":"XGIMI MoGo 2 projector","match":null,"reports":{"model":["MoGo"],"device":["xgimiapollo"],"product":["pokemon"],"names":["MoGo 2 Pro projector"]},"sdk":30,"file":"devices/xgimi-mogo-2.json","sha256":"2dd686cd1e829431713174cb4eb4edc19540e2cf1635554f68e351efe1dc4123"},
+    {"id":"xgimi-mogo-3-pro","name":"XGIMI MoGo 3 Pro projector","match":null,"reports":{"model":["G0035"],"device":["altai"]},"sdk":34,"file":"devices/xgimi-mogo-3-pro.json","sha256":"3023f187263ec5546e69c5c7f2eb467b1d1348a5536dd2831b0b48981a9d4eea"},
+    {"id":"xgimi-mogo-4-laser","name":"XGIMI MoGo 4 Laser projector","match":null,"reports":{"model":["WK03K"],"device":["altai"]},"sdk":34,"file":"devices/xgimi-mogo-4-laser.json","sha256":"ccbca0e03ac7b354dc718b7a2f9fb352d4bc4780ce84c6283ea3415b27b15989"},
+    {"id":"xgimi-mogo-4","name":"XGIMI MoGo 4 projector","match":null,"reports":{"model":["WK08K"],"device":["altai"]},"sdk":34,"file":"devices/xgimi-mogo-4.json","sha256":"e539849c7496b06b666d261019b652b76a74da18a7888bf1e7df4e79077a491a"},
+    {"id":"xgimi-rs10-ultra","name":"XGIMI RS10 Ultra projector","match":null,"reports":{"device":["pig_chivalrous","m7642"],"product":["m7642_db"]},"sdk":null,"file":"devices/xgimi-rs10-ultra.json","sha256":"bb7de704e048c9da1a7f91ce11b859981a7d80cbcadff3d8cada7e58b631d905"},
+    {"id":"xgimi-vibe-one","name":"XGIMI Vibe One projector","match":null,"reports":{"model":["WM03H"],"device":["altai"],"product":["seal2"]},"sdk":30,"file":"devices/xgimi-vibe-one.json","sha256":"2eafede94ac22aead7f5fc2ebfb4e7b02df7f9495afe8399ade7fc406441c973"},
+    {"id":"xgimi-z9x-china","name":"XGIMI Z9X projector","match":null,"reports":{"model":["XGIMI TV"],"device":["snake_deep"],"product":["Product_raptor"],"codes":["G0074"]},"sdk":31,"file":"devices/xgimi-z9x-china.json","sha256":"ae8a32d18cc761c6eeedb673146e6fa482e34f0fcf178996ad164a59c80856cc"},
+    {"id":"xiaomi-f2-fire-tv-aftma2857f","name":"Xiaomi F2 Fire TV","match":null,"reports":{"model":["AFTMA2857F"],"device":["shine"],"codes":["L32MB-FPEU"]},"sdk":28,"file":"devices/xiaomi-f2-fire-tv-aftma2857f.json","sha256":"16a417a4287f67683679bde71a2f964a4f0453a3b7a6288efaecd147dfc51fd8"},
+    {"id":"xiaomi-fire-tv-aftne4e43f","name":"Xiaomi Fire TV","match":null,"reports":{"model":["AFTNE4E43F"],"device":["ginzaeu"]},"sdk":30,"file":"devices/xiaomi-fire-tv-aftne4e43f.json","sha256":"c69c23429c539b8e47382edff280450fb56a35b93eabdc3a6b35d59722e98017"},
+    {"id":"xiaomi-mi-4k-laser-projector-150","name":"Xiaomi Mi 4K Laser Projector 150\"","match":null,"reports":{"device":["angleeUHD"],"codes":["MiProjL1"]},"sdk":28,"file":"devices/xiaomi-mi-4k-laser-projector-150.json","sha256":"ceeec9dee4d72768ad3bed243ca005cd1d4b9fb8693aa86edd44bb7467b3e886"},
+    {"id":"xiaomi-mi-box-3","name":"Xiaomi Mi Box 3","match":null,"reports":{"model":["MIBOX3"],"device":["once"]},"sdk":28,"file":"devices/xiaomi-mi-box-3.json","sha256":"f1807732d308559cbb9cfe6f3ac15619733f671ed2c7dc58a198bb3b998d24ed"},
+    {"id":"xiaomi-mi-box-4s-pro-frozen","name":"Xiaomi Mi Box 4S Pro","match":null,"reports":{"codes":["MiTV-AZFP0","frozen"]},"sdk":28,"file":"devices/xiaomi-mi-box-4s-pro-frozen.json","sha256":"4bdabdcb985715bfbd3db5829293792428c352f5d06a57100121ff2aea41d978"},
+    {"id":"xiaomi-mi-box-s-2nd-gen","name":"Xiaomi Mi Box S 2nd gen","match":null,"reports":{"model":["MiTV-AFKR0"],"device":["jaws"],"product":["jaws"]},"sdk":30,"file":"devices/xiaomi-mi-box-s-2nd-gen.json","sha256":"a43620a999801156600433b697afd5fe8779c47038fad2be7aeabfcb1b7d4b8a"},
+    {"id":"xiaomi-mi-box-s-android12","name":"Xiaomi Mi Box S","match":null,"reports":{"model":["MIBOX4"],"device":["oneday"],"product":["oneday"]},"sdk":31,"file":"devices/xiaomi-mi-box-s-android12.json","sha256":"7425412fe00657a62d9555aca6f406aa277d85479ee155acad44533841b2304b"},
+    {"id":"xiaomi-mi-box-s","name":"Xiaomi Mi Box S","match":null,"reports":{"model":["MIBOX4"],"device":["oneday"],"product":["oneday"]},"sdk":28,"file":"devices/xiaomi-mi-box-s.json","sha256":"8f15079a3179180255f0cb0b51f890244f94c49cf70e0812d95cb354e83acc45"},
+    {"id":"xiaomi-mi-tv-4a","name":"Xiaomi Mi TV 4A","match":null,"reports":{"device":["tarzan"],"codes":["MiTV-MOOQ1"]},"sdk":null,"file":"devices/xiaomi-mi-tv-4a.json","sha256":"79a76812e20ab1662d4ab2c4cf90db2ed377cbd50a147d722f9fcb08d11e873a"},
+    {"id":"xiaomi-mitv-aesp0","name":"Xiaomi Mi TV Stick","match":null,"reports":{"device":["aquaman"],"codes":["MDZ-24-AA","MiTV-AESP0"]},"sdk":28,"file":"devices/xiaomi-mitv-aesp0.json","sha256":"e99290ce5475ada1f0f5525d4e223d1041595f56c2b7bfa4d93cfafba8b4cecd"},
+    {"id":"xiaomi-mitv-afmu0","name":"Xiaomi TV Box S 3rd gen","match":null,"reports":{"device":["twilight"],"product":["twilight"],"codes":["MiTV-AFMU0"]},"sdk":34,"file":"devices/xiaomi-mitv-afmu0.json","sha256":"25ad2554078fcb604873bf66cf9a197d06be318d2139a5e74a910b4c35f10b66"},
+    {"id":"xiaomi-mitv-afmu1","name":"Xiaomi TV Stick 4K 2nd gen","match":null,"reports":{"device":["twilight"],"product":["adastra"],"codes":["MiTV-AFMU1"]},"sdk":34,"file":"devices/xiaomi-mitv-afmu1.json","sha256":"680b7592a6d3ae80bc42ed8b73a7ba0abdec1b1ff26ebf099769de3c335e0328"},
+    {"id":"xiaomi-mitv-ansp0","name":"Xiaomi MiTV-ANSP0","match":null,"reports":{"device":["jobs"],"codes":["小米电视5","65\""]},"sdk":28,"file":"devices/xiaomi-mitv-ansp0.json","sha256":"544f617ff4dfe22f4d4a3808362c7b743cbbb3f07237a80723a8070f32bac487"},
+    {"id":"xiaomi-mitv-astp0","name":"Xiaomi MiTV-ASTP0","match":null,"reports":{"device":["mulan"],"codes":["L55M7-EA"]},"sdk":28,"file":"devices/xiaomi-mitv-astp0.json","sha256":"d67300856d157f1dedd0e39da4af7139a433dcd5ce2310f8e8d499a933b69cb5"},
+    {"id":"xiaomi-mitv-astp1","name":"Xiaomi MiTV-ASTP1","match":null,"reports":{"device":["maverick"]},"sdk":28,"file":"devices/xiaomi-mitv-astp1.json","sha256":"46a4d9bd0bf552414f5cf35a9d58fc947ebb2a9f0981f8903e9d3b5cd0d4caff"},
+    {"id":"xiaomi-mitv-astr0","name":"Xiaomi Redmi Smart TV A Pro 55\" 2025 Energy-saving","match":null,"reports":{"codes":["MiTV-ASTR0","blueplanet"]},"sdk":34,"file":"devices/xiaomi-mitv-astr0.json","sha256":"980ca66cf286e833645ed82bbed3748510cc04b77ba8723d611ef3843f752d2e"},
+    {"id":"xiaomi-mitv-axfr0","name":"Xiaomi MiTV-AXFR0","match":null,"reports":{"device":["rango"],"product":["dune"]},"sdk":30,"file":"devices/xiaomi-mitv-axfr0.json","sha256":"6e90ac37952bc3280f45433604f16261b5af2e7f8047af3396543dbd6386ecf2"},
+    {"id":"xiaomi-mitv-axfr1","name":"Xiaomi MiTV-AXFR1","match":null,"reports":{"device":["rango"],"product":["dune"]},"sdk":30,"file":"devices/xiaomi-mitv-axfr1.json","sha256":"092a7663b7e7c0f9d825a288e1b4ab979d3b6dd37d4c8e113f81e65d745537f8"},
+    {"id":"xiaomi-mitv-axfr2","name":"Xiaomi MiTV-AXFR2","match":null,"reports":{"device":["watchmen"],"product":["watchmen"]},"sdk":34,"file":"devices/xiaomi-mitv-axfr2.json","sha256":"080dcf924f85df6e943bcec822f1683fc08bcfb269ad588f1deda93f299c6d1d"},
+    {"id":"xiaomi-mitv-axfu0","name":"Xiaomi TV A Pro 32\"","match":null,"reports":{"device":["arctictale"],"codes":["MiTV-AXFU0"]},"sdk":34,"file":"devices/xiaomi-mitv-axfu0.json","sha256":"4563cb8959222a9290684fad9a8e1a4b06c0c4b37facdc434bfdd33ade6fe88c"},
+    {"id":"xiaomi-mitv-axso0","name":"Xiaomi MiTV-AXSO0","match":null,"reports":{"device":["dangal"],"codes":["4C","4A"]},"sdk":28,"file":"devices/xiaomi-mitv-axso0.json","sha256":"c11072849a12181b2b3a8e3adb91058f5a31df930ded63874ad749b91a9b4828"},
+    {"id":"xiaomi-mitv-axso1","name":"Xiaomi MiTV-AXSO1","match":null,"reports":{"device":["dangalFHD"]},"sdk":28,"file":"devices/xiaomi-mitv-axso1.json","sha256":"4b573ec6ea843c67e9591335686e4f05193db49006de0a158b0233a9d8464b4a"},
+    {"id":"xiaomi-mitv-axso2-android11","name":"Xiaomi MiTV-AXSO2","match":null,"reports":{"device":["dangalUHD"],"product":["dangalUHD"]},"sdk":30,"file":"devices/xiaomi-mitv-axso2-android11.json","sha256":"6465151ddb27e0bba5f3f5a69af0fc905acf00e098386c56a622b8da8ece9f4d"},
+    {"id":"xiaomi-mitv-axso2","name":"Xiaomi MiTV-AXSO2","match":null,"reports":{"device":["dangalUHD"]},"sdk":28,"file":"devices/xiaomi-mitv-axso2.json","sha256":"be10236fa0101d647e4369b7556c35b9ee95b3db0526f47a4b8fcfe32215e9a7"},
+    {"id":"xiaomi-mitv-ayfr0","name":"Xiaomi TV Stick 4K","match":null,"reports":{"model":["MiTV-AYFR0"],"device":["soul"],"product":["soul"]},"sdk":34,"file":"devices/xiaomi-mitv-ayfr0.json","sha256":"934afb2c489378e9918120e58a8b2a8a19bd658882f31f3ef7c6dbedddc82a2d"},
+    {"id":"xiaomi-mitv-mffu0","name":"Xiaomi TV S Pro 100 Mini LED 2025","match":null,"reports":{"device":["finch"],"codes":["L100MB-SP","MiTV-MFFU0"]},"sdk":34,"file":"devices/xiaomi-mitv-mffu0.json","sha256":"fbb141080ed158da9d732a0d0a97b9772cdbdf655f10f5777718581537434855"},
+    {"id":"xiaomi-mitv-mftr0-android14","name":"Xiaomi MiTV-MFTR0","match":null,"reports":{"codes":["freeguy","OS3.0.101.0.UFTMATV"]},"sdk":34,"file":"devices/xiaomi-mitv-mftr0-android14.json","sha256":"9eeedf1d228501a8ed5f2c1653e815d234d87b366531d93d0546767f57fd01a7"},
+    {"id":"xiaomi-mitv-mftr0","name":"Xiaomi MiTV-MFTR0","match":null,"reports":{"codes":["freeguy","OS2.0.23.0.RFTMATV"]},"sdk":30,"file":"devices/xiaomi-mitv-mftr0.json","sha256":"3b27cd2b1a3460df335c109babf38eb80bf6d21f15b1ca06f8d11d60ffd94956"},
+    {"id":"xiaomi-mitv-moeu0","name":"Xiaomi TV S Mini LED 75 2025","match":null,"reports":{"device":["ladybird"],"codes":["MiTV-MOEU0"]},"sdk":34,"file":"devices/xiaomi-mitv-moeu0.json","sha256":"102e6a9bc6b1210a1e5b91e1e27e8e4420610a5ea349ddf36f7b5ff2a03c587d"},
+    {"id":"xiaomi-mitv-mooq0","name":"Xiaomi Mi TV","match":null,"reports":{"device":["croods"],"codes":["MiTV-MOOQ0","P1","43\""]},"sdk":null,"file":"devices/xiaomi-mitv-mooq0.json","sha256":"f66cdd3943e5061782c9e7d94fe7ff8612fa7db6bbe05433c8f2e377e76c41a3"},
+    {"id":"xiaomi-mitv-mooq2","name":"Xiaomi Mi TV P1 43\"","match":null,"reports":{"device":["croods"],"codes":["MiTV-MOOQ2"]},"sdk":null,"file":"devices/xiaomi-mitv-mooq2.json","sha256":"53292f0a2096bd8f756bc1165edd4d7bad09a01d4da20c3c02a6dd774ca2ba19"},
+    {"id":"xiaomi-mitv-moor0","name":"Xiaomi MiTV-MOOR0","match":null,"reports":{"device":["venom"]},"sdk":null,"file":"devices/xiaomi-mitv-moor0.json","sha256":"ec82de458202db54fcc5fe3b5a0b68c53f717df84a16d8718c0d728bb9fda351"},
+    {"id":"xiaomi-mitv-moor2","name":"Xiaomi MiTV-MOOR2","match":null,"reports":{"device":["venom"],"names":["MOOR4","MOOR6"]},"sdk":null,"file":"devices/xiaomi-mitv-moor2.json","sha256":"72eea3185c23faf5fa9b0845714500dae58dafe10c841e29ff7a003de6b15dd0"},
+    {"id":"xiaomi-mitv-mosr1","name":"Xiaomi MiTV-MOSR1","match":null,"reports":{"device":["hermano"]},"sdk":null,"file":"devices/xiaomi-mitv-mosr1.json","sha256":"6552070b92526b61b83c62ee0abcd5826fc3aa41cbe162ecec57e6fdad7b7538"},
+    {"id":"xiaomi-mitv-mosr4","name":"Xiaomi MiTV-MOSR4","match":null,"reports":{"device":["irobot"]},"sdk":30,"file":"devices/xiaomi-mitv-mosr4.json","sha256":"128107c22096d1d345df25ea56d43db43afda0dd3d53ee868b37bd450b57d17d"},
+    {"id":"xiaomi-mitv-mssp0","name":"Xiaomi MiTV-MSSP0 / Xiaomi Mi TV 4A 32","match":null,"reports":{"device":["amelie"]},"sdk":28,"file":"devices/xiaomi-mitv-mssp0.json","sha256":"7d266b20396ea4832f0297f64cfaf530d55d5c872bb65ef080fdfeb3b5dc0c38"},
+    {"id":"xiaomi-mitv-mssp1","name":"Xiaomi MiTV-MSSP1","match":null,"reports":{"device":["nino"]},"sdk":28,"file":"devices/xiaomi-mitv-mssp1.json","sha256":"dd10ae6753183acf1ceb5af1c4674cab3f735f6436ca4ea257e14525e6cc4085"},
+    {"id":"xiaomi-mitv-mssp2-android11","name":"Xiaomi MiTV-MSSP2","match":null,"reports":{"device":["volver"],"product":["volver"]},"sdk":30,"file":"devices/xiaomi-mitv-mssp2-android11.json","sha256":"30b7e45b9390716c5273a89b78153b8e23e0b90e0805b890aa79dabfd30642be"},
+    {"id":"xiaomi-mitv-mssp2","name":"Xiaomi MiTV-MSSP2","match":null,"reports":{"device":["volver"],"product":["volver"]},"sdk":28,"file":"devices/xiaomi-mitv-mssp2.json","sha256":"8c44e45510505c63e41b485d7ea35c4ac3f49f576b1628720b1c9ee03972ed4f"},
+    {"id":"xiaomi-mitv-mssp3-android9","name":"Xiaomi MiTV-MSSP3","match":null,"reports":{"device":["machuca"]},"sdk":28,"file":"devices/xiaomi-mitv-mssp3-android9.json","sha256":"b76d2428538d1bc1e77a6683c76c0867150edcdd17477bc67e4a8c540c3a0f37"},
+    {"id":"xiaomi-mitv-mssp3","name":"Xiaomi MiTV-MSSP3","match":null,"reports":{"device":["machuca"]},"sdk":30,"file":"devices/xiaomi-mitv-mssp3.json","sha256":"e9d577fe0773f02e9a95ce882ebf9d75df4f8c03ec8c86548821f6f189941782"},
+    {"id":"xiaomi-mitv-mteq0","name":"Xiaomi TV EA Pro 55\"","match":null,"reports":{"device":["baymax"],"codes":["MiTV-MTEQ0"]},"sdk":29,"file":"devices/xiaomi-mitv-mteq0.json","sha256":"e86eb8cbc39e2bcab82183a9de78a2ba674c0f2d01ae0f96718a9efe323e57f3"},
+    {"id":"xiaomi-mitv4i-magnolia","name":"Xiaomi MiTV4I","match":null,"reports":{"device":["magnolia"]},"sdk":28,"file":"devices/xiaomi-mitv4i-magnolia.json","sha256":"6abbd807f0ab22af446cb17c5d24d5ce879e2b059cf593626f22ed3244dfddcc"},
+    {"id":"xiaomi-smart-projector-c025rgn","name":"Xiaomi Smart Projector","match":null,"reports":{"model":["C025RGN"],"product":["tianshanrm"],"codes":["tianshan","T32"]},"sdk":34,"file":"devices/xiaomi-smart-projector-c025rgn.json","sha256":"7b5432ccd7f17a39c99f16c18fbe032556400e10095d62646a4f1d2828a38e16"},
+    {"id":"xiaomi-smart-projector-l1-pro-tianshan","name":"Xiaomi Smart Projector L1 Pro","match":null,"reports":{"model":["C045RGN"],"device":["tianshan"],"product":["Brooke"],"codes":["T32"]},"sdk":34,"file":"devices/xiaomi-smart-projector-l1-pro-tianshan.json","sha256":"f8961a8aa394077e3decb8e3615dbbf35bb16a120cb5e9291bee8b4702afb459"},
+    {"id":"xiaomi-tv-a-pro-2026","name":"Xiaomi TV A Pro 75\" 2026","match":null,"reports":{"device":["river"],"codes":["MiTV-MZTU0"]},"sdk":34,"file":"devices/xiaomi-tv-a-pro-2026.json","sha256":"38675da5f1a59d427fcca1a9381da1f8236864023a41526efb449f0732ff3ba3"},
+    {"id":"xiaomi-tv-a43-2025","name":"Xiaomi TV A43 2025","match":null,"reports":{"device":["tarzan"],"codes":["MiTV-MOOQ1"]},"sdk":null,"file":"devices/xiaomi-tv-a43-2025.json","sha256":"9062d02af6adb7a55bc9b7b7fc7fa7f50212519d19eb11d7ceaca1c2d875994e"},
+    {"id":"xvision-50xyu765","name":"X.Vision 50XYU765","match":null,"reports":{"product":["m7332_eu"],"codes":["TP.MT9632.PC752"]},"sdk":null,"file":"devices/xvision-50xyu765.json","sha256":"fbff3521c520bd56e52c3b1c36c44f6ef410c7678479421c6a5dd440fbbbfce9"}
+  ],
+  "lists": {
+    "launchers": {
+      "file": "lists/launchers.json",
+      "sha256": "22ccc5eac974ccc7d04d85282da866307abdf46149d91787c8c844f4e7a456cf"
+    },
+    "labels": {
+      "file": "lists/labels.json",
+      "sha256": "3ea559f35c194be63bb60f9d71dfba7ba270f6b40e2380c05f6cdf18cfcfad96"
+    },
+    "streaming": {
+      "file": "lists/streaming.json",
+      "sha256": "907e47666b18673d634bd8a3840a32acbc7d9c083b14ae14bd6359b025db2d4f"
+    },
+    "protected": {
+      "file": "lists/protected.json",
+      "sha256": "c6cdab176d0296bbec452d6fa105390e66f995a8043ee056de75c211ce4fb5d0"
+    }
+  },
+  "logos": {
+    "7plus": {
+      "file": "logos/7plus.png",
+      "sha256": "8bd3ae51b19d7c40a181dbdb335ca168b780674b7be9987f12608b8f179eec6f"
+    },
+    "9now": {
+      "file": "logos/9now.png",
+      "sha256": "2fb0731bd2e9ad515ef54514d615c1fad054c850eb1c67d5cf18feff173f43a6"
+    },
+    "abciview": {
+      "file": "logos/abciview.png",
+      "sha256": "efa305e17c8132dbefdc60d1cb57cafe318183e0e1812bc67f25af294691777e"
+    },
+    "abema": {
+      "file": "logos/abema.png",
+      "sha256": "3eb9f1bc4ad46f77c5e1bce80c0666abb413044dd90b7f3d3a7145c76b1c5e01"
+    },
+    "aha": {
+      "file": "logos/aha.png",
+      "sha256": "4d6e134a035e03801002c522e823a0ff0574ca3b83d9a84c03d59d6a0e5f748b"
+    },
+    "amazonmusic": {
+      "file": "logos/amazonmusic.png",
+      "sha256": "4f60ad2cc3c2c6e5603b58e1a4ab19e054d68c21144b4e0dfa37226c4dfd23d4"
+    },
+    "appletv": {
+      "file": "logos/appletv.png",
+      "sha256": "f04cca04db2b665ee585c0ad18d77e2cdb0a27db3d4af5574732a4f641196aa2"
+    },
+    "ardmediathek": {
+      "file": "logos/ardmediathek.png",
+      "sha256": "162dc867d6c733d115f2cd9c04572ebf5ae2f8ee261f5875c38bfc9f72701b90"
+    },
+    "atresplayer": {
+      "file": "logos/atresplayer.png",
+      "sha256": "4867bf82e242b9e3d0d12d2629740cc3b8a68bda22a39e96bfd2c19f54588a4b"
+    },
+    "bbciplayer": {
+      "file": "logos/bbciplayer.png",
+      "sha256": "6c9913166ab051fe6123a231b3fde1e1823a46de62da98ce7bc576ad9d5119c3"
+    },
+    "bilibili": {
+      "file": "logos/bilibili.png",
+      "sha256": "cdff6ead2709ec99f753d93fe606fcf564bf8ed4512e0b538ddcb3417b0c1468"
+    },
+    "binge": {
+      "file": "logos/binge.png",
+      "sha256": "b4bad5f2431d933053ac37703cf481f8f1be8486769a9b8ea03ab7a8fede547f"
+    },
+    "canalplus": {
+      "file": "logos/canalplus.png",
+      "sha256": "4b9d7001ec659b1ef57406fefb7e2c896e3f04b93d27e2a50df57e4b515346ec"
+    },
+    "cbcgem": {
+      "file": "logos/cbcgem.png",
+      "sha256": "5b061a27f7d8f4a1d2e98453bf171fac14b47f998cf218642978e2c9cd7f567d"
+    },
+    "channel4": {
+      "file": "logos/channel4.png",
+      "sha256": "52394fd98edfcf87885b51d205ba22375c60994c59c3f189bc37aa01616f7798"
+    },
+    "channel5": {
+      "file": "logos/channel5.png",
+      "sha256": "5ad2d289772826b128787b94c9d646168366abad601d28f19985ad9a6bdfe29b"
+    },
+    "clarovideo": {
+      "file": "logos/clarovideo.png",
+      "sha256": "2a4e86883208c51d40f4e99bf2240194052a58c07bf4603b5a51102b76af38cb"
+    },
+    "coupangplay": {
+      "file": "logos/coupangplay.png",
+      "sha256": "beb68406dbd10fce4c2469ef6596d5370885d5740395349d8d87d6a40ea4f770"
+    },
+    "crave": {
+      "file": "logos/crave.png",
+      "sha256": "a1494722212ce19a1eb0a192e4eadab44540f6247a1adc86657ce92f104001f0"
+    },
+    "crunchyroll": {
+      "file": "logos/crunchyroll.png",
+      "sha256": "46c0875620d12eca3e59afc6579d68631da8efa0b653dfa790e1936b0ddc96d6"
+    },
+    "dazn": {
+      "file": "logos/dazn.png",
+      "sha256": "bb7552215f1e9edd717463979b9caa7c516e5bc19c2bef5150d5e09dca0179d7"
+    },
+    "deezer": {
+      "file": "logos/deezer.png",
+      "sha256": "0cd7dbdf817d775cff8091e5e535fd850c2b4f9b09a0c5fba81227651522d8c7"
+    },
+    "disney": {
+      "file": "logos/disney.png",
+      "sha256": "555c45701e88e26b90332bea36031db77f0fe62e8abea69ac1f356bdb46d8b80"
+    },
+    "drtv": {
+      "file": "logos/drtv.png",
+      "sha256": "0f1ad9fe06dabc608b23c858632e6b932a5eddb6acefba923dfbbf056bb33c11"
+    },
+    "dstvstream": {
+      "file": "logos/dstvstream.png",
+      "sha256": "0d8d53f2cf11f411e65e624dd2731cf5a45bf567a5839c008943ae1b28ead6f0"
+    },
+    "emby": {
+      "file": "logos/emby.png",
+      "sha256": "e80fe3d7ac6c7b78e90f6328b33c7f0325d437f434fc05820ad473692676aa6c"
+    },
+    "francetv": {
+      "file": "logos/francetv.png",
+      "sha256": "b2cbe6fb277f2205b02c6ac3ffe78fd0e40a980a4891e3ad0957ed2d2fff89c5"
+    },
+    "fubo": {
+      "file": "logos/fubo.png",
+      "sha256": "45679a5206ff74e5f98b0c2a4d852ee76c83432dd0023c70651d876f130838d2"
+    },
+    "globoplay": {
+      "file": "logos/globoplay.png",
+      "sha256": "8fe5a2798eb95b029719d4a2397a715e4ab8b2642f28c465b36a6f6791447177"
+    },
+    "hbomax": {
+      "file": "logos/hbomax.png",
+      "sha256": "c8a9e2bcf4f48fa27ee04e408fff6f83b3b4542011085f2e4dabcb09f7056c9e"
+    },
+    "hoichoi": {
+      "file": "logos/hoichoi.png",
+      "sha256": "3b9637bbc93e8c7da83f3ad88bf9de0837cddbc3794b5e4bdabdaf64cb040707"
+    },
+    "hulu": {
+      "file": "logos/hulu.png",
+      "sha256": "9aae5637c4e6055f42883a035ff8b04431dfa1525f80739acfc94d4ed579ac0a"
+    },
+    "hulujapan": {
+      "file": "logos/hulujapan.png",
+      "sha256": "946cd511b0b70885a978d4aa6cae16f0c0f38414b14f37edb2723950a8c2a625"
+    },
+    "iheartradio": {
+      "file": "logos/iheartradio.png",
+      "sha256": "1ade9ceb2ff0c0fb08c8d4045306077d7660629e18e0f79ac7db6ac8087293aa"
+    },
+    "iqiyi": {
+      "file": "logos/iqiyi.png",
+      "sha256": "98c55e30f834c1a1332c93a2efb3242b3e7c3d2ad188ebe1e1f395014e491770"
+    },
+    "itvx": {
+      "file": "logos/itvx.png",
+      "sha256": "e1f45de31646a924c8f93d192ce8c651b5fca3f5573f1a57f87e14b2c3b31b0e"
+    },
+    "jellyfin": {
+      "file": "logos/jellyfin.png",
+      "sha256": "253c4f382e453288dc54be0a9ea16ee2ae04c7035283c7b6d0fc8b4afc3571a2"
+    },
+    "jiohotstar": {
+      "file": "logos/jiohotstar.png",
+      "sha256": "90043966578a5fffc6aef72f89bb1fe07632bcb06b6e7720f830c5ecae21cb27"
+    },
+    "jiosaavn": {
+      "file": "logos/jiosaavn.png",
+      "sha256": "d2ee6b934efb94ba9d98e2b8efd19af4da8643a403ceb7425ccda2a35db3b090"
+    },
+    "jiotvplus": {
+      "file": "logos/jiotvplus.png",
+      "sha256": "03ea2930c0129896543ccfe82fb8c92d4a99a5c9835f2e233cdf4dea9928a79b"
+    },
+    "joyn": {
+      "file": "logos/joyn.png",
+      "sha256": "bf00fe19ad47b3250cf20df004189dd3456824ed3df5a45abc831395d07f19ec"
+    },
+    "kayo": {
+      "file": "logos/kayo.png",
+      "sha256": "f1d8f7127ced611fba36a0f5d4694c75d49bb6db37ce0fe414a02ac7d3ba43f8"
+    },
+    "kodi": {
+      "file": "logos/kodi.png",
+      "sha256": "9056568aa6f3ae41926d7394eb058cdff695af9bad46daef7a6f02635a7ee2c2"
+    },
+    "m6plus": {
+      "file": "logos/m6plus.png",
+      "sha256": "655d96fbaa98fe2675fa226e8eb4f9680b06207c3574232b574e36e31c521aa2"
+    },
+    "mediasetinfinity": {
+      "file": "logos/mediasetinfinity.png",
+      "sha256": "3c5d82ba84c72ffedaa6bc6332048174710c76f7bb9ddeb4231e6864f16a0766"
+    },
+    "netflix": {
+      "file": "logos/netflix.png",
+      "sha256": "2cc8714ef83a99d32893ccaac6689cb626bdbc64ee078827368785f58ed463dd"
+    },
+    "now": {
+      "file": "logos/now.png",
+      "sha256": "8cc055ca652980fb54f653fb8fadfb42ef2b1ec7e3e7be303eaae24a932ff727"
+    },
+    "npostart": {
+      "file": "logos/npostart.png",
+      "sha256": "1931fc251d4bf70a7011f4347bec802b836575dccb95724aa218d661acdbec40"
+    },
+    "nrktv": {
+      "file": "logos/nrktv.png",
+      "sha256": "09adda8c39a3db16b149a1894d64c9fa69655b492738ae3e910d2196c01fb8ce"
+    },
+    "osnplus": {
+      "file": "logos/osnplus.png",
+      "sha256": "5f3f7df5aa52eff3c3b0545be189280d15d8246c85ca4f2fa3b7c850e87c10bb"
+    },
+    "pandora": {
+      "file": "logos/pandora.png",
+      "sha256": "580ae0d465c0e6c766873b1e3449be4926d6a74dcd83b0cd73b7e31d595a65f6"
+    },
+    "paramount": {
+      "file": "logos/paramount.png",
+      "sha256": "ea0ff29e3ffab546158b8ec2aba96f183c2762db2f8cb35b52b39368d0143ef2"
+    },
+    "peacock": {
+      "file": "logos/peacock.png",
+      "sha256": "faab25d8414ae924c36c607024c46be10c5a20f05d67034c4ed51ee062fd393a"
+    },
+    "philo": {
+      "file": "logos/philo.png",
+      "sha256": "9f1df59523ca998641230123dcd2c1eeb55809a765591b1ecf8c2bea65477e9a"
+    },
+    "plex": {
+      "file": "logos/plex.png",
+      "sha256": "def82ebe494e779b6ef4c7ac977740268a2f688f2ee12bd0b40dcccf98a0e752"
+    },
+    "plutotv": {
+      "file": "logos/plutotv.png",
+      "sha256": "1937d8ad54449659ae34846e6333f703c50a824d8f6adb19786651cc87ec2065"
+    },
+    "primevideo": {
+      "file": "logos/primevideo.png",
+      "sha256": "6af77090507ffa5232482114c6d33bafe56e7ea440b42e5897acec4b476c4514"
+    },
+    "qobuz": {
+      "file": "logos/qobuz.png",
+      "sha256": "6fdea11278da8540b9d453e17f3b81c1c203bac0e5c2eb1e377631d06bb1f730"
+    },
+    "raiplay": {
+      "file": "logos/raiplay.png",
+      "sha256": "1222a13bc6b25e5ce416e8b9aac8aad856f61e4b217ece55a2554a17cc91af25"
+    },
+    "rakutentv": {
+      "file": "logos/rakutentv.png",
+      "sha256": "16a5798b1a1d32f4f1ff1074607234684b0f23dd2130c1dd18a85e413d7508de"
+    },
+    "rtlplus": {
+      "file": "logos/rtlplus.png",
+      "sha256": "c5cbe8cfa3660003eb89bc3932791313bd14b6840776611fe4f1f2db581512b8"
+    },
+    "rtveplay": {
+      "file": "logos/rtveplay.png",
+      "sha256": "630d539e87dab0d42f5bfcdd0b8cd195dbd70e90ad1802ef56254d31e7ae7e09"
+    },
+    "sbsondemand": {
+      "file": "logos/sbsondemand.png",
+      "sha256": "a4e1cba4e00ccc88693286f30aaac2105396a589a300b1032c44663d2ec9684c"
+    },
+    "shahid": {
+      "file": "logos/shahid.png",
+      "sha256": "9a557d39fcad3ece6058a0e9a9abc8fa38eeffeb2f739acd9ab6272fa7b9bccb"
+    },
+    "skyshowtime": {
+      "file": "logos/skyshowtime.png",
+      "sha256": "420ebba8b67f832cdf6fa3c243797632f631fdf893c6ba06594d55ea46c175f8"
+    },
+    "slingtv": {
+      "file": "logos/slingtv.png",
+      "sha256": "50bb26f7f8d37a2ea002e533cc3f52e6a0cdefba17d59874e1d7c05ff7d277fa"
+    },
+    "sonyliv": {
+      "file": "logos/sonyliv.png",
+      "sha256": "b0a50374edc19f316e0e02627a0d96444294ff97901c73efa783d1ca543dca2a"
+    },
+    "soundcloud": {
+      "file": "logos/soundcloud.png",
+      "sha256": "62e65b7d077fe8b759b533c4712e5971d217baf5d63a20602a0d2dd2b54ef225"
+    },
+    "spotify": {
+      "file": "logos/spotify.png",
+      "sha256": "fa5f515bdc8db3cdc37d0260dfbf09fe34252660e2abc650a5755ddb20645c5c"
+    },
+    "stacktv": {
+      "file": "logos/stacktv.png",
+      "sha256": "275634ca5dce3a23458e59610e5041dd2173a1c0e47b2c44d70f8ae2ecabf925"
+    },
+    "stan": {
+      "file": "logos/stan.png",
+      "sha256": "caa05b4eb039b9ebda1fbd769ac29c6d3365a093abcdf81ea0caa54b6f33d800"
+    },
+    "starz": {
+      "file": "logos/starz.png",
+      "sha256": "942da0a012cb6dd66b1635e95484c755ce6a9690d1e3a8d43232d560f4cf4001"
+    },
+    "sunnxt": {
+      "file": "logos/sunnxt.png",
+      "sha256": "d3435852c0a47f9b139a90c263619685aac9c12697b7a2e380472e6c3af147b3"
+    },
+    "svtplay": {
+      "file": "logos/svtplay.png",
+      "sha256": "a79bf2b278197d6ff57fc756c4fb2679316afcab7b2b81242749189d8f87a7b7"
+    },
+    "symfonium": {
+      "file": "logos/symfonium.png",
+      "sha256": "130a8e05eee8313eae734c6da305e621d21b110c8082cd043c65a78e580b9af8"
+    },
+    "ten": {
+      "file": "logos/ten.png",
+      "sha256": "1a8273e02748c720feea974083faaeaa02f97a336f8924e16fa9d25b058b99e5"
+    },
+    "tf1plus": {
+      "file": "logos/tf1plus.png",
+      "sha256": "aa648afe13ab1fd8b6f532f094f16ef5d437f3bb37723de2c42841baa0440692"
+    },
+    "tidal": {
+      "file": "logos/tidal.png",
+      "sha256": "5e4dcddf8396a0a78ac2f2705de815d1a1bd1da1c9970b66683f8110d44e8e52"
+    },
+    "tubi": {
+      "file": "logos/tubi.png",
+      "sha256": "83c3961ab8ef8b71abb4c03623556ca0b3c1ea94e2e0622b512f636ade80567d"
+    },
+    "tunein": {
+      "file": "logos/tunein.png",
+      "sha256": "f38be9576798a016b826fe28fea8e766f42170ea28246b25d8277d223e3a9602"
+    },
+    "tver": {
+      "file": "logos/tver.png",
+      "sha256": "0a9e6bc1afdf0dc31f47a1dfe276cc9523a37a1131a55473c9f4fe1e658d731d"
+    },
+    "tving": {
+      "file": "logos/tving.png",
+      "sha256": "ee2eb0af37d82d88d74c2f02faff2f4c9160903bb103380b2c642ebfe2b284dd"
+    },
+    "twitch": {
+      "file": "logos/twitch.png",
+      "sha256": "6477d560f7ed2b7b4e2e188974e1c99ce4b9ba67eace6e2356ac9b1707b82e87"
+    },
+    "uktv": {
+      "file": "logos/uktv.png",
+      "sha256": "74c340be7538705af11556321381279932a0b5dec45ceeb26dcc546c2a141f2c"
+    },
+    "unext": {
+      "file": "logos/unext.png",
+      "sha256": "cfefc2da82e864ebd7ab5d12385a49919a59ff13e1bbb42daa6a6d126869fcd4"
+    },
+    "viaplay": {
+      "file": "logos/viaplay.png",
+      "sha256": "af93d82c1cc8ba7d95cba9fac7eb7a8c2c7ff8fda8fcf8039c92f71dabe57815"
+    },
+    "videoland": {
+      "file": "logos/videoland.png",
+      "sha256": "c537c8908b01aa0aa1c44a7504cf2d166d3584812f3e53dee5dd198a47cb716f"
+    },
+    "viki": {
+      "file": "logos/viki.png",
+      "sha256": "5fbb12e6f299a6018e507c2250d26072d600a7f48c24a660b0d517f4b9f1fdc2"
+    },
+    "viu": {
+      "file": "logos/viu.png",
+      "sha256": "19bd31225f5595377ca4713872315090fedc6e68c60de67ce0ebb951c57f4b6f"
+    },
+    "vix": {
+      "file": "logos/vix.png",
+      "sha256": "0353581bef0ff6fcfadb30aab8d09e98c46b7d113962948f09d82e4d7fd43c7c"
+    },
+    "wetv": {
+      "file": "logos/wetv.png",
+      "sha256": "34bf4669b869b532ccfd5747680e5ee01e0fe27b6871d762f84fa43738adc902"
+    },
+    "wholphin": {
+      "file": "logos/wholphin.png",
+      "sha256": "796b70a21f2541d2dba775a9ef979509f669345a43ba9e1d98e9c07371e4b71c"
+    },
+    "youtube": {
+      "file": "logos/youtube.png",
+      "sha256": "2ba970f6100792098174cbcb5b809116f259dd7ee7df1faef99b344200a98b4d"
+    },
+    "youtubetv": {
+      "file": "logos/youtubetv.png",
+      "sha256": "18e17f78fbb97595d879dd1ea64ada921e0e6742aa3d7325247f7bc21d90ecb1"
+    },
+    "zdf": {
+      "file": "logos/zdf.png",
+      "sha256": "b678243286f33e733631149be28b2f333e97d7db1ee03bc6ab87156362ebe1c8"
+    },
+    "zee5": {
+      "file": "logos/zee5.png",
+      "sha256": "da6fa69cf95228dc74e1686c218e3321ee8885c212f2c1377185c0090b9da5ad"
+    }
+  }
+}
