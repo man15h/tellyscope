@@ -108,7 +108,7 @@ class DataListsTest {
      */
     @Test fun theLaunchersWithAnAccessibilityServiceAreNamed() {
         val named = parseLaunchers(text("launchers.json")).filter { it.accessibility != null }.associate { it.pkg to it.accessibility }
-        assertEquals(mapOf("com.spocky.projengmenu" to "4.21", "com.overdevs.at4k" to "1.1", "com.klevico.monet" to "1.0.50"), named)
+        assertEquals(mapOf("com.spocky.projengmenu" to "4.21", "com.overdevs.at4k" to "1.1", "com.klevico.monet" to "1.0.50", "ca.dstudio.atvlauncher.pro" to "0.1.40"), named)
     }
 
     @Test fun labels() {
