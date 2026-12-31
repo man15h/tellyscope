@@ -1,11 +1,10 @@
 {
-  "sigs": ["p256:MEQCIA/L/vf1XAOcP8Xa3yspkHufz3mtovrECu+6L4qs1xyOAiBPbPUum4PwdlO/fDRZJWsi23NPebkF6qbsMB6ZsylkVw=="],
   "schema": 1,
-  "version": 2026110607,
+  "version": 2026123106,
   "lists": {
     "launchers": {
       "file": "launchers.json",
-      "sha256": "df5f37e180ef8ee5dc4e2002009f420c5dff23c8f595f4431428198ccfc18ae5"
+      "sha256": "315fb5f2870093e35f746699c03051b5a82ed5f9d7a82aa3795ac5f2e0a18e87"
     },
     "labels": {
       "file": "labels.json",

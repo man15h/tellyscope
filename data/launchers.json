@@ -21,6 +21,12 @@
       "signers": ["4bec386a6baae56f0694d3be54f67e0625b973109e0dbb947df2a5d0254975e0"], "max_mb": 64,
       "releases": "https://github.com/Klevico/Monet-Launcher/releases", "apk": "monet-launcher.apk", "fire_os": true, "accessibility": "1.0.50",
       "icon": { "file": "images/monet-icon.png", "sha256": "fd2dc6141a22e71dd66466046309d1914161d164193dbd200aee5a61419e89e9" },
-      "screenshot": { "file": "images/monet.png", "sha256": "f52cdfc25846c98e7f7961ec5ac7afe417979c9663b707d4250bd74fb3cb27d9" } }
+      "screenshot": { "file": "images/monet.png", "sha256": "f52cdfc25846c98e7f7961ec5ac7afe417979c9663b707d4250bd74fb3cb27d9" } },
+    { "package": "ca.dstudio.atvlauncher.pro", "name": "ATV Launcher", "about": "Rows, widgets and folders, arranged your way. Paid on Google Play; the direct download is free, with paid Pro features.",
+      "signers": ["a0021c6f1cdedaf6ff690caa0a2b4d8c83bd97eda89f32e9809af0d98cef88ae"], "max_mb": 64,
+      "releases": "https://github.com/dstio/atvlauncher/releases", "fire_os": true, "accessibility": "0.1.40",
+      "icon": { "file": "images/atvlauncher-icon.png", "sha256": "fab1c401b62537327f17d61a4215bf4994201961a2d4a92ed5f03a2efeefb1a7" },
+      "screenshot": { "file": "images/atvlauncher.png", "sha256": "ff48bad4fc76d78eb713d3f132f14ddebed57e474b393a58ebe672b227f5bb1d" },
+      "credit": "Screenshot from ATV Launcher's developer" }
   ]
 }
