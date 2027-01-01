@@ -59,7 +59,12 @@ class KeyHelper(val session: AdbSession, private val dex: ByteArray) : AutoClose
     suspend fun mouse(dx: Int, dy: Int, buttons: Int, wheel: Int): Boolean? = send("m$dx $dy $buttons $wheel")
 
     /** Sets the virtual gamepad to [pad]. False without the gamepad. */
-    suspend fun gamepad(pad: GamepadReport): Boolean? = send("g${pad.buttons} ${pad.hat} ${pad.x} ${pad.y}")
+    suspend fun gamepad(pad: GamepadReport): Boolean? {
+        val more = listOf(pad.rx, pad.ry, pad.lt, pad.rt)
+        // Left out while they're all at rest, which is what the helper takes a missing one for.
+        val extra = if (more.all { it == 0 }) "" else more.joinToString(" ", prefix = " ")
+        return send("g${pad.buttons} ${pad.hat} ${pad.x} ${pad.y}$extra")
+    }
 
     /** Presses ([down]) or lets go of gamepad key [code], injected as from a gamepad; for a TV with no virtual one. */
     suspend fun gamepadKey(code: Int, down: Boolean): Boolean? = send("b${if (down) 1 else 0} $code")
